@@ -19,11 +19,11 @@
   .stk { fill:none; stroke:var(--ink); stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
 </style>
   <div id="root" data-composition-id="estructura" data-width="1080" data-height="1920">
-    <div id="estructura-ground" class="clip ground" data-start="0" data-duration="6.5"></div>
+    <div id="estructura-ground" class="clip ground" data-start="0" data-duration="6.1"></div>
     <div class="rings" id="estructura-rings"><i style="left:-360px;top:-360px;width:720px;height:720px"></i><i style="left:-520px;top:-520px;width:1040px;height:1040px"></i><i style="left:-700px;top:-700px;width:1400px;height:1400px"></i><i style="left:-900px;top:-900px;width:1800px;height:1800px"></i></div>
-    <div id="estructura-kick" class="clip kick" data-start="0" data-duration="6.5"><b></b><span data-var-text="estructuraKick">REGLA 02</span></div>
-    <h1 id="estructura-t" class="clip h" data-start="0" data-duration="6.5" style="top:360px;"><span class="ln"><span>La estructura</span></span><span class="ln"><span>de un <span class="it">vídeo.</span></span></span></h1>
-    <div id="estructura-bar" class="clip" data-start="0" data-duration="6.5" style="position:absolute;left:196px;top:640px;width:688px;height:110px">
+    <div id="estructura-kick" class="clip kick" data-start="0" data-duration="6.1"><b></b><span data-var-text="estructuraKick">REGLA 02</span></div>
+    <h1 id="estructura-t" class="clip h" data-start="0" data-duration="6.1" style="top:360px;"><span class="ln"><span>La estructura</span></span><span class="ln"><span>de un <span class="it">vídeo.</span></span></span></h1>
+    <div id="estructura-bar" class="clip" data-start="0" data-duration="6.1" style="position:absolute;left:196px;top:640px;width:688px;height:110px">
       <div id="estructura-bh" style="position:absolute;left:0px;top:0;width:180px;height:110px;border-radius:20px;background:#B08D4E;color:#FFFDF8;display:flex;align-items:center;justify-content:center;font-family:'PoppinsSB';font-weight:600;font-size:36px;letter-spacing:.08em">HOOK</div>
       <div id="estructura-bbw" style="position:absolute;left:194px;top:0;width:300px;height:110px">
         <div id="estructura-bb" style="position:absolute;left:0px;top:0;width:300px;height:110px;border-radius:20px;background:#E7D5B6;color:#171513;display:flex;align-items:center;justify-content:center;font-family:'PoppinsSB';font-weight:600;font-size:36px;letter-spacing:.08em">BODY</div>
@@ -48,7 +48,7 @@
     const tl = gsap.timeline({ paused: true });
     const q = (s) => "#estructura-" + s;
     // fondo: anillos de tambor que respiran
-    tl.fromTo(q("rings"), { scale: 0.94, rotation: 0 }, { scale: 1.06, rotation: 8, duration: 6.5, ease: "none" }, 0);
+    tl.fromTo(q("rings"), { scale: 0.94, rotation: 0 }, { scale: 1.06, rotation: 8, duration: 6.1, ease: "none" }, 0);
     tl.fromTo(q("kick") + " b", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.45, ease: "expo.out" }, 0.05);
     tl.fromTo(q("kick") + " span", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.13);
     tl.fromTo("#estructura-t .ln > span", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "expo.out", stagger: 0.09 }, 0.1);
@@ -67,7 +67,7 @@
     tl.to(q("bl"), { opacity: 0, duration: 0.15 }, 4.85); tl.to(q("bc"), { opacity: 1, duration: 0.15 }, 4.85);
     tl.fromTo(q("bc") + " > div", { scaleY: 0.4 }, { scaleY: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.05 }, 4.85);
     [0,1,2].forEach((i) => tl.to(q("k" + i), { y: -14, boxShadow: "0 30px 60px rgba(176,141,78,.35)", duration: 0.2, yoyo: true, repeat: 1, ease: "sine.out" }, 4.15 + i * 0.55));
-    tl.to(["#estructura-kick", "#estructura-t", "#estructura-bar", "#estructura-kt", "#estructura-kinds"], { y: -90, opacity: 0, duration: 0.3, ease: "power2.in", stagger: 0.02 }, 6.2);
+    tl.to(["#estructura-kick", "#estructura-t", "#estructura-bar", "#estructura-kt", "#estructura-kinds"], { y: -90, opacity: 0, duration: 0.3, ease: "power2.in", stagger: 0.02 }, 5.8);
 
     window.__timelines["estructura"] = tl;
   </script>

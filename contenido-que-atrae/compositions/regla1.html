@@ -19,9 +19,9 @@
   .stk { fill:none; stroke:var(--ink); stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
 </style>
   <div id="root" data-composition-id="regla1" data-width="1080" data-height="1920">
-    <div id="regla1-ground" class="clip ground" data-start="0" data-duration="6.0"></div>
+    <div id="regla1-ground" class="clip ground" data-start="0" data-duration="6.1"></div>
     <div class="rings" id="regla1-rings"><i style="left:-360px;top:-360px;width:720px;height:720px"></i><i style="left:-520px;top:-520px;width:1040px;height:1040px"></i><i style="left:-700px;top:-700px;width:1400px;height:1400px"></i><i style="left:-900px;top:-900px;width:1800px;height:1800px"></i></div>
-    <div id="regla1-kick" class="clip kick" data-start="0" data-duration="6.0"><b></b><span data-var-text="regla1Kick">REGLA 01</span></div>
+    <div id="regla1-kick" class="clip kick" data-start="0" data-duration="6.1"><b></b><span data-var-text="regla1Kick">REGLA 01</span></div>
     <h1 id="regla1-no" class="clip h" data-start="0" data-duration="3.0" style="top:360px;"><span class="ln"><span>No valen:</span></span></h1>
     <p id="regla1-nos" class="clip sub" data-start="0" data-duration="3.0" style="top:500px">fotos, flyers ni vídeos de 7 segundos.</p>
     <div id="regla1-cards" class="clip" data-start="0" data-duration="3.0" style="position:absolute;inset:0">
@@ -61,7 +61,7 @@
     const tl = gsap.timeline({ paused: true });
     const q = (s) => "#regla1-" + s;
     // fondo: anillos de tambor que respiran
-    tl.fromTo(q("rings"), { scale: 0.94, rotation: 0 }, { scale: 1.06, rotation: 8, duration: 6.0, ease: "none" }, 0);
+    tl.fromTo(q("rings"), { scale: 0.94, rotation: 0 }, { scale: 1.06, rotation: 8, duration: 6.1, ease: "none" }, 0);
     tl.fromTo(q("kick") + " b", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.45, ease: "expo.out" }, 0.05);
     tl.fromTo(q("kick") + " span", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.13);
     tl.fromTo("#regla1-no .ln > span", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "expo.out", stagger: 0.09 }, 0.1);
@@ -79,7 +79,7 @@
     tl.fromTo(q("waves") + " path", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.12, ease: "power2.out" }, 3.5);
     tl.to(q("waves") + " path", { opacity: 0.25, duration: 0.25, stagger: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut" }, 3.9);
     tl.fromTo(q("conf"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.9);
-    tl.to(["#regla1-kick", "#regla1-si", "#regla1-cam", "#regla1-conf"], { y: -90, opacity: 0, duration: 0.3, ease: "power2.in", stagger: 0.02 }, 5.7);
+    tl.to(["#regla1-kick", "#regla1-si", "#regla1-cam", "#regla1-conf"], { y: -90, opacity: 0, duration: 0.3, ease: "power2.in", stagger: 0.02 }, 5.8);
 
     window.__timelines["regla1"] = tl;
   </script>

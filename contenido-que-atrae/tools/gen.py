@@ -75,7 +75,7 @@ def out_all(sel_list, t):
 scenes = []
 
 # ---------- 1 · HOOK (0 – 2.5) ----------
-cid, D = "hook", 2.5
+cid, D = "hook", 2.6
 people = "".join(
     f'<div id="{cid}-p{i}" class="pp" style="position:absolute;left:{x}px;top:{y}px">{person(64)}</div>'
     for i, (x, y) in enumerate([(150, 930), (850, 900), (120, 1150), (880, 1160), (500, 1300)]))
@@ -103,7 +103,7 @@ js = (f'    tl.fromTo(q("tag") + " b", {{ scaleX: 0.3, transformOrigin: "0 50%" 
 scenes.append((cid, 0, D, body, js))
 
 # ---------- 2 · REGLA 01: hablar a cámara (2.5 – 8.5) ----------
-cid, D = "regla1", 6.0
+cid, D = "regla1", 6.1
 def fcard(i, x, rot, icon, label):
     return f'''<div id="{cid}-c{i}" class="card" style="left:{x}px;top:760px;width:200px;height:270px;transform:rotate({rot}deg)">
         <div style="position:absolute;left:20px;top:28px;width:160px;height:150px;border-radius:16px;background:#F1E8D9;overflow:hidden">{icon}</div>
@@ -154,10 +154,10 @@ js = (kick_in(cid) + lines_in(q := f"#{cid}-no", 0.1) +
       '    tl.to(q("waves") + " path", { opacity: 0.25, duration: 0.25, stagger: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut" }, 3.9);\n'
       '    tl.fromTo(q("conf"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.9);\n'
       + out_all([f"#{cid}-kick", f"#{cid}-si", f"#{cid}-cam", f"#{cid}-conf"], D - 0.3))
-scenes.append((cid, 2.5, D, body, js))
+scenes.append((cid, 2.6, D, body, js))
 
 # ---------- 3 · audiencia = clientes (8.5 – 11) ----------
-cid, D = "audiencia", 2.5
+cid, D = "audiencia", 2.6
 row_a = "".join(f'<div class="pa" style="position:absolute;left:{170 + i*150}px;top:0">{person(84)}</div>' for i in range(5))
 row_b = "".join(f'<div class="pb" style="position:absolute;left:{170 + i*150}px;top:0">{person(84, "stroke:#B08D4E")}</div>' for i in range(5))
 body = rings(cid) + f'''
@@ -176,10 +176,10 @@ js = (lines_in(f"#{cid}-t", 0.0) +
       '    tl.to(q("rb") + " .pb", { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut", stagger: 0.05 }, 1.45);\n'
       + lines_in(f"#{cid}-c", 1.0, 0.12)
       + out_all([f"#{cid}-t", f"#{cid}-ra", f"#{cid}-eq", f"#{cid}-rb", f"#{cid}-c"], D - 0.3))
-scenes.append((cid, 8.5, D, body, js))
+scenes.append((cid, 8.7, D, body, js))
 
 # ---------- 4 · REGLA 02: estructura (11 – 17.5) ----------
-cid, D = "estructura", 6.5
+cid, D = "estructura", 6.1
 def blk(idn, x, w, bg, fg, label):
     return f'<div id="{cid}-{idn}" style="position:absolute;left:{x}px;top:0;width:{w}px;height:110px;border-radius:20px;background:{bg};color:{fg};display:flex;align-items:center;justify-content:center;font-family:\'PoppinsSB\';font-weight:600;font-size:36px;letter-spacing:.08em">{label}</div>'
 def row(i, top, tag, txt):
@@ -229,10 +229,10 @@ js = (kick_in(cid) + lines_in(f"#{cid}-t", 0.1) +
       '    tl.fromTo(q("bc") + " > div", { scaleY: 0.4 }, { scaleY: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.05 }, 4.85);\n'
       '    [0,1,2].forEach((i) => tl.to(q("k" + i), { y: -14, boxShadow: "0 30px 60px rgba(176,141,78,.35)", duration: 0.2, yoyo: true, repeat: 1, ease: "sine.out" }, 4.15 + i * 0.55));\n'
       + out_all([f"#{cid}-kick", f"#{cid}-t", f"#{cid}-bar", f"#{cid}-kt", f"#{cid}-kinds"], D - 0.3))
-scenes.append((cid, 11.0, D, body, js))
+scenes.append((cid, 11.3, D, body, js))
 
 # ---------- 5 · EL HOOK (17.5 – 21) ----------
-cid, D = "hooks", 3.5
+cid, D = "hooks", 3.4
 def chk(i, top, txt):
     return f'''<div id="{cid}-q{i}" style="position:absolute;left:120px;top:{top}px;width:660px;display:flex;align-items:center;gap:26px;font-size:40px">
       <svg viewBox="0 0 56 56" width="56" height="56" style="flex:none"><circle cx="28" cy="28" r="26" fill="#B08D4E"/><path d="M16 29 L25 38 L41 20" fill="none" stroke="#FFFDF8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{txt}</span></div>'''
@@ -259,10 +259,10 @@ js = (kick_in(cid) + lines_in(f"#{cid}-t", 0.1, 0.15) +
       '      tl.fromTo(q("q" + i) + " svg", { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(3)" }, 1.05 + i * 0.35);\n'
       '    });\n'
       + out_all([f"#{cid}-kick", f"#{cid}-t", f"#{cid}-clk", f"#{cid}-trg", f"#{cid}-qs"], D - 0.3))
-scenes.append((cid, 17.5, D, body, js))
+scenes.append((cid, 17.4, D, body, js))
 
 # ---------- 6 · No publiques por publicar (21 – 25.5) ----------
-cid, D = "iman", 4.5
+cid, D = "iman", 5.2
 tiles = []
 import random
 rnd = random.Random(4)
@@ -277,18 +277,18 @@ clients = "".join(f'<div id="{cid}-cl{i}" style="position:absolute;left:{x}px;to
 awn = "".join(f'<path d="M{i*82} 0 h82 v40 a41 41 0 0 1 -82 0z" fill="{["#B08D4E", "#FFFDF8"][i % 2]}" stroke="#171513" stroke-width="5"/>' for i in range(6))
 body = rings(cid) + f'''
     {KICK(cid, D, "POR ÚLTIMO")}
-    {H(cid, "a", 0, 1.5, 360, ['No publiques', '<span class="it">por publicar.</span>'])}
-    {H(cid, "b", 1.45, 1.55, 360, ['Tus redes son', 'tu <span class="it">negocio online.</span>'], "font-size:90px")}
-    {H(cid, "c", 2.95, 1.55, 360, ['Cada contenido,', 'un <span class="it">imán de clientes.</span>'], "font-size:84px")}
-    <div id="{cid}-box" class="clip" data-start="0" data-duration="1.8" style="position:absolute;left:250px;top:900px;width:580px;height:300px">
+    {H(cid, "a", 0, 1.7, 360, ['No publiques', '<span class="it">por publicar.</span>'])}
+    {H(cid, "b", 1.65, 1.75, 360, ['Tus redes son', 'tu <span class="it">negocio online.</span>'], "font-size:90px")}
+    {H(cid, "c", 3.4, 1.8, 360, ['Cada contenido,', 'un <span class="it">imán de clientes.</span>'], "font-size:84px")}
+    <div id="{cid}-box" class="clip" data-start="0" data-duration="2.0" style="position:absolute;left:250px;top:900px;width:580px;height:300px">
       <svg viewBox="0 0 580 300" width="580" height="300"><path d="M10 40 L60 290 H520 L570 40" fill="#FFFDF8" stroke="#171513" stroke-width="7" stroke-linejoin="round"/></svg>
       <div style="position:absolute;left:0;right:0;top:228px;text-align:center;font-family:'PoppinsSB';font-weight:600;font-size:34px;letter-spacing:.2em;color:var(--mute)">AL AZAR</div>
     </div>
-    <div id="{cid}-awn" class="clip" data-start="1.45" data-duration="3.05" style="position:absolute;left:294px;top:660px;width:492px;height:90px">
+    <div id="{cid}-awn" class="clip" data-start="1.65" data-duration="3.55" style="position:absolute;left:294px;top:660px;width:492px;height:90px">
       <svg viewBox="0 0 492 90" width="492" height="90">{awn}</svg></div>
     <div id="{cid}-grid" class="clip" data-start="0" data-duration="{D}" style="position:absolute;inset:0">{tile_html}</div>
-    <div id="{cid}-mg" class="clip" data-start="2.75" data-duration="1.75" style="position:absolute;left:477px;top:937px;width:126px;height:126px">{MAGNET.format(w=126).replace('#171513', '#FFFDF8').replace('#B08D4E', '#171513')}</div>
-    <div id="{cid}-cls" class="clip" data-start="2.75" data-duration="1.75" style="position:absolute;inset:0">{clients}</div>
+    <div id="{cid}-mg" class="clip" data-start="3.2" data-duration="2.0" style="position:absolute;left:477px;top:937px;width:126px;height:126px">{MAGNET.format(w=126).replace('#171513', '#FFFDF8').replace('#B08D4E', '#171513')}</div>
+    <div id="{cid}-cls" class="clip" data-start="3.2" data-duration="2.0" style="position:absolute;inset:0">{clients}</div>
     '''
 js = (kick_in(cid) + lines_in(f"#{cid}-a", 0.05, 0.12) +
       f'    const T = {json.dumps([[i, gx, gy, sx, sy, rot] for i, gx, gy, sx, sy, rot, bg in tiles])};\n'
@@ -297,25 +297,25 @@ js = (kick_in(cid) + lines_in(f"#{cid}-a", 0.05, 0.12) +
       '      // caen desordenadas al trastero\n'
       '      tl.fromTo(el, { x: sx - gx, y: sy - gy - 700, rotation: rot, scale: 0.8, opacity: 0 }, { y: sy - gy + 260, opacity: 1, duration: 0.7, ease: "bounce.out" }, 0.15 + i * 0.07);\n'
       '      // y se ordenan en el escaparate\n'
-      '      tl.to(el, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.6, ease: "expo.inOut" }, 1.45 + (i % 3) * 0.04 + Math.floor(i / 3) * 0.06);\n'
+      '      tl.to(el, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.6, ease: "expo.inOut" }, 1.65 + (i % 3) * 0.04 + Math.floor(i / 3) * 0.06);\n'
       '    });\n'
       '    tl.fromTo(q("box"), { y: 300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.05);\n'
-      '    tl.to(q("box"), { y: 500, opacity: 0, duration: 0.35, ease: "power2.in" }, 1.4);\n'
-      '    tl.to(q("a"), { opacity: 0, y: -50, duration: 0.2, ease: "power2.in" }, 1.25);\n'
-      + lines_in(f"#{cid}-b", 1.5, 0.1) + lines_in(f"#{cid}-c", 3.0, 0.1) +
-      '    tl.fromTo(q("awn"), { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.45, ease: "back.out(2)" }, 1.95);\n'
-      '    tl.fromTo(q("mg"), { scale: 0, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.5)" }, 2.8);\n'
-      '    tl.to(q("g4"), { scale: 1.12, duration: 0.3, ease: "back.out(2)" }, 2.8);\n'
+      '    tl.to(q("box"), { y: 500, opacity: 0, duration: 0.35, ease: "power2.in" }, 1.6);\n'
+      '    tl.to(q("a"), { opacity: 0, y: -50, duration: 0.2, ease: "power2.in" }, 1.45);\n'
+      + lines_in(f"#{cid}-b", 1.7, 0.1) + lines_in(f"#{cid}-c", 3.45, 0.1) +
+      '    tl.fromTo(q("awn"), { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.45, ease: "back.out(2)" }, 2.15);\n'
+      '    tl.fromTo(q("mg"), { scale: 0, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.5)" }, 3.25);\n'
+      '    tl.to(q("g4"), { scale: 1.12, duration: 0.3, ease: "back.out(2)" }, 3.25);\n'
       '    [[0, 230, 0], [1, -230, -40], [2, 230, -200], [3, -230, -240]].forEach(([i, dx, dy]) => {\n'
-      '      tl.fromTo(q("cl" + i), { x: 0, y: 0, opacity: 0 }, { opacity: 1, duration: 0.15 }, 2.9 + i * 0.07);\n'
-      '      tl.to(q("cl" + i), { x: dx, y: dy, duration: 0.6, ease: "power3.out" }, 2.9 + i * 0.07);\n'
+      '      tl.fromTo(q("cl" + i), { x: 0, y: 0, opacity: 0 }, { opacity: 1, duration: 0.15 }, 3.35 + i * 0.07);\n'
+      '      tl.to(q("cl" + i), { x: dx, y: dy, duration: 0.6, ease: "power3.out" }, 3.35 + i * 0.07);\n'
       '    });\n'
-      '    tl.to(q("b"), { opacity: 0, y: -50, duration: 0.2, ease: "power2.in" }, 2.75);\n'
+      '    tl.to(q("b"), { opacity: 0, y: -50, duration: 0.2, ease: "power2.in" }, 3.2);\n'
       + out_all([f"#{cid}-kick", f"#{cid}-c", f"#{cid}-awn", f"#{cid}-grid", f"#{cid}-mg", f"#{cid}-cls"], D - 0.18))
-scenes.append((cid, 21.0, D, body, js))
+scenes.append((cid, 20.8, D, body, js))
 
 # ---------- 7 · Cierre Tambor Media (25.5 – 30) ----------
-cid, D = "cierre", 4.5
+cid, D = "cierre", 4.0
 hit = '<div id="cierre-hit" style="position:absolute;left:543px;top:453px;width:0;height:0">' + "".join(
     f'<i class="hr" style="position:absolute;left:-{r}px;top:-{r}px;width:{2*r}px;height:{2*r}px;border-radius:50%;border:3px solid #B08D4E"></i>' for r in (150, 150, 150)) + '</div>'
 body = rings(cid) + f'''
@@ -324,7 +324,7 @@ body = rings(cid) + f'''
       <img src="assets/tambor-logo.png" alt="Tambor Media" style="width:520px;height:459px;display:block">
     </div>
     {H(cid, "t", 1.0, 3.5, 850, ['Publica pensando', 'en lo que verá', '<span class="it">tu cliente.</span>'], "font-size:64px;text-align:center;left:160px;width:760px")}
-    <p id="{cid}-cta" class="clip sub" data-start="1.9" data-duration="2.6" style="top:1150px;left:160px;width:760px;text-align:center;font-size:36px">¿Dudas? <b style="font-family:'PoppinsSB';font-weight:600;color:var(--ink)">Escríbenos en comentarios.</b></p>
+    <p id="{cid}-cta" class="clip sub" data-start="1.55" data-duration="2.45" style="top:1150px;left:160px;width:760px;text-align:center;font-size:36px">¿Dudas? <b style="font-family:'PoppinsSB';font-weight:600;color:var(--ink)">Escríbenos en comentarios.</b></p>
 '''
 js = ('    tl.fromTo(q("logo"), { scale: 0.6, opacity: 0, y: 40 }, { scale: 1, opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.0);\n'
       '    // golpe de tambor: el logo late y salen ondas en cada pulso\n'
@@ -333,9 +333,9 @@ js = ('    tl.fromTo(q("logo"), { scale: 0.6, opacity: 0, y: 40 }, { scale: 1, o
       '      tl.to(q("logo"), { scale: 1.035, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out" }, t);\n'
       '    });\n'
       + lines_in(f"#{cid}-t", 1.05, 0.12) +
-      '    tl.fromTo(q("cta"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.95);\n'
-      '    tl.to([q("logo"), q("t"), q("cta")], { opacity: 0, duration: 0.3, ease: "power1.in" }, 4.18);\n')
-scenes.append((cid, 25.5, D, body, js))
+      '    tl.fromTo(q("cta"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.6);\n'
+      '    tl.to([q("logo"), q("t"), q("cta")], { opacity: 0, duration: 0.3, ease: "power1.in" }, 3.72);\n')
+scenes.append((cid, 26.0, D, body, js))
 
 TOTAL = 30.0
 for cid, start, dur, body, js in scenes:
@@ -366,16 +366,33 @@ SFX = [  # (id, archivo, tiempo, volumen)
 ]
 os.system(f"cp /root/.claude/plugins/cache/hyperframes/hyperframes/0.9.90/skills/media-use/audio/assets/sfx/click.mp3 {ROOT}/assets/sfx/ 2>/dev/null")
 import subprocess
+# tiempos de los efectos escritos sobre el montaje anterior; se trasladan a las escenas nuevas
+def shift(t):
+    if t >= 25.3: return t + 0.5
+    if t >= 23.5: return t + 0.23   # imán (fase c de iman, movida para la voz)
+    if t >= 22.3: return t + 0.1    # escaparate (fase b)
+    if t >= 20.7: return t - 0.2
+    if t >= 17.2: return t - 0.1
+    if t >= 10.7: return t + 0.3
+    if t >= 8.2: return t + 0.2
+    if t >= 2.2: return t + 0.1
+    return t
 def dur(fn):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(ROOT, "assets/sfx", fn)]).decode().strip())
 audio = []
 for sid, fn, t, v in SFX:
     d = dur(fn)
     if t is None:  # riser termina en el golpe del logo
-        d = min(d, 2.4); t = 25.8 - d
+        d = min(d, 2.4); t = 26.3 - d
+    else:
+        t = shift(t)
     d = min(d, TOTAL - t, 1.2 if "whoosh" in fn else 1.0 if fn in ("sparkle.mp3", "error.mp3") else 99)
-    audio.append(f'      <audio id="{sid}" src="assets/sfx/{fn}" data-start="{t:.3f}" data-duration="{d:.3f}" data-track-index="{5 + len(audio) % 4}" data-volume="{v}"></audio>')
+    audio.append(f'      <audio id="{sid}" src="assets/sfx/{fn}" data-start="{t:.3f}" data-duration="{d:.3f}" data-track-index="{5 + len(audio) % 4}" data-volume="{round(v * 0.6, 2)}"></audio>')
 
+VO = []
+for l in json.load(open(os.path.join(ROOT, "assets/vo/lines.json"))):
+    d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(ROOT, "assets/vo", l["id"] + ".wav")]).decode().strip())
+    VO.append(f'      <audio id="vo-{l['id']}" src="assets/vo/{l['id']}.wav" data-start="{l['at']}" data-duration="{d:.3f}" data-track-index="3" data-volume="1"></audio>')
 variables = [
     {"id": "hookKick", "type": "string", "label": "Hook · etiqueta", "default": "CAPÍTULO 1 · DESDE CERO", "maxLength": 30},
     {"id": "hookWord", "type": "string", "label": "Hook · palabra clave", "default": "clientes.", "maxLength": 14},
@@ -399,7 +416,7 @@ index = f'''<!doctype html>
     <!-- Tambor Media · «Crea contenido que atraiga clientes» — vertical 1080×1920, 30 fps, {TOTAL} s. Ver STORYBOARD.md -->
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
 {hosts}
-      <audio id="music" src="assets/music.wav" data-start="0" data-duration="{TOTAL}" data-track-index="4" data-volume="0.55"></audio>
+      <audio id="music" src="assets/music.wav" data-start="0" data-duration="{TOTAL}" data-track-index="4" data-volume="0.22"></audio>\n{chr(10).join(VO)}
 {chr(10).join(audio)}
     </div>
     <script>

@@ -19,17 +19,17 @@
   .stk { fill:none; stroke:var(--ink); stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
 </style>
   <div id="root" data-composition-id="hooks" data-width="1080" data-height="1920">
-    <div id="hooks-ground" class="clip ground" data-start="0" data-duration="3.5"></div>
+    <div id="hooks-ground" class="clip ground" data-start="0" data-duration="3.4"></div>
     <div class="rings" id="hooks-rings"><i style="left:-360px;top:-360px;width:720px;height:720px"></i><i style="left:-520px;top:-520px;width:1040px;height:1040px"></i><i style="left:-700px;top:-700px;width:1400px;height:1400px"></i><i style="left:-900px;top:-900px;width:1800px;height:1800px"></i></div>
-    <div id="hooks-kick" class="clip kick" data-start="0" data-duration="3.5"><b></b><span data-var-text="hooksKick">REGLA 03 · EL HOOK</span></div>
-    <h1 id="hooks-t" class="clip h" data-start="0" data-duration="3.5" style="top:360px;"><span class="ln"><span>Se queda…</span></span><span class="ln"><span><span class="it">o lo salta.</span></span></span></h1>
-    <div id="hooks-clk" class="clip" data-start="0" data-duration="3.5" style="position:absolute;left:120px;top:620px;width:220px;height:220px">
+    <div id="hooks-kick" class="clip kick" data-start="0" data-duration="3.4"><b></b><span data-var-text="hooksKick">REGLA 03 · EL HOOK</span></div>
+    <h1 id="hooks-t" class="clip h" data-start="0" data-duration="3.4" style="top:360px;"><span class="ln"><span>Se queda…</span></span><span class="ln"><span><span class="it">o lo salta.</span></span></span></h1>
+    <div id="hooks-clk" class="clip" data-start="0" data-duration="3.4" style="position:absolute;left:120px;top:620px;width:220px;height:220px">
       <svg viewBox="0 0 220 220" width="220" height="220"><circle cx="110" cy="110" r="96" fill="none" stroke="#E7D5B6" stroke-width="16"/>
         <circle id="hooks-arc" cx="110" cy="110" r="96" fill="none" stroke="#B08D4E" stroke-width="16" stroke-linecap="round" stroke-dasharray="603.2" stroke-dashoffset="603.2" transform="rotate(-90 110 110)"/></svg>
       <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'PoppinsSB';font-weight:600;font-size:60px"><span id="hooks-sec">1 s</span></div>
     </div>
-    <div id="hooks-trg" class="clip" data-start="0" data-duration="3.5" style="position:absolute;left:380px;top:660px;width:400px;font-size:38px;line-height:1.2"><b style="font-family:'PoppinsSB';font-weight:600">Triggers psicológicos</b><br><span style="color:var(--mute)">en los primeros segundos.</span></div>
-    <div id="hooks-qs" class="clip" data-start="0" data-duration="3.5" style="position:absolute;inset:0">
+    <div id="hooks-trg" class="clip" data-start="0" data-duration="3.4" style="position:absolute;left:380px;top:660px;width:400px;font-size:38px;line-height:1.2"><b style="font-family:'PoppinsSB';font-weight:600">Triggers psicológicos</b><br><span style="color:var(--mute)">en los primeros segundos.</span></div>
+    <div id="hooks-qs" class="clip" data-start="0" data-duration="3.4" style="position:absolute;inset:0">
       <div id="hooks-q0" style="position:absolute;left:120px;top:920px;width:660px;display:flex;align-items:center;gap:26px;font-size:40px">
       <svg viewBox="0 0 56 56" width="56" height="56" style="flex:none"><circle cx="28" cy="28" r="26" fill="#B08D4E"/><path d="M16 29 L25 38 L41 20" fill="none" stroke="#FFFDF8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>¿Qué va a obtener?</span></div><div id="hooks-q1" style="position:absolute;left:120px;top:1020px;width:660px;display:flex;align-items:center;gap:26px;font-size:40px">
       <svg viewBox="0 0 56 56" width="56" height="56" style="flex:none"><circle cx="28" cy="28" r="26" fill="#B08D4E"/><path d="M16 29 L25 38 L41 20" fill="none" stroke="#FFFDF8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>¿Le genera curiosidad?</span></div><div id="hooks-q2" style="position:absolute;left:120px;top:1120px;width:660px;display:flex;align-items:center;gap:26px;font-size:40px">
@@ -41,7 +41,7 @@
     const tl = gsap.timeline({ paused: true });
     const q = (s) => "#hooks-" + s;
     // fondo: anillos de tambor que respiran
-    tl.fromTo(q("rings"), { scale: 0.94, rotation: 0 }, { scale: 1.06, rotation: 8, duration: 3.5, ease: "none" }, 0);
+    tl.fromTo(q("rings"), { scale: 0.94, rotation: 0 }, { scale: 1.06, rotation: 8, duration: 3.4, ease: "none" }, 0);
     tl.fromTo(q("kick") + " b", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.45, ease: "expo.out" }, 0.05);
     tl.fromTo(q("kick") + " span", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.13);
     tl.fromTo("#hooks-t .ln > span", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "expo.out", stagger: 0.15 }, 0.1);
@@ -53,7 +53,7 @@
       tl.fromTo(q("q" + i), { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 1.0 + i * 0.35);
       tl.fromTo(q("q" + i) + " svg", { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(3)" }, 1.05 + i * 0.35);
     });
-    tl.to(["#hooks-kick", "#hooks-t", "#hooks-clk", "#hooks-trg", "#hooks-qs"], { y: -90, opacity: 0, duration: 0.3, ease: "power2.in", stagger: 0.02 }, 3.2);
+    tl.to(["#hooks-kick", "#hooks-t", "#hooks-clk", "#hooks-trg", "#hooks-qs"], { y: -90, opacity: 0, duration: 0.3, ease: "power2.in", stagger: 0.02 }, 3.1);
 
     window.__timelines["hooks"] = tl;
   </script>

@@ -1,0 +1,51 @@
+[
+ {
+  "id": "v1",
+  "scene": "hook",
+  "speed": 1.18,
+  "text": "¿Quieres crear contenido que atraiga clientes?",
+  "at": 0.15
+ },
+ {
+  "id": "v2",
+  "scene": "regla1",
+  "speed": 1.12,
+  "text": "Regla uno: no valen fotos, fláyers ni vídeos de siete segundos. Habla a cámara: así generas confianza.",
+  "at": 2.7
+ },
+ {
+  "id": "v3",
+  "scene": "audiencia",
+  "speed": 1.08,
+  "text": "Tu audiencia son tus clientes potenciales.",
+  "at": 8.75
+ },
+ {
+  "id": "v4",
+  "scene": "estructura",
+  "speed": 1.08,
+  "text": "Todo vídeo tiene juk, bódi y col tu ákshon. Y el bódi puede ser lineal, una lista o una comparación.",
+  "at": 11.4
+ },
+ {
+  "id": "v5",
+  "scene": "hooks",
+  "speed": 1.1,
+  "text": "En los primeros segundos deciden si se quedan, o lo saltan.",
+  "at": 17.5
+ },
+ {
+  "id": "v6",
+  "scene": "iman",
+  "speed": 1.2,
+  "text": "No publiques por publicar. Tus redes son tu negocio online, y cada contenido, un imán de clientes.",
+  "at": 20.9
+ },
+ {
+  "id": "v7",
+  "scene": "cierre",
+  "speed": 1.0,
+  "text": "Publica pensando en lo que verá tu cliente.",
+  "at": 26.9
+ }
+]
