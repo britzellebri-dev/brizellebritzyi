@@ -1,0 +1,86 @@
+<template>
+  <style>
+  @font-face { font-family: "PoppinsSB"; src: url('assets/fonts/Poppins-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: "PlayfairIt"; src: url('assets/fonts/PlayfairDisplay-Italic.ttf'); font-style: italic; }
+  #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: var(--ink); background: var(--cream);
+    --cream:#F6F1E8; --paper:#FFFDF8; --ink:#171513; --gold:#B08D4E; --goldt:#8C6D35; --sand:#E7D5B6; --mute:#7C746B; }
+  .ground { position:absolute; inset:0; background: radial-gradient(1200px 900px at 50% 38%, #FBF8F2 0%, #F6F1E8 55%, #EFE7DA 100%); }
+  .rings { position:absolute; left:540px; top:960px; width:0; height:0; }
+  .rings i { position:absolute; border:2px solid rgba(176,141,78,.16); border-radius:50%; }
+  .kick { position:absolute; left:120px; top:300px; font-family:"PoppinsSB"; font-weight:600; font-size:30px; letter-spacing:.24em; color:var(--goldt); display:flex; align-items:center; gap:22px; white-space:nowrap; }
+  .kick b { display:block; width:70px; height:3px; background:var(--gold); }
+  .h { position:absolute; z-index:5; left:120px; width:780px; margin:0; font-family:"PoppinsSB"; font-weight:600; font-size:96px; line-height:1.02; letter-spacing:-.025em; }
+  .h .ln { display:block; overflow:hidden; padding-bottom:10px; margin-bottom:-10px; }
+  .h .ln > span { display:inline-block; }
+  .it { font-family:"PlayfairIt"; font-style:italic; font-weight:400; color:var(--goldt); letter-spacing:-.01em; }
+  .sub { position:absolute; left:120px; width:660px; margin:0; font-family:"Poppins"; font-weight:400; font-size:40px; line-height:1.25; color:var(--mute); }
+  .card { position:absolute; background:var(--paper); border-radius:28px; box-shadow:0 24px 50px rgba(23,21,19,.12), 0 2px 0 rgba(23,21,19,.06); }
+  svg { overflow:visible; }
+  .stk { fill:none; stroke:var(--ink); stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
+</style>
+  <div id="root" data-composition-id="regla1" data-width="1080" data-height="1920">
+    <div id="regla1-ground" class="clip ground" data-start="0" data-duration="6.0"></div>
+    <div class="rings" id="regla1-rings"><i style="left:-360px;top:-360px;width:720px;height:720px"></i><i style="left:-520px;top:-520px;width:1040px;height:1040px"></i><i style="left:-700px;top:-700px;width:1400px;height:1400px"></i><i style="left:-900px;top:-900px;width:1800px;height:1800px"></i></div>
+    <div id="regla1-kick" class="clip kick" data-start="0" data-duration="6.0"><b></b><span data-var-text="regla1Kick">REGLA 01</span></div>
+    <h1 id="regla1-no" class="clip h" data-start="0" data-duration="3.0" style="top:360px;"><span class="ln"><span>No valen:</span></span></h1>
+    <p id="regla1-nos" class="clip sub" data-start="0" data-duration="3.0" style="top:500px">fotos, flyers ni vídeos de 7 segundos.</p>
+    <div id="regla1-cards" class="clip" data-start="0" data-duration="3.0" style="position:absolute;inset:0">
+      <div id="regla1-c0" class="card" style="left:120px;top:760px;width:200px;height:270px;transform:rotate(-6deg)">
+        <div style="position:absolute;left:20px;top:28px;width:160px;height:150px;border-radius:16px;background:#F1E8D9;overflow:hidden"><svg viewBox="0 0 160 150" width="160" height="150"><circle cx="112" cy="44" r="16" fill="#B08D4E"/><path d="M0 150 L52 76 L88 118 L112 92 L160 150Z" fill="#171513" opacity=".85"/></svg></div>
+        <div style="position:absolute;left:0;right:0;top:196px;text-align:center;font-family:'PoppinsSB';font-weight:600;font-size:32px">Fotos</div>
+        <div class="x" style="position:absolute;left:-20px;top:120px;width:240px;height:8px;border-radius:4px;background:var(--ink);transform:rotate(-24deg);transform-origin:0 50%"></div>
+      </div><div id="regla1-c1" class="card" style="left:350px;top:760px;width:200px;height:270px;transform:rotate(2deg)">
+        <div style="position:absolute;left:20px;top:28px;width:160px;height:150px;border-radius:16px;background:#F1E8D9;overflow:hidden"><svg viewBox="0 0 160 150" width="160" height="150"><rect x="28" y="22" width="104" height="22" rx="4" fill="#171513"/><rect x="28" y="56" width="80" height="10" rx="5" fill="#B08D4E"/><rect x="28" y="78" width="104" height="8" rx="4" fill="#171513" opacity=".35"/><rect x="28" y="94" width="92" height="8" rx="4" fill="#171513" opacity=".35"/><rect x="28" y="110" width="98" height="8" rx="4" fill="#171513" opacity=".35"/></svg></div>
+        <div style="position:absolute;left:0;right:0;top:196px;text-align:center;font-family:'PoppinsSB';font-weight:600;font-size:32px">Flyers</div>
+        <div class="x" style="position:absolute;left:-20px;top:120px;width:240px;height:8px;border-radius:4px;background:var(--ink);transform:rotate(-24deg);transform-origin:0 50%"></div>
+      </div><div id="regla1-c2" class="card" style="left:580px;top:760px;width:200px;height:270px;transform:rotate(6deg)">
+        <div style="position:absolute;left:20px;top:28px;width:160px;height:150px;border-radius:16px;background:#F1E8D9;overflow:hidden"><svg viewBox="0 0 160 150" width="160" height="150"><path d="M64 46 L104 75 L64 104Z" fill="#171513"/><rect x="70" y="108" width="84" height="38" rx="19" fill="#171513"/><text x="112" y="137" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="28" fill="#F6F1E8">0:07</text></svg></div>
+        <div style="position:absolute;left:0;right:0;top:196px;text-align:center;font-family:'PoppinsSB';font-weight:600;font-size:32px">Vídeos 7 s</div>
+        <div class="x" style="position:absolute;left:-20px;top:120px;width:240px;height:8px;border-radius:4px;background:var(--ink);transform:rotate(-24deg);transform-origin:0 50%"></div>
+      </div>
+    </div>
+    <h1 id="regla1-si" class="clip h" data-start="2.9" data-duration="3.1" style="top:360px;"><span class="ln"><span>Habla</span></span><span class="ln"><span><span class="it">a cámara.</span></span></span></h1>
+    <div id="regla1-cam" class="clip" data-start="2.9" data-duration="3.1" style="position:absolute;left:320px;top:640px;width:440px;height:520px">
+      <svg viewBox="0 0 440 520" width="440" height="520">
+        <g class="corners" stroke="#171513" stroke-width="7" fill="none" stroke-linecap="round">
+          <path d="M10 70 V10 H70"/><path d="M370 10 H430 V70"/><path d="M430 450 V510 H370"/><path d="M70 510 H10 V450"/>
+        </g>
+        <g id="regla1-face"><circle class="stk" cx="220" cy="230" r="84" style="stroke-width:7"/>
+          <path class="stk" d="M96 470 C 96 380 150 340 220 340 S 344 380 344 470" style="stroke-width:7"/>
+          <path class="stk" d="M190 255 Q220 278 250 255" style="stroke-width:6"/>
+          <circle cx="190" cy="215" r="7" fill="#171513"/><circle cx="250" cy="215" r="7" fill="#171513"/></g>
+        <g id="regla1-waves" stroke="#B08D4E" stroke-width="7" fill="none" stroke-linecap="round">
+          <path d="M325 210 q16 26 0 52"/><path d="M350 192 q26 44 0 88"/><path d="M375 174 q36 62 0 124"/></g>
+      </svg>
+      <div id="regla1-rec" style="position:absolute;left:34px;top:30px;display:flex;align-items:center;gap:12px;font-family:'PoppinsSB';font-weight:600;font-size:30px;letter-spacing:.1em"><i style="display:block;width:22px;height:22px;border-radius:50%;background:#C9472E"></i>REC</div>
+    </div>
+    <p id="regla1-conf" class="clip sub" data-start="2.9" data-duration="3.1" style="top:1180px;color:var(--ink)">Así generas <b style="font-family:'PoppinsSB';font-weight:600;color:var(--goldt)">confianza</b>.</p>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => "#regla1-" + s;
+    // fondo: anillos de tambor que respiran
+    tl.fromTo(q("rings"), { scale: 0.94, rotation: 0 }, { scale: 1.06, rotation: 8, duration: 6.0, ease: "none" }, 0);
+    tl.fromTo(q("kick") + " b", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.45, ease: "expo.out" }, 0.05);
+    tl.fromTo(q("kick") + " span", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.13);
+    tl.fromTo("#regla1-no .ln > span", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "expo.out", stagger: 0.09 }, 0.1);
+    tl.fromTo(q("nos"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+    ["c0","c1","c2"].forEach((c, i) => {
+      tl.fromTo(q(c), { y: 260, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "back.out(1.5)" }, 0.2 + i * 0.25);
+      tl.fromTo(q(c) + " .x", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power3.out" }, 1.55 + i * 0.22);
+      tl.to(q(c), { y: 900, rotation: (i - 1) * 30, duration: 0.55, ease: "power3.in" }, 2.35 + i * 0.06);
+    });
+    tl.to([q("no"), q("nos")], { opacity: 0, y: -60, duration: 0.3, ease: "power2.in" }, 2.6);
+    tl.fromTo("#regla1-si .ln > span", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "expo.out", stagger: 0.12 }, 3.0);
+    tl.fromTo(q("cam"), { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "expo.out" }, 3.0);
+    tl.fromTo(q("cam") + " .corners", { scale: 1.25, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.5, ease: "expo.out" }, 3.05);
+    tl.fromTo(q("rec") + " i", { opacity: 1 }, { opacity: 0.15, duration: 0.25, yoyo: true, repeat: 5, ease: "steps(1)" }, 3.4);
+    tl.fromTo(q("waves") + " path", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.12, ease: "power2.out" }, 3.5);
+    tl.to(q("waves") + " path", { opacity: 0.25, duration: 0.25, stagger: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut" }, 3.9);
+    tl.fromTo(q("conf"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.9);
+    tl.to(["#regla1-kick", "#regla1-si", "#regla1-cam", "#regla1-conf"], { y: -90, opacity: 0, duration: 0.3, ease: "power2.in", stagger: 0.02 }, 5.7);
+
+    window.__timelines["regla1"] = tl;
+  </script>
+</template>

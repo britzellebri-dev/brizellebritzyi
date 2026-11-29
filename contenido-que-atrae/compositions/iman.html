@@ -1,0 +1,75 @@
+<template>
+  <style>
+  @font-face { font-family: "PoppinsSB"; src: url('assets/fonts/Poppins-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: "PlayfairIt"; src: url('assets/fonts/PlayfairDisplay-Italic.ttf'); font-style: italic; }
+  #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: var(--ink); background: var(--cream);
+    --cream:#F6F1E8; --paper:#FFFDF8; --ink:#171513; --gold:#B08D4E; --goldt:#8C6D35; --sand:#E7D5B6; --mute:#7C746B; }
+  .ground { position:absolute; inset:0; background: radial-gradient(1200px 900px at 50% 38%, #FBF8F2 0%, #F6F1E8 55%, #EFE7DA 100%); }
+  .rings { position:absolute; left:540px; top:960px; width:0; height:0; }
+  .rings i { position:absolute; border:2px solid rgba(176,141,78,.16); border-radius:50%; }
+  .kick { position:absolute; left:120px; top:300px; font-family:"PoppinsSB"; font-weight:600; font-size:30px; letter-spacing:.24em; color:var(--goldt); display:flex; align-items:center; gap:22px; white-space:nowrap; }
+  .kick b { display:block; width:70px; height:3px; background:var(--gold); }
+  .h { position:absolute; z-index:5; left:120px; width:780px; margin:0; font-family:"PoppinsSB"; font-weight:600; font-size:96px; line-height:1.02; letter-spacing:-.025em; }
+  .h .ln { display:block; overflow:hidden; padding-bottom:10px; margin-bottom:-10px; }
+  .h .ln > span { display:inline-block; }
+  .it { font-family:"PlayfairIt"; font-style:italic; font-weight:400; color:var(--goldt); letter-spacing:-.01em; }
+  .sub { position:absolute; left:120px; width:660px; margin:0; font-family:"Poppins"; font-weight:400; font-size:40px; line-height:1.25; color:var(--mute); }
+  .card { position:absolute; background:var(--paper); border-radius:28px; box-shadow:0 24px 50px rgba(23,21,19,.12), 0 2px 0 rgba(23,21,19,.06); }
+  svg { overflow:visible; }
+  .stk { fill:none; stroke:var(--ink); stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
+</style>
+  <div id="root" data-composition-id="iman" data-width="1080" data-height="1920">
+    <div id="iman-ground" class="clip ground" data-start="0" data-duration="4.5"></div>
+    <div class="rings" id="iman-rings"><i style="left:-360px;top:-360px;width:720px;height:720px"></i><i style="left:-520px;top:-520px;width:1040px;height:1040px"></i><i style="left:-700px;top:-700px;width:1400px;height:1400px"></i><i style="left:-900px;top:-900px;width:1800px;height:1800px"></i></div>
+    <div id="iman-kick" class="clip kick" data-start="0" data-duration="4.5"><b></b><span data-var-text="imanKick">POR ÚLTIMO</span></div>
+    <h1 id="iman-a" class="clip h" data-start="0" data-duration="1.5" style="top:360px;"><span class="ln"><span>No publiques</span></span><span class="ln"><span><span class="it">por publicar.</span></span></span></h1>
+    <h1 id="iman-b" class="clip h" data-start="1.45" data-duration="1.55" style="top:360px;font-size:90px"><span class="ln"><span>Tus redes son</span></span><span class="ln"><span>tu <span class="it">negocio online.</span></span></span></h1>
+    <h1 id="iman-c" class="clip h" data-start="2.95" data-duration="1.55" style="top:360px;font-size:84px"><span class="ln"><span>Cada contenido,</span></span><span class="ln"><span>un <span class="it">imán de clientes.</span></span></span></h1>
+    <div id="iman-box" class="clip" data-start="0" data-duration="1.8" style="position:absolute;left:250px;top:900px;width:580px;height:300px">
+      <svg viewBox="0 0 580 300" width="580" height="300"><path d="M10 40 L60 290 H520 L570 40" fill="#FFFDF8" stroke="#171513" stroke-width="7" stroke-linejoin="round"/></svg>
+      <div style="position:absolute;left:0;right:0;top:228px;text-align:center;font-family:'PoppinsSB';font-weight:600;font-size:34px;letter-spacing:.2em;color:var(--mute)">AL AZAR</div>
+    </div>
+    <div id="iman-awn" class="clip" data-start="1.45" data-duration="3.05" style="position:absolute;left:294px;top:660px;width:492px;height:90px">
+      <svg viewBox="0 0 492 90" width="492" height="90"><path d="M0 0 h82 v40 a41 41 0 0 1 -82 0z" fill="#B08D4E" stroke="#171513" stroke-width="5"/><path d="M82 0 h82 v40 a41 41 0 0 1 -82 0z" fill="#FFFDF8" stroke="#171513" stroke-width="5"/><path d="M164 0 h82 v40 a41 41 0 0 1 -82 0z" fill="#B08D4E" stroke="#171513" stroke-width="5"/><path d="M246 0 h82 v40 a41 41 0 0 1 -82 0z" fill="#FFFDF8" stroke="#171513" stroke-width="5"/><path d="M328 0 h82 v40 a41 41 0 0 1 -82 0z" fill="#B08D4E" stroke="#171513" stroke-width="5"/><path d="M410 0 h82 v40 a41 41 0 0 1 -82 0z" fill="#FFFDF8" stroke="#171513" stroke-width="5"/></svg></div>
+    <div id="iman-grid" class="clip" data-start="0" data-duration="4.5" style="position:absolute;inset:0"><div id="iman-g0" data-g="300,760" data-s="441,697,-27" style="position:absolute;left:300px;top:760px;width:150px;height:150px;border-radius:18px;background:#E7D5B6"></div><div id="iman-g1" data-g="464,760" data-s="605,742,-21" style="position:absolute;left:464px;top:760px;width:150px;height:150px;border-radius:18px;background:#B08D4E"></div><div id="iman-g2" data-g="628,760" data-s="292,637,-38" style="position:absolute;left:628px;top:760px;width:150px;height:150px;border-radius:18px;background:#171513"></div><div id="iman-g3" data-g="300,924" data-s="611,760,-3" style="position:absolute;left:300px;top:924px;width:150px;height:150px;border-radius:18px;background:#E7D5B6"></div><div id="iman-g4" data-g="464,924" data-s="260,676,26" style="position:absolute;left:464px;top:924px;width:150px;height:150px;border-radius:18px;background:#B08D4E"></div><div id="iman-g5" data-g="628,924" data-s="568,690,-18" style="position:absolute;left:628px;top:924px;width:150px;height:150px;border-radius:18px;background:#171513"></div><div id="iman-g6" data-g="300,1088" data-s="308,687,-13" style="position:absolute;left:300px;top:1088px;width:150px;height:150px;border-radius:18px;background:#E7D5B6"></div><div id="iman-g7" data-g="464,1088" data-s="226,832,-7" style="position:absolute;left:464px;top:1088px;width:150px;height:150px;border-radius:18px;background:#B08D4E"></div><div id="iman-g8" data-g="628,1088" data-s="478,669,-19" style="position:absolute;left:628px;top:1088px;width:150px;height:150px;border-radius:18px;background:#171513"></div></div>
+    <div id="iman-mg" class="clip" data-start="2.75" data-duration="1.75" style="position:absolute;left:477px;top:937px;width:126px;height:126px"><svg viewBox="0 0 200 200" width="126" height="126">
+  <path d="M50 30 V100 A50 50 0 0 0 150 100 V30" fill="none" stroke="#FFFDF8" stroke-width="36" stroke-linecap="butt"/>
+  <rect x="32" y="16" width="36" height="34" fill="#171513"/><rect x="132" y="16" width="36" height="34" fill="#171513"/>
+</svg></div>
+    <div id="iman-cls" class="clip" data-start="2.75" data-duration="1.75" style="position:absolute;inset:0"><div id="iman-cl0" style="position:absolute;left:-40px;top:840px"><svg viewBox="0 0 60 80" width="70" height="93"><circle class="stk" cx="30" cy="20" r="14" style="stroke:#B08D4E"/><path class="stk" d="M5 76c0-17 11-28 25-28s25 11 25 28" style="stroke:#B08D4E"/></svg></div><div id="iman-cl1" style="position:absolute;left:1050px;top:900px"><svg viewBox="0 0 60 80" width="70" height="93"><circle class="stk" cx="30" cy="20" r="14" style="stroke:#B08D4E"/><path class="stk" d="M5 76c0-17 11-28 25-28s25 11 25 28" style="stroke:#B08D4E"/></svg></div><div id="iman-cl2" style="position:absolute;left:-40px;top:1120px"><svg viewBox="0 0 60 80" width="70" height="93"><circle class="stk" cx="30" cy="20" r="14" style="stroke:#B08D4E"/><path class="stk" d="M5 76c0-17 11-28 25-28s25 11 25 28" style="stroke:#B08D4E"/></svg></div><div id="iman-cl3" style="position:absolute;left:1050px;top:1160px"><svg viewBox="0 0 60 80" width="70" height="93"><circle class="stk" cx="30" cy="20" r="14" style="stroke:#B08D4E"/><path class="stk" d="M5 76c0-17 11-28 25-28s25 11 25 28" style="stroke:#B08D4E"/></svg></div></div>
+    
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const q = (s) => "#iman-" + s;
+    // fondo: anillos de tambor que respiran
+    tl.fromTo(q("rings"), { scale: 0.94, rotation: 0 }, { scale: 1.06, rotation: 8, duration: 4.5, ease: "none" }, 0);
+    tl.fromTo(q("kick") + " b", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.45, ease: "expo.out" }, 0.05);
+    tl.fromTo(q("kick") + " span", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.13);
+    tl.fromTo("#iman-a .ln > span", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "expo.out", stagger: 0.12 }, 0.05);
+    const T = [[0, 300, 760, 441, 697, -27], [1, 464, 760, 605, 742, -21], [2, 628, 760, 292, 637, -38], [3, 300, 924, 611, 760, -3], [4, 464, 924, 260, 676, 26], [5, 628, 924, 568, 690, -18], [6, 300, 1088, 308, 687, -13], [7, 464, 1088, 226, 832, -7], [8, 628, 1088, 478, 669, -19]];
+    T.forEach(([i, gx, gy, sx, sy, rot]) => {
+      const el = "#iman-g" + i;
+      // caen desordenadas al trastero
+      tl.fromTo(el, { x: sx - gx, y: sy - gy - 700, rotation: rot, scale: 0.8, opacity: 0 }, { y: sy - gy + 260, opacity: 1, duration: 0.7, ease: "bounce.out" }, 0.15 + i * 0.07);
+      // y se ordenan en el escaparate
+      tl.to(el, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.6, ease: "expo.inOut" }, 1.45 + (i % 3) * 0.04 + Math.floor(i / 3) * 0.06);
+    });
+    tl.fromTo(q("box"), { y: 300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.05);
+    tl.to(q("box"), { y: 500, opacity: 0, duration: 0.35, ease: "power2.in" }, 1.4);
+    tl.to(q("a"), { opacity: 0, y: -50, duration: 0.2, ease: "power2.in" }, 1.25);
+    tl.fromTo("#iman-b .ln > span", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "expo.out", stagger: 0.1 }, 1.5);
+    tl.fromTo("#iman-c .ln > span", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "expo.out", stagger: 0.1 }, 3.0);
+    tl.fromTo(q("awn"), { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.45, ease: "back.out(2)" }, 1.95);
+    tl.fromTo(q("mg"), { scale: 0, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.5)" }, 2.8);
+    tl.to(q("g4"), { scale: 1.12, duration: 0.3, ease: "back.out(2)" }, 2.8);
+    [[0, 230, 0], [1, -230, -40], [2, 230, -200], [3, -230, -240]].forEach(([i, dx, dy]) => {
+      tl.fromTo(q("cl" + i), { x: 0, y: 0, opacity: 0 }, { opacity: 1, duration: 0.15 }, 2.9 + i * 0.07);
+      tl.to(q("cl" + i), { x: dx, y: dy, duration: 0.6, ease: "power3.out" }, 2.9 + i * 0.07);
+    });
+    tl.to(q("b"), { opacity: 0, y: -50, duration: 0.2, ease: "power2.in" }, 2.75);
+    tl.to(["#iman-kick", "#iman-c", "#iman-awn", "#iman-grid", "#iman-mg", "#iman-cls"], { y: -90, opacity: 0, duration: 0.3, ease: "power2.in", stagger: 0.02 }, 4.32);
+
+    window.__timelines["iman"] = tl;
+  </script>
+</template>
