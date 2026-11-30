@@ -1,8 +1,8 @@
 [
  {
   "id": "v1",
-  "text": "¿Un perro vestido de repartidor de pizza? Es Dogino's, de Domino's. Y no es lo más loco de la semana.",
-  "say": "¿Un perro vestido de repartidor de pizza? Es Dóginos, de Dóminos. Y no es lo más loco de la semana.",
+  "text": "Las noticias de marketing de esta semana, en un minuto. ¿Un perro repartidor de pizza? Es Dogino's, de Domino's.",
+  "say": "Las noticias de márketing de esta semana, en un minuto. ¿Un perro repartidor de pizza? Es Dóginos, de Dóminos.",
   "voice": "es-DO-RamonaNeural",
   "rate": "+20%"
  },

@@ -1,20 +1,20 @@
 {
  "starts": {
   "v1": 0.12,
-  "v2": 7.502,
-  "v3": 11.569,
-  "v4": 15.91,
-  "v5": 21.158,
-  "v6": 25.026,
-  "v7": 31.083,
-  "v8": 35.824,
-  "v9": 40.04,
-  "v10": 44.067,
-  "v11": 47.86,
-  "v12": 51.296
+  "v2": 8.273,
+  "v3": 12.34,
+  "v4": 16.681,
+  "v5": 21.929,
+  "v6": 25.797,
+  "v7": 31.854,
+  "v8": 36.595,
+  "v9": 40.811,
+  "v10": 44.838,
+  "v11": 48.631,
+  "v12": 52.067
  },
  "dur": {
-  "v1": 7.082,
+  "v1": 7.853,
   "v2": 3.767,
   "v3": 4.041,
   "v4": 4.948,
@@ -30,861 +30,855 @@
  "words": [
   {
    "line": "v1",
-   "text": "¿Un",
+   "text": "Las",
    "start": 0.12,
-   "end": 0.24
+   "end": 0.26
+  },
+  {
+   "line": "v1",
+   "text": "noticias",
+   "start": 0.26,
+   "end": 0.64
+  },
+  {
+   "line": "v1",
+   "text": "de",
+   "start": 0.64,
+   "end": 0.8
+  },
+  {
+   "line": "v1",
+   "text": "marketing",
+   "start": 0.8,
+   "end": 1.12
+  },
+  {
+   "line": "v1",
+   "text": "de",
+   "start": 1.12,
+   "end": 1.42
+  },
+  {
+   "line": "v1",
+   "text": "esta",
+   "start": 1.42,
+   "end": 1.66
+  },
+  {
+   "line": "v1",
+   "text": "semana,",
+   "start": 1.66,
+   "end": 2.06
+  },
+  {
+   "line": "v1",
+   "text": "en",
+   "start": 2.36,
+   "end": 2.5
+  },
+  {
+   "line": "v1",
+   "text": "un",
+   "start": 2.5,
+   "end": 2.62
+  },
+  {
+   "line": "v1",
+   "text": "minuto.",
+   "start": 2.62,
+   "end": 3.66
+  },
+  {
+   "line": "v1",
+   "text": "¿Un",
+   "start": 3.86,
+   "end": 4.0
   },
   {
    "line": "v1",
    "text": "perro",
-   "start": 0.24,
-   "end": 0.54
-  },
-  {
-   "line": "v1",
-   "text": "vestido",
-   "start": 0.54,
-   "end": 0.94
-  },
-  {
-   "line": "v1",
-   "text": "de",
-   "start": 0.94,
-   "end": 1.06
+   "start": 4.0,
+   "end": 4.3
   },
   {
    "line": "v1",
    "text": "repartidor",
-   "start": 1.06,
-   "end": 1.58
+   "start": 4.3,
+   "end": 4.82
   },
   {
    "line": "v1",
    "text": "de",
-   "start": 1.58,
-   "end": 1.7
+   "start": 4.82,
+   "end": 4.96
   },
   {
    "line": "v1",
    "text": "pizza?",
-   "start": 1.7,
-   "end": 2.0
+   "start": 4.96,
+   "end": 5.24
   },
   {
    "line": "v1",
    "text": "Es",
-   "start": 2.94,
-   "end": 3.14
+   "start": 6.18,
+   "end": 6.4
   },
   {
    "line": "v1",
    "text": "Dogino's,",
-   "start": 3.14,
-   "end": 3.84
+   "start": 6.4,
+   "end": 7.12
   },
   {
    "line": "v1",
    "text": "de",
-   "start": 3.88,
-   "end": 4.06
+   "start": 7.12,
+   "end": 7.32
   },
   {
    "line": "v1",
    "text": "Domino's.",
-   "start": 4.06,
-   "end": 5.36
-  },
-  {
-   "line": "v1",
-   "text": "Y",
-   "start": 5.36,
-   "end": 5.58
-  },
-  {
-   "line": "v1",
-   "text": "no",
-   "start": 5.58,
-   "end": 5.74
-  },
-  {
-   "line": "v1",
-   "text": "es",
-   "start": 5.74,
-   "end": 5.88
-  },
-  {
-   "line": "v1",
-   "text": "lo",
-   "start": 5.88,
-   "end": 5.98
-  },
-  {
-   "line": "v1",
-   "text": "más",
-   "start": 5.98,
-   "end": 6.18
-  },
-  {
-   "line": "v1",
-   "text": "loco",
-   "start": 6.18,
-   "end": 6.46
-  },
-  {
-   "line": "v1",
-   "text": "de",
-   "start": 6.46,
-   "end": 6.58
-  },
-  {
-   "line": "v1",
-   "text": "la",
-   "start": 6.58,
-   "end": 6.7
-  },
-  {
-   "line": "v1",
-   "text": "semana.",
-   "start": 6.7,
-   "end": 6.94
+   "start": 7.32,
+   "end": 7.86
   },
   {
    "line": "v2",
    "text": "Llega",
-   "start": 7.502,
-   "end": 7.782
+   "start": 8.273,
+   "end": 8.553
   },
   {
    "line": "v2",
    "text": "Goose:",
-   "start": 7.782,
-   "end": 8.122
+   "start": 8.553,
+   "end": 8.893
   },
   {
    "line": "v2",
    "text": "una",
-   "start": 8.122,
-   "end": 8.502
+   "start": 8.893,
+   "end": 9.273
   },
   {
    "line": "v2",
    "text": "app",
-   "start": 8.502,
-   "end": 8.762
+   "start": 9.273,
+   "end": 9.533
   },
   {
    "line": "v2",
    "text": "de",
-   "start": 8.762,
-   "end": 8.862
+   "start": 9.533,
+   "end": 9.633
   },
   {
    "line": "v2",
    "text": "citas",
-   "start": 8.862,
-   "end": 9.202
+   "start": 9.633,
+   "end": 9.973
   },
   {
    "line": "v2",
    "text": "para",
-   "start": 9.202,
-   "end": 9.362
+   "start": 9.973,
+   "end": 10.133
   },
   {
    "line": "v2",
    "text": "hombres",
-   "start": 9.362,
-   "end": 9.622
+   "start": 10.133,
+   "end": 10.393
   },
   {
    "line": "v2",
    "text": "que",
-   "start": 9.622,
-   "end": 9.822
+   "start": 10.393,
+   "end": 10.593
   },
   {
    "line": "v2",
    "text": "funciona",
-   "start": 9.822,
-   "end": 10.202
+   "start": 10.593,
+   "end": 10.973
   },
   {
    "line": "v2",
    "text": "como",
-   "start": 10.202,
-   "end": 10.502
+   "start": 10.973,
+   "end": 11.273
   },
   {
    "line": "v2",
    "text": "red",
-   "start": 10.502,
-   "end": 10.702
+   "start": 11.273,
+   "end": 11.473
   },
   {
    "line": "v2",
    "text": "social.",
-   "start": 10.702,
-   "end": 10.942
+   "start": 11.473,
+   "end": 11.713
   },
   {
    "line": "v3",
    "text": "Según",
-   "start": 11.569,
-   "end": 11.889
+   "start": 12.34,
+   "end": 12.66
   },
   {
    "line": "v3",
    "text": "Meta,",
-   "start": 11.889,
-   "end": 12.249
+   "start": 12.66,
+   "end": 13.02
   },
   {
    "line": "v3",
    "text": "el",
-   "start": 12.489,
-   "end": 12.649
+   "start": 13.26,
+   "end": 13.42
   },
   {
    "line": "v3",
    "text": "37",
-   "start": 12.649,
-   "end": 13.129
+   "start": 13.42,
+   "end": 13.9
   },
   {
    "line": "v3",
    "text": "%",
-   "start": 13.129,
-   "end": 13.469
+   "start": 13.9,
+   "end": 14.24
   },
   {
    "line": "v3",
    "text": "busca",
-   "start": 13.469,
-   "end": 13.909
+   "start": 14.24,
+   "end": 14.68
   },
   {
    "line": "v3",
    "text": "regalos",
-   "start": 13.909,
-   "end": 14.449
+   "start": 14.68,
+   "end": 15.22
   },
   {
    "line": "v3",
    "text": "de",
-   "start": 14.449,
-   "end": 14.529
+   "start": 15.22,
+   "end": 15.3
   },
   {
    "line": "v3",
    "text": "Navidad",
-   "start": 14.529,
-   "end": 14.929
+   "start": 15.3,
+   "end": 15.7
   },
   {
    "line": "v3",
    "text": "en",
-   "start": 14.929,
-   "end": 15.049
+   "start": 15.7,
+   "end": 15.82
   },
   {
    "line": "v3",
    "text": "redes.",
-   "start": 15.049,
-   "end": 15.249
+   "start": 15.82,
+   "end": 16.02
   },
   {
    "line": "v4",
    "text": "LinkedIn",
-   "start": 15.91,
-   "end": 16.15
+   "start": 16.681,
+   "end": 16.921
   },
   {
    "line": "v4",
    "text": "estrena",
-   "start": 16.15,
-   "end": 16.71
+   "start": 16.921,
+   "end": 17.481
   },
   {
    "line": "v4",
    "text": "su",
-   "start": 16.71,
-   "end": 16.85
+   "start": 17.481,
+   "end": 17.621
   },
   {
    "line": "v4",
    "text": "pestaña",
-   "start": 16.85,
-   "end": 17.27
+   "start": 17.621,
+   "end": 18.041
   },
   {
    "line": "v4",
    "text": "de",
-   "start": 17.27,
-   "end": 17.41
+   "start": 18.041,
+   "end": 18.181
   },
   {
    "line": "v4",
    "text": "monetización:",
-   "start": 17.41,
-   "end": 18.03
+   "start": 18.181,
+   "end": 18.801
   },
   {
    "line": "v4",
    "text": "patrocinios,",
-   "start": 18.35,
-   "end": 19.07
+   "start": 19.121,
+   "end": 19.841
   },
   {
    "line": "v4",
    "text": "marcas",
-   "start": 19.31,
-   "end": 19.75
+   "start": 20.081,
+   "end": 20.521
   },
   {
    "line": "v4",
    "text": "y",
-   "start": 19.75,
-   "end": 19.87
+   "start": 20.521,
+   "end": 20.641
   },
   {
    "line": "v4",
    "text": "anuncios",
-   "start": 19.87,
-   "end": 20.35
+   "start": 20.641,
+   "end": 21.121
   },
   {
    "line": "v4",
    "text": "en",
-   "start": 20.35,
-   "end": 20.45
+   "start": 21.121,
+   "end": 21.221
   },
   {
    "line": "v4",
    "text": "vídeo.",
-   "start": 20.45,
-   "end": 20.61
+   "start": 21.221,
+   "end": 21.381
   },
   {
    "line": "v5",
    "text": "En",
-   "start": 21.158,
-   "end": 21.278
+   "start": 21.929,
+   "end": 22.049
   },
   {
    "line": "v5",
    "text": "TikTok,",
-   "start": 21.278,
-   "end": 21.578
+   "start": 22.049,
+   "end": 22.349
   },
   {
    "line": "v5",
    "text": "la",
-   "start": 22.018,
-   "end": 22.118
+   "start": 22.789,
+   "end": 22.889
   },
   {
    "line": "v5",
    "text": "Navidad",
-   "start": 22.118,
-   "end": 22.478
+   "start": 22.889,
+   "end": 23.249
   },
   {
    "line": "v5",
    "text": "rosa",
-   "start": 22.478,
-   "end": 22.838
+   "start": 23.249,
+   "end": 23.609
   },
   {
    "line": "v5",
    "text": "sube",
-   "start": 22.838,
-   "end": 23.198
+   "start": 23.609,
+   "end": 23.969
   },
   {
    "line": "v5",
    "text": "un",
-   "start": 23.198,
-   "end": 23.318
+   "start": 23.969,
+   "end": 24.089
   },
   {
    "line": "v5",
    "text": "210",
-   "start": 23.318,
-   "end": 23.818
+   "start": 24.089,
+   "end": 24.589
   },
   {
    "line": "v5",
    "text": "%.",
-   "start": 23.818,
-   "end": 24.278
+   "start": 24.589,
+   "end": 25.049
   },
   {
    "line": "v6",
    "text": "Stabilo",
-   "start": 25.026,
-   "end": 25.466
+   "start": 25.797,
+   "end": 26.237
   },
   {
    "line": "v6",
    "text": "resucita",
-   "start": 25.466,
-   "end": 25.986
+   "start": 26.237,
+   "end": 26.757
   },
   {
    "line": "v6",
    "text": "su",
-   "start": 25.986,
-   "end": 26.146
+   "start": 26.757,
+   "end": 26.917
   },
   {
    "line": "v6",
    "text": "boli",
-   "start": 26.146,
-   "end": 26.466
+   "start": 26.917,
+   "end": 27.237
   },
   {
    "line": "v6",
    "text": "de",
-   "start": 26.466,
-   "end": 26.546
+   "start": 27.237,
+   "end": 27.317
   },
   {
    "line": "v6",
    "text": "baloncesto",
-   "start": 26.546,
-   "end": 27.086
+   "start": 27.317,
+   "end": 27.857
   },
   {
    "line": "v6",
    "text": "de",
-   "start": 27.086,
-   "end": 27.266
+   "start": 27.857,
+   "end": 28.037
   },
   {
    "line": "v6",
    "text": "1999.",
-   "start": 27.266,
-   "end": 28.406
+   "start": 28.037,
+   "end": 29.177
   },
   {
    "line": "v6",
    "text": "Nostalgia",
-   "start": 29.646,
-   "end": 30.246
+   "start": 30.417,
+   "end": 31.017
   },
   {
    "line": "v6",
    "text": "pura.",
-   "start": 30.246,
-   "end": 30.666
+   "start": 31.017,
+   "end": 31.437
   },
   {
    "line": "v7",
    "text": "Cheetos",
-   "start": 31.083,
-   "end": 31.383
+   "start": 31.854,
+   "end": 32.154
   },
   {
    "line": "v7",
    "text": "lanzó",
-   "start": 31.383,
-   "end": 31.783
+   "start": 32.154,
+   "end": 32.554
   },
   {
    "line": "v7",
    "text": "un",
-   "start": 31.783,
-   "end": 31.883
+   "start": 32.554,
+   "end": 32.654
   },
   {
    "line": "v7",
    "text": "micrófono",
-   "start": 31.883,
-   "end": 32.383
+   "start": 32.654,
+   "end": 33.154
   },
   {
    "line": "v7",
    "text": "con",
-   "start": 32.383,
-   "end": 32.563
+   "start": 33.154,
+   "end": 33.334
   },
   {
    "line": "v7",
    "text": "forma",
-   "start": 32.563,
-   "end": 32.823
+   "start": 33.334,
+   "end": 33.594
   },
   {
    "line": "v7",
    "text": "de",
-   "start": 32.823,
-   "end": 33.003
+   "start": 33.594,
+   "end": 33.774
   },
   {
    "line": "v7",
    "text": "Cheeto:",
-   "start": 33.003,
-   "end": 33.383
+   "start": 33.774,
+   "end": 34.154
   },
   {
    "line": "v7",
    "text": "publicidad",
-   "start": 33.663,
-   "end": 34.183
+   "start": 34.434,
+   "end": 34.954
   },
   {
    "line": "v7",
    "text": "gratis",
-   "start": 34.183,
-   "end": 34.683
+   "start": 34.954,
+   "end": 35.454
   },
   {
    "line": "v7",
    "text": "en",
-   "start": 34.683,
-   "end": 34.783
+   "start": 35.454,
+   "end": 35.554
   },
   {
    "line": "v7",
    "text": "tus",
-   "start": 34.783,
-   "end": 34.923
+   "start": 35.554,
+   "end": 35.694
   },
   {
    "line": "v7",
    "text": "vídeos.",
-   "start": 34.923,
-   "end": 35.183
+   "start": 35.694,
+   "end": 35.954
   },
   {
    "line": "v8",
    "text": "Häagen-Dazs",
-   "start": 35.824,
-   "end": 36.324
+   "start": 36.595,
+   "end": 37.095
   },
   {
    "line": "v8",
    "text": "convierte",
-   "start": 36.324,
-   "end": 36.664
+   "start": 37.095,
+   "end": 37.435
   },
   {
    "line": "v8",
    "text": "su",
-   "start": 36.664,
-   "end": 36.844
+   "start": 37.435,
+   "end": 37.615
   },
   {
    "line": "v8",
    "text": "helado",
-   "start": 36.844,
-   "end": 37.144
+   "start": 37.615,
+   "end": 37.915
   },
   {
    "line": "v8",
    "text": "en",
-   "start": 37.144,
-   "end": 37.304
+   "start": 37.915,
+   "end": 38.075
   },
   {
    "line": "v8",
    "text": "adornos",
-   "start": 37.304,
-   "end": 37.704
+   "start": 38.075,
+   "end": 38.475
   },
   {
    "line": "v8",
    "text": "navideños",
-   "start": 37.704,
-   "end": 38.184
+   "start": 38.475,
+   "end": 38.955
   },
   {
    "line": "v8",
    "text": "para",
-   "start": 38.184,
-   "end": 38.384
+   "start": 38.955,
+   "end": 39.155
   },
   {
    "line": "v8",
    "text": "vender",
-   "start": 38.384,
-   "end": 38.624
+   "start": 39.155,
+   "end": 39.395
   },
   {
    "line": "v8",
    "text": "incluso",
-   "start": 38.624,
-   "end": 39.044
+   "start": 39.395,
+   "end": 39.815
   },
   {
    "line": "v8",
    "text": "con",
-   "start": 39.044,
-   "end": 39.324
+   "start": 39.815,
+   "end": 40.095
   },
   {
    "line": "v8",
    "text": "frío.",
-   "start": 39.324,
-   "end": 39.624
+   "start": 40.095,
+   "end": 40.395
   },
   {
    "line": "v9",
    "text": "Babybel",
-   "start": 40.04,
-   "end": 40.52
+   "start": 40.811,
+   "end": 41.291
   },
   {
    "line": "v9",
    "text": "ya",
-   "start": 40.52,
-   "end": 40.68
+   "start": 41.291,
+   "end": 41.451
   },
   {
    "line": "v9",
    "text": "es",
-   "start": 40.68,
-   "end": 40.84
+   "start": 41.451,
+   "end": 41.611
   },
   {
    "line": "v9",
    "text": "un",
-   "start": 40.84,
-   "end": 40.96
+   "start": 41.611,
+   "end": 41.731
   },
   {
    "line": "v9",
    "text": "llavero",
-   "start": 40.96,
-   "end": 41.26
+   "start": 41.731,
+   "end": 42.031
   },
   {
    "line": "v9",
    "text": "de",
-   "start": 41.26,
-   "end": 41.38
+   "start": 42.031,
+   "end": 42.151
   },
   {
    "line": "v9",
    "text": "lujo:",
-   "start": 41.38,
-   "end": 41.76
+   "start": 42.151,
+   "end": 42.531
   },
   {
    "line": "v9",
    "text": "195",
-   "start": 42.02,
-   "end": 42.66
+   "start": 42.791,
+   "end": 43.431
   },
   {
    "line": "v9",
    "text": "euros.",
-   "start": 42.66,
-   "end": 43.42
+   "start": 43.431,
+   "end": 44.191
   },
   {
    "line": "v10",
    "text": "Starbucks",
-   "start": 44.067,
-   "end": 44.447
+   "start": 44.838,
+   "end": 45.218
   },
   {
    "line": "v10",
    "text": "Japón",
-   "start": 44.447,
-   "end": 44.987
+   "start": 45.218,
+   "end": 45.758
   },
   {
    "line": "v10",
    "text": "y",
-   "start": 44.987,
-   "end": 45.047
+   "start": 45.758,
+   "end": 45.818
   },
   {
    "line": "v10",
    "text": "BEAMS",
-   "start": 45.047,
-   "end": 45.387
+   "start": 45.818,
+   "end": 46.158
   },
   {
    "line": "v10",
    "text": "lanzan",
-   "start": 45.387,
-   "end": 45.747
+   "start": 46.158,
+   "end": 46.518
   },
   {
    "line": "v10",
    "text": "ropa",
-   "start": 45.747,
-   "end": 45.987
+   "start": 46.518,
+   "end": 46.758
   },
   {
    "line": "v10",
    "text": "inspirada",
-   "start": 45.987,
-   "end": 46.467
+   "start": 46.758,
+   "end": 47.238
   },
   {
    "line": "v10",
    "text": "en",
-   "start": 46.467,
-   "end": 46.647
+   "start": 47.238,
+   "end": 47.418
   },
   {
    "line": "v10",
    "text": "el",
-   "start": 46.647,
-   "end": 46.767
+   "start": 47.418,
+   "end": 47.538
   },
   {
    "line": "v10",
    "text": "café",
-   "start": 46.767,
-   "end": 47.007
+   "start": 47.538,
+   "end": 47.778
   },
   {
    "line": "v10",
    "text": "negro.",
-   "start": 47.007,
-   "end": 47.307
+   "start": 47.778,
+   "end": 48.078
   },
   {
    "line": "v11",
    "text": "Y",
-   "start": 47.86,
-   "end": 47.98
+   "start": 48.631,
+   "end": 48.751
   },
   {
    "line": "v11",
    "text": "The",
-   "start": 47.98,
-   "end": 48.06
+   "start": 48.751,
+   "end": 48.831
   },
   {
    "line": "v11",
    "text": "North",
-   "start": 48.06,
-   "end": 48.3
+   "start": 48.831,
+   "end": 49.071
   },
   {
    "line": "v11",
    "text": "Face",
-   "start": 48.3,
-   "end": 48.64
+   "start": 49.071,
+   "end": 49.411
   },
   {
    "line": "v11",
    "text": "hizo",
-   "start": 48.64,
-   "end": 48.94
+   "start": 49.411,
+   "end": 49.711
   },
   {
    "line": "v11",
    "text": "una",
-   "start": 48.94,
-   "end": 49.14
+   "start": 49.711,
+   "end": 49.911
   },
   {
    "line": "v11",
    "text": "valla",
-   "start": 49.14,
-   "end": 49.46
+   "start": 49.911,
+   "end": 50.231
   },
   {
    "line": "v11",
    "text": "acolchada,",
-   "start": 49.46,
-   "end": 49.98
+   "start": 50.231,
+   "end": 50.751
   },
   {
    "line": "v11",
    "text": "como",
-   "start": 50.12,
-   "end": 50.36
+   "start": 50.891,
+   "end": 51.131
   },
   {
    "line": "v11",
    "text": "su",
-   "start": 50.36,
-   "end": 50.5
+   "start": 51.131,
+   "end": 51.271
   },
   {
    "line": "v11",
    "text": "abrigo.",
-   "start": 50.5,
-   "end": 50.9
+   "start": 51.271,
+   "end": 51.671
   },
   {
    "line": "v12",
    "text": "Lección:",
-   "start": 51.296,
-   "end": 51.756
+   "start": 52.067,
+   "end": 52.527
   },
   {
    "line": "v12",
    "text": "tu",
-   "start": 52.096,
-   "end": 52.216
+   "start": 52.867,
+   "end": 52.987
   },
   {
    "line": "v12",
    "text": "marca",
-   "start": 52.216,
-   "end": 52.456
+   "start": 52.987,
+   "end": 53.227
   },
   {
    "line": "v12",
    "text": "tiene",
-   "start": 52.456,
-   "end": 52.796
+   "start": 53.227,
+   "end": 53.567
   },
   {
    "line": "v12",
    "text": "que",
-   "start": 52.796,
-   "end": 52.956
+   "start": 53.567,
+   "end": 53.727
   },
   {
    "line": "v12",
    "text": "vivir",
-   "start": 52.956,
-   "end": 53.156
+   "start": 53.727,
+   "end": 53.927
   },
   {
    "line": "v12",
    "text": "fuera",
-   "start": 53.156,
-   "end": 53.576
+   "start": 53.927,
+   "end": 54.347
   },
   {
    "line": "v12",
    "text": "del",
-   "start": 53.576,
-   "end": 53.816
+   "start": 54.347,
+   "end": 54.587
   },
   {
    "line": "v12",
    "text": "anuncio.",
-   "start": 53.816,
-   "end": 54.276
+   "start": 54.587,
+   "end": 55.047
   },
   {
    "line": "v12",
    "text": "¡Síguenos",
-   "start": 55.036,
-   "end": 55.596
+   "start": 55.807,
+   "end": 56.367
   },
   {
    "line": "v12",
    "text": "para",
-   "start": 55.596,
-   "end": 55.836
+   "start": 56.367,
+   "end": 56.607
   },
   {
    "line": "v12",
    "text": "más!",
-   "start": 55.836,
-   "end": 56.036
+   "start": 56.607,
+   "end": 56.807
   }
  ]
 }

@@ -21,7 +21,7 @@ def pl(t, preset, p, dur, v, pan=0, g=1.0):
 
 CH = [['C4', 'E4', 'G4', 'C5'], ['B3', 'D4', 'G4', 'B4'], ['A3', 'C4', 'E4', 'A4'], ['A3', 'C4', 'F4', 'A4']]
 BASS = ['C2', 'G1', 'A1', 'F1']
-LESSON, HIT = 51.23, 54.28
+LESSON, HIT = 52.0, 55.05
 t, i = 0.0, 0
 while t < DUR - .5:
     bar = int(t // (4 * BEAT)) % 4; c = CH[bar]

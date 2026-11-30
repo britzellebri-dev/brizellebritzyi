@@ -7,27 +7,27 @@ W = json.load(open(os.path.join(HERE, 'assets/vo/words.json')))
 DUR = 60.0
 
 SCENES = [  # id, start, duration
-    ('hook', 0.0, 7.44), ('goose', 7.44, 4.07), ('meta', 11.51, 4.34), ('linkedin', 15.85, 5.25), ('tiktok', 21.1, 3.87),
-    ('stabilo', 24.97, 6.05), ('cheetos', 31.02, 4.74), ('haagen', 35.76, 4.22), ('babybel', 39.98, 4.02),
-    ('starbucks', 44.0, 3.8), ('northface', 47.8, 3.43), ('cierre', 51.23, 8.77),
+    ('hook', 0.0, 8.21), ('goose', 8.21, 4.07), ('meta', 12.28, 4.34), ('linkedin', 16.62, 5.25), ('tiktok', 21.87, 3.87),
+    ('stabilo', 25.74, 6.05), ('cheetos', 31.79, 4.74), ('haagen', 36.53, 4.22), ('babybel', 40.75, 4.02),
+    ('starbucks', 44.77, 3.8), ('northface', 48.57, 3.43), ('cierre', 52.0, 8.0),
 ]
 # sound effects: (file, start, volume) — each peak lands a frame after what it belongs to (whoosh/pop peak ~0.15 s in)
-CUTS = [7.44, 11.51, 15.85, 21.1, 24.97, 31.02, 35.76, 39.98, 44.0, 47.8, 51.23]
-FX = [('whoosh', 2.58, .55), ('pop', 3.0, .7), ('impact-bass-1', 6.12, .55)]
+CUTS = [8.21, 12.28, 16.62, 21.87, 25.74, 31.79, 36.53, 40.75, 44.77, 48.57, 52.0]
+FX = [('pop', 0.62, .5), ('pop', 2.3, .7), ('whoosh', 3.34, .55), ('whoosh', 5.77, .5), ('pop', 6.24, .7), ('impact-bass-1', 7.24, .4)]
 FX += [('whoosh' if k % 2 else 'whoosh-short', round(c - .14, 2), .6) for k, c in enumerate(CUTS)]
 FX += [
-    ('pop', 8.45, .45), ('pop', 8.75, .45), ('pop', 10.2, .6),                       # Goose: hearts, tiles, RED SOCIAL
-    ('pop', 12.5, .6), ('pop', 13.78, .45),                                           # Meta: 37 lands, gift
-    ('pop', 17.22, .5), ('pop', 18.17, .45), ('pop', 19.12, .45), ('pop', 19.7, .45),   # LinkedIn: tab + coins + cards
-    ('pop', 22.0, .45), ('pop', 22.4, .45), ('pop', 22.7, .45), ('pop', 23.0, .45), ('impact-bass-1', 23.15, .4),   # TikTok stats, +210 %
-    ('pop', 26.5, .5), ('pop', 28.05, .5), ('pop', 28.4, .45), ('pop', 28.6, .45), ('pop', 29.45, .65),   # Stabilo
-    ('impact-bass-1', 31.45, .35), ('pop', 33.5, .6),                                 # Cheetos: mic lands, tag
-    ('sparkle', 37.22, .45),                                                          # Häagen-Dazs ornaments
-    ('pop', 41.84, .65), ('sparkle', 42.0, .35),                                      # Babybel price
-    ('pop', 46.58, .5),                                                               # Starbucks: Black Coffee
-    ('pop', 48.98, .4), ('pop', 49.25, .4),                                           # North Face puffs
-    ('pop', 52.99, .65),                                                              # FUERA jumps out
-    ('riser', 50.82, .3), ('impact-bass-1', 54.2, .7),                               # build into the logo
+    ('pop', 9.22, .45), ('pop', 9.52, .45), ('pop', 10.97, .6),                       # Goose: hearts, tiles, RED SOCIAL
+    ('pop', 13.27, .6), ('pop', 14.55, .45),                                           # Meta: 37 lands, gift
+    ('pop', 17.99, .5), ('pop', 18.94, .45), ('pop', 19.89, .45), ('pop', 20.47, .45),   # LinkedIn: tab + coins + cards
+    ('pop', 22.77, .45), ('pop', 23.17, .45), ('pop', 23.47, .45), ('pop', 23.77, .45), ('impact-bass-1', 23.92, .4),   # TikTok stats, +210 %
+    ('pop', 27.27, .5), ('pop', 28.82, .5), ('pop', 29.17, .45), ('pop', 29.37, .45), ('pop', 30.22, .65),   # Stabilo
+    ('impact-bass-1', 32.22, .35), ('pop', 34.27, .6),                                 # Cheetos: mic lands, tag
+    ('sparkle', 37.99, .45),                                                          # Häagen-Dazs ornaments
+    ('pop', 42.61, .65), ('sparkle', 42.77, .35),                                      # Babybel price
+    ('pop', 47.35, .5),                                                               # Starbucks: Black Coffee
+    ('pop', 49.75, .4), ('pop', 50.02, .4),                                           # North Face puffs
+    ('pop', 53.76, .65),                                                              # FUERA jumps out
+    ('riser', 51.59, .3), ('impact-bass-1', 54.97, .7),                               # build into the logo
 ]
 FXDUR = {'whoosh': .57, 'whoosh-short': .57, 'pop': .72, 'impact-bass-1': 2.1, 'sparkle': 1.8, 'riser': 3.5}
 

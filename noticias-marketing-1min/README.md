@@ -4,18 +4,18 @@ Versión larga de [`noticias-marketing/`](../noticias-marketing/): vertical 1080
 
 | Tiempo | Escena |
 |---|---|
-| 0–7,4 s | **Hook**: «¿Un perro vestido de repartidor de pizza? Es Dogino's, de Domino's. Y no es lo más loco de la semana» |
-| 7,4–11,5 s | 1/10 Goose: app de citas para hombres que funciona como red social (perfil con fotos, check-in) |
-| 11,5–15,9 s | 2/10 Meta: el 37 % busca regalos de Navidad en redes (gráfico de barras) |
-| 15,9–21,1 s | 3/10 LinkedIn: pestaña de monetización (patrocinios, marcas, anuncios en vídeo) |
-| 21,1–25 s | 4/10 TikTok: Navidad rosa +210 % (y manicuras, jerséis y pijamas en pantalla) |
-| 25–31 s | 5/10 Stabilo: vuelve el boli de baloncesto de 1999 + tenis, golf y motor · «Nostalgia» |
-| 31–35,8 s | 6/10 Cheetos: micrófono con forma de Cheeto, publicidad gratis en vídeos ajenos |
-| 35,8–40 s | 7/10 Häagen-Dazs: helado como adornos de Navidad |
-| 40–44 s | 8/10 Babybel × Anya Hindmarch: llavero de lujo de 195 € |
-| 44–47,8 s | 9/10 Starbucks Japón × BEAMS: ropa inspirada en el café negro |
-| 47,8–51,2 s | 10/10 The North Face: valla acolchada como su abrigo |
-| 51,2–60 s | Lección «Tu marca tiene que vivir FUERA del anuncio» → logo + «Síguenos» |
+| 0–8,2 s | **Intro + hook**: «Las noticias de marketing de esta semana, en un minuto» (título grande + «30 nov · 10 noticias» + sello EN 1 MINUTO) → «¿Un perro repartidor de pizza? Es Dogino's, de Domino's» |
+| 8,2–12,3 s | 1/10 Goose: app de citas para hombres que funciona como red social (perfil con fotos, check-in) |
+| 12,3–16,6 s | 2/10 Meta: el 37 % busca regalos de Navidad en redes (gráfico de barras) |
+| 16,6–21,9 s | 3/10 LinkedIn: pestaña de monetización (patrocinios, marcas, anuncios en vídeo) |
+| 21,9–25,7 s | 4/10 TikTok: Navidad rosa +210 % (y manicuras, jerséis y pijamas en pantalla) |
+| 25,7–31,8 s | 5/10 Stabilo: vuelve el boli de baloncesto de 1999 + tenis, golf y motor · «Nostalgia» |
+| 31,8–36,5 s | 6/10 Cheetos: micrófono con forma de Cheeto, publicidad gratis en vídeos ajenos |
+| 36,5–40,8 s | 7/10 Häagen-Dazs: helado como adornos de Navidad |
+| 40,8–44,8 s | 8/10 Babybel × Anya Hindmarch: llavero de lujo de 195 € |
+| 44,8–48,6 s | 9/10 Starbucks Japón × BEAMS: ropa inspirada en el café negro |
+| 48,6–52 s | 10/10 The North Face: valla acolchada como su abrigo |
+| 52–60 s | Lección «Tu marca tiene que vivir FUERA del anuncio» → logo + «Síguenos» |
 
 Las ilustraciones son propias (sin fotos ni logotipos de las marcas).
 
