@@ -1,0 +1,57 @@
+[
+ {
+  "id": "v1",
+  "text": "¿Un perro repartidor de pizza? Es Domino's. Y no es lo más loco de la semana.",
+  "say": "¿Un perro repartidor de pizza? Es Dóminos. Y no es lo más loco de la semana.",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+20%"
+ },
+ {
+  "id": "v2",
+  "text": "LinkedIn ya te paga por tus posts.",
+  "say": "Linkedín ya te paga por tus posts.",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+16%"
+ },
+ {
+  "id": "v3",
+  "text": "El 37 % busca sus regalos de Navidad en redes.",
+  "say": "El treinta y siete por ciento busca sus regalos de Navidad en redes.",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+22%"
+ },
+ {
+  "id": "v5",
+  "text": "Cheetos lanzó un micrófono con forma de Cheeto.",
+  "say": "Chítos lanzó un micrófono con forma de Chíto.",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+16%"
+ },
+ {
+  "id": "v6",
+  "text": "Häagen-Dazs convierte su helado en adornos navideños.",
+  "say": "Jáguen Das convierte su helado en adornos navideños.",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+16%"
+ },
+ {
+  "id": "v7",
+  "text": "Babybel ya es un llavero de lujo: 195 euros.",
+  "say": "Babybél ya es un llavero de lujo: ciento noventa y cinco euros.",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+22%"
+ },
+ {
+  "id": "v8",
+  "text": "Y The North Face hizo una valla acolchada, como su abrigo.",
+  "say": "Y De Norz Feis hizo una valla acolchada, como su abrigo.",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+16%"
+ },
+ {
+  "id": "v9",
+  "text": "Lección: tu marca tiene que vivir fuera del anuncio. ¡Síguenos!",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+16%"
+ }
+]

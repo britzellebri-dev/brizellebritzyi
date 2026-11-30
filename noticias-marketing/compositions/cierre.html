@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Archivo Black", sans-serif; color: #1A1A1A; }
+    .bg { position: absolute; inset: 0; background: #F6EFE3; }
+    .pill { position: absolute; left: 120px; top: 310px; padding: 12px 30px; background: #C49A5A; color: #fff; font-size: 40px; border-radius: 40px; letter-spacing: .06em; }
+    .ln { position: absolute; left: 120px; right: 192px; white-space: nowrap; font-size: 92px; line-height: 1; letter-spacing: -0.01em; }
+    .ad { position: absolute; left: 150px; top: 760px; width: 780px; height: 330px; border: 8px dashed #9A9184; border-radius: 30px; }
+    .ad span { position: absolute; left: 30px; top: 22px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 30px; color: #9A9184; letter-spacing: .2em; }
+    .fuera { position: absolute; left: 330px; top: 880px; font-size: 150px; color: #C49A5A; line-height: 1; }
+    .logo { position: absolute; left: 290px; top: 420px; width: 500px; }
+    .cta { position: absolute; left: 240px; top: 1000px; width: 600px; height: 120px; border-radius: 60px; background: #1A1A1A; color: #fff; font-size: 52px; display: flex; align-items: center; justify-content: center; }
+    .cta2 { position: absolute; left: 120px; right: 120px; top: 1150px; text-align: center; font-family: "Inter", sans-serif; font-weight: 700; font-size: 34px; color: #6B6257; }
+  </style>
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920">
+    <div id="ci-bg" class="clip" data-start="0" data-duration="5.4" style="position:absolute;inset:0"><div class="bg"></div></div>
+    <div id="ci-pill" class="clip pill" data-start="0" data-duration="3.1"><span class="in">LECCIÓN</span></div>
+    <div id="ci-l1" class="clip ln" data-start="0.8" data-duration="2.5" style="top:420px"><span class="in" data-var-text="leccion1">Tu marca tiene</span></div>
+    <div id="ci-l2" class="clip ln" data-start="1.1" data-duration="2.2" style="top:530px"><span class="in" data-var-text="leccion2">que vivir…</span></div>
+    <div id="ci-ad" class="clip ad" data-start="0.9" data-duration="2.4"><span>ANUNCIO</span></div>
+    <div id="ci-fuera" class="clip fuera" data-start="1.85" data-duration="1.45"><span class="in" data-var-text="leccion3">FUERA</span></div>
+    <div id="ci-l3" class="clip ln" data-start="2.3" data-duration="1.0" style="top:1130px;font-size:80px"><span class="in" data-var-text="leccion4">del anuncio.</span></div>
+    <img id="ci-logo" class="clip logo" data-start="3.05" data-duration="2.35" src="assets/tambor-logo.png" alt="Tambor Media">
+    <div id="ci-cta" class="clip cta" data-start="3.3" data-duration="2.1"><span class="in" data-var-text="cta">Síguenos</span></div>
+    <div id="ci-cta2" class="clip cta2" data-start="3.35" data-duration="2.05"><span class="in" data-var-text="cta2">Noticias de marketing cada semana</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ci-bg", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(120% at 50% 50%)", duration: .35, ease: "power3.out" }, 0);
+    tl.fromTo("#ci-pill", { scale: 2, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: -3, duration: .22, ease: "power4.in" }, 0.05);
+    tl.fromTo("#ci-l1 .in", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: .25, ease: "power3.out" }, 0.85);
+    tl.fromTo("#ci-l2 .in", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: .25, ease: "power3.out" }, 1.15);
+    tl.fromTo("#ci-ad", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .3, ease: "back.out(1.6)" }, 0.9);
+    // "FUERA" starts inside the ad box and jumps out of it
+    tl.fromTo("#ci-fuera", { scale: .3, opacity: 0, y: 0 }, { scale: 1, opacity: 1, duration: .15, ease: "power2.out" }, 1.85);
+    tl.to("#ci-fuera", { y: -270, x: -170, rotation: -8, duration: .35, ease: "back.out(2.2)" }, 1.98);
+    tl.to("#ci-ad", { scaleY: .92, duration: .08, yoyo: true, repeat: 1, ease: "power2.out" }, 1.98);
+    tl.fromTo("#ci-l3 .in", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .25, ease: "power3.out" }, 2.3);
+    tl.to(["#ci-pill .in", "#ci-l1 .in", "#ci-l2 .in", "#ci-fuera .in", "#ci-l3 .in"], { opacity: 0, duration: .15, ease: "power2.in" }, 2.92);
+    tl.to("#ci-ad", { opacity: 0, scale: .9, duration: .15, ease: "power2.in" }, 2.92);
+    // logo + follow button
+    tl.fromTo("#ci-logo", { scale: .5, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: 0, duration: .45, ease: "back.out(1.8)" }, 3.07);
+    tl.fromTo("#ci-cta", { y: 200, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: "back.out(1.6)" }, 3.32);
+    tl.fromTo("#ci-cta", { scale: 1 }, { scale: 1.07, duration: .25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 4.0);
+    tl.fromTo("#ci-cta2 .in", { opacity: 0 }, { opacity: 1, duration: .3 }, 3.4);
+    window.__timelines["cierre"] = tl;
+  </script>
+</template>

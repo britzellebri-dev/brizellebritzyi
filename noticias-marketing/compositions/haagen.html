@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Archivo Black", sans-serif; color: #fff; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 40%, #7A1B35 0%, #4A0E20 70%, #2C0713 100%); }
+    .bok { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,210,120,.75), rgba(255,210,120,0) 70%); }
+    .chip { position: absolute; left: 120px; top: 300px; display: flex; gap: 14px; align-items: center; font-size: 34px; }
+    .chip .n { background: #fff; color: #111; padding: 10px 20px; border-radius: 40px; }
+    .chip .t { background: #E2B866; color: #3A0A18; padding: 10px 24px; border-radius: 40px; }
+    .orn { position: absolute; top: 0; }
+    .snow { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #fff; opacity: .85; }
+  </style>
+  <div id="root" data-composition-id="haagen" data-width="1080" data-height="1920">
+    <div id="hd-bg" class="clip" data-start="0" data-duration="3.1" style="position:absolute;inset:0">
+      <div class="bg"></div>
+      <div class="bok" style="left:40px;top:560px;width:180px;height:180px"></div>
+      <div class="bok" style="left:860px;top:420px;width:240px;height:240px"></div>
+      <div class="bok" style="left:780px;top:1040px;width:140px;height:140px"></div>
+      <div class="bok" style="left:120px;top:1100px;width:120px;height:120px"></div>
+    </div>
+    <div id="hd-chip" class="clip chip" data-start="0" data-duration="3.1"><span class="n">4/6</span><span class="t">HÄAGEN-DAZS</span></div>
+    <!-- main ornament: an ice-cream scoop hanging like a bauble -->
+    <div id="hd-o1" class="clip orn" data-start="0" data-duration="3.1" style="left:340px;width:400px;height:1060px" data-layout-allow-overflow>
+      <svg width="400" height="1060" viewBox="0 0 400 1060" style="overflow:visible">
+        <line x1="200" y1="0" x2="200" y2="640" stroke="#E2B866" stroke-width="5"/>
+        <rect x="168" y="630" width="64" height="44" rx="8" fill="#D4A548"/><rect x="168" y="640" width="64" height="8" fill="#B88A30"/>
+        <circle cx="200" cy="820" r="160" fill="#F3E6CC"/>
+        <path d="M70 760 C 120 730, 160 770, 210 740 C 260 715, 300 760, 330 740 M50 830 C 100 800, 150 850, 200 815 C 250 790, 300 840, 350 815 M70 900 C 120 880, 170 910, 220 885 C 270 865, 310 900, 335 885" stroke="#DCC9A3" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <g fill="#BFA77B"><circle cx="140" cy="790" r="5"/><circle cx="250" cy="860" r="5"/><circle cx="180" cy="900" r="4"/><circle cx="270" cy="780" r="4"/><circle cx="120" cy="870" r="4"/></g>
+        <ellipse cx="140" cy="740" rx="40" ry="22" fill="#fff" opacity=".6"/>
+      </svg>
+    </div>
+    <div id="hd-o2" class="clip orn" data-start="1.6" data-duration="1.5" style="left:90px;width:220px;height:900px" data-layout-allow-overflow>
+      <svg width="220" height="900" viewBox="0 0 220 900" style="overflow:visible">
+        <line x1="110" y1="0" x2="110" y2="560" stroke="#E2B866" stroke-width="4"/>
+        <rect x="90" y="552" width="40" height="28" rx="6" fill="#D4A548"/>
+        <circle cx="110" cy="660" r="90" fill="#7A3B1E"/>
+        <path d="M40 640 C 80 620, 120 660, 180 630 M40 690 C 90 670, 130 710, 180 685" stroke="#5E2B14" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div id="hd-o3" class="clip orn" data-start="1.7" data-duration="1.4" style="left:770px;width:220px;height:820px" data-layout-allow-overflow>
+      <svg width="220" height="820" viewBox="0 0 220 820" style="overflow:visible">
+        <line x1="110" y1="0" x2="110" y2="480" stroke="#E2B866" stroke-width="4"/>
+        <rect x="90" y="472" width="40" height="28" rx="6" fill="#D4A548"/>
+        <circle cx="110" cy="580" r="90" fill="#F4A9B8"/>
+        <path d="M40 560 C 80 540, 120 580, 180 550 M40 610 C 90 590, 130 630, 180 605" stroke="#E58A9C" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div id="hd-snow" class="clip" data-start="1.6" data-duration="1.5" style="position:absolute;inset:0" data-layout-allow-overflow>
+      <div class="snow" id="hd-s1" style="left:160px;top:300px"></div><div class="snow" id="hd-s2" style="left:420px;top:260px"></div>
+      <div class="snow" id="hd-s3" style="left:640px;top:320px"></div><div class="snow" id="hd-s4" style="left:880px;top:280px"></div>
+      <div class="snow" id="hd-s5" style="left:300px;top:200px"></div><div class="snow" id="hd-s6" style="left:760px;top:220px"></div>
+      <div class="snow" id="hd-s7" style="left:540px;top:180px"></div><div class="snow" id="hd-s8" style="left:980px;top:360px"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hd-bg", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: .3, ease: "power3.out" }, 0);
+    tl.fromTo("#hd-chip", { x: -400 }, { x: 0, duration: .3, ease: "back.out(1.6)" }, 0.05);
+    tl.fromTo("#hd-o1", { y: -1100 }, { y: 0, duration: .55, ease: "back.out(1.2)" }, 0.02);
+    tl.fromTo("#hd-o1", { rotation: 10, transformOrigin: "50% 0%" }, { rotation: -10, duration: .7, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.2);
+    tl.fromTo("#hd-o1 svg", { scale: 1, transformOrigin: "200px 820px" }, { scale: 1.08, duration: .12, yoyo: true, repeat: 1, ease: "power2.out" }, 1.19);
+    tl.fromTo("#hd-o2", { y: -900 }, { y: 0, duration: .45, ease: "back.out(1.4)" }, 1.62);
+    tl.fromTo("#hd-o3", { y: -900 }, { y: 0, duration: .45, ease: "back.out(1.4)" }, 1.74);
+    tl.fromTo(["#hd-o2", "#hd-o3"], { rotation: -8, transformOrigin: "50% 0%" }, { rotation: 8, duration: .5, yoyo: true, repeat: 2, ease: "sine.inOut" }, 2.0);
+    for (let i = 1; i <= 8; i++) tl.fromTo("#hd-s" + i, { y: 0, x: 0 }, { y: 900 + i * 40, x: (i % 2 ? 40 : -40), duration: 1.5, ease: "none" }, 1.6 + (i % 3) * .05);
+    window.__timelines["haagen"] = tl;
+  </script>
+</template>
