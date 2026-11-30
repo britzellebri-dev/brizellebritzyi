@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #1E2A1A; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(100% 70% at 50% 40%, #3B4D2F 0%, #1F2B19 75%); }
+    .chip { position: absolute; left: 120px; top: 300px; display: flex; gap: 14px; align-items: center; font-family: "Archivo Black", sans-serif; font-size: 34px; }
+    .chip .n { background: #F4EEDC; color: #1F2B19; padding: 10px 20px; border-radius: 40px; }
+    .chip .t { background: #B9C98A; color: #1F2B19; padding: 10px 24px; border-radius: 40px; }
+    .phone { position: absolute; left: 270px; top: 390px; width: 540px; height: 680px; background: #F4EEDC; border-radius: 56px; border: 14px solid #111; overflow: hidden; }
+    .prof { position: absolute; left: 34px; top: 40px; display: flex; gap: 22px; align-items: center; }
+    .av { width: 110px; height: 110px; border-radius: 50%; background: linear-gradient(135deg, #C9A27A, #8E6A4A); border: 6px solid #fff; }
+    .nm { font-family: "Playfair Display", serif; font-size: 44px; font-weight: 700; }
+    .nm small { display: block; font-family: "Inter", sans-serif; font-size: 28px; font-weight: 600; color: #5E6B4E; }
+    .tile { position: absolute; width: 148px; height: 148px; border-radius: 16px; }
+    .pin { position: absolute; left: 34px; top: 560px; height: 76px; padding: 0 26px; border-radius: 38px; background: #3B4D2F; color: #F4EEDC; font-weight: 800; font-size: 30px; display: flex; align-items: center; gap: 12px; }
+    .heart { position: absolute; }
+    .tag { position: absolute; left: 430px; top: 850px; padding: 14px 28px; background: #F4EEDC; color: #1F2B19; font-family: "Archivo Black", sans-serif; font-size: 38px; border-radius: 16px; }
+    .tag s { color: #9AA486; }
+    .tag { box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  </style>
+  <div id="root" data-composition-id="goose" data-width="1080" data-height="1920">
+    <div id="gs-bg" class="clip" data-start="0" data-duration="4.07" style="position:absolute;inset:0"><div class="bg"></div></div>
+    <div id="gs-chip" class="clip chip" data-start="0" data-duration="4.07"><span class="n">1/10</span><span class="t">GOOSE</span></div>
+    <div id="gs-phone" class="clip phone" data-start="0" data-duration="4.07">
+      <div class="prof"><div class="av"></div><div class="nm">Mateo, 25<small>Madrid · Diseñador</small></div></div>
+      <div class="tile" id="gs-t1" style="left:34px;top:200px;background:#7FA0B8"></div>
+      <div class="tile" id="gs-t2" style="left:196px;top:200px;background:#D7B98E"></div>
+      <div class="tile" id="gs-t3" style="left:358px;top:200px;background:#8C9C6B"></div>
+      <div class="tile" id="gs-t4" style="left:34px;top:362px;background:#C98E74"></div>
+      <div class="tile" id="gs-t5" style="left:196px;top:362px;background:#6E7F93"></div>
+      <div class="tile" id="gs-t6" style="left:358px;top:362px;background:#E3CFA8"></div>
+      <div class="pin" id="gs-pin"><svg width="30" height="38" viewBox="0 0 30 38"><path d="M15 0C7 0 0 6 0 15c0 11 15 23 15 23s15-12 15-23C30 6 23 0 15 0z" fill="#B9C98A"/><circle cx="15" cy="15" r="6" fill="#3B4D2F"/></svg>Check-in</div>
+    </div>
+    <div id="gs-hearts" class="clip" data-start="1.0" data-duration="3.07" style="position:absolute;inset:0" data-layout-allow-overflow>
+      <svg class="heart" id="gs-h1" style="left:780px;top:560px" width="90" height="80" viewBox="0 0 24 21"><path d="M12 21S0 13.5 0 6.5C0 3 2.7 0 6 0c2.6 0 4.6 1.6 6 3.6C13.4 1.6 15.4 0 18 0c3.3 0 6 3 6 6.5C24 13.5 12 21 12 21z" fill="#FF6B7A"/></svg>
+      <svg class="heart" id="gs-h2" style="left:190px;top:760px" width="70" height="62" viewBox="0 0 24 21"><path d="M12 21S0 13.5 0 6.5C0 3 2.7 0 6 0c2.6 0 4.6 1.6 6 3.6C13.4 1.6 15.4 0 18 0c3.3 0 6 3 6 6.5C24 13.5 12 21 12 21z" fill="#FF6B7A"/></svg>
+      <svg class="heart" id="gs-h3" style="left:800px;top:880px" width="60" height="54" viewBox="0 0 24 21"><path d="M12 21S0 13.5 0 6.5C0 3 2.7 0 6 0c2.6 0 4.6 1.6 6 3.6C13.4 1.6 15.4 0 18 0c3.3 0 6 3 6 6.5C24 13.5 12 21 12 21z" fill="#FF6B7A"/></svg>
+    </div>
+    <div id="gs-tag" class="clip tag" data-start="2.7" data-duration="1.37"><span class="in">RED SOCIAL <s>SWIPE</s></span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#gs-bg", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: .25, ease: "power3.out" }, 0);
+    tl.fromTo("#gs-chip", { x: -400 }, { x: 0, duration: .3, ease: "back.out(1.6)" }, 0.05);
+    tl.fromTo("#gs-phone", { y: 900, rotation: -8 }, { y: 0, rotation: 3, duration: .45, ease: "back.out(1.3)" }, 0.02);
+    ["#gs-t1", "#gs-t2", "#gs-t3", "#gs-t4", "#gs-t5", "#gs-t6"].forEach((t, i) =>
+      tl.fromTo(t, { scale: 0 }, { scale: 1, duration: .25, ease: "back.out(2)" }, 1.0 + i * .08));
+    tl.fromTo("#gs-pin", { x: -500 }, { x: 0, duration: .3, ease: "back.out(1.6)" }, 1.9);
+    tl.fromTo("#gs-pin", { scale: 1 }, { scale: 1.08, duration: .15, yoyo: true, repeat: 1, ease: "power2.out" }, 2.25);
+    ["#gs-h1", "#gs-h2", "#gs-h3"].forEach((h, i) => {
+      tl.fromTo(h, { scale: 0, y: 0 }, { scale: 1, duration: .3, ease: "back.out(2.5)" }, 1.0 + i * .35);
+      tl.to(h, { y: -60, duration: 1.4, ease: "sine.inOut" }, 1.3 + i * .35);
+    });
+    tl.fromTo("#gs-tag", { scale: 2, rotation: 6, opacity: 0 }, { scale: 1, rotation: -3, opacity: 1, duration: .2, ease: "power4.in" }, 2.7);
+    window.__timelines["goose"] = tl;
+  </script>
+</template>

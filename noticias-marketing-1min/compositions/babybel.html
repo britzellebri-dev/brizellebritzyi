@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Archivo Black", sans-serif; color: #fff; }
+    .bg { position: absolute; inset: 0; background: linear-gradient(115deg, #1C1517 0%, #2A2023 58%, #B3121C 58%, #D2141E 100%); }
+    .stitch { position: absolute; left: 70px; top: 360px; width: 520px; height: 1000px; border: 4px dashed rgba(255,255,255,.12); border-radius: 30px; }
+    .chip { position: absolute; left: 120px; top: 300px; display: flex; gap: 14px; align-items: center; font-size: 34px; }
+    .chip .n { background: #fff; color: #111; padding: 10px 20px; border-radius: 40px; }
+    .chip .t { background: #D2141E; color: #fff; padding: 10px 24px; border-radius: 40px; }
+    .price { position: absolute; left: 120px; top: 520px; padding: 14px 30px 14px 56px; background: #E9C46A; color: #1C1517; font-size: 84px; line-height: 1; border-radius: 14px 40px 40px 14px; }
+    .price::before { content: ""; position: absolute; left: 18px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: #1C1517; }
+    .lux { position: absolute; left: 120px; top: 400px; font-size: 32px; color: #E9C46A; letter-spacing: .12em; }
+  </style>
+  <div id="root" data-composition-id="babybel" data-width="1080" data-height="1920">
+    <div id="bb-bg" class="clip" data-start="0" data-duration="4.02" style="position:absolute;inset:0"><div class="bg"></div></div>
+    <div id="bb-chip" class="clip chip" data-start="0" data-duration="4.02"><span class="n">8/10</span><span class="t">BABYBEL</span></div>
+    <div id="bb-lux" class="clip lux" data-start="1.3" data-duration="2.72"><span class="in">× ANYA HINDMARCH</span></div>
+    <div id="bb-key" class="clip" data-start="0" data-duration="4.02" style="position:absolute;left:400px;top:0;width:420px;height:1100px" data-layout-allow-overflow>
+      <svg width="420" height="1100" viewBox="0 0 420 1100" style="overflow:visible">
+        <g fill="none" stroke="#E9C46A" stroke-width="12">
+          <ellipse cx="210" cy="480" rx="14" ry="24"/><ellipse cx="210" cy="530" rx="24" ry="14"/><ellipse cx="210" cy="580" rx="14" ry="24"/><ellipse cx="210" cy="630" rx="24" ry="14"/><ellipse cx="210" cy="680" rx="14" ry="24"/>
+        </g>
+        <line x1="210" y1="0" x2="210" y2="456" stroke="#E9C46A" stroke-width="10"/>
+        <circle cx="210" cy="712" r="22" fill="none" stroke="#C9A24A" stroke-width="10"/>
+        <!-- the wax wheel -->
+        <circle cx="210" cy="880" r="170" fill="#D2141E"/>
+        <circle cx="210" cy="880" r="170" fill="none" stroke="#A50E17" stroke-width="10"/>
+        <path d="M45 860 C 120 820, 300 820, 375 860 L 372 930 C 300 900, 120 900, 48 930 Z" fill="#FFFFFF"/>
+        <text x="210" y="905" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-weight="700" font-size="58" fill="#D2141E">Babybel</text>
+        <path d="M110 960 C 170 940, 260 950, 320 975" stroke="#2E9E48" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <path d="M150 955 C 190 945, 230 948, 260 955" stroke="#F2C230" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <ellipse cx="140" cy="790" rx="40" ry="18" fill="#fff" opacity=".25"/>
+      </svg>
+    </div>
+    <div id="bb-price" class="clip price" data-start="1.98" data-duration="2.04"><span id="bb-num">0</span> €</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bb-bg", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .28, ease: "power3.out" }, 0);
+    tl.fromTo("#bb-chip", { x: -400 }, { x: 0, duration: .3, ease: "back.out(1.6)" }, 0.05);
+    tl.fromTo("#bb-key", { y: -1100 }, { y: 0, duration: .55, ease: "back.out(1.1)" }, 0.02);
+    tl.fromTo("#bb-key", { rotation: 7, transformOrigin: "50% 0%" }, { rotation: -6, duration: .8, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.25);
+    tl.fromTo("#bb-lux .in", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: .35, ease: "power3.out" }, 1.3);
+    tl.fromTo("#bb-price", { scale: 0, rotation: 30, transformOrigin: "0% 50%" }, { scale: 1, rotation: -6, duration: .35, ease: "back.out(2)" }, 2.0);
+    const c = { v: 0 };
+    tl.to(c, { v: 195, duration: .6, ease: "power2.out", onUpdate: () => { document.querySelector("#bb-num").textContent = Math.round(c.v); } }, 2.02);
+    tl.fromTo("#bb-price", { y: 0 }, { y: -14, duration: .12, yoyo: true, repeat: 1, ease: "power2.out" }, 2.66);
+    window.__timelines["babybel"] = tl;
+  </script>
+</template>

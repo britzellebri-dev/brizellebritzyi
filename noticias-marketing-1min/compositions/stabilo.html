@@ -1,0 +1,62 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Archivo Black", sans-serif; color: #fff; }
+    .bg { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #C8843F 0 120px, #BE7A36 120px 240px); }
+    .court { position: absolute; left: -200px; top: 700px; width: 1480px; height: 900px; border: 10px solid rgba(255,255,255,.55); border-radius: 50%; }
+    .court2 { position: absolute; left: 540px; top: 0; width: 10px; height: 1920px; background: rgba(255,255,255,.4); }
+    .chip { position: absolute; left: 120px; top: 300px; display: flex; gap: 14px; align-items: center; font-size: 34px; }
+    .chip .n { background: #fff; color: #111; padding: 10px 20px; border-radius: 40px; }
+    .chip .t { background: #111; color: #fff; padding: 10px 24px; border-radius: 40px; }
+    .pen { position: absolute; left: 140px; width: 800px; height: 110px; }
+    .year { position: absolute; left: 120px; top: 400px; padding: 6px 28px; background: #111; color: #FFE14D; font-size: 130px; line-height: 1.05; border-radius: 18px; font-family: "Space Mono", monospace; font-weight: 700; }
+    .rew { position: absolute; left: 560px; top: 440px; font-size: 80px; color: #111; }
+    .nost { position: absolute; left: 150px; top: 950px; padding: 10px 30px; background: #FF5FA2; color: #fff; font-size: 64px; border: 6px solid #111; border-radius: 16px; }
+  </style>
+  <div id="root" data-composition-id="stabilo" data-width="1080" data-height="1920">
+    <div id="sb-bg" class="clip" data-start="0" data-duration="6.05" style="position:absolute;inset:0"><div class="bg"></div><div class="court"></div><div class="court2"></div></div>
+    <div id="sb-chip" class="clip chip" data-start="0" data-duration="6.05"><span class="n">5/10</span><span class="t">STABILO</span></div>
+    <div id="sb-year" class="clip year" data-start="2.25" data-duration="3.8"><span id="sb-num">2026</span></div>
+    <div id="sb-rew" class="clip rew" data-start="2.25" data-duration="1.4"><span class="in">◀◀</span></div>
+    <!-- basketball pen -->
+    <div id="sb-p1" class="clip pen" data-start="0" data-duration="6.05" style="top:620px" data-layout-allow-overflow>
+      <svg width="800" height="110" viewBox="0 0 800 110" style="overflow:visible">
+        <path d="M0 55 L 70 40 L 70 70 Z" fill="#333"/><rect x="66" y="44" width="30" height="22" fill="#999"/>
+        <path d="M96 30 C 300 0, 500 70, 760 28 C 800 22, 800 88, 760 82 C 500 40, 300 110, 96 80 Z" fill="#E8742A"/>
+        <path d="M120 55 C 300 30, 500 85, 770 55" stroke="#2A1A10" stroke-width="7" fill="none"/>
+        <path d="M330 22 C 350 50, 350 70, 330 96 M560 40 C 580 60, 580 76, 560 92" stroke="#2A1A10" stroke-width="7" fill="none"/>
+        <g fill="#C55A17" opacity=".6"><circle cx="200" cy="45" r="3"/><circle cx="240" cy="70" r="3"/><circle cx="420" cy="50" r="3"/><circle cx="480" cy="72" r="3"/><circle cx="640" cy="48" r="3"/><circle cx="690" cy="68" r="3"/></g>
+      </svg>
+    </div>
+    <!-- tennis, golf, motor -->
+    <div id="sb-p2" class="clip pen" data-start="3.2" data-duration="2.85" style="top:740px" data-layout-allow-overflow>
+      <svg width="800" height="110" viewBox="0 0 800 110"><path d="M0 55 L 70 40 L 70 70 Z" fill="#333"/><path d="M96 30 C 300 0, 500 70, 760 28 C 800 22, 800 88, 760 82 C 500 40, 300 110, 96 80 Z" fill="#D7EC4A"/><path d="M130 40 C 300 90, 520 20, 760 70" stroke="#fff" stroke-width="8" fill="none"/></svg>
+    </div>
+    <div id="sb-p3" class="clip pen" data-start="3.4" data-duration="2.65" style="top:830px" data-layout-allow-overflow>
+      <svg width="800" height="110" viewBox="0 0 800 110"><path d="M0 55 L 70 40 L 70 70 Z" fill="#333"/><path d="M96 30 C 300 0, 500 70, 760 28 C 800 22, 800 88, 760 82 C 500 40, 300 110, 96 80 Z" fill="#F7F7F2"/><g fill="#D9D9CF"><circle cx="200" cy="50" r="7"/><circle cx="260" cy="62" r="7"/><circle cx="330" cy="52" r="7"/><circle cx="400" cy="60" r="7"/><circle cx="470" cy="54" r="7"/><circle cx="540" cy="58" r="7"/><circle cx="610" cy="52" r="7"/><circle cx="680" cy="56" r="7"/></g></svg>
+    </div>
+    <div id="sb-p4" class="clip pen" data-start="3.6" data-duration="2.45" style="top:920px" data-layout-allow-overflow>
+      <svg width="800" height="110" viewBox="0 0 800 110"><path d="M0 55 L 70 40 L 70 70 Z" fill="#333"/><path d="M96 30 C 300 0, 500 70, 760 28 C 800 22, 800 88, 760 82 C 500 40, 300 110, 96 80 Z" fill="#1B1B1B"/><path d="M110 52 C 300 30, 500 80, 770 50" stroke="#E31837" stroke-width="10" fill="none"/></svg>
+    </div>
+    <div id="sb-nost" class="clip nost" data-start="4.62" data-duration="1.43"><span class="in">NOSTALGIA</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sb-bg", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: .3, ease: "power3.out" }, 0);
+    tl.fromTo("#sb-chip", { x: -400 }, { x: 0, duration: .3, ease: "back.out(1.6)" }, 0.05);
+    // the basketball pen rolls in and bounces on "baloncesto"
+    tl.fromTo("#sb-p1", { x: -1200, rotation: -20 }, { x: 0, rotation: -4, duration: .5, ease: "back.out(1.3)" }, 0.1);
+    tl.fromTo("#sb-p1", { y: 0 }, { y: -60, duration: .18, yoyo: true, repeat: 3, ease: "power2.out" }, 1.58);
+    // rewind to 1999
+    tl.fromTo("#sb-year", { scale: .5, opacity: 0, transformOrigin: "0% 50%" }, { scale: 1, opacity: 1, duration: .25, ease: "back.out(2)" }, 2.25);
+    const c = { v: 2026 };
+    tl.to(c, { v: 1999, duration: .9, ease: "power2.inOut", onUpdate: () => { document.querySelector("#sb-num").textContent = Math.round(c.v); } }, 2.3);
+    tl.fromTo("#sb-rew .in", { opacity: 1 }, { opacity: .2, duration: .12, yoyo: true, repeat: 7, ease: "none" }, 2.25);
+    tl.fromTo("#sb-year", { rotation: 0 }, { rotation: -4, duration: .15, ease: "back.out(3)" }, 3.2);
+    // the new limited editions slide in
+    [["#sb-p2", 3.2], ["#sb-p3", 3.4], ["#sb-p4", 3.6]].forEach(([p, t]) =>
+      tl.fromTo(p, { x: 1200 }, { x: 0, duration: .35, ease: "back.out(1.4)" }, t));
+    tl.fromTo("#sb-nost", { scale: 2.2, rotation: 8, opacity: 0 }, { scale: 1, rotation: -5, opacity: 1, duration: .2, ease: "power4.in" }, 4.62);
+    tl.to(["#sb-p1", "#sb-p2", "#sb-p3", "#sb-p4"], { y: "-=10", duration: .3, yoyo: true, repeat: 1, stagger: .06, ease: "sine.inOut" }, 5.2);
+    window.__timelines["stabilo"] = tl;
+  </script>
+</template>

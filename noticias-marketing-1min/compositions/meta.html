@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #fff; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 40%, #1E2A4A 0%, #0E1222 70%); }
+    .chip { position: absolute; left: 120px; top: 300px; display: flex; gap: 14px; align-items: center; font-family: "Archivo Black", sans-serif; font-size: 34px; }
+    .chip .n { background: #fff; color: #111; padding: 10px 20px; border-radius: 40px; }
+    .chip .t { background: #4F8BFF; color: #fff; padding: 10px 24px; border-radius: 40px; }
+    .big { position: absolute; left: 120px; top: 380px; font-family: "Archivo Black", sans-serif; font-size: 250px; line-height: 1; color: #fff; }
+    .big .pc { color: #4F8BFF; font-size: 170px; }
+    .sub { position: absolute; left: 130px; top: 640px; font-weight: 700; font-size: 38px; color: #C9D4F0; }
+    .row { position: absolute; left: 120px; width: 760px; height: 64px; }
+    .row .lb { position: absolute; left: 0; top: 0; width: 270px; font-size: 28px; font-weight: 700; line-height: 64px; color: #C9D4F0; }
+    .row .bar { position: absolute; left: 280px; top: 8px; height: 48px; border-radius: 10px; background: #5D6788; transform-origin: 0 50%; }
+    .row .v { position: absolute; top: 0; line-height: 64px; font-family: "Archivo Black", sans-serif; font-size: 30px; }
+    .row.hi .lb { color: #fff; }
+    .row.hi .bar { background: #4F8BFF; box-shadow: 0 0 40px rgba(79,139,255,.7); }
+    .gift { position: absolute; left: 760px; top: 400px; }
+  </style>
+  <div id="root" data-composition-id="meta" data-width="1080" data-height="1920">
+    <div id="me-bg" class="clip" data-start="0" data-duration="4.34" style="position:absolute;inset:0"><div class="bg"></div></div>
+    <div id="me-chip" class="clip chip" data-start="0" data-duration="4.34"><span class="n">2/10</span><span class="t">DATOS DE META</span></div>
+    <div id="me-big" class="clip big" data-start="0" data-duration="4.34"><span id="me-num">0</span><span class="pc">%</span></div>
+    <div id="me-sub" class="clip sub" data-start="1.5" data-duration="2.84">busca regalos de Navidad en redes · Meta</div>
+    <div id="me-gift" class="clip gift" data-start="0" data-duration="4.34">
+      <svg width="200" height="220" viewBox="0 0 200 220"><rect x="20" y="90" width="160" height="120" rx="10" fill="#E8364F"/><rect x="10" y="60" width="180" height="44" rx="10" fill="#FF4D66"/><rect x="88" y="60" width="24" height="150" fill="#FFD84D"/><path d="M100 60 C 60 10, 30 40, 60 60 Z M100 60 C 140 10, 170 40, 140 60 Z" fill="#FFD84D"/></svg>
+    </div>
+    <div id="me-chart" class="clip" data-start="0" data-duration="4.34" style="position:absolute;inset:0">
+      <div class="row" id="me-r1" style="top:740px"><div class="lb">Tiendas online</div><div class="bar" style="width:360px"></div><div class="v" style="left:654px">41 %</div></div>
+      <div class="row" id="me-r2" style="top:820px"><div class="lb">Buscadores</div><div class="bar" style="width:360px"></div><div class="v" style="left:654px">41 %</div></div>
+      <div class="row hi" id="me-r3" style="top:900px"><div class="lb">Redes sociales</div><div class="bar" style="width:325px"></div><div class="v" style="left:619px">37 %</div></div>
+      <div class="row" id="me-r4" style="top:980px"><div class="lb">Amigos y familia</div><div class="bar" style="width:316px"></div><div class="v" style="left:610px">36 %</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#me-bg", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: .25, ease: "power3.out" }, 0);
+    tl.fromTo("#me-chip", { x: -400 }, { x: 0, duration: .3, ease: "back.out(1.6)" }, 0.05);
+    const c = { v: 0 };
+    tl.to(c, { v: 37, duration: .55, ease: "power2.out", onUpdate: () => { document.querySelector("#me-num").textContent = Math.round(c.v); } }, 1.06);
+    tl.fromTo("#me-big", { scale: .6, transformOrigin: "0% 50%" }, { scale: 1, duration: .4, ease: "back.out(1.8)" }, 1.01);
+    tl.fromTo("#me-big", { x: 0 }, { x: 8, duration: .04, yoyo: true, repeat: 3, ease: "none" }, 1.62);
+    tl.fromTo("#me-sub", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .25, ease: "power3.out" }, 1.56);
+    tl.fromTo("#me-gift", { y: -500, rotation: -30 }, { y: 0, rotation: 8, duration: .45, ease: "bounce.out" }, 2.4);
+    tl.to("#me-gift", { rotation: -6, duration: .4, yoyo: true, repeat: 2, ease: "sine.inOut" }, 2.85);
+    ["#me-r1", "#me-r2", "#me-r3", "#me-r4"].forEach((r, i) => {
+      tl.fromTo(r + " .bar", { scaleX: 0 }, { scaleX: 1, duration: .4, ease: "power3.out" }, 1.9 + i * .12);
+      tl.fromTo([r + " .lb", r + " .v"], { opacity: 0 }, { opacity: 1, duration: .2 }, 1.9 + i * .12);
+    });
+    tl.fromTo("#me-r3", { scale: 1 }, { scale: 1.08, duration: .2, ease: "back.out(2)", transformOrigin: "0% 50%" }, 3.56);
+    tl.to(["#me-r1", "#me-r2", "#me-r4"], { opacity: .35, duration: .25 }, 3.56);
+    window.__timelines["meta"] = tl;
+  </script>
+</template>

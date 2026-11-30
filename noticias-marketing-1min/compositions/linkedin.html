@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #111; }
+    .bg { position: absolute; inset: 0; background: #0A66C2; }
+    .grid { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.16) 3px, transparent 3px); background-size: 48px 48px; }
+    .chip { position: absolute; left: 120px; top: 300px; display: flex; gap: 14px; align-items: center; font-family: "Archivo Black", sans-serif; font-size: 34px; }
+    .chip .n { background: #111; color: #fff; padding: 10px 20px; border-radius: 40px; }
+    .chip .t { background: #fff; color: #0A66C2; padding: 10px 24px; border-radius: 40px; }
+    .phone { position: absolute; left: 250px; top: 400px; width: 580px; height: 640px; background: #fff; border-radius: 56px; border: 14px solid #111; overflow: hidden; }
+    .ph-h { height: 92px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 32px; border-bottom: 2px solid #E6E6E6; }
+    .tabs { position: relative; display: flex; justify-content: space-around; font-size: 28px; font-weight: 700; color: #777; height: 70px; align-items: center; border-bottom: 2px solid #E6E6E6; }
+    .tabs .on { color: #111; }
+    .uline { position: absolute; bottom: -2px; left: 0; height: 6px; width: 170px; background: #0A66C2; border-radius: 3px; }
+    .card { position: absolute; left: 26px; right: 26px; height: 118px; border-radius: 20px; border: 2px solid #E3E3E3; display: flex; align-items: center; gap: 22px; padding: 0 24px; font-weight: 700; font-size: 32px; background: #fff; }
+    .card i { width: 66px; height: 66px; border-radius: 16px; display: block; flex: none; }
+    .card small { display: block; font-weight: 400; font-size: 21px; color: #666; }
+    .coin { position: absolute; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFE98A, #F5B700 60%, #C78A00); border: 6px solid #A87400; color: #8A5E00; font-family: "Archivo Black", sans-serif; font-size: 64px; display: flex; align-items: center; justify-content: center; }
+  </style>
+  <div id="root" data-composition-id="linkedin" data-width="1080" data-height="1920">
+    <div id="li-bg" class="clip" data-start="0" data-duration="5.25" style="position:absolute;inset:0"><div class="bg"></div><div class="grid"></div></div>
+    <div id="li-chip" class="clip chip" data-start="0" data-duration="5.25"><span class="n">3/10</span><span class="t">LINKEDIN</span></div>
+    <div id="li-phone" class="clip phone" data-start="0" data-duration="5.25">
+      <div class="ph-h">Panel</div>
+      <div class="tabs"><span>Datos</span><span>Posts</span><span class="on">Monetización</span><div class="uline" id="li-uline"></div></div>
+      <div class="card" id="li-c1" style="top:190px"><i style="background:#FCE7C8"></i><div>Patrocinios</div></div>
+      <div class="card" id="li-c2" style="top:326px"><i style="background:#D8ECFF"></i><div>Marcas</div></div>
+      <div class="card" id="li-c3" style="top:462px"><i style="background:#E7F6DD"></i><div>Anuncios en vídeo</div></div>
+    </div>
+    <div id="li-coins" class="clip" data-start="1.5" data-duration="3.75" style="position:absolute;inset:0" data-layout-allow-overflow>
+      <div class="coin" id="li-k1" style="left:480px;top:700px">$</div>
+      <div class="coin" id="li-k2" style="left:480px;top:700px">€</div>
+      <div class="coin" id="li-k3" style="left:480px;top:700px">$</div>
+      <div class="coin" id="li-k4" style="left:480px;top:700px">€</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#li-bg", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: .25, ease: "power3.out" }, 0);
+    tl.fromTo("#li-chip", { x: -400 }, { x: 0, duration: .3, ease: "back.out(1.6)" }, 0.05);
+    tl.fromTo("#li-phone", { y: 900, rotation: 8 }, { y: 0, rotation: -3, duration: .4, ease: "back.out(1.3)" }, 0.02);
+    tl.fromTo("#li-uline", { x: 10 }, { x: 375, duration: .3, ease: "power3.inOut" }, 1.5);
+    [["#li-c1", 2.45], ["#li-c2", 3.4], ["#li-c3", 3.98]].forEach(([c, t]) => tl.fromTo(c, { x: 600, opacity: 0 }, { x: 0, opacity: 1, duration: .25, ease: "power3.out" }, t));
+    const pos = [[120, 380], [800, 430], [170, 980], [790, 1000]];
+    ["#li-k1", "#li-k2", "#li-k3", "#li-k4"].forEach((k, i) => {
+      tl.fromTo(k, { x: 0, y: 0, scale: .2, rotation: 0 }, { x: pos[i][0] - 480, y: pos[i][1] - 700, scale: 1, rotation: (i % 2 ? 25 : -25), duration: .45, ease: "back.out(1.8)" }, 1.58 + i * .1);
+      tl.to(k, { y: "+=24", duration: .5, yoyo: true, repeat: 5, ease: "sine.inOut" }, 2.1 + i * .1);
+    });
+    tl.to("#li-phone", { scale: 1.04, duration: .12, yoyo: true, repeat: 1, ease: "power2.out" }, 1.6);
+    window.__timelines["linkedin"] = tl;
+  </script>
+</template>

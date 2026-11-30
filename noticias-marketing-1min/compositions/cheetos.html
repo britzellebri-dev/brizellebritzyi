@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Archivo Black", sans-serif; color: #111; }
+    .bg { position: absolute; inset: 0; background: #FF7A1A; }
+    .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.22) 5px, transparent 5px); background-size: 40px 40px; }
+    .chip { position: absolute; left: 120px; top: 300px; display: flex; gap: 14px; align-items: center; font-size: 34px; }
+    .chip .n { background: #111; color: #fff; padding: 10px 20px; border-radius: 40px; }
+    .chip .t { background: #FFE14D; color: #111; padding: 10px 24px; border-radius: 40px; }
+    .ring { position: absolute; left: 540px; top: 700px; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; border: 10px solid #fff; }
+    .tag { position: absolute; left: 150px; top: 900px; padding: 16px 30px; background: #111; color: #FFE14D; font-size: 52px; line-height: 1.05; border-radius: 16px; }
+  </style>
+  <div id="root" data-composition-id="cheetos" data-width="1080" data-height="1920">
+    <div id="ch-bg" class="clip" data-start="0" data-duration="4.74" style="position:absolute;inset:0"><div class="bg"></div><div class="dots"></div></div>
+    <div id="ch-chip" class="clip chip" data-start="0" data-duration="4.74"><span class="n">6/10</span><span class="t">CHEETOS</span></div>
+    <div id="ch-rings" class="clip" data-start="0.86" data-duration="3.88" style="position:absolute;inset:0" data-layout-allow-overflow>
+      <div class="ring" id="ch-r1"></div><div class="ring" id="ch-r2"></div><div class="ring" id="ch-r3"></div>
+    </div>
+    <div id="ch-mic" class="clip" data-start="0" data-duration="4.74" style="position:absolute;left:290px;top:420px;width:500px;height:560px" data-layout-allow-overflow>
+      <svg width="500" height="560" viewBox="0 0 500 560" style="overflow:visible">
+        <g transform="rotate(-35 250 280)">
+          <!-- clip -->
+          <rect x="150" y="360" width="200" height="54" rx="14" fill="#F06A00"/>
+          <rect x="170" y="400" width="160" height="40" rx="10" fill="#D85E00"/>
+          <!-- puffy snack-shaped body -->
+          <path d="M210 40 C 250 10, 300 40, 290 80 C 320 100, 300 140, 300 170 C 330 200, 300 240, 305 270 C 330 310, 300 360, 300 400 C 320 450, 290 520, 240 520 C 190 525, 170 470, 190 430 C 170 390, 200 350, 185 310 C 160 270, 200 240, 190 200 C 165 160, 200 130, 190 100 C 175 70, 190 50, 210 40 Z" fill="#FF8F1F"/>
+          <path d="M215 60 C 240 50, 265 60, 268 85 M205 140 C 230 130, 270 140, 280 160 M200 260 C 230 250, 270 262, 285 285 M205 380 C 230 370, 270 380, 282 410" stroke="#E66A00" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <g fill="#C24F00"><circle cx="228" cy="200" r="7"/><circle cx="252" cy="200" r="7"/><circle cx="240" cy="220" r="7"/><circle cx="228" cy="240" r="7"/><circle cx="252" cy="240" r="7"/>
+          <circle cx="232" cy="310" r="6"/><circle cx="254" cy="310" r="6"/><circle cx="243" cy="328" r="6"/></g>
+          <circle cx="245" cy="470" r="20" fill="#F06A00" stroke="#C24F00" stroke-width="5"/>
+          <circle id="ch-led" cx="245" cy="500" r="9" fill="#38FF6A"/>
+          <g fill="#FFC16B" opacity=".8"><circle cx="270" cy="120" r="5"/><circle cx="210" cy="180" r="4"/><circle cx="275" cy="350" r="5"/><circle cx="205" cy="450" r="4"/></g>
+        </g>
+      </svg>
+    </div>
+    <div id="ch-tag" class="clip tag" data-start="2.62" data-duration="2.12"><span class="in">PUBLI GRATIS<br>EN TUS VÍDEOS</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ch-bg", { clipPath: "circle(0% at 50% 40%)" }, { clipPath: "circle(120% at 50% 40%)", duration: .35, ease: "power3.out" }, 0);
+    tl.fromTo("#ch-chip", { x: -400 }, { x: 0, duration: .3, ease: "back.out(1.6)" }, 0.05);
+    tl.fromTo("#ch-mic", { y: -1100, rotation: -60 }, { y: 0, rotation: 0, duration: .5, ease: "back.out(1.4)" }, 0.02);
+    tl.fromTo("#ch-mic", { scale: 1 }, { scale: 1.06, duration: .1, yoyo: true, repeat: 1, ease: "power2.out" }, 0.86);
+    tl.to("#ch-mic", { rotation: 6, duration: .4, yoyo: true, repeat: 9, ease: "sine.inOut" }, 0.55);
+    tl.fromTo("#ch-led", { opacity: 1 }, { opacity: .2, duration: .15, yoyo: true, repeat: 23, ease: "none" }, 0.86);
+    ["#ch-r1", "#ch-r2", "#ch-r3"].forEach((r, i) => {
+      tl.fromTo(r, { scale: .4, opacity: .9 }, { scale: 4.2, opacity: 0, duration: .9, repeat: 3, ease: "power1.out" }, i * .3);
+    });
+    tl.fromTo("#ch-tag", { scale: 2, rotation: 6, opacity: 0 }, { scale: 1, rotation: -4, opacity: 1, duration: .2, ease: "power4.in" }, 2.62);
+    window.__timelines["cheetos"] = tl;
+  </script>
+</template>

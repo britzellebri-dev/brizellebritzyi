@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Archivo Black", sans-serif; color: #EDE6DA; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 40%, #2B2522 0%, #0D0B0A 75%); }
+    .chip { position: absolute; left: 120px; top: 300px; display: flex; gap: 14px; align-items: center; font-size: 34px; }
+    .chip .n { background: #EDE6DA; color: #111; padding: 10px 20px; border-radius: 40px; }
+    .chip .t { background: #00704A; color: #fff; padding: 10px 24px; border-radius: 40px; }
+    .bc { position: absolute; left: 120px; top: 960px; font-size: 92px; line-height: 1; letter-spacing: .02em; color: #EDE6DA; font-family: "Playfair Display", serif; font-weight: 700; }
+    .x { position: absolute; left: 120px; top: 390px; font-size: 40px; color: #B8AE9C; letter-spacing: .12em; font-family: "Inter", sans-serif; font-weight: 800; }
+  </style>
+  <div id="root" data-composition-id="starbucks" data-width="1080" data-height="1920">
+    <div id="sk-bg" class="clip" data-start="0" data-duration="3.8" style="position:absolute;inset:0"><div class="bg"></div></div>
+    <div id="sk-chip" class="clip chip" data-start="0" data-duration="3.8"><span class="n">9/10</span><span class="t">STARBUCKS</span></div>
+    <div id="sk-x" class="clip x" data-start="0.95" data-duration="2.85"><span class="in">JAPÓN × BEAMS</span></div>
+    <!-- black leather jacket -->
+    <div id="sk-jacket" class="clip" data-start="0" data-duration="3.8" style="position:absolute;left:220px;top:460px;width:520px;height:480px" data-layout-allow-overflow>
+      <svg width="520" height="480" viewBox="0 0 520 480" style="overflow:visible">
+        <path d="M170 20 L 260 60 L 350 20 L 450 70 L 520 330 L 450 350 L 420 200 L 420 470 L 100 470 L 100 200 L 70 350 L 0 330 L 70 70 Z" fill="#161414"/>
+        <path d="M170 20 L 260 60 L 350 20" stroke="#3A3532" stroke-width="10" fill="none"/>
+        <path d="M110 90 C 130 200, 120 330, 110 460 M410 90 C 390 200, 400 330, 410 460" stroke="#2C2826" stroke-width="6" fill="none"/>
+        <path id="sk-shine" d="M150 120 C 180 220, 170 330, 150 440" stroke="#5A5350" stroke-width="16" fill="none" stroke-linecap="round" opacity=".5"/>
+        <!-- embossed round emblem (generic) -->
+        <circle cx="260" cy="250" r="92" fill="none" stroke="#2E2A28" stroke-width="10"/>
+        <circle cx="260" cy="250" r="66" fill="none" stroke="#2E2A28" stroke-width="6"/>
+        <path d="M260 205 L271 236 L304 237 L278 257 L287 289 L260 270 L233 289 L242 257 L216 237 L249 236 Z" fill="#2E2A28"/>
+      </svg>
+    </div>
+    <!-- black coffee cup -->
+    <div id="sk-cup" class="clip" data-start="0.5" data-duration="3.3" style="position:absolute;left:700px;top:740px;width:180px;height:240px" data-layout-allow-overflow>
+      <svg width="180" height="240" viewBox="0 0 180 240" style="overflow:visible">
+        <path id="sk-st1" d="M70 40 C 50 10, 90 -10, 70 -40" stroke="#EDE6DA" stroke-width="7" fill="none" opacity=".6" stroke-linecap="round"/>
+        <path id="sk-st2" d="M110 40 C 90 10, 130 -10, 110 -40" stroke="#EDE6DA" stroke-width="7" fill="none" opacity=".6" stroke-linecap="round"/>
+        <rect x="20" y="50" width="140" height="26" rx="8" fill="#EDE6DA"/>
+        <path d="M28 76 L 152 76 L 138 236 L 42 236 Z" fill="#EDE6DA"/>
+        <rect x="34" y="130" width="112" height="56" fill="#111"/>
+      </svg>
+    </div>
+    <div id="sk-bc" class="clip bc" data-start="2.7" data-duration="1.1"><span class="in">Black Coffee</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sk-bg", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .28, ease: "power3.out" }, 0);
+    tl.fromTo("#sk-chip", { x: -400 }, { x: 0, duration: .3, ease: "back.out(1.6)" }, 0.05);
+    tl.fromTo("#sk-x .in", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: .3, ease: "power3.out" }, 0.98);
+    tl.fromTo("#sk-jacket", { y: 700, rotation: 6 }, { y: 0, rotation: 0, duration: .5, ease: "back.out(1.2)" }, 0.05);
+    tl.fromTo("#sk-shine", { x: 0, opacity: .2 }, { x: 220, opacity: .6, duration: 1.2, ease: "power1.inOut" }, 1.7);
+    tl.fromTo("#sk-cup", { x: 400, rotation: 20 }, { x: 0, rotation: 0, duration: .4, ease: "back.out(1.6)" }, 0.5);
+    tl.fromTo(["#sk-st1", "#sk-st2"], { y: 0, opacity: .7 }, { y: -30, opacity: 0, duration: .9, stagger: .3, repeat: 3, ease: "sine.out" }, 0.9);
+    tl.fromTo("#sk-bc .in", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .3, ease: "power3.out" }, 2.72);
+    tl.to("#sk-jacket", { scale: 1.04, duration: 1.8, ease: "none" }, 2.0);
+    window.__timelines["starbucks"] = tl;
+  </script>
+</template>

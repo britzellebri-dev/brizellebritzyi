@@ -1,0 +1,85 @@
+[
+ {
+  "id": "v1",
+  "text": "¿Un perro vestido de repartidor de pizza? Es Dogino's, de Domino's. Y no es lo más loco de la semana.",
+  "say": "¿Un perro vestido de repartidor de pizza? Es Dóginos, de Dóminos. Y no es lo más loco de la semana.",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+20%"
+ },
+ {
+  "id": "v2",
+  "text": "Llega Goose: una app de citas para hombres que funciona como red social.",
+  "say": "Llega Gus: una app de citas para hombres que funciona como red social.",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+20%"
+ },
+ {
+  "id": "v3",
+  "text": "Según Meta, el 37 % busca regalos de Navidad en redes.",
+  "say": "Según Meta, el treinta y siete por ciento busca regalos de Navidad en redes.",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+20%"
+ },
+ {
+  "id": "v4",
+  "text": "LinkedIn estrena su pestaña de monetización: patrocinios, marcas y anuncios en vídeo.",
+  "say": "Linkedín estrena su pestaña de monetización: patrocinios, marcas y anuncios en vídeo.",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+20%"
+ },
+ {
+  "id": "v5",
+  "text": "En TikTok, la Navidad rosa sube un 210 %.",
+  "say": "En Tiktok, la Navidad rosa sube un doscientos diez por ciento.",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+20%"
+ },
+ {
+  "id": "v6",
+  "text": "Stabilo resucita su boli de baloncesto de 1999. Nostalgia pura.",
+  "say": "Estabilo resucita su boli de baloncesto de mil novecientos noventa y nueve. Nostalgia pura.",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+20%"
+ },
+ {
+  "id": "v7",
+  "text": "Cheetos lanzó un micrófono con forma de Cheeto: publicidad gratis en tus vídeos.",
+  "say": "Chítos lanzó un micrófono con forma de Chíto: publicidad gratis en tus vídeos.",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+20%"
+ },
+ {
+  "id": "v8",
+  "text": "Häagen-Dazs convierte su helado en adornos navideños para vender incluso con frío.",
+  "say": "Jáguen Das convierte su helado en adornos navideños para vender incluso con frío.",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+20%"
+ },
+ {
+  "id": "v9",
+  "text": "Babybel ya es un llavero de lujo: 195 euros.",
+  "say": "Babybél ya es un llavero de lujo: ciento noventa y cinco euros.",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+20%"
+ },
+ {
+  "id": "v10",
+  "text": "Starbucks Japón y BEAMS lanzan ropa inspirada en el café negro.",
+  "say": "Starbucks Japón y Bíms lanzan ropa inspirada en el café negro.",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+20%"
+ },
+ {
+  "id": "v11",
+  "text": "Y The North Face hizo una valla acolchada, como su abrigo.",
+  "say": "Y De Norz Feis hizo una valla acolchada, como su abrigo.",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+20%"
+ },
+ {
+  "id": "v12",
+  "text": "Lección: tu marca tiene que vivir fuera del anuncio. ¡Síguenos para más!",
+  "voice": "es-DO-RamonaNeural",
+  "rate": "+14%"
+ }
+]

@@ -1,0 +1,890 @@
+{
+ "starts": {
+  "v1": 0.12,
+  "v2": 7.502,
+  "v3": 11.569,
+  "v4": 15.91,
+  "v5": 21.158,
+  "v6": 25.026,
+  "v7": 31.083,
+  "v8": 35.824,
+  "v9": 40.04,
+  "v10": 44.067,
+  "v11": 47.86,
+  "v12": 51.296
+ },
+ "dur": {
+  "v1": 7.082,
+  "v2": 3.767,
+  "v3": 4.041,
+  "v4": 4.948,
+  "v5": 3.568,
+  "v6": 5.757,
+  "v7": 4.441,
+  "v8": 3.916,
+  "v9": 3.727,
+  "v10": 3.493,
+  "v11": 3.136,
+  "v12": 5.046
+ },
+ "words": [
+  {
+   "line": "v1",
+   "text": "¿Un",
+   "start": 0.12,
+   "end": 0.24
+  },
+  {
+   "line": "v1",
+   "text": "perro",
+   "start": 0.24,
+   "end": 0.54
+  },
+  {
+   "line": "v1",
+   "text": "vestido",
+   "start": 0.54,
+   "end": 0.94
+  },
+  {
+   "line": "v1",
+   "text": "de",
+   "start": 0.94,
+   "end": 1.06
+  },
+  {
+   "line": "v1",
+   "text": "repartidor",
+   "start": 1.06,
+   "end": 1.58
+  },
+  {
+   "line": "v1",
+   "text": "de",
+   "start": 1.58,
+   "end": 1.7
+  },
+  {
+   "line": "v1",
+   "text": "pizza?",
+   "start": 1.7,
+   "end": 2.0
+  },
+  {
+   "line": "v1",
+   "text": "Es",
+   "start": 2.94,
+   "end": 3.14
+  },
+  {
+   "line": "v1",
+   "text": "Dogino's,",
+   "start": 3.14,
+   "end": 3.84
+  },
+  {
+   "line": "v1",
+   "text": "de",
+   "start": 3.88,
+   "end": 4.06
+  },
+  {
+   "line": "v1",
+   "text": "Domino's.",
+   "start": 4.06,
+   "end": 5.36
+  },
+  {
+   "line": "v1",
+   "text": "Y",
+   "start": 5.36,
+   "end": 5.58
+  },
+  {
+   "line": "v1",
+   "text": "no",
+   "start": 5.58,
+   "end": 5.74
+  },
+  {
+   "line": "v1",
+   "text": "es",
+   "start": 5.74,
+   "end": 5.88
+  },
+  {
+   "line": "v1",
+   "text": "lo",
+   "start": 5.88,
+   "end": 5.98
+  },
+  {
+   "line": "v1",
+   "text": "más",
+   "start": 5.98,
+   "end": 6.18
+  },
+  {
+   "line": "v1",
+   "text": "loco",
+   "start": 6.18,
+   "end": 6.46
+  },
+  {
+   "line": "v1",
+   "text": "de",
+   "start": 6.46,
+   "end": 6.58
+  },
+  {
+   "line": "v1",
+   "text": "la",
+   "start": 6.58,
+   "end": 6.7
+  },
+  {
+   "line": "v1",
+   "text": "semana.",
+   "start": 6.7,
+   "end": 6.94
+  },
+  {
+   "line": "v2",
+   "text": "Llega",
+   "start": 7.502,
+   "end": 7.782
+  },
+  {
+   "line": "v2",
+   "text": "Goose:",
+   "start": 7.782,
+   "end": 8.122
+  },
+  {
+   "line": "v2",
+   "text": "una",
+   "start": 8.122,
+   "end": 8.502
+  },
+  {
+   "line": "v2",
+   "text": "app",
+   "start": 8.502,
+   "end": 8.762
+  },
+  {
+   "line": "v2",
+   "text": "de",
+   "start": 8.762,
+   "end": 8.862
+  },
+  {
+   "line": "v2",
+   "text": "citas",
+   "start": 8.862,
+   "end": 9.202
+  },
+  {
+   "line": "v2",
+   "text": "para",
+   "start": 9.202,
+   "end": 9.362
+  },
+  {
+   "line": "v2",
+   "text": "hombres",
+   "start": 9.362,
+   "end": 9.622
+  },
+  {
+   "line": "v2",
+   "text": "que",
+   "start": 9.622,
+   "end": 9.822
+  },
+  {
+   "line": "v2",
+   "text": "funciona",
+   "start": 9.822,
+   "end": 10.202
+  },
+  {
+   "line": "v2",
+   "text": "como",
+   "start": 10.202,
+   "end": 10.502
+  },
+  {
+   "line": "v2",
+   "text": "red",
+   "start": 10.502,
+   "end": 10.702
+  },
+  {
+   "line": "v2",
+   "text": "social.",
+   "start": 10.702,
+   "end": 10.942
+  },
+  {
+   "line": "v3",
+   "text": "Según",
+   "start": 11.569,
+   "end": 11.889
+  },
+  {
+   "line": "v3",
+   "text": "Meta,",
+   "start": 11.889,
+   "end": 12.249
+  },
+  {
+   "line": "v3",
+   "text": "el",
+   "start": 12.489,
+   "end": 12.649
+  },
+  {
+   "line": "v3",
+   "text": "37",
+   "start": 12.649,
+   "end": 13.129
+  },
+  {
+   "line": "v3",
+   "text": "%",
+   "start": 13.129,
+   "end": 13.469
+  },
+  {
+   "line": "v3",
+   "text": "busca",
+   "start": 13.469,
+   "end": 13.909
+  },
+  {
+   "line": "v3",
+   "text": "regalos",
+   "start": 13.909,
+   "end": 14.449
+  },
+  {
+   "line": "v3",
+   "text": "de",
+   "start": 14.449,
+   "end": 14.529
+  },
+  {
+   "line": "v3",
+   "text": "Navidad",
+   "start": 14.529,
+   "end": 14.929
+  },
+  {
+   "line": "v3",
+   "text": "en",
+   "start": 14.929,
+   "end": 15.049
+  },
+  {
+   "line": "v3",
+   "text": "redes.",
+   "start": 15.049,
+   "end": 15.249
+  },
+  {
+   "line": "v4",
+   "text": "LinkedIn",
+   "start": 15.91,
+   "end": 16.15
+  },
+  {
+   "line": "v4",
+   "text": "estrena",
+   "start": 16.15,
+   "end": 16.71
+  },
+  {
+   "line": "v4",
+   "text": "su",
+   "start": 16.71,
+   "end": 16.85
+  },
+  {
+   "line": "v4",
+   "text": "pestaña",
+   "start": 16.85,
+   "end": 17.27
+  },
+  {
+   "line": "v4",
+   "text": "de",
+   "start": 17.27,
+   "end": 17.41
+  },
+  {
+   "line": "v4",
+   "text": "monetización:",
+   "start": 17.41,
+   "end": 18.03
+  },
+  {
+   "line": "v4",
+   "text": "patrocinios,",
+   "start": 18.35,
+   "end": 19.07
+  },
+  {
+   "line": "v4",
+   "text": "marcas",
+   "start": 19.31,
+   "end": 19.75
+  },
+  {
+   "line": "v4",
+   "text": "y",
+   "start": 19.75,
+   "end": 19.87
+  },
+  {
+   "line": "v4",
+   "text": "anuncios",
+   "start": 19.87,
+   "end": 20.35
+  },
+  {
+   "line": "v4",
+   "text": "en",
+   "start": 20.35,
+   "end": 20.45
+  },
+  {
+   "line": "v4",
+   "text": "vídeo.",
+   "start": 20.45,
+   "end": 20.61
+  },
+  {
+   "line": "v5",
+   "text": "En",
+   "start": 21.158,
+   "end": 21.278
+  },
+  {
+   "line": "v5",
+   "text": "TikTok,",
+   "start": 21.278,
+   "end": 21.578
+  },
+  {
+   "line": "v5",
+   "text": "la",
+   "start": 22.018,
+   "end": 22.118
+  },
+  {
+   "line": "v5",
+   "text": "Navidad",
+   "start": 22.118,
+   "end": 22.478
+  },
+  {
+   "line": "v5",
+   "text": "rosa",
+   "start": 22.478,
+   "end": 22.838
+  },
+  {
+   "line": "v5",
+   "text": "sube",
+   "start": 22.838,
+   "end": 23.198
+  },
+  {
+   "line": "v5",
+   "text": "un",
+   "start": 23.198,
+   "end": 23.318
+  },
+  {
+   "line": "v5",
+   "text": "210",
+   "start": 23.318,
+   "end": 23.818
+  },
+  {
+   "line": "v5",
+   "text": "%.",
+   "start": 23.818,
+   "end": 24.278
+  },
+  {
+   "line": "v6",
+   "text": "Stabilo",
+   "start": 25.026,
+   "end": 25.466
+  },
+  {
+   "line": "v6",
+   "text": "resucita",
+   "start": 25.466,
+   "end": 25.986
+  },
+  {
+   "line": "v6",
+   "text": "su",
+   "start": 25.986,
+   "end": 26.146
+  },
+  {
+   "line": "v6",
+   "text": "boli",
+   "start": 26.146,
+   "end": 26.466
+  },
+  {
+   "line": "v6",
+   "text": "de",
+   "start": 26.466,
+   "end": 26.546
+  },
+  {
+   "line": "v6",
+   "text": "baloncesto",
+   "start": 26.546,
+   "end": 27.086
+  },
+  {
+   "line": "v6",
+   "text": "de",
+   "start": 27.086,
+   "end": 27.266
+  },
+  {
+   "line": "v6",
+   "text": "1999.",
+   "start": 27.266,
+   "end": 28.406
+  },
+  {
+   "line": "v6",
+   "text": "Nostalgia",
+   "start": 29.646,
+   "end": 30.246
+  },
+  {
+   "line": "v6",
+   "text": "pura.",
+   "start": 30.246,
+   "end": 30.666
+  },
+  {
+   "line": "v7",
+   "text": "Cheetos",
+   "start": 31.083,
+   "end": 31.383
+  },
+  {
+   "line": "v7",
+   "text": "lanzó",
+   "start": 31.383,
+   "end": 31.783
+  },
+  {
+   "line": "v7",
+   "text": "un",
+   "start": 31.783,
+   "end": 31.883
+  },
+  {
+   "line": "v7",
+   "text": "micrófono",
+   "start": 31.883,
+   "end": 32.383
+  },
+  {
+   "line": "v7",
+   "text": "con",
+   "start": 32.383,
+   "end": 32.563
+  },
+  {
+   "line": "v7",
+   "text": "forma",
+   "start": 32.563,
+   "end": 32.823
+  },
+  {
+   "line": "v7",
+   "text": "de",
+   "start": 32.823,
+   "end": 33.003
+  },
+  {
+   "line": "v7",
+   "text": "Cheeto:",
+   "start": 33.003,
+   "end": 33.383
+  },
+  {
+   "line": "v7",
+   "text": "publicidad",
+   "start": 33.663,
+   "end": 34.183
+  },
+  {
+   "line": "v7",
+   "text": "gratis",
+   "start": 34.183,
+   "end": 34.683
+  },
+  {
+   "line": "v7",
+   "text": "en",
+   "start": 34.683,
+   "end": 34.783
+  },
+  {
+   "line": "v7",
+   "text": "tus",
+   "start": 34.783,
+   "end": 34.923
+  },
+  {
+   "line": "v7",
+   "text": "vídeos.",
+   "start": 34.923,
+   "end": 35.183
+  },
+  {
+   "line": "v8",
+   "text": "Häagen-Dazs",
+   "start": 35.824,
+   "end": 36.324
+  },
+  {
+   "line": "v8",
+   "text": "convierte",
+   "start": 36.324,
+   "end": 36.664
+  },
+  {
+   "line": "v8",
+   "text": "su",
+   "start": 36.664,
+   "end": 36.844
+  },
+  {
+   "line": "v8",
+   "text": "helado",
+   "start": 36.844,
+   "end": 37.144
+  },
+  {
+   "line": "v8",
+   "text": "en",
+   "start": 37.144,
+   "end": 37.304
+  },
+  {
+   "line": "v8",
+   "text": "adornos",
+   "start": 37.304,
+   "end": 37.704
+  },
+  {
+   "line": "v8",
+   "text": "navideños",
+   "start": 37.704,
+   "end": 38.184
+  },
+  {
+   "line": "v8",
+   "text": "para",
+   "start": 38.184,
+   "end": 38.384
+  },
+  {
+   "line": "v8",
+   "text": "vender",
+   "start": 38.384,
+   "end": 38.624
+  },
+  {
+   "line": "v8",
+   "text": "incluso",
+   "start": 38.624,
+   "end": 39.044
+  },
+  {
+   "line": "v8",
+   "text": "con",
+   "start": 39.044,
+   "end": 39.324
+  },
+  {
+   "line": "v8",
+   "text": "frío.",
+   "start": 39.324,
+   "end": 39.624
+  },
+  {
+   "line": "v9",
+   "text": "Babybel",
+   "start": 40.04,
+   "end": 40.52
+  },
+  {
+   "line": "v9",
+   "text": "ya",
+   "start": 40.52,
+   "end": 40.68
+  },
+  {
+   "line": "v9",
+   "text": "es",
+   "start": 40.68,
+   "end": 40.84
+  },
+  {
+   "line": "v9",
+   "text": "un",
+   "start": 40.84,
+   "end": 40.96
+  },
+  {
+   "line": "v9",
+   "text": "llavero",
+   "start": 40.96,
+   "end": 41.26
+  },
+  {
+   "line": "v9",
+   "text": "de",
+   "start": 41.26,
+   "end": 41.38
+  },
+  {
+   "line": "v9",
+   "text": "lujo:",
+   "start": 41.38,
+   "end": 41.76
+  },
+  {
+   "line": "v9",
+   "text": "195",
+   "start": 42.02,
+   "end": 42.66
+  },
+  {
+   "line": "v9",
+   "text": "euros.",
+   "start": 42.66,
+   "end": 43.42
+  },
+  {
+   "line": "v10",
+   "text": "Starbucks",
+   "start": 44.067,
+   "end": 44.447
+  },
+  {
+   "line": "v10",
+   "text": "Japón",
+   "start": 44.447,
+   "end": 44.987
+  },
+  {
+   "line": "v10",
+   "text": "y",
+   "start": 44.987,
+   "end": 45.047
+  },
+  {
+   "line": "v10",
+   "text": "BEAMS",
+   "start": 45.047,
+   "end": 45.387
+  },
+  {
+   "line": "v10",
+   "text": "lanzan",
+   "start": 45.387,
+   "end": 45.747
+  },
+  {
+   "line": "v10",
+   "text": "ropa",
+   "start": 45.747,
+   "end": 45.987
+  },
+  {
+   "line": "v10",
+   "text": "inspirada",
+   "start": 45.987,
+   "end": 46.467
+  },
+  {
+   "line": "v10",
+   "text": "en",
+   "start": 46.467,
+   "end": 46.647
+  },
+  {
+   "line": "v10",
+   "text": "el",
+   "start": 46.647,
+   "end": 46.767
+  },
+  {
+   "line": "v10",
+   "text": "café",
+   "start": 46.767,
+   "end": 47.007
+  },
+  {
+   "line": "v10",
+   "text": "negro.",
+   "start": 47.007,
+   "end": 47.307
+  },
+  {
+   "line": "v11",
+   "text": "Y",
+   "start": 47.86,
+   "end": 47.98
+  },
+  {
+   "line": "v11",
+   "text": "The",
+   "start": 47.98,
+   "end": 48.06
+  },
+  {
+   "line": "v11",
+   "text": "North",
+   "start": 48.06,
+   "end": 48.3
+  },
+  {
+   "line": "v11",
+   "text": "Face",
+   "start": 48.3,
+   "end": 48.64
+  },
+  {
+   "line": "v11",
+   "text": "hizo",
+   "start": 48.64,
+   "end": 48.94
+  },
+  {
+   "line": "v11",
+   "text": "una",
+   "start": 48.94,
+   "end": 49.14
+  },
+  {
+   "line": "v11",
+   "text": "valla",
+   "start": 49.14,
+   "end": 49.46
+  },
+  {
+   "line": "v11",
+   "text": "acolchada,",
+   "start": 49.46,
+   "end": 49.98
+  },
+  {
+   "line": "v11",
+   "text": "como",
+   "start": 50.12,
+   "end": 50.36
+  },
+  {
+   "line": "v11",
+   "text": "su",
+   "start": 50.36,
+   "end": 50.5
+  },
+  {
+   "line": "v11",
+   "text": "abrigo.",
+   "start": 50.5,
+   "end": 50.9
+  },
+  {
+   "line": "v12",
+   "text": "Lección:",
+   "start": 51.296,
+   "end": 51.756
+  },
+  {
+   "line": "v12",
+   "text": "tu",
+   "start": 52.096,
+   "end": 52.216
+  },
+  {
+   "line": "v12",
+   "text": "marca",
+   "start": 52.216,
+   "end": 52.456
+  },
+  {
+   "line": "v12",
+   "text": "tiene",
+   "start": 52.456,
+   "end": 52.796
+  },
+  {
+   "line": "v12",
+   "text": "que",
+   "start": 52.796,
+   "end": 52.956
+  },
+  {
+   "line": "v12",
+   "text": "vivir",
+   "start": 52.956,
+   "end": 53.156
+  },
+  {
+   "line": "v12",
+   "text": "fuera",
+   "start": 53.156,
+   "end": 53.576
+  },
+  {
+   "line": "v12",
+   "text": "del",
+   "start": 53.576,
+   "end": 53.816
+  },
+  {
+   "line": "v12",
+   "text": "anuncio.",
+   "start": 53.816,
+   "end": 54.276
+  },
+  {
+   "line": "v12",
+   "text": "¡Síguenos",
+   "start": 55.036,
+   "end": 55.596
+  },
+  {
+   "line": "v12",
+   "text": "para",
+   "start": 55.596,
+   "end": 55.836
+  },
+  {
+   "line": "v12",
+   "text": "más!",
+   "start": 55.836,
+   "end": 56.036
+  }
+ ]
+}
