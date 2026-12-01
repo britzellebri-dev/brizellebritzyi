@@ -1,0 +1,17 @@
+[
+ {"id": "h1", "text": "¿Todavía no sabes qué regalarle a ese hombre?", "speed": 1.05},
+ {"id": "h2", "text": "Tranquila, que Tamborcito llegó a salvarte.", "speed": 1.08},
+ {"id": "h3", "text": "Aquí tienes diez regalos que no se van a quedar cogiendo polvo en una gaveta.", "speed": 1.12},
+ {"id": "g1", "text": "Uno: audífonos inalámbricos. Pal que anda con música hasta en la fila del banco.", "speed": 1.14},
+ {"id": "g2", "text": "Dos: perfume. Porque oler bien nunca pasa de moda.", "speed": 1.1},
+ {"id": "g3", "text": "Tres: un reloj. Combina con todo, ¡hasta con chancletas!", "speed": 1.1},
+ {"id": "g4", "text": "Cuatro: una cartera buena. La va a usar todos los días, aunque esté vacía.", "speed": 1.14},
+ {"id": "g5", "text": "Cinco: tenis cómodos. Porque nunca están de más.", "speed": 1.1},
+ {"id": "g6", "text": "Seis: recortadora de barba. Pa que el estilo esté siempre al día.", "speed": 1.12},
+ {"id": "g7", "text": "Siete: bocina bluetooth. Su música, pa cualquier lado. ¡Wepa!", "speed": 1.1},
+ {"id": "g8", "text": "Ocho: un power bank. Porque siempre anda con el uno por ciento.", "speed": 1.12},
+ {"id": "g9", "text": "Nueve: herramienta multiuso. Pal que todo lo quiere arreglar él mismo.", "speed": 1.12},
+ {"id": "g10", "text": "Y diez: un termo. Su cafecito, calientito, todo el día.", "speed": 1.08},
+ {"id": "c1", "text": "¡Y recuerda! El mejor regalo no es el más caro, es el que de verdad va a usar.", "speed": 1.08},
+ {"id": "c2", "text": "Guarda este video, y envíaselo a quien todavía no sabe qué regalar.", "speed": 1.12}
+]
