@@ -1,4 +1,23 @@
-# Survival Bistro Bar · Un día en la cocina (ffmpeg)
+# Survival Bistro Bar · Food Cinematic Reel (v2, ffmpeg)
+
+Versión 2, hecha según el brief «Food Cinematic Reel | ASMR gastronómico». Vertical 1080×1920, 30 fps, 27,3 s, −14 LUFS. Script: `build2.py`; música: `music2.py`.
+
+- `entregas/Survival_FoodReel_Textos_9x16.mp4`: cierre «SURVIVAL BISTRO BAR · *Una experiencia que se disfruta*».
+- `entregas/Survival_FoodReel_Limpia_9x16.mp4`: sin textos.
+
+| Tramo | Tomas | Sonido |
+|---|---|---|
+| 0–2,8 s · gancho | Freidora en cámara lenta (IMG_9195) → tostones cayendo al bowl (IMG_9197) | propio |
+| 2,8–7,8 s · preparación y fuego | Tostones salteados (IMG_9199), tortillas (IMG_9205), chef con la sartén (IMG_4235), sartenes al fuego (IMG_4241), queso sobre la carne en cámara lenta (IMG_4261) | propio; las sartenes vienen sin sonido y el queso tiene voces, así que esas dos van solo con música |
+| 7,8–14,0 s · salsas y detalles | Salsa sobre croquetas (copy_739B…), crema de ajo sobre el lomo (IMG_9254), hielo (IMG_6753), batida de chocolate en cámara lenta (IMG_6754), cóctel en capas (IMG_4185) | propio en la barra; las dos salsas van solo con música (una viene muda y la otra tiene voces) |
+| 14,0–19,4 s · emplatado | Ensalada con guantes (IMG_9235), emplatado desde la sartén (IMG_4256), pargo con ensalada (IMG_9232), cuchillo cortando (IMG_6811) | propio, salvo la sartén (voces) |
+| 19,4–27,3 s · hero y cierre | Waffle con pollo en cámara lenta (IMG_4305), plato frente al logo (IMG_4314), letrero neón (IMG_6826) | propio en el waffle; el resto, música |
+
+Regla de sonido de esta versión: **cada toma lleva solo su sonido original**. Nada se presta de otra toma. `auditoria-audio.json` tiene el análisis de los 161 clips (nivel y voces detectadas con Whisper), que se usó para decidir qué tomas tenían ASMR limpio. Cadena de audio por toma: filtro de graves, reducción de ruido suave, EQ (−2 dB a 250 Hz, +3 dB a 4,5 kHz para el crujiente), compresión 3:1 y nivelado. La música (piano en arpegios, pad y pulso suave, sintetizados sin licencias) baja automáticamente cuando suena la comida.
+
+---
+
+# Versión 1 · Un día en la cocina (ffmpeg)
 
 Reel vertical 1080×1920, 30 fps, 22,8 s, en el estilo del video de referencia: cortes rápidos de ~1 s, la cocina en plena faena (comandas → freidora → parrilla → emplatado → barra → servicio), gradación oscura y cálida, sonidos reales de la cocina al frente y música suave debajo. Cierra con el letrero neón de Survival.
 

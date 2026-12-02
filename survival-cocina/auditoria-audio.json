@@ -1,0 +1,1171 @@
+{
+"IMG_4166.MOV": {
+"mean": -35.4,
+"speech": []
+},
+"IMG_4168.MOV": {
+"mean": -29.5,
+"speech": []
+},
+"IMG_4171.MOV": {
+"mean": -28.9,
+"speech": []
+},
+"IMG_4176.MOV": {
+"mean": -28.7,
+"speech": []
+},
+"IMG_4179.MOV": {
+"mean": -27.5,
+"speech": []
+},
+"IMG_4180.MOV": {
+"mean": -6.7,
+"speech": [
+[
+0.0,
+2.0,
+0.21,
+"Hola, hola, hola."
+]
+]
+},
+"IMG_4183.MOV": {
+"mean": -31.9,
+"speech": []
+},
+"IMG_4185.MOV": {
+"mean": -30.5,
+"speech": []
+},
+"IMG_4186.MOV": {
+"mean": -20.5,
+"speech": [
+[
+0.0,
+3.1,
+0.59,
+"¿borgó?"
+],
+[
+3.1,
+6.1,
+0.59,
+"¿ speciós?"
+]
+]
+},
+"IMG_4188.MOV": {
+"mean": -90.3,
+"speech": []
+},
+"IMG_4189.MOV": {
+"mean": -34.5,
+"speech": [
+[
+0.5,
+2.0,
+0.38,
+"letpage"
+],
+[
+2.1,
+5.9,
+0.38,
+"ella"
+]
+]
+},
+"IMG_4193.MOV": {
+"mean": -20.8,
+"speech": [
+[
+0.0,
+8.3,
+0.1,
+"Si, sabán lo que pork"
+]
+]
+},
+"IMG_4194.MOV": {
+"mean": -18.6,
+"speech": [
+[
+0.0,
+2.0,
+0.36,
+"¿Pues al cliente? No, ponselo aquí."
+],
+[
+2.0,
+5.0,
+0.36,
+"El cliente está aquí, escondido."
+],
+[
+5.0,
+7.0,
+0.36,
+"Exacto, una, dos y tres."
+],
+[
+9.0,
+10.0,
+0.36,
+"Perfecto."
+]
+]
+},
+"IMG_4208.MOV": {
+"mean": -14.8,
+"speech": [
+[
+0.0,
+2.0,
+0.45,
+"y ni ron de coco."
+],
+[
+2.0,
+6.0,
+0.45,
+"Tiene ron, a lo decir, este trabajo es especial."
+]
+]
+},
+"IMG_4223.MOV": {
+"mean": -19.1,
+"speech": [
+[
+0.0,
+2.3,
+0.45,
+",cript"
+]
+]
+},
+"IMG_4224.MOV": {
+"mean": -15.8,
+"speech": [
+[
+0.0,
+1.0,
+0.4,
+"¡Hola!"
+],
+[
+3.0,
+4.0,
+0.4,
+"¡Hola!"
+]
+]
+},
+"IMG_4225.MOV": {
+"mean": -29.6,
+"speech": []
+},
+"IMG_4226.MOV": {
+"mean": -46.2,
+"speech": []
+},
+"IMG_4227.MOV": {
+"mean": -40.1,
+"speech": []
+},
+"IMG_4228.MOV": {
+"mean": -37.6,
+"speech": []
+},
+"IMG_4229.MOV": {
+"mean": -19.7,
+"speech": [
+[
+0.0,
+7.2,
+0.38,
+"Acá le vas a entrar ah branching y sin aguas."
+],
+[
+7.2,
+10.1,
+0.38,
+"No sh** hasta la Vatican la Banictica, mi ama quedó para nuestro pro grapeso."
+],
+[
+10.1,
+10.8,
+0.38,
+"Mira para un servicio."
+]
+]
+},
+"IMG_4235.MOV": {
+"mean": -16.9,
+"speech": []
+},
+"IMG_4236.MOV": {
+"mean": -23.1,
+"speech": [
+[
+0.0,
+2.0,
+0.54,
+"¡Adiós!"
+]
+]
+},
+"IMG_4239.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4240.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4241.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4244.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4245.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4251.MOV": {
+"mean": -20.5,
+"speech": [
+[
+0.0,
+4.5,
+0.14,
+"de la casa y ahí sale enseñame este platito rapidito"
+]
+]
+},
+"IMG_4256.MOV": {
+"mean": -21.4,
+"speech": [
+[
+0.0,
+4.8,
+0.32,
+"tenemos aquí los vegetales como el cliente lo pidió"
+]
+]
+},
+"IMG_4258.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4260.MOV": {
+"mean": -15.9,
+"speech": []
+},
+"IMG_4261.MOV": {
+"mean": -12.5,
+"speech": [
+[
+0.0,
+1.3,
+0.3,
+"¿Qué va a hacer por aquí ahora?"
+],
+[
+1.3,
+4.3,
+0.3,
+"Por aquí estamos trabajando un maritierra de la casa."
+]
+]
+},
+"IMG_4266.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4268.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4269.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4270.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4273.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4274.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4275.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4276.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4279.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4285.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4286.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4288.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4289.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4290.MOV": {
+"mean": -10.9,
+"speech": [
+[
+0.0,
+1.0,
+0.28,
+"Ahí es esa cuesta."
+],
+[
+1.0,
+2.0,
+0.28,
+"Hola."
+],
+[
+2.0,
+3.0,
+0.28,
+"Hola."
+]
+]
+},
+"IMG_4292.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4293.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4294.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_4298.MOV": {
+"mean": -22.2,
+"speech": []
+},
+"IMG_4299.MOV": {
+"mean": -24.7,
+"speech": [
+[
+0.0,
+2.0,
+0.09,
+"Un tembisito para aquí"
+],
+[
+6.3,
+7.8,
+0.09,
+"Gracias"
+]
+]
+},
+"IMG_4303.MOV": {
+"mean": -25.2,
+"speech": []
+},
+"IMG_4304.MOV": {
+"mean": -24.5,
+"speech": []
+},
+"IMG_4305.MOV": {
+"mean": -24.1,
+"speech": []
+},
+"IMG_4306.MOV": {
+"mean": -32.3,
+"speech": []
+},
+"IMG_4310.MOV": {
+"mean": -24.8,
+"speech": [
+[
+1.0,
+5.0,
+0.39,
+"fondo media"
+],
+[
+10.0,
+13.6,
+0.39,
+"se una"
+]
+]
+},
+"IMG_4311.MOV": {
+"mean": -23.7,
+"speech": [
+[
+0.0,
+3.0,
+0.4,
+"Aquí ya no sabes, está hora de ir a..."
+]
+]
+},
+"IMG_4313.MOV": {
+"mean": -22.5,
+"speech": [
+[
+0.0,
+1.0,
+0.53,
+"¿Pero aguas?"
+],
+[
+1.0,
+3.0,
+0.53,
+"Ay, si, si puedes, si por..."
+]
+]
+},
+"IMG_4314.MOV": {
+"mean": -24.8,
+"speech": [
+[
+0.0,
+2.8,
+0.51,
+"activities"
+]
+]
+},
+"IMG_4315.MOV": {
+"mean": -21.3,
+"speech": [
+[
+0.0,
+2.0,
+0.6,
+"¡Muchas gracias!"
+]
+]
+},
+"IMG_4316.MOV": {
+"mean": -21.4,
+"speech": [
+[
+0.0,
+1.2,
+0.54,
+"¿ Unters?"
+],
+[
+1.8,
+2.5,
+0.54,
+"Ok, ya"
+]
+]
+},
+"IMG_4318.MOV": {
+"mean": -30.1,
+"speech": []
+},
+"IMG_4325.MOV": {
+"mean": -22.4,
+"speech": []
+},
+"IMG_4326.MOV": {
+"mean": -21.0,
+"speech": []
+},
+"IMG_4327.MOV": {
+"mean": -24.5,
+"speech": [
+[
+0.0,
+2.9,
+0.31,
+"Ian bam"
+]
+]
+},
+"IMG_6751.MOV": {
+"mean": -26.3,
+"speech": []
+},
+"IMG_6753.MOV": {
+"mean": -27.9,
+"speech": []
+},
+"IMG_6754.MOV": {
+"mean": -29.3,
+"speech": []
+},
+"IMG_6757.MOV": {
+"mean": -26.4,
+"speech": [
+[
+0.0,
+2.0,
+0.39,
+"No quieres?"
+]
+]
+},
+"IMG_6767.MOV": {
+"mean": -30.9,
+"speech": []
+},
+"IMG_6775.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6781.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6782.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6789.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6794.MOV": {
+"mean": -28.9,
+"speech": []
+},
+"IMG_6795.MOV": {
+"mean": -24.4,
+"speech": [
+[
+0.0,
+7.0,
+0.11,
+"Bueno días, le puedo tomar su pedido."
+]
+]
+},
+"IMG_6797.MOV": {
+"mean": -25.8,
+"speech": [
+[
+0.0,
+2.0,
+0.25,
+"Bueno días, le puedo tomar su pedido?"
+],
+[
+2.0,
+4.0,
+0.25,
+"Que me sea comienza, quiero algo bien presta"
+]
+]
+},
+"IMG_6798.MOV": {
+"mean": -22.1,
+"speech": [
+[
+0.0,
+5.0,
+0.13,
+"Bueno días, puedo tomar su pedido?"
+],
+[
+5.0,
+8.0,
+0.13,
+"Buenas, que me recomiendas, quiero algo bien rico."
+]
+]
+},
+"IMG_6799.MOV": {
+"mean": -19.9,
+"speech": []
+},
+"IMG_6802.MOV": {
+"mean": -20.9,
+"speech": [
+[
+0.0,
+5.0,
+0.38,
+"Buenos días, puedo tomar su pedido."
+],
+[
+5.0,
+8.0,
+0.38,
+"Buenas que me pueda recomendar que sea bueno."
+],
+[
+8.0,
+9.0,
+0.38,
+"¡De estalluno se me olvide!"
+]
+]
+},
+"IMG_6807.MOV": {
+"mean": -27.4,
+"speech": [
+[
+0.0,
+7.0,
+0.11,
+"¿Pueden probar esto? Gracias."
+]
+]
+},
+"IMG_6809.MOV": {
+"mean": -28.6,
+"speech": []
+},
+"IMG_6810.MOV": {
+"mean": -28.8,
+"speech": [
+[
+0.0,
+2.0,
+0.39,
+"Sí, aparece."
+],
+[
+4.0,
+6.0,
+0.39,
+"Agüesa."
+]
+]
+},
+"IMG_6811.MOV": {
+"mean": -29.4,
+"speech": []
+},
+"IMG_6812.MOV": {
+"mean": -32.8,
+"speech": []
+},
+"IMG_6813.MOV": {
+"mean": -33.5,
+"speech": []
+},
+"IMG_6816.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6817.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6818.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6820.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6822.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6823.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6824.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6825.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6826.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6827.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6828.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6829.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6832.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6833.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6834.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6837.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6838.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6840.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_6842.MOV": {
+"mean": -25.3,
+"speech": []
+},
+"IMG_6843.MOV": {
+"mean": -23.7,
+"speech": []
+},
+"IMG_6853.mov": {
+"mean": -24.4,
+"speech": [
+[
+0.0,
+2.0,
+0.3,
+"¡Gracias!"
+]
+]
+},
+"IMG_6856.MOV": {
+"mean": -24.0,
+"speech": []
+},
+"IMG_6858.MOV": {
+"mean": -25.8,
+"speech": [
+[
+0.0,
+3.3,
+0.41,
+"social."
+]
+]
+},
+"IMG_9183.MOV": {
+"mean": -26.9,
+"speech": []
+},
+"IMG_9184.MOV": {
+"mean": -27.4,
+"speech": []
+},
+"IMG_9194.MOV": {
+"mean": -21.0,
+"speech": []
+},
+"IMG_9195.MOV": {
+"mean": -16.1,
+"speech": []
+},
+"IMG_9197.MOV": {
+"mean": -30.7,
+"speech": []
+},
+"IMG_9198.MOV": {
+"mean": -38.1,
+"speech": []
+},
+"IMG_9199.MOV": {
+"mean": -28.7,
+"speech": []
+},
+"IMG_9201.MOV": {
+"mean": -24.0,
+"speech": [
+[
+0.0,
+2.0,
+0.29,
+"Te diere mi"
+]
+]
+},
+"IMG_9203.MOV": {
+"mean": -38.1,
+"speech": []
+},
+"IMG_9204.MOV": {
+"mean": -32.7,
+"speech": []
+},
+"IMG_9205.MOV": {
+"mean": -30.7,
+"speech": [
+[
+0.0,
+4.1,
+0.59,
+"R Leaders"
+],
+[
+13.0,
+17.7,
+0.59,
+"T Nem Carramés"
+],
+[
+17.7,
+28.6,
+0.59,
+"García"
+]
+]
+},
+"IMG_9207.MOV": {
+"mean": -18.7,
+"speech": [
+[
+0.0,
+2.0,
+0.21,
+"Hola, hola, hola, hola, Pajesta."
+]
+]
+},
+"IMG_9208.MOV": {
+"mean": -17.2,
+"speech": []
+},
+"IMG_9209.MOV": {
+"mean": -16.9,
+"speech": [
+[
+0.0,
+3.0,
+0.01,
+"Aquí en la hora de vermos un poquito de roche, pero vamos a ver lo que tenemos."
+]
+]
+},
+"IMG_9211.MOV": {
+"mean": -31.5,
+"speech": []
+},
+"IMG_9212.MOV": {
+"mean": -19.0,
+"speech": [
+[
+0.0,
+5.9,
+0.04,
+"aquí mira qué preciosura mi gente aquí en Solvay, Valvistro, visitan especiales de lunes a bienes"
+]
+]
+},
+"IMG_9213.MOV": {
+"mean": -42.3,
+"speech": []
+},
+"IMG_9217.MOV": {
+"mean": -30.0,
+"speech": []
+},
+"IMG_9218.MOV": {
+"mean": -31.3,
+"speech": []
+},
+"IMG_9219.MOV": {
+"mean": -31.7,
+"speech": []
+},
+"IMG_9221.MOV": {
+"mean": -27.1,
+"speech": []
+},
+"IMG_9222.MOV": {
+"mean": -31.5,
+"speech": []
+},
+"IMG_9223.MOV": {
+"mean": -39.1,
+"speech": []
+},
+"IMG_9224.MOV": {
+"mean": -31.5,
+"speech": [
+[
+0.0,
+2.0,
+0.21,
+"Igual."
+]
+]
+},
+"IMG_9225.MOV": {
+"mean": -28.8,
+"speech": [
+[
+0.9,
+1.1,
+0.52,
+"Oh oh."
+],
+[
+1.1,
+1.5,
+0.52,
+"And Crickets congregate."
+],
+[
+1.5,
+2.1,
+0.52,
+"Please Isn't It?"
+],
+[
+2.1,
+2.6,
+0.52,
+"It's It?"
+],
+[
+2.6,
+3.1,
+0.52,
+"It's It?"
+],
+[
+3.1,
+3.8,
+0.52,
+"It's Are You For commerce?"
+],
+[
+3.8,
+4.6,
+0.52,
+"So Where Yoo,"
+],
+[
+4.8,
+28.3,
+0.52,
+"What's"
+]
+]
+},
+"IMG_9226.MOV": {
+"mean": -35.0,
+"speech": []
+},
+"IMG_9228.MOV": {
+"mean": -30.5,
+"speech": []
+},
+"IMG_9230.MOV": {
+"mean": -27.9,
+"speech": [
+[
+0.8,
+2.0,
+0.54,
+"Buenas noches"
+],
+[
+3.1,
+4.2,
+0.54,
+"Buenas noches"
+],
+[
+4.3,
+5.6,
+0.54,
+"Buen 새�ня"
+],
+[
+6.8,
+8.4,
+0.54,
+"Buenkehrapri"
+]
+]
+},
+"IMG_9231.MOV": {
+"mean": -28.6,
+"speech": []
+},
+"IMG_9232.MOV": {
+"mean": -31.8,
+"speech": []
+},
+"IMG_9235.MOV": {
+"mean": -25.9,
+"speech": []
+},
+"IMG_9236.MOV": {
+"mean": -28.9,
+"speech": []
+},
+"IMG_9238.MOV": {
+"mean": -30.5,
+"speech": []
+},
+"IMG_9239.MOV": {
+"mean": -27.5,
+"speech": []
+},
+"IMG_9241.MOV": {
+"mean": -28.1,
+"speech": []
+},
+"IMG_9242.MOV": {
+"mean": -33.5,
+"speech": []
+},
+"IMG_9244.MOV": {
+"mean": -29.1,
+"speech": []
+},
+"IMG_9245.MOV": {
+"mean": -28.7,
+"speech": []
+},
+"IMG_9246.MOV": {
+"mean": -28.8,
+"speech": []
+},
+"IMG_9247.MOV": {
+"mean": -33.0,
+"speech": []
+},
+"IMG_9251.MOV": {
+"mean": -18.1,
+"speech": [
+[
+0.0,
+1.1,
+0.4,
+"Hola, hola."
+]
+]
+},
+"IMG_9252.MOV": {
+"mean": -38.3,
+"speech": []
+},
+"IMG_9253.MOV": {
+"mean": -19.5,
+"speech": [
+[
+0.0,
+6.0,
+0.12,
+"Bueno, no encontramos ahora mismo en el especial del muso, estamos un poquito rus, pero vamos a mostrarles lo que tenemos."
+]
+]
+},
+"IMG_9254.MOV": {
+"mean": -28.4,
+"speech": [
+[
+0.0,
+8.8,
+0.23,
+"¡Wow!"
+]
+]
+},
+"IMG_9256.MOV": {
+"mean": -16.6,
+"speech": [
+[
+0.0,
+4.1,
+0.3,
+"por aquí tenemos el lomo relleno de amarillo me cago en la boca"
+]
+]
+},
+"IMG_9257.MOV": {
+"mean": -29.9,
+"speech": []
+},
+"IMG_9258.MOV": {
+"mean": -17.3,
+"speech": [
+[
+0.0,
+3.4,
+0.04,
+"ok, por aquí tenemos varias órdenes que van a salir ahora mismo"
+],
+[
+3.4,
+5.4,
+0.04,
+"por aquí tenemos el lomo"
+],
+[
+5.4,
+6.9,
+0.04,
+"va a ser el muñe"
+]
+]
+},
+"IMG_9259.MOV": {
+"mean": -16.6,
+"speech": [
+[
+0.0,
+2.9,
+0.14,
+"el lomo relleno de amarillo con la cremosa de ajo"
+]
+]
+},
+"IMG_9263.MOV": {
+"mean": -91.0,
+"speech": []
+},
+"IMG_9265.MOV": {
+"mean": -26.1,
+"speech": []
+},
+"copy_739B9617-0995-490E-B3AA-4F1DBE01DA01.MOV": {
+"mean": -91.0,
+"speech": []
+}
+}

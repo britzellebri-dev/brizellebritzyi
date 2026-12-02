@@ -5,7 +5,7 @@ Plantilla y pruebas de vídeo hechas con código para contenido gastronómico.
 | Carpeta | Herramienta | Qué es |
 |---|---|---|
 | [`plantilla-comida/`](plantilla-comida/) | HyperFrames | **Plantilla de trabajo**: vídeo vertical 9:16 con gancho, detalles, resultado y CTA; versión con textos y versión limpia. |
-| [`survival-cocina/`](survival-cocina/) | ffmpeg | **Reel**: Survival Bistro Bar, un día en la cocina con ASMR, en el estilo de la referencia (cortes rápidos, look oscuro y cálido). |
+| [`survival-cocina/`](survival-cocina/) | ffmpeg | **Reels de Survival Bistro Bar**: food cinematic con ASMR (v2, 27 s) y «un día en la cocina» (v1, 23 s). |
 | [`barracuda-pulpo/`](barracuda-pulpo/) | HyperFrames | **Primer vídeo real**: Barracuda Gastro Bar, pulpo + entrada + salón, con la plantilla. |
 | [`boutique-ventas/`](boutique-ventas/) | HyperFrames | Motion graphics: por qué las publicaciones de boutiques no venden (psicología del consumidor). |
 | [`hf-pan-con-tomate/`](hf-pan-con-tomate/) | HyperFrames | Prueba: receta en 3 pasos con tarjetas. |
