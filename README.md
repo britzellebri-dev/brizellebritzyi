@@ -13,6 +13,7 @@ Plantilla y pruebas de vídeo hechas con código para contenido gastronómico.
 | [`tamborcito-pro/`](tamborcito-pro/) | Animación + 3D + imagen real | **Spot de agencia** de Tambor Media: qué contenido publicar (hook, neurociencia, 5 tipos, cierre). |
 | [`tamborcito-que-publicar/`](tamborcito-que-publicar/) | Claude Animation Base | Corto animado de Tamborcito (mascota de Tambor Media): qué publicar en la página de un restaurante. |
 | [`agua-animacion/`](agua-animacion/) | Claude Animation Base | Corto animado «¡Toma agua!» con Gota, voz en español y subtítulos. |
+| [`navidad-peace/`](navidad-peace/) | Python + ffmpeg | Caricatura navideña en loop: la ilustración original animada (cabeza, cabello, celular) con destellos y luces. |
 | [`tortita-animacion/`](tortita-animacion/) | Claude Animation Base | Prueba: corto animado pintado a mano. |
 | [`remotion-shaders/`](remotion-shaders/) | Remotion + Paper Shaders | Pruebas: título sobre fondo animado y tres fondos de shaders. |
 
