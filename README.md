@@ -4,6 +4,7 @@ Plantilla y pruebas de vídeo hechas con código para contenido gastronómico.
 
 | Carpeta | Herramienta | Qué es |
 |---|---|---|
+| [`vlogmas-antes-de-los-30/`](vlogmas-antes-de-los-30/) | HTML + Canvas + Playwright | **Campaña Vlogmas**: investigación, 10 temas, calendario y presentación animada 9:16. |
 | [`plantilla-comida/`](plantilla-comida/) | HyperFrames | **Plantilla de trabajo**: vídeo vertical 9:16 con gancho, detalles, resultado y CTA; versión con textos y versión limpia. |
 | [`barracuda-pulpo/`](barracuda-pulpo/) | HyperFrames | **Primer vídeo real**: Barracuda Gastro Bar, pulpo + entrada + salón, con la plantilla. |
 | [`boutique-ventas/`](boutique-ventas/) | HyperFrames | Motion graphics: por qué las publicaciones de boutiques no venden (psicología del consumidor). |
