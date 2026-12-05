@@ -1,0 +1,250 @@
+{
+  "_doc": "Cada toma: clip original, entrada (s), duración en pantalla en corcheas de 90 BPM (1/3 s), velocidad (1 = real, 0.5 = cámara lenta x2 desde 60 fps), rampa opcional [t1, t2, velocidad_final] en segundos de material, encuadre: zoom inicial/final sobre el 4K vertical y centro (0-1). 'gain_db' iguala el ASMR.",
+  "fps": 30,
+  "bpm": 90,
+  "tomas": [
+    {
+      "id": "gancho_corte",
+      "parte": "HOOK",
+      "clip": "IMG_5693",
+      "in": 18.35,
+      "hb": 9,
+      "speed": 1.0,
+      "ramp": [
+        0.45,
+        0.8,
+        0.45
+      ],
+      "z": [
+        1.25,
+        1.45
+      ],
+      "c": [
+        0.6,
+        0.44
+      ],
+      "gain_db": 0
+    },
+    {
+      "id": "papas_doradas",
+      "parte": "EXPECTATIVA",
+      "clip": "IMG_5682",
+      "in": 37.7,
+      "hb": 4,
+      "speed": 0.6,
+      "z": [
+        1.55,
+        1.7
+      ],
+      "c": [
+        0.5,
+        0.74
+      ],
+      "gain_db": 0
+    },
+    {
+      "id": "costra_sellada",
+      "parte": "EXPECTATIVA",
+      "clip": "IMG_5692",
+      "in": 3.4,
+      "hb": 5,
+      "speed": 1.0,
+      "z": [
+        1.3,
+        1.45
+      ],
+      "c": [
+        0.52,
+        0.56
+      ],
+      "gain_db": 0
+    },
+    {
+      "id": "corte_papa",
+      "parte": "EXPERIENCIA",
+      "clip": "IMG_5668",
+      "in": 28.0,
+      "hb": 5,
+      "speed": 1.0,
+      "z": [
+        1.45,
+        1.5
+      ],
+      "c": [
+        0.52,
+        0.63
+      ],
+      "gain_db": 0
+    },
+    {
+      "id": "corte_pimiento",
+      "parte": "EXPERIENCIA",
+      "clip": "IMG_5669",
+      "in": 3.0,
+      "hb": 4,
+      "speed": 1.0,
+      "z": [
+        2.0,
+        2.05
+      ],
+      "c": [
+        0.4,
+        0.72
+      ],
+      "gain_db": 0
+    },
+    {
+      "id": "mantequilla",
+      "parte": "EXPERIENCIA",
+      "clip": "IMG_5689",
+      "in": 1.1,
+      "hb": 4,
+      "speed": 1.0,
+      "z": [
+        1.2,
+        1.3
+      ],
+      "c": [
+        0.5,
+        0.5
+      ],
+      "gain_db": 0
+    },
+    {
+      "id": "carne_al_sarten",
+      "parte": "EXPERIENCIA",
+      "clip": "IMG_5690",
+      "in": 0.0,
+      "hb": 4,
+      "speed": 1.0,
+      "z": [
+        1.1,
+        1.25
+      ],
+      "c": [
+        0.5,
+        0.5
+      ],
+      "gain_db": 0
+    },
+    {
+      "id": "vegetales",
+      "parte": "EXPERIENCIA",
+      "clip": "IMG_5674",
+      "in": 29.9,
+      "hb": 5,
+      "speed": 1.0,
+      "z": [
+        2.0,
+        2.0
+      ],
+      "c": [
+        0.5,
+        0.26
+      ],
+      "gain_db": 0
+    },
+    {
+      "id": "papas_al_sarten",
+      "parte": "EXPERIENCIA",
+      "clip": "IMG_5684",
+      "in": 0.25,
+      "hb": 7,
+      "speed": 0.5,
+      "z": [
+        1.15,
+        1.3
+      ],
+      "c": [
+        0.5,
+        0.55
+      ],
+      "gain_db": 0
+    },
+    {
+      "id": "salteado",
+      "parte": "EXPERIENCIA",
+      "clip": "IMG_5685",
+      "in": 15.5,
+      "hb": 5,
+      "speed": 1.2,
+      "z": [
+        1.2,
+        1.25
+      ],
+      "c": [
+        0.5,
+        0.55
+      ],
+      "gain_db": 0
+    },
+    {
+      "id": "costra_detalle",
+      "parte": "EXPERIENCIA",
+      "clip": "IMG_5691",
+      "in": 0.0,
+      "hb": 3,
+      "speed": 1.0,
+      "z": [
+        1.35,
+        1.45
+      ],
+      "c": [
+        0.55,
+        0.5
+      ],
+      "gain_db": 0
+    },
+    {
+      "id": "emplatado",
+      "parte": "CLIMAX",
+      "clip": "IMG_5694",
+      "in": 49.2,
+      "hb": 5,
+      "speed": 1.3,
+      "z": [
+        1.6,
+        1.65
+      ],
+      "c": [
+        0.5,
+        0.68
+      ],
+      "gain_db": 0
+    },
+    {
+      "id": "plato_final",
+      "parte": "CLIMAX",
+      "clip": "IMG_5696",
+      "in": 4.2,
+      "hb": 8,
+      "speed": 0.7,
+      "z": [
+        1.35,
+        1.55
+      ],
+      "c": [
+        0.45,
+        0.68
+      ],
+      "gain_db": 0
+    },
+    {
+      "id": "cierre",
+      "parte": "CIERRE",
+      "clip": "IMG_5695",
+      "in": 4.4,
+      "hb": 10,
+      "speed": 0.8,
+      "z": [
+        1.45,
+        1.62
+      ],
+      "c": [
+        0.45,
+        0.66
+      ],
+      "gain_db": 0
+    }
+  ]
+}
