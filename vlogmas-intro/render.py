@@ -251,6 +251,11 @@ def init():
     R["gifts"] = load("gifts.png", width=520)
     R["mug"] = load("mug.png", width=250)
     R["doll"] = load("doll.png", height=1250)
+    R["doll_body"] = Image.open(f"{A}/doll_body.png").convert("RGBA")
+    R["arm_l"] = Image.open(f"{A}/arm_l.png").convert("RGBA")
+    R["arm_r"] = Image.open(f"{A}/arm_r.png").convert("RGBA")
+    import json
+    R["puppet_meta"] = json.load(open(f"{A}/puppet.json"))
     R["orn"] = [load(f"orn{i}.png", width=wd) for i, wd in ((0, 250), (1, 220), (2, 170))]
     R["branch"] = load("orn3.png", height=380)
     R["title1"], R["title2"] = build_title()
@@ -263,11 +268,11 @@ PAN = 420.0
 
 
 def cam_x(t):
-    return PAN * ease(prog(t, 2.6, 6.3))
+    return PAN * ease(prog(t, 3.7, 6.4))
 
 
 def zoom(t):
-    z = 1 + 0.07 * ease(prog(t, 4.3, 5.6)) - 0.07 * ease(prog(t, 5.7, 6.4))
+    z = 1 + 0.07 * ease(prog(t, 4.95, 5.85)) - 0.07 * ease(prog(t, 5.9, 6.45))
     z += 0.05 * ease(prog(t, 6.8, 8.0))  # push-in final lento
     return z
 
@@ -280,7 +285,7 @@ def scene_bg(cv, t):
     pat = R["pattern"]
     px = (W - pat.width) / 2 + 60 - cam_x(t) * 0.35
     py = (H - pat.height) / 2 + 20 * math.sin(t * 0.6)
-    reveal = prog(t, 1.85, 2.7)
+    reveal = prog(t, 3.12, 3.85)
     if reveal >= 1:
         cv.alpha_composite_safe(pat, round(px), round(py))
         return
@@ -337,54 +342,96 @@ DOLL_FEET = 1860
 BOX_X, BOX_BASE = 540, 1560
 
 
+PUPPET_CACHE = {}
+
+
+def doll_puppet(rot):
+    """Muñequita articulada: brazos (detras de las mangas) rotados `rot` grados hacia afuera."""
+    key = round(rot, 1)
+    if key in PUPPET_CACHE:
+        return PUPPET_CACHE[key]
+    m = R["puppet_meta"]
+    CW, OX = 1300, 246
+    cv = Image.new("RGBA", (CW, 1774), (0, 0, 0, 0))
+    for n, r in (("l", -rot), ("r", rot)):
+        arm = R["arm_" + n]
+        px, py = m[n]["pivot"]
+        X, Y = m[n]["pos"]
+        S = max(arm.width, arm.height) * 2 + 200
+        big = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        big.alpha_composite(arm, (S // 2 - px, S // 2 - py))
+        big = big.rotate(r, resample=Image.BICUBIC)
+        Canvas(cv).alpha_composite_safe(big, OX + X - S // 2, Y - S // 2)
+    cv.alpha_composite(R["doll_body"], (OX, 0))
+    k = 1250 / 1774
+    img = with_shadow(cv.resize((round(CW * k), 1250), Image.LANCZOS))
+    PUPPET_CACHE[key] = img
+    return img
+
+
+DOLL_FEET = 1860
+BOX_X, BOX_BASE = 540, 1620
+STEP = 1 / 3  # un paso cada 1/3 s
+
+
+def walk_pose(t, t0):
+    """Rebote y balanceo de caminata; el pie toca el piso en t0 + k*STEP."""
+    ph = ((t - t0) / STEP) % 1
+    bob = -math.sin(ph * math.pi) * 22
+    k = math.floor((t - t0) / STEP)
+    rot = 3 if k % 2 else -3
+    return bob, rot
+
+
 def scene1_doll_gift(cv, t):
-    """Gancho: la muñequita aparece de golpe con el regalo, salta, lo deja y se va;
-    el regalo se sacude y se abre revelando el fondo."""
-    if t > 2.9:
+    """Gancho: la muñequita entra caminando (pasitos ASMR), se detiene, saca las manos
+    de los bolsillos y, ahi, aparece el regalo; ella se va y el regalo se abre."""
+    if t > 3.9:
         return
     ts = step(t)
     # --- muñequita
-    pop = back_out(prog(ts, 0.0, 0.3), 2.2)
-    out = prog(ts, 1.15, 1.7) ** 1.5
-    x = 540 - out * 1000
-    hop = 0.0
-    if 0.35 <= ts < 1.0:  # dos saltitos de emocion
-        hop = -abs(math.sin((ts - 0.35) * math.pi / 0.325)) * 55
-    ph = math.floor(t * 12)
-    walking = ts >= 1.15
-    bob = -abs(math.sin(ph * math.pi / 3)) * 20 if walking else 0
-    rot = (3 if ph % 2 else -3) if walking else (2 * math.sin(ts * 9) if hop else 0)
-    feet = DOLL_FEET + hop + bob
-    if out < 1:
-        burst_stars(cv, 540, 1000, prog(t, 0.05, 0.75), seed=5, n=22, spread=(380, 620), full=True, big=1.8)
-        place(cv, R["doll"], x, feet, scale=pop, rot=rot, anchor=(0.5, 1.0))
-    # --- regalo: en sus manos -> cae al piso -> se sacude -> se abre -> sale
-    jx, jy, jr = jitter(t, 1.5, 1)
-    if ts < 1.0:
-        hx, hy = x + 30, feet - 400 * pop
-        draw_box(cv, hx, hy, scale=0.5 * pop, rot=rot * 1.4 - 3)
+    if ts < 2.4:
+        wi = prog(ts, 0.0, 1.35)
+        x = 120 + (540 - 120) * (1 - (1 - wi) ** 1.3)
+        bob, rot = walk_pose(ts, 0.0) if ts < 1.35 else (0.0, 0.0)
+    else:
+        wo = prog(ts, 2.45, 3.05)
+        x = 540 - wo * 950
+        bob, rot = walk_pose(ts, 2.45)
+    arms = 0.0
+    if ts >= 1.5:  # saca las manos de los bolsillos -> "ta-da"
+        arms = 26 * back_out(prog(ts, 1.5, 1.8), 2.0) - 26 * ease(prog(ts, 2.25, 2.42))
+        arms += 3 * math.sin((ts - 1.8) * 14) * prog(ts, 1.8, 1.9) * (1 - prog(ts, 2.1, 2.25))
+    if x > -500:
+        spr = doll_puppet(arms) if 1.45 <= ts < 2.45 else R["doll"]
+        place(cv, spr, x, DOLL_FEET + bob, rot=rot, anchor=(0.5, 1.0))
+    # --- regalo: aparece magicamente frente a ella, cae, se sacude y se abre
+    if ts < 1.9:
         return
-    dp = prog(ts, 1.0, 1.3)
-    hx, hy = 540 + 30, DOLL_FEET - 400
-    bx = hx + (BOX_X - hx) * ease(dp)
-    base = hy + (BOX_BASE - hy) * back_out(dp, 1.4)
-    sc = 0.5 + 0.5 * ease(dp)
-    shake = math.sin(ts * 60) * 6 * (prog(ts, 1.4, 1.5) - prog(ts, 1.75, 1.82))
-    sq = 1 + 0.04 * math.sin(ts * 40) * prog(ts, 1.45, 1.55) * (1 - prog(ts, 1.75, 1.82))
-    leave = ease(prog(t, 2.05, 2.55))
-    op = prog(t, 1.82, 2.6)
-    top = draw_box(cv, bx + jx, base + jy + leave * 1400, scale=sc, rot=shake * 0.5 + jr, sq=sq,
-                   open_p=op, t=t, shake=shake)
-    burst_stars(cv, BOX_X, BOX_BASE - 300, prog(t, 1.82, 2.55))
+    jx, jy, jr = jitter(t, 1.5, 1)
+    ap = back_out(prog(ts, 1.9, 2.15), 2.4)
+    float_y = 1300 + math.sin(ts * 10) * 10
+    dp = prog(ts, 2.3, 2.55)
+    base = float_y + (BOX_BASE - float_y) * back_out(dp, 1.3)
+    sc = (0.55 + 0.45 * ease(dp)) * ap
+    shake = math.sin(ts * 60) * 6 * (prog(ts, 2.8, 2.9) - prog(ts, 3.05, 3.12))
+    sq = 1 + 0.04 * math.sin(ts * 40) * prog(ts, 2.82, 2.92) * (1 - prog(ts, 3.05, 3.12))
+    leave = ease(prog(t, 3.35, 3.8))
+    op = prog(t, 3.12, 3.9)
+    draw_box(cv, BOX_X + jx, base + jy + leave * 1400, scale=sc, rot=shake * 0.5 + jr, sq=sq,
+             open_p=op, t=t, shake=shake)
+    burst_stars(cv, BOX_X, 1150, prog(t, 1.9, 2.6), seed=5, n=22, spread=(260, 520), full=True,
+                big=1.6)
+    burst_stars(cv, BOX_X, BOX_BASE - 300, prog(t, 3.12, 3.85))
 
 
 def scene_ornaments(cv, t, front=True):
     """Adornos colgando (capa de primer plano: paralaje rapido)."""
-    inn = back_out(prog(step(t), 2.65, 3.15), 1.4)
-    out = ease(prog(t, 5.6, 6.1))
+    inn = back_out(prog(step(t), 3.75, 4.15), 1.4)
+    out = ease(prog(t, 5.95, 6.35))
     if inn <= 0 or out >= 1:
         return
-    off = -(cam_x(t) - cam_x(4.3)) * 1.5
+    off = -(cam_x(t) - cam_x(5.0)) * 1.5
     d = ImageDraw.Draw(cv.im)
     specs = [(170, 430, 0, 0.0), (330, 640, 1, 1.3), (930, 520, 2, 2.1)]
     for x0, length, i, ph in specs:
@@ -401,7 +448,7 @@ def scene_ornaments(cv, t, front=True):
 
 def scene2_card_car(cv, t):
     # la tarjeta vuela de izquierda a derecha, revoloteando
-    p = prog(t, 2.75, 3.85)
+    p = prog(t, 3.85, 4.8)
     if 0 < p < 1:
         ts = step(t)
         x = -260 + ease(p) * (W + 520)
@@ -410,7 +457,7 @@ def scene2_card_car(cv, t):
         flap = 0.75 + 0.25 * abs(math.cos(ts * 8))  # se "dobla" como papel al volar
         place(cv, R["card"], x, y, rot=rot, sx=flap)
     # el carro entra por la derecha y sale por la izquierda
-    p = prog(t, 3.3, 4.45)
+    p = prog(t, 4.3, 5.25)
     if 0 < p < 1:
         ts = step(t)
         x = W + 360 - ease(p) * (W + 760)
@@ -429,13 +476,13 @@ def scene2_card_car(cv, t):
 
 
 def world_off(t):
-    return -(cam_x(t) - cam_x(5.4))
+    return -(cam_x(t) - cam_x(5.6))
 
 
 def tree_state(t):
     ts = step(t)
-    grow = back_out(prog(ts, 4.3, 4.85), 1.8)
-    fold = ease(prog(t, 5.95, 6.35))  # se pliega como pop-up de libro
+    grow = back_out(prog(ts, 4.95, 5.4), 1.8)
+    fold = ease(prog(t, 6.1, 6.45))  # se pliega como pop-up de libro
     return grow, fold
 
 
@@ -451,18 +498,18 @@ def scene3_tree_gifts(cv, t, layer):
         place(cv, R["tree"], 600 + off + jx, 1640, rot=sway + jr, sx=grow, sy=grow * (1 - fold),
               anchor=(0.5, 1.0))
         # taza a un lado
-        mg = back_out(prog(step(t), 5.0, 5.35), 2.0)
+        mg = back_out(prog(step(t), 5.45, 5.7), 2.0)
         place(cv, R["mug"], 255 + off * 1.15, 1660, scale=mg * (1 - fold), rot=-6 + jr,
               anchor=(0.5, 1.0))
     if layer == "gifts":
-        g = prog(step(t), 4.75, 5.15)
+        g = prog(step(t), 5.3, 5.6)
         if g <= 0:
             return
         pick = 0.0
         fold = tree_state(t)[1]
         if fold >= 1:
             return
-        hop = abs(math.sin(step(t) * 9)) * 22 * (1 - prog(t, 5.15, 5.9))
+        hop = abs(math.sin(step(t) * 9)) * 22 * (1 - prog(t, 5.6, 6.05))
         place(cv, R["gifts"], GIFT_X + off, GIFT_Y - hop - (1 - back_out(g, 2.0)) * 300 - pick * 120,
               scale=0.4 + 0.6 * back_out(g, 2.0), sy=1 - fold, rot=math.sin(step(t) * 9) * 3,
               anchor=(0.5, 1.0))
@@ -582,38 +629,51 @@ def synth_audio(path):
         x = tt(d)
         return rng.normal(0, 1, len(x)) * np.exp(-x * 80) * 0.5 + np.sin(2 * np.pi * 120 * x) * np.exp(-x * 50)
 
-    # cajita de musica de fondo (vals suave)
+    def crunch(d=0.26):
+        """Pasito ASMR: crujido granulado cercano (nieve/papel) + golpecito grave."""
+        x = tt(d)
+        dens = np.exp(-x * 14) * 0.35 + 0.02
+        grains = (rng.random(len(x)) < dens) * rng.normal(0, 1, len(x))
+        grains = np.convolve(grains, np.array([1, 0.6, 0.2]), "same")
+        hiss = rng.normal(0, 1, len(x))
+        hiss = hiss - np.convolve(hiss, np.ones(6) / 6, "same")
+        body = (grains * 1.2 + hiss * 0.25) * np.exp(-x * 11)
+        thump = np.sin(2 * np.pi * 85 * x) * np.exp(-x * 35) * 0.9
+        return body + thump
+
+    # cajita de musica muy suave de fondo (entra despues de los pasitos)
     notes = [659, 784, 988, 784, 880, 1047, 880, 784, 659, 784, 988, 1175, 1047, 988, 880, 784,
-             659, 784, 988, 1319, 1175, 1047]
+             659, 784]
     for k, f in enumerate(notes):
-        add(bell(f, 1.0) * 0.5, 0.15 + k * 0.36, 0.06)
-    # gancho: aparece la muñequita
-    add(pop(380), 0.0, 0.4)
-    for k, f in enumerate([1568, 2093, 2637]):
-        add(bell(f, 1.0), 0.03 + k * 0.06, 0.1)
-    add(jingle(0.6), 0.05, 0.12)
-    for k in range(2):  # saltitos
-        add(pop(650 + 150 * k, 0.1), 0.38 + k * 0.33, 0.25)
-        add(jingle(0.3), 0.38 + k * 0.33, 0.08)
-    add(pop(300), 1.28, 0.35)  # el regalo cae al piso
-    for k in range(3):
-        add(tap(), 1.2 + k * 0.17, 0.22)  # pasitos saliendo
+        add(bell(f, 1.0) * 0.5, 1.5 + k * 0.36, 0.05)
+    # gancho: entra caminando, pasitos ASMR bien presentes
     for k in range(5):
-        add(jingle(0.25), 1.45 + k * 0.07, 0.08)  # se sacude
+        add(crunch(), k * STEP + 0.01, 0.55 if k < 4 else 0.4)
+    add(whoosh(0.35), 1.48, 0.12)  # roce de tela: saca las manos
+    add(pop(520, 0.1), 1.62, 0.25)
+    # aparece el regalo
+    for k, f in enumerate([1568, 2093, 2637]):
+        add(bell(f, 1.2), 1.9 + k * 0.06, 0.11)
+    add(jingle(0.6), 1.92, 0.12)
+    add(pop(300), 2.52, 0.35)  # cae al piso
+    for k in range(3):  # se va caminando
+        add(crunch(), 2.5 + k * STEP, 0.45 - k * 0.1)
+    for k in range(5):
+        add(jingle(0.25), 2.8 + k * 0.06, 0.08)  # se sacude
     for k in range(6):  # se abre el regalo
-        add(jingle(0.5), 1.82 + k * 0.05, 0.12)
+        add(jingle(0.5), 3.12 + k * 0.05, 0.12)
     for k, f in enumerate([1319, 1568, 2093]):
-        add(bell(f, 1.4), 1.85 + k * 0.08, 0.12)
-    add(whoosh(0.9), 2.7, 0.25)  # tarjeta
-    add(whoosh(0.9), 3.3, 0.22)  # carro
+        add(bell(f, 1.4), 3.15 + k * 0.08, 0.12)
+    add(whoosh(0.9), 3.85, 0.25)  # tarjeta
+    add(whoosh(0.9), 4.3, 0.22)  # carro
     for k, f in enumerate([523, 659]):
         x = tt(0.12)
-        add(np.sign(np.sin(2 * np.pi * f * x)) * np.exp(-x * 8) * 0.3, 3.65 + k * 0.17, 0.12)
-    add(pop(420), 4.3, 0.35)  # arbol
+        add(np.sign(np.sin(2 * np.pi * f * x)) * np.exp(-x * 8) * 0.3, 4.6 + k * 0.17, 0.12)
+    add(pop(420), 4.95, 0.35)  # arbol
     for k in range(3):
-        add(pop(600 + k * 120), 4.78 + k * 0.1, 0.3)  # regalos
-    add(pop(700), 5.05, 0.25)  # taza
-    add(whoosh(0.5), 5.95, 0.18)  # se pliega
+        add(pop(600 + k * 120), 5.3 + k * 0.08, 0.3)  # regalos
+    add(pop(700), 5.47, 0.25)  # taza
+    add(whoosh(0.5), 6.1, 0.18)  # se pliega
     for k, f in enumerate([1047, 1319, 1568, 2093, 2637]):  # titulo
         add(bell(f, 1.6), 6.35 + k * 0.07, 0.11)
     for k in range(12):
