@@ -19,6 +19,7 @@ Voz en off: `lines.json` → `vo/` con Kokoro (voz `ef_dora`, comprobada con Whi
 ```bash
 python3 src/voz.py CARPETA_MODELOS   # vo/v1..v8.wav (kokoro-v1.0.onnx + voices-v1.0.bin)
 python3 src/audio.py                 # assets/audio.wav (voz + música + efectos, ≈ -14 LUFS)
+python3 src/audio.py --sin-voz       # assets/audio-sin-voz.wav (para grabar tu voz en CapCut; guion en GUION.md)
 node src/render.js                   # frames/ (858 jpg)
 ffmpeg -framerate 30 -i frames/f%04d.jpg -i assets/audio.wav -c:v libx264 -crf 17 -pix_fmt yuv420p \
        -c:a aac -b:a 192k -shortest -movflags +faststart tambor-vlogmas-comunidad-voz.mp4

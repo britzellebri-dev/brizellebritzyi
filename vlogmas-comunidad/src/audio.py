@@ -1,10 +1,13 @@
 """Música navideña pop moderna (original, sin voces) + efectos sincronizados.
 
-Uso:  python3 src/audio.py   → assets/audio.wav (23,6 s, 48 kHz, estéreo, ≈ -14 LUFS)
+Uso:  python3 src/audio.py [--sin-voz]   → assets/audio.wav o assets/audio-sin-voz.wav (28,6 s, 48 kHz, estéreo, ≈ -14 LUFS)
 120 bpm: 1 tiempo = 0,5 s. La música se corta en el mito (6,15 s) y vuelve cálida en la escena 3.
 """
 import numpy as np
+import sys
 import wave
+
+SIN_VOZ = "--sin-voz" in sys.argv  # pista para grabar tu propia voz encima (CapCut): música más baja, con huecos donde va la voz
 
 SR = 48000
 DUR = 28.6
@@ -259,16 +262,17 @@ L *= duck; R *= duck
 mus = np.sqrt((np.stack([L, R], 1) ** 2).mean())
 vr = np.sqrt((voice[np.abs(voice) > .01] ** 2).mean())
 L /= mus; R /= mus
-L += voice / vr * 1.4; R += voice / vr * 1.4
+if not SIN_VOZ: L += voice / vr * 1.4; R += voice / vr * 1.4
 
 # ── mezcla ────────────────────────────────────────────────────────────────────
 st = np.stack([L, R], 1)
 idx = np.arange(N)
 st *= np.minimum(1, np.minimum(idx / (.01 * SR), (N - idx) / (.4 * SR)))[:, None]
-st *= 10 ** (-19 / 20) / np.sqrt((st ** 2).mean())
+st *= 10 ** ((-26 if SIN_VOZ else -19) / 20) / np.sqrt((st ** 2).mean())
 st = np.tanh(st * 1.15) / np.tanh(1.15)
 st = np.clip(st, -.97, .97)
-with wave.open("assets/audio.wav", "wb") as w:
+OUT = "assets/audio-sin-voz.wav" if SIN_VOZ else "assets/audio.wav"
+with wave.open(OUT, "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((st * 32767).astype(np.int16).tobytes())
-print("audio.wav", DUR, "s")
+print(OUT, DUR, "s")
