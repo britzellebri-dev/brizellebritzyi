@@ -1,0 +1,95 @@
+[
+ {
+  "id": "v1",
+  "text": "¿Tienes que dar un regalo y el presupuesto no da? No te preocupes: aquí van ideas de menos de veinte dólares.",
+  "voice": "ef_dora",
+  "lang": "es",
+  "speed": 1.05,
+  "asr": "¿Tienes que dar un regalo y el presupuesto no da? No te preocupes: aquí van ideas de menos de 20 dólares."
+ },
+ {
+  "id": "v2",
+  "text": "Primero, para ella.",
+  "voice": "ef_dora",
+  "lang": "es",
+  "speed": 1.0
+ },
+ {
+  "id": "v3",
+  "text": "Una vela aromática, para relajarse en casa.",
+  "voice": "ef_dora",
+  "lang": "es",
+  "speed": 1.05
+ },
+ {
+  "id": "v4",
+  "text": "Una taza con su nombre, o con una foto de los dos.",
+  "voice": "ef_dora",
+  "lang": "es",
+  "speed": 1.05
+ },
+ {
+  "id": "v5",
+  "text": "Un set de mascarillas, para su noche de spa.",
+  "voice": "ef_dora",
+  "lang": "es",
+  "speed": 1.05
+ },
+ {
+  "id": "v6",
+  "text": "O una plantita: dura mucho más que las flores.",
+  "voice": "ef_dora",
+  "lang": "es",
+  "speed": 1.05
+ },
+ {
+  "id": "v7",
+  "text": "Ahora, para él.",
+  "voice": "ef_dora",
+  "lang": "es",
+  "speed": 1.0
+ },
+ {
+  "id": "v8",
+  "text": "Calcetines divertidos. Aunque no lo admita, le encantan.",
+  "voice": "ef_dora",
+  "lang": "es",
+  "speed": 1.05
+ },
+ {
+  "id": "v9",
+  "text": "Un termo para su café de todos los días.",
+  "voice": "ef_dora",
+  "lang": "es",
+  "speed": 1.05
+ },
+ {
+  "id": "v10",
+  "text": "Un kit para cuidar la barba.",
+  "voice": "ef_dora",
+  "lang": "es",
+  "speed": 1.0
+ },
+ {
+  "id": "v11",
+  "text": "O un llavero de cuero con sus iniciales.",
+  "voice": "ef_dora",
+  "lang": "es",
+  "speed": 1.05
+ },
+ {
+  "id": "v12",
+  "text": "Y el truco final: acompáñalo con una carta escrita a mano. No cuesta nada, y es lo que más se guarda.",
+  "voice": "ef_dora",
+  "lang": "es",
+  "speed": 1.05
+ },
+ {
+  "id": "v13",
+  "text": "Guarda este video para tu próxima compra, y síguenos en Tambor Media.",
+  "voice": "ef_dora",
+  "lang": "es",
+  "speed": 1.05,
+  "asr": "Guarda este vídeo para tu próxima compra, y síguenos en Tambor Media."
+ }
+]

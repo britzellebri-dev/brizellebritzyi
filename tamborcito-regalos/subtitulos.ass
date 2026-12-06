@@ -1,0 +1,43 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Poppins SemiBold,104,&H00F2F5F7,&H00F2F5F7,&H000F0F0F,&H64000000,0,0,0,0,100,100,0,0,1,7,3,8,90,170,280,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:01.52,Sub,,0,0,0,,{\fad(80,80)}¿Tienes que dar un regalo
+Dialogue: 0,0:00:01.52,0:00:02.83,Sub,,0,0,0,,{\fad(80,80)}y el presupuesto no da?
+Dialogue: 0,0:00:02.98,0:00:04.17,Sub,,0,0,0,,{\fad(80,80)}No te preocupes:
+Dialogue: 0,0:00:04.24,0:00:05.28,Sub,,0,0,0,,{\fad(80,80)}aquí van ideas de menos
+Dialogue: 0,0:00:05.28,0:00:06.23,Sub,,0,0,0,,{\fad(80,80)}de 20 dólares.
+Dialogue: 0,0:00:08.00,0:00:09.17,Sub,,0,0,0,,{\fad(80,80)}Primero, para ella.
+Dialogue: 0,0:00:10.05,0:00:11.03,Sub,,0,0,0,,{\fad(80,80)}Una vela aromática,
+Dialogue: 0,0:00:11.03,0:00:12.54,Sub,,0,0,0,,{\fad(80,80)}para relajarse en casa.
+Dialogue: 0,0:00:13.75,0:00:14.87,Sub,,0,0,0,,{\fad(80,80)}Una taza con su nombre,
+Dialogue: 0,0:00:14.87,0:00:16.40,Sub,,0,0,0,,{\fad(80,80)}o con una foto de los dos.
+Dialogue: 0,0:00:17.45,0:00:18.49,Sub,,0,0,0,,{\fad(80,80)}Un set de mascarillas,
+Dialogue: 0,0:00:18.49,0:00:19.74,Sub,,0,0,0,,{\fad(80,80)}para su noche de spa.
+Dialogue: 0,0:00:21.15,0:00:21.95,Sub,,0,0,0,,{\fad(80,80)}O una plantita:
+Dialogue: 0,0:00:21.95,0:00:23.72,Sub,,0,0,0,,{\fad(80,80)}dura mucho más que las flores.
+Dialogue: 0,0:00:25.80,0:00:26.81,Sub,,0,0,0,,{\fad(80,80)}Ahora, para él.
+Dialogue: 0,0:00:28.19,0:00:29.06,Sub,,0,0,0,,{\fad(80,80)}Calcetines divertidos.
+Dialogue: 0,0:00:29.09,0:00:30.09,Sub,,0,0,0,,{\fad(80,80)}Aunque no lo admita,
+Dialogue: 0,0:00:30.09,0:00:30.88,Sub,,0,0,0,,{\fad(80,80)}le encantan.
+Dialogue: 0,0:00:31.55,0:00:32.71,Sub,,0,0,0,,{\fad(80,80)}Un termo para su café
+Dialogue: 0,0:00:32.71,0:00:33.78,Sub,,0,0,0,,{\fad(80,80)}de todos los días.
+Dialogue: 0,0:00:35.25,0:00:36.94,Sub,,0,0,0,,{\fad(80,80)}Un kit para cuidar la barba.
+Dialogue: 0,0:00:38.95,0:00:40.07,Sub,,0,0,0,,{\fad(80,80)}O un llavero de cuero
+Dialogue: 0,0:00:40.07,0:00:41.32,Sub,,0,0,0,,{\fad(80,80)}con sus iniciales.
+Dialogue: 0,0:00:43.80,0:00:44.71,Sub,,0,0,0,,{\fad(80,80)}Y el truco final:
+Dialogue: 0,0:00:44.78,0:00:46.00,Sub,,0,0,0,,{\fad(80,80)}acompáñalo con una carta
+Dialogue: 0,0:00:46.00,0:00:46.95,Sub,,0,0,0,,{\fad(80,80)}escrita a mano.
+Dialogue: 0,0:00:47.24,0:00:48.04,Sub,,0,0,0,,{\fad(80,80)}No cuesta nada,
+Dialogue: 0,0:00:48.04,0:00:49.55,Sub,,0,0,0,,{\fad(80,80)}y es lo que más se guarda.
+Dialogue: 0,0:00:53.20,0:00:54.00,Sub,,0,0,0,,{\fad(80,80)}Guarda este video
+Dialogue: 0,0:00:54.00,0:00:55.28,Sub,,0,0,0,,{\fad(80,80)}para tu próxima compra,
+Dialogue: 0,0:00:55.28,0:00:57.05,Sub,,0,0,0,,{\fad(80,80)}y síguenos en Tambor Media.
