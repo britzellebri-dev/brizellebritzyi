@@ -1,0 +1,8 @@
+frames/
+stills/
+# imágenes personales y video: se quedan solo en local
+assets/original/
+assets/cut/
+assets/paper.jpg
+assets/audio.wav
+*.mp4

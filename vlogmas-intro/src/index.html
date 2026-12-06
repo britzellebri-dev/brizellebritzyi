@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Vlogmas by Britzy · intro</title>
+<style>
+  @font-face { font-family: "DMSerif"; src: url("../fonts/DMSerifDisplay-Regular.ttf"); }
+  @font-face { font-family: "PlayfairItalic"; src: url("../fonts/PlayfairDisplay-Italic.ttf"); font-style: italic; }
+  html, body { margin: 0; background: #2b1a14; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  canvas { display: block; height: 100vh; width: auto; max-width: 100vw; aspect-ratio: 9/16; }
+  body.render canvas { height: 1920px; width: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+//  VLOGMAS BY BRITZY · intro 8 s · 1080×1920 · 30 fps
+//  Todo el cuadro es una función pura del tiempo: draw(t).
+//  Escena 1 (0–2 s) el regalo · Escena 2 (2–4 s) la magia · Escena 3 (4–6 s) el árbol
+//  Escena 4 (6–8 s) Britzy y el título
+// ─────────────────────────────────────────────────────────────────────────────
+const W = 1080, H = 1920, FPS = 30, DUR = 8;
+const cv = document.getElementById("c");
+const ctx = cv.getContext("2d");
+ctx.imageSmoothingQuality = "high";
+
+const BURG = "#6a1020", BURG_D = "#4a0914", GOLD = "#c8952f", GOLD_L = "#f3d98c", CREAM = "#f6eedd";
+
+// ── utilidades ───────────────────────────────────────────────────────────────
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eOut = k => 1 - Math.pow(1 - k, 3);
+const eIn = k => k * k * k;
+const eIO = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const eBack = k => { const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+// muelle amortiguado 0→1 con rebote
+const spring = (k, f = 3.2, d = 5.5) => k <= 0 ? 0 : 1 - Math.exp(-d * k) * Math.cos(f * Math.PI * k);
+// tiempo «stop-motion»: escalonado a 12 imágenes por segundo
+const step12 = t => Math.floor(t * 12) / 12;
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+const hash = (n) => { const r = rng(n * 9973 + 17); return r(); };
+// temblor artesanal: cambia 12 veces por segundo, siempre igual para el mismo t
+const boil = (t, id, amp) => (hash(Math.floor(t * 12) * 31 + id) - .5) * 2 * amp;
+
+// ── imágenes ─────────────────────────────────────────────────────────────────
+const IMG = {};
+const files = ["britzy", "arbol", "esfera-roja", "esfera-verde", "esfera-rosa", "regalos-pastel",
+  "regalo-tapa", "regalo-caja", "campana-lazo", "taza", "lazo-cuadros", "carrito"];
+function loadImg(src) { return new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = src; }); }
+
+// dibuja una imagen: (x,y) = punto de anclaje; w = ancho en pantalla
+function img(im, x, y, w, o = {}) {
+  const s = w / im.width, h = im.height * s;
+  const ax = o.ax ?? .5, ay = o.ay ?? .5;
+  ctx.save();
+  ctx.translate(x, y);
+  if (o.rot) ctx.rotate(o.rot);
+  ctx.scale(o.sx ?? 1, o.sy ?? 1);
+  if (o.alpha !== undefined) ctx.globalAlpha *= o.alpha;
+  if (o.shadow !== false) paperShadow(o.shadow ?? 1);
+  ctx.drawImage(im, -ax * w, -ay * h, w, h);
+  ctx.restore();
+}
+// sombra suave de recorte de papel
+function paperShadow(k = 1) {
+  ctx.shadowColor = `rgba(92,52,30,${0.26 * k})`;
+  ctx.shadowBlur = 22 * k; ctx.shadowOffsetX = 7 * k; ctx.shadowOffsetY = 12 * k;
+}
+function noShadow() { ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0; }
+
+// destello dorado de 4 puntas (como los del «HO HO HO»)
+function sparkle(x, y, r, a = 1, rot = 0) {
+  if (r <= .3 || a <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha *= a;
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+  g.addColorStop(0, "#fff6d8"); g.addColorStop(.35, GOLD_L); g.addColorStop(1, GOLD);
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  for (let i = 0; i < 4; i++) {
+    const an = i * Math.PI / 2;
+    ctx.lineTo(Math.cos(an) * r, Math.sin(an) * r);
+    ctx.quadraticCurveTo(Math.cos(an + Math.PI / 4) * r * .12, Math.sin(an + Math.PI / 4) * r * .12,
+      Math.cos(an + Math.PI / 2) * r, Math.sin(an + Math.PI / 2) * r);
+  }
+  ctx.fill();
+  ctx.globalAlpha *= .35;
+  const h = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 1.2);
+  h.addColorStop(0, "rgba(255,236,170,.9)"); h.addColorStop(1, "rgba(255,236,170,0)");
+  ctx.fillStyle = h; ctx.beginPath(); ctx.arc(0, 0, r * 1.2, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+// estrella de 5 puntas dibujada a mano (como la del árbol)
+function star5(x, y, r, a = 1, rot = 0) {
+  if (r <= .3 || a <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha *= a;
+  ctx.fillStyle = "#e2a93b"; ctx.strokeStyle = "#c98f22"; ctx.lineWidth = r * .12; ctx.lineJoin = "round";
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const rr = i % 2 ? r * .45 : r, an = -Math.PI / 2 + i * Math.PI / 5;
+    ctx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr);
+  }
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+
+// ── la carta a Santa (dibujada en acuarela con la misma paleta) ─────────────────
+let LETTER;
+function makeLetter() {
+  const c = document.createElement("canvas"); c.width = 470; c.height = 330;
+  const g = c.getContext("2d");
+  const w = 420, h = 280, x0 = 25, y0 = 22;
+  // sobre
+  g.save();
+  g.beginPath(); g.roundRect(x0, y0, w, h, 10); g.clip();
+  g.drawImage(PAPER, 300, 600, 420, 280, x0, y0, w, h);
+  g.fillStyle = "rgba(244,226,196,.55)"; g.fillRect(x0, y0, w, h);
+  const r = rng(5);
+  for (let i = 0; i < 40; i++) { // manchas de acuarela
+    g.fillStyle = `rgba(${200 + r() * 30},${170 + r() * 30},${130 + r() * 30},${.05 + r() * .05})`;
+    g.beginPath(); g.ellipse(x0 + r() * w, y0 + r() * h, 20 + r() * 60, 10 + r() * 30, r() * 3, 0, 7); g.fill();
+  }
+  // solapa
+  g.strokeStyle = "rgba(150,105,70,.55)"; g.lineWidth = 2.5; g.lineJoin = "round";
+  g.beginPath(); g.moveTo(x0 + 4, y0 + 6); g.lineTo(x0 + w / 2, y0 + h * .55); g.lineTo(x0 + w - 4, y0 + 6); g.stroke();
+  g.fillStyle = "rgba(160,110,70,.08)";
+  g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + w / 2, y0 + h * .55); g.lineTo(x0 + w, y0); g.fill();
+  g.restore();
+  g.strokeStyle = "rgba(140,95,60,.5)"; g.lineWidth = 2; g.beginPath(); g.roundRect(x0, y0, w, h, 10); g.stroke();
+  // sello postal con un arbolito
+  g.save(); g.translate(x0 + w - 78, y0 + h - 92);
+  g.fillStyle = "#f4ead6"; g.strokeStyle = "#b9874e"; g.setLineDash([4, 3]); g.lineWidth = 2;
+  g.fillRect(0, 0, 58, 70); g.strokeRect(0, 0, 58, 70); g.setLineDash([]);
+  g.fillStyle = "#4f8a5b"; g.beginPath(); g.moveTo(29, 12); g.lineTo(48, 56); g.lineTo(10, 56); g.closePath(); g.fill();
+  g.fillStyle = "#e2a93b"; g.beginPath(); g.arc(29, 11, 4, 0, 7); g.fill();
+  g.restore();
+  // dirección escrita a mano
+  g.fillStyle = BURG; g.font = "italic 38px PlayfairItalic";
+  g.fillText("Para: Santa", x0 + 34, y0 + h - 70);
+  g.font = "italic 22px PlayfairItalic"; g.fillStyle = "rgba(106,16,32,.75)";
+  g.fillText("Polo Norte", x0 + 36, y0 + h - 38);
+  // sello de lacre rojo con corazón
+  g.save(); g.translate(x0 + w / 2, y0 + h * .55);
+  const sg = g.createRadialGradient(-8, -8, 4, 0, 0, 34);
+  sg.addColorStop(0, "#d23a35"); sg.addColorStop(1, "#8a121c");
+  g.fillStyle = sg; g.beginPath();
+  for (let i = 0; i < 14; i++) { const an = i / 14 * Math.PI * 2, rr = 30 + (i % 2 ? 3 : -2); g.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); }
+  g.closePath(); g.fill();
+  g.fillStyle = "#f1c56a"; g.beginPath();
+  g.moveTo(0, 10); g.bezierCurveTo(-18, -2, -10, -16, 0, -7); g.bezierCurveTo(10, -16, 18, -2, 0, 10); g.fill();
+  g.restore();
+  return c;
+}
+
+// papel + grano
+let PAPER, GRAIN = [];
+function makeGrain() {
+  for (let k = 0; k < 4; k++) {
+    const c = document.createElement("canvas"); c.width = 540; c.height = 960;
+    const g = c.getContext("2d"), d = g.createImageData(540, 960), r = rng(100 + k);
+    for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (r() - .5) * 90; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    g.putImageData(d, 0, 0); GRAIN.push(c);
+  }
+}
+
+// polvo dorado / copitos que flotan en todo el video (continuidad entre escenas)
+const DUST = (() => { const r = rng(42), a = []; for (let i = 0; i < 46; i++) a.push({ x: r() * W, y: r() * H, s: 2 + r() * 5, v: 18 + r() * 40, ph: r() * 6.28, z: .4 + r() * .9, gold: r() < .45 }); return a; })();
+function dust(t, camX = 0) {
+  for (const p of DUST) {
+    const y = (p.y + t * p.v) % (H + 40) - 20;
+    const x = ((p.x + Math.sin(t * .9 + p.ph) * 22 + camX * p.z) % W + W) % W;
+    if (p.gold) sparkle(x, y, p.s * 2.2, .45 + .45 * Math.sin(t * 5 + p.ph), t + p.ph);
+    else { ctx.fillStyle = `rgba(255,251,240,${.55 * p.z})`; ctx.beginPath(); ctx.arc(x, y, p.s * .8, 0, 7); ctx.fill(); }
+  }
+}
+
+// sombra en el suelo (mancha de acuarela)
+function groundShadow(x, y, w, a = 1) {
+  ctx.save(); ctx.globalAlpha *= a;
+  const g = ctx.createRadialGradient(x, y, 0, x, y, w / 2);
+  g.addColorStop(0, "rgba(120,80,50,.30)"); g.addColorStop(1, "rgba(120,80,50,0)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, w / 2, w * .09, 0, 0, 7); ctx.fill();
+  ctx.restore();
+}
+
+// ── ESCENA 1 · EL REGALO (0 – 2 s) ─────────────────────────────────────────────
+const GIFT = { x: 540, y: 1010, w: 460 };
+const BURST = (() => { const r = rng(7), a = []; for (let i = 0; i < 46; i++) { const an = -Math.PI / 2 + (r() - .5) * 2.6; a.push({ an, v: 700 + r() * 1100, s: 10 + r() * 22, rot: r() * 6, kind: r() < .5 ? 0 : 1, d: r() * .12 }); } return a; })();
+const FLYERS = [ // elementos navideños que salen del regalo
+  { k: "lazo-cuadros", w: 150, an: -2.25, v: 1500, spin: -2.2 },
+  { k: "esfera-roja", w: 105, an: -1.15, v: 1650, spin: 2.6 },
+  { k: "campana-lazo", w: 95, an: -1.95, v: 1750, spin: 1.5 },
+  { k: "esfera-verde", w: 92, an: -0.85, v: 1350, spin: -1.8 },
+  { k: "taza", w: 100, an: -2.6, v: 1250, spin: 1.2 },
+];
+function scene1(t) {
+  const OPEN = 1.25;
+  // cámara: acercamiento lento y, al final, zambullida dentro del regalo
+  let cs = lerp(1, 1.13, eIO(prog(t, 0, 1.5)));
+  cs *= 1 + 5 * eIn(prog(t, 1.55, 2.05));
+  const fx = GIFT.x, fy = GIFT.y - 60;
+  ctx.save();
+  ctx.translate(fx, fy); ctx.scale(cs, cs); ctx.translate(-fx, -fy);
+
+  const caja = IMG["regalo-caja"], tapa = IMG["regalo-tapa"];
+  const s = GIFT.w / caja.width, gh = caja.height * s;
+  // aparece con un pequeño rebote (escalonado como stop-motion)
+  const pin = eBack(prog(step12(t), 0.05, 0.5));
+  // temblor que crece antes de abrirse
+  const tk = prog(t, 0.55, OPEN), ts = step12(t);
+  const shake = t < OPEN ? tk * tk : 0;
+  const rot = Math.sin(ts * 46) * 0.07 * shake + boil(t, 1, 0.006);
+  const hop = -Math.abs(Math.sin(ts * 23)) * 22 * shake;
+  // squash al abrir
+  const sq = t > OPEN ? 1 - 0.12 * Math.exp(-(t - OPEN) * 9) * Math.cos((t - OPEN) * 30) : 1;
+  const baseY = GIFT.y + gh / 2;
+
+  groundShadow(GIFT.x, baseY - 4, GIFT.w * 1.25 * pin * (1 + hop / 200), pin);
+
+  ctx.save();
+  ctx.translate(GIFT.x, baseY + hop); ctx.rotate(rot); ctx.scale(pin * (2 - sq), pin * sq);
+  // luz mágica desde dentro de la caja
+  const ok = prog(t, OPEN, OPEN + .25);
+  if (ok > 0) {
+    const ly = -gh * .43;
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    for (let i = 0; i < 9; i++) { // rayos de luz
+      const an = -Math.PI / 2 + (i - 4) * .2 + Math.sin(t * 2 + i) * .03;
+      const len = 900 * eOut(ok) * (.7 + .3 * hash(i));
+      const g = ctx.createLinearGradient(0, ly, Math.cos(an) * len, ly + Math.sin(an) * len);
+      g.addColorStop(0, "rgba(255,214,120,.42)"); g.addColorStop(1, "rgba(255,214,120,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-30, ly); ctx.lineTo(Math.cos(an - .06) * len, ly + Math.sin(an - .06) * len);
+      ctx.lineTo(Math.cos(an + .06) * len, ly + Math.sin(an + .06) * len); ctx.lineTo(30, ly); ctx.fill();
+    }
+    ctx.restore();
+    // boca de la caja
+    ctx.save(); noShadow();
+    const g = ctx.createRadialGradient(0, ly, 5, 0, ly, GIFT.w * .5);
+    g.addColorStop(0, "#fff3c4"); g.addColorStop(.4, "#f1c063"); g.addColorStop(1, "#7a1b16");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, ly + 8, GIFT.w * .44, 46, 0, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+  img(caja, 0, 0, GIFT.w, { ay: 1 });
+  ctx.restore();
+
+  // la tapa: salta, gira y sale volando
+  const lt = t - OPEN;
+  ctx.save();
+  if (lt < 0) {
+    ctx.translate(GIFT.x, baseY + hop); ctx.rotate(rot); ctx.scale(pin, pin);
+    img(tapa, 0, 0, GIFT.w, { ay: 1 });
+  } else {
+    const lx = GIFT.x - 620 * lt - 40 * Math.sin(lt * 4), ly = baseY - 1500 * lt + 1700 * lt * lt;
+    ctx.translate(lx, ly); ctx.rotate(-lt * 3.4);
+    img(tapa, 0, 0, GIFT.w, { ay: 1 });
+  }
+  ctx.restore();
+
+  // estallido de estrellitas doradas y adornos
+  if (lt > 0) {
+    const oy = baseY - gh * .45;
+    for (const p of BURST) {
+      const k = lt - p.d; if (k <= 0) continue;
+      const x = GIFT.x + Math.cos(p.an) * p.v * k * (1 - k * .35);
+      const y = oy + Math.sin(p.an) * p.v * k * (1 - k * .35) + 420 * k * k;
+      const a = clamp(1 - (k - .45) / .4);
+      const sz = p.s * eBack(clamp(k * 5));
+      if (p.kind) sparkle(x, y, sz, a, p.rot + k * 4); else star5(x, y, sz * .7, a, p.rot + k * 5);
+    }
+    for (const f of FLYERS) {
+      const k = lt; const x = GIFT.x + Math.cos(f.an) * f.v * k, y = oy + Math.sin(f.an) * f.v * k + 900 * k * k;
+      img(IMG[f.k], x, y, f.w * eBack(clamp(k * 4)), { rot: f.spin * k, shadow: .6 });
+    }
+    // destello
+    const fl = Math.exp(-lt * 7) * clamp(lt * 30);
+    ctx.save(); ctx.globalCompositeOperation = "lighter";
+    const g = ctx.createRadialGradient(GIFT.x, oy, 0, GIFT.x, oy, 520);
+    g.addColorStop(0, `rgba(255,230,160,${.85 * fl})`); g.addColorStop(1, "rgba(255,230,160,0)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+  }
+  ctx.restore();
+  // brillo crema que llena la pantalla al entrar al regalo
+  const gl = prog(t, 1.65, 2.02);
+  if (gl > 0) {
+    const g = ctx.createRadialGradient(540, 940, 0, 540, 940, 1300);
+    g.addColorStop(0, `rgba(255,244,214,${gl})`); g.addColorStop(.5 + .5 * (1 - gl), `rgba(250,236,205,${gl})`); g.addColorStop(1, `rgba(246,232,205,${gl * gl})`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+}
+
+// ── ESCENA 2 · LA MAGIA (2 – 4 s) ──────────────────────────────────────────────
+// esferas colgando: entran desde arriba y se balancean
+const HANG = [
+  { k: "esfera-verde", px: 850, len: 300, w: 250, t0: 2.02, A: .16 },
+  { k: "esfera-roja", px: 225, len: 470, w: 300, t0: 2.12, A: -.18 },
+  { k: "esfera-rosa", px: 560, len: 230, w: 190, t0: 2.24, A: .14 },
+];
+function hanging(t, h, ox = 0, par = 1) {
+  const k = t - h.t0; if (k <= -0.0) return;
+  const L = h.len * spring(clamp(k / .75), 2.6, 4.6) + 20;
+  const ang = h.A * Math.exp(-k * 1.1) * Math.sin(k * 5.2) + Math.sin(t * 1.7 + h.px) * .03;
+  const px = h.px + ox * par, py = -40;
+  const ex = px + Math.sin(ang) * L, ey = py + Math.cos(ang) * L;
+  ctx.save(); noShadow();
+  ctx.strokeStyle = "#a9773a"; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(ex, ey); ctx.stroke(); ctx.restore();
+  img(IMG[h.k], ex, ey - 6, h.w, { ay: 0, rot: -ang, shadow: .9 });
+}
+function scene2(t, ox = 0) {
+  const camS = lerp(1.14, 1, eOut(prog(t, 2.0, 2.7)));
+  const pan = lerp(70, -70, eIO(prog(t, 2.0, 4.1)));
+  ctx.save();
+  ctx.translate(540 + ox, 960); ctx.scale(camS, camS); ctx.translate(-540, -960);
+
+  // capa lejana: estrellitas fijas
+  for (let i = 0; i < 14; i++) {
+    const x = (hash(i * 3) * W + pan * .3), y = 250 + hash(i * 7) * 1400;
+    sparkle(x, y, 8 + hash(i) * 10, .35 + .35 * Math.sin(t * 4 + i * 2), 0);
+  }
+  // capa media: esferas
+  for (const h of HANG) hanging(t, h, pan, .7);
+
+  // la carta a Santa vuela de izquierda a derecha
+  const lk = prog(t, 2.18, 3.62);
+  if (lk > 0 && lk < 1) {
+    const e = eIO(lk);
+    const x = lerp(-300, W + 300, e) + pan;
+    const y = 1000 - 120 * Math.sin(e * Math.PI) + 34 * Math.sin(t * 9);
+    const rot = -.16 + .2 * Math.sin(t * 7) + boil(t, 4, .015);
+    // estela de brillos
+    for (let i = 1; i < 12; i++) {
+      const tt = t - i * .035, ee = eIO(prog(tt, 2.18, 3.62));
+      const xx = lerp(-300, W + 300, ee) + pan - 120, yy = 1000 - 120 * Math.sin(ee * Math.PI) + 34 * Math.sin(tt * 9) + 40;
+      sparkle(xx + hash(i) * 20, yy + (hash(i + 9) - .5) * 60, 14 * (1 - i / 12), 1 - i / 12, i);
+    }
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    ctx.scale(1.4, 1.4 * (1 - .08 * Math.abs(Math.sin(t * 9)))); // aleteo del papel
+    paperShadow(1.2);
+    ctx.drawImage(LETTER, -LETTER.width / 2, -LETTER.height / 2);
+    ctx.restore();
+  }
+
+  // capa cercana: el carrito rosado con el árbol (de derecha a izquierda)
+  const ck = prog(t, 2.45, 4.15);
+  if (ck > 0) {
+    const e = ck < .5 ? eOut(ck * 2) * .5 : .5 + eIn((ck - .5) * 2) * .5; // frena al centro y arranca
+    const x = lerp(W + 330, -380, e) + pan * 1.3;
+    const st = step12(t);
+    const bob = Math.abs(Math.sin(st * 22)) * -8;
+    const y = 1560;
+    groundShadow(x + 10, y + 8, 650, 1);
+    // nubecitas del escape
+    for (let i = 0; i < 4; i++) {
+      const pk = ((t * 2.2 + i / 4) % 1);
+      ctx.fillStyle = `rgba(255,250,240,${.7 * (1 - pk)})`;
+      ctx.beginPath(); ctx.arc(x + 300 + pk * 120, y - 40 - pk * 50, 14 + pk * 26, 0, 7); ctx.fill();
+    }
+    img(IMG["carrito"], x, y + bob, 700, { ay: 1, rot: Math.sin(st * 22) * .012, shadow: 1.1 });
+  }
+  ctx.restore();
+}
+
+// ── ESCENA 3 · EL MUNDO VLOGMAS (4 – 6 s) ──────────────────────────────────────
+const TREE = { x: 540, top: 610, w: 610 };
+const TWINK = [[150, 820], [930, 760], [210, 1080], [880, 1110], [320, 640], [770, 610], [120, 1330], [970, 1350], [540, 470], [400, 1560], [700, 1580]];
+function scene3(t, ox = 0) {
+  const camS = lerp(1.1, 1.0, eOut(prog(t, 3.9, 6.0)));
+  ctx.save();
+  ctx.translate(540 + ox, 1000); ctx.scale(camS, camS); ctx.translate(-540, -1000);
+  const tr = IMG["arbol"], s = TREE.w / tr.width, th = tr.height * s;
+  const x0 = TREE.x - TREE.w / 2, y0 = TREE.top;
+  const STAR = 150; // px (en la imagen) donde termina la estrella
+
+  groundShadow(TREE.x, y0 + th - 6, TREE.w * 1.15, prog(t, 4.2, 4.9));
+
+  // el árbol se dibuja en zig-zag, de arriba abajo (como el trazo de pincel)
+  const p = eIO(prog(t, 4.12, 5.3));
+  if (p > 0) {
+    const bodyTop = STAR * s, bodyH = th - bodyTop, BANDS = 11;
+    const pos = p * BANDS, band = Math.floor(pos), frac = pos - band;
+    const bh = bodyH / BANDS;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x0 - 40, y0 + bodyTop - 6, TREE.w + 80, band * bh + 6);
+    let penX = 0;
+    if (band < BANDS) {
+      const ltr = band % 2 === 0; // alterna la dirección como el trazo
+      const ww = (TREE.w + 80) * eIO(frac);
+      const bx = ltr ? x0 - 40 : x0 + TREE.w + 40 - ww;
+      ctx.rect(bx, y0 + bodyTop + band * bh, ww, bh + 2);
+      penX = ltr ? bx + ww : bx;
+    }
+    ctx.clip();
+    img(tr, x0, y0, TREE.w, { ax: 0, ay: 0, shadow: .7 });
+    ctx.restore();
+    // punta del pincel con brillito
+    if (p < 1) sparkle(penX, y0 + bodyTop + (band + .5) * bh, 26, 1, t * 8);
+  }
+  // la estrella aparece al final con un destello
+  const sk = prog(t, 5.25, 5.6);
+  if (sk > 0) {
+    const sc = eBack(sk);
+    const cx = TREE.x, cy = y0 + STAR * s * .5;
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.rotate((1 - sk) * -1.2 + Math.sin(t * 3) * .05); ctx.translate(-cx, -cy);
+    ctx.beginPath(); ctx.rect(x0, y0 - 20, TREE.w, STAR * s + 18); ctx.clip();
+    img(tr, x0, y0, TREE.w, { ax: 0, ay: 0, shadow: .7 });
+    ctx.restore();
+    const fl = Math.exp(-(t - 5.25) * 4);
+    sparkle(cx, cy, 120 * fl * sc, fl, t);
+  }
+
+  // regalos y taza alrededor
+  const g1 = eBack(prog(step12(t), 4.85, 5.2)), g2 = eBack(prog(step12(t), 5.0, 5.35));
+  const base = y0 + th + 30;
+  if (g1 > 0) { groundShadow(250, base, 420 * g1); img(IMG["regalos-pastel"], 250, base, 410, { ay: 1, sx: g1, sy: g1, rot: boil(t, 7, .01) }); }
+  if (g2 > 0) { groundShadow(860, base, 260 * g2); img(IMG["taza"], 860, base, 250, { ay: 1, sx: g2, sy: g2, rot: .06 + boil(t, 8, .01) }); }
+
+  // campana con lazo que baja colgando y se mece
+  const bk = t - 4.25;
+  if (bk > 0) {
+    const L = spring(clamp(bk / .8), 2.4, 4.4);
+    const ang = .14 * Math.exp(-bk * 1.0) * Math.sin(bk * 4.6) + Math.sin(t * 2.1) * .035;
+    ctx.save(); ctx.translate(180, -30); ctx.rotate(ang);
+    img(IMG["campana-lazo"], 0, lerp(-560, 0, L), 270, { ay: 0, sx: 1 + .02 * Math.sin(t * 6), shadow: 1 });
+    ctx.restore();
+  }
+  // lazo de cuadros (se mueve suavecito)
+  const pk = eBack(prog(step12(t), 4.45, 4.85));
+  if (pk > 0) {
+    const wig = Math.sin(step12(t) * 9) * .05;
+    img(IMG["lazo-cuadros"], 880, 360, 290 * pk, { rot: .12 + wig, sx: 1 + Math.sin(step12(t) * 11) * .03, shadow: 1 });
+  }
+  // estrellas que titilan
+  TWINK.forEach(([x, y], i) => {
+    const a = prog(t, 4.3 + i * .07, 4.6 + i * .07);
+    const tw = .55 + .45 * Math.sin(t * 6 + i * 1.7);
+    if (i % 3 === 0) star5(x, y, 18 * a, a * tw, Math.sin(t + i) * .3); else sparkle(x, y, 26 * a * tw, a, 0);
+  });
+  ctx.restore();
+}
+
+// ── ESCENA 4 · BRITZY Y EL TÍTULO (6 – 8 s) ────────────────────────────────────
+const TITLE = "VLOGMAS";
+const STARS4 = [[150, 300, 30], [935, 270, 26], [95, 520, 20], [990, 520, 22], [300, 180, 18], [790, 165, 22], [540, 110, 16], [190, 720, 16], [900, 720, 18]];
+function scene4(t, oy = 0) {
+  const camS = lerp(1, 1.06, eIO(prog(t, 6.0, 8.0)));
+  ctx.save();
+  ctx.translate(540, 1300 + oy); ctx.scale(camS, camS); ctx.translate(-540, -1300);
+
+  // Britzy entra caminando con sus regalos
+  const bz = IMG["britzy"], BH = 1130, bw = bz.width * BH / bz.height;
+  const wk = prog(t, 6.02, 7.08), we = eOut(wk);
+  const x = lerp(-330, 540, we);
+  const walking = wk < 1;
+  const ph = (t - 6.02) * Math.PI * 2 * 2.1;           // ~4 pasos
+  const amp = walking ? (1 - we * .7) : 0;
+  const settle = t > 7.08 ? Math.exp(-(t - 7.08) * 6) * Math.sin((t - 7.08) * 22) : 0;
+  const bob = -Math.abs(Math.sin(ph)) * 20 * amp + settle * 8;
+  const sway = Math.sin(ph) * .035 * amp + settle * .01;
+  const breathe = 1 + .006 * Math.sin(t * 3.2);
+  const feet = 1872;
+  groundShadow(x + 10, feet - 4, bw * 1.05, prog(t, 6.02, 6.3));
+  ctx.save();
+  ctx.translate(x, feet + bob); ctx.rotate(sway); ctx.scale(1, breathe);
+  img(bz, 0, 0, bw, { ay: 1, shadow: 1 });
+  // los regalos que carga (con un pequeño retraso, como si pesaran)
+  const lag = Math.sin(ph - .6) * 6 * amp - settle * 6;
+  img(IMG["regalos-pastel"], 14, -BH * .45 + lag, 300, { ay: .5, rot: -sway * .6 + .02, shadow: .9 });
+  ctx.restore();
+
+  // título · letras que caen como recortes de papel
+  ctx.save();
+  ctx.font = "172px DMSerif"; ctx.textBaseline = "alphabetic";
+  const widths = [...TITLE].map(c => ctx.measureText(c).width);
+  const track = 8, total = widths.reduce((a, b) => a + b, 0) + track * (TITLE.length - 1);
+  let cx = 540 - total / 2;
+  const by = 430;
+  [...TITLE].forEach((ch, i) => {
+    const k = prog(step12(t), 6.45 + i * .065, 6.8 + i * .065);
+    if (k > 0) {
+      const e = eBack(k);
+      const wx = cx + widths[i] / 2;
+      ctx.save();
+      ctx.translate(wx, by - 60 + (1 - e) * -120); ctx.rotate((1 - e) * (i % 2 ? .5 : -.5) + boil(t, 20 + i, .012));
+      ctx.scale(e, e);
+      ctx.globalAlpha = clamp(k * 3);
+      paperShadow(.9);
+      ctx.fillStyle = BURG; ctx.textAlign = "center";
+      ctx.fillText(ch, 0, 60);
+      ctx.restore();
+    }
+    cx += widths[i] + track;
+  });
+  // BY BRITZY
+  const bk = eOut(prog(t, 7.0, 7.4));
+  if (bk > 0) {
+    ctx.globalAlpha = bk;
+    ctx.font = "italic 70px PlayfairItalic"; ctx.letterSpacing = "10px"; ctx.textAlign = "center";
+    paperShadow(.5);
+    ctx.fillStyle = BURG;
+    ctx.fillText("by Britzy", 540 + (1 - bk) * 30, 560);
+    noShadow();
+    ctx.letterSpacing = "0px";
+    // filetes dorados a los lados
+    ctx.strokeStyle = GOLD; ctx.lineWidth = 3;
+    const lw = 140 * bk;
+    ctx.beginPath(); ctx.moveTo(400 - lw, 538); ctx.lineTo(400, 538); ctx.moveTo(680, 538); ctx.lineTo(680 + lw, 538); ctx.stroke();
+    ctx.fillStyle = GOLD; [400 - lw, 680 + lw].forEach(xx => { ctx.save(); ctx.translate(xx, 538); ctx.rotate(Math.PI / 4); ctx.fillRect(-5, -5, 10, 10); ctx.restore(); });
+  }
+  ctx.restore();
+  // brillo que recorre el título
+  const sh = prog(t, 7.35, 7.85);
+  if (sh > 0 && sh < 1) {
+    ctx.save(); ctx.globalCompositeOperation = "source-atop";
+    ctx.restore();
+    sparkle(lerp(170, 910, eIO(sh)), 330 + Math.sin(sh * Math.PI) * -20, 40, Math.sin(sh * Math.PI), sh * 6);
+  }
+  // lazo de cuadros sobre la V (guiño al «HO HO HO»)
+  const lb = eBack(prog(step12(t), 7.15, 7.45));
+  if (lb > 0) img(IMG["lazo-cuadros"], 215, 300, 150 * lb, { rot: -.3 + Math.sin(step12(t) * 8) * .04, shadow: .8 });
+  // estrellas doradas que titilan alrededor
+  STARS4.forEach(([sx, sy, r], i) => {
+    const a = prog(t, 6.9 + i * .06, 7.2 + i * .06);
+    const tw = .6 + .4 * Math.sin(t * 7 + i * 2.1);
+    if (i % 3 === 1) star5(sx, sy, r * .8 * eBack(a), a * tw, Math.sin(t * 2 + i) * .3);
+    else sparkle(sx, sy, r * 1.5 * eBack(a) * tw, a, 0);
+  });
+  ctx.restore();
+}
+
+// hoja de papel con borde rasgado que sube y trae la escena 4
+function tornEdge(y, t) {
+  ctx.beginPath(); ctx.moveTo(-20, H + 20); ctx.lineTo(-20, y);
+  for (let x = -20; x <= W + 20; x += 18) ctx.lineTo(x, y + Math.sin(x * .013) * 26 + (hash(Math.floor(x / 18)) - .5) * 16);
+  ctx.lineTo(W + 20, H + 20); ctx.closePath();
+}
+
+// ── cuadro completo ────────────────────────────────────────────────────────────
+function draw(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"; noShadow();
+  ctx.drawImage(PAPER, 0, 0, W, H);
+  const camX = t < 2 ? 0 : t < 4 ? lerp(70, -70, (t - 2) / 2) : 0;
+  dust(t, camX);
+
+  if (t < 2.05) scene1(t);
+  // barrido rápido (whip-pan) de la escena 2 a la 3 con estela de movimiento
+  const wp = eIO(prog(t, 3.78, 4.18));
+  if (t >= 2.0 && t < 4.2) {
+    if (t < 2.05) { ctx.save(); ctx.globalAlpha = prog(t, 2.0, 2.05); scene2(t); ctx.restore(); }
+    else drawWhip(t, wp, scene2, 0);
+  }
+  if (t >= 3.78 && t < 6.6) drawWhip(t, wp, scene3, 1);
+  if (t < 2.3 && t >= 2.0) { // el brillo del regalo se disuelve
+    const a = 1 - prog(t, 2.0, 2.3);
+    ctx.fillStyle = `rgba(255,244,214,${a})`; ctx.fillRect(0, 0, W, H);
+  }
+  // hoja de papel que sube con la escena 4
+  const pk = eIO(prog(t, 5.78, 6.28));
+  if (pk > 0) {
+    const y = lerp(H + 60, -90, pk);
+    ctx.save();
+    ctx.shadowColor = "rgba(90,50,25,.35)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = -10;
+    tornEdge(y, t); ctx.fillStyle = "#f3e7d0"; ctx.fill();
+    noShadow();
+    tornEdge(y, t); ctx.clip();
+    ctx.drawImage(PAPER, 0, 0, W, H);
+    // franjas verde-crema muy suaves (de la ilustración de la campana) asoman en la hoja
+    dust(t);
+    scene4(t, (1 - pk) * 160);
+    ctx.restore();
+  }
+  // grano de película + viñeta cálida
+  ctx.save();
+  ctx.globalCompositeOperation = "overlay"; ctx.globalAlpha = .08;
+  ctx.drawImage(GRAIN[Math.floor(t * 12) % 4], 0, 0, W, H);
+  ctx.restore();
+  const v = ctx.createRadialGradient(540, 960, 600, 540, 960, 1250);
+  v.addColorStop(0, "rgba(120,70,40,0)"); v.addColorStop(1, "rgba(120,70,40,.16)");
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  // fundido de salida / entrada muy corto
+  const fi = 1 - prog(t, 0, .12);
+  if (fi > 0) { ctx.fillStyle = `rgba(246,238,222,${fi})`; ctx.fillRect(0, 0, W, H); }
+}
+function drawWhip(t, wp, fn, which) {
+  const off = which === 0 ? -1250 * wp : 1250 * (1 - wp);
+  const vel = Math.abs(eIO(prog(t + 1 / 30, 3.78, 4.18)) - eIO(prog(t - 1 / 30, 3.78, 4.18)));
+  if (vel > .02) {
+    for (let i = 3; i >= 1; i--) { ctx.save(); ctx.globalAlpha = .18; fn(t, off + i * vel * 260 * (which ? 1 : 1)); ctx.restore(); }
+    ctx.save(); ctx.globalAlpha = .7; fn(t, off); ctx.restore();
+  } else fn(t, off);
+}
+
+// ── arranque ───────────────────────────────────────────────────────────────────
+async function setup() {
+  await Promise.all([document.fonts.load("190px DMSerif"), document.fonts.load("italic 70px PlayfairItalic")]);
+  const ims = await Promise.all(files.map(f => loadImg(`../assets/cut/${f}.png`)));
+  files.forEach((f, i) => IMG[f] = ims[i]);
+  PAPER = await loadImg("../assets/paper.jpg");
+  makeGrain();
+  LETTER = makeLetter();
+}
+window.ready = setup().then(() => true);
+window.renderFrame = (i) => { draw(i / FPS); return cv.toDataURL("image/jpeg", 0.94); };
+window.drawAt = (t) => draw(t);
+
+if (!location.search.includes("render")) {
+  window.ready.then(() => {
+    const t0 = performance.now();
+    const loop = () => { draw(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); };
+    loop();
+  });
+} else document.body.classList.add("render");
+</script>
+</body>
+</html>
