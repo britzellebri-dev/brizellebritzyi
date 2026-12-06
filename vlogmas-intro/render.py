@@ -1,0 +1,626 @@
+"""Intro "Vlogmas by Cami" — 1080x1920, 30 fps, 8 s.
+
+Estetica de cuento vintage con recortes de papel: sombras suaves bajo cada
+recorte, paralaje por capas (patron de fondo lento, elementos medios, adornos en
+primer plano rapidos), paneo horizontal continuo y push-in de camara, y los
+personajes animados "en dos" (12 fps escalonado) como stop-motion.
+
+Uso:  python3 render.py            -> out/vlogmas_by_cami.mp4
+      python3 render.py --still 4.5 -> out/still.png (un cuadro para revisar)
+"""
+import math
+import os
+import subprocess
+import sys
+import wave
+from multiprocessing import Pool
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+W, H, FPS, DUR = 1080, 1920, 30, 8.0
+NF = int(FPS * DUR)
+A = "assets"
+CREAM = (246, 239, 226)
+BURGUNDY = (107, 16, 32)
+GOLD = (201, 160, 74)
+RED = (178, 32, 42)
+
+# ---------------------------------------------------------------- utilidades
+
+
+def clamp(x, a=0.0, b=1.0):
+    return max(a, min(b, x))
+
+
+def prog(t, t0, t1):
+    return clamp((t - t0) / (t1 - t0))
+
+
+def ease(x):  # ease in-out
+    return x * x * (3 - 2 * x)
+
+
+def ease_out(x):
+    return 1 - (1 - x) ** 3
+
+
+def back_out(x, s=2.2):  # sobrepasa y vuelve: "pop" de papel
+    x -= 1
+    return x * x * ((s + 1) * x + s) + 1
+
+
+def step(t, fps=12):  # tiempo escalonado tipo stop-motion
+    return math.floor(t * fps) / fps
+
+
+def jitter(t, amp=2.0, seed=0, fps=12):
+    """Pequeno temblor de stop-motion: cambia 12 veces por segundo."""
+    k = math.floor(t * fps) + seed * 101
+    r = np.random.default_rng(k)
+    return r.uniform(-amp, amp), r.uniform(-amp, amp), r.uniform(-amp * 0.5, amp * 0.5)
+
+
+def paper_texture(w, h, seed=1, strength=10):
+    r = np.random.default_rng(seed)
+    low = Image.fromarray(r.integers(0, 255, (h // 40 + 2, w // 40 + 2), dtype=np.uint8)).resize(
+        (w, h), Image.BICUBIC)
+    low = (np.asarray(low).astype(np.float32) - 128) / 128
+    grain = r.normal(0, 1, (h, w)).astype(np.float32)
+    return low * strength * 0.6 + grain * strength * 0.35
+
+
+def with_shadow(img, off=(10, 14), blur=12, alpha=0.28, pad=40):
+    """Recorte de papel: sombra desplazada bajo la figura, en un solo sprite."""
+    w, h = img.size
+    out = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0))
+    sh = Image.new("RGBA", out.size, (60, 30, 20, 0))
+    a = img.split()[3].point(lambda v: int(v * alpha))
+    sh.paste((60, 30, 20, 255), (pad + off[0], pad + off[1]), a)
+    sh = sh.filter(ImageFilter.GaussianBlur(blur))
+    out = Image.alpha_composite(out, sh)
+    out.alpha_composite(img, (pad, pad))
+    return out
+
+
+def load(name, width=None, height=None, shadow=True, **kw):
+    im = Image.open(f"{A}/{name}").convert("RGBA")
+    if width:
+        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    elif height:
+        im = im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
+    return with_shadow(im, **kw) if shadow else im
+
+
+def place(canvas, spr, x, y, scale=1.0, rot=0.0, alpha=1.0, sx=1.0, sy=1.0, anchor=(0.5, 0.5)):
+    """Pega un sprite con su punto `anchor` (fraccion del sprite) en (x, y)."""
+    if scale <= 0.01 or alpha <= 0.01:
+        return
+    w, h = spr.size
+    nw, nh = max(1, round(w * scale * sx)), max(1, round(h * scale * sy))
+    s = spr if (nw, nh) == (w, h) else spr.resize((nw, nh), Image.BICUBIC)
+    ax, ay = anchor[0] * nw, anchor[1] * nh
+    if abs(rot) > 0.05:
+        # rotar alrededor del ancla
+        cx, cy = nw / 2, nh / 2
+        s = s.rotate(rot, resample=Image.BICUBIC, expand=True)
+        r = math.radians(rot)
+        dx, dy = ax - cx, ay - cy
+        rx = dx * math.cos(r) + dy * math.sin(r)
+        ry = -dx * math.sin(r) + dy * math.cos(r)
+        ax, ay = s.width / 2 + rx, s.height / 2 + ry
+    if alpha < 1:
+        s = s.copy()
+        s.putalpha(s.split()[3].point(lambda v: int(v * alpha)))
+    canvas.alpha_composite_safe(s, round(x - ax), round(y - ay))
+
+
+class Canvas:
+    def __init__(self, base):
+        self.im = base
+
+    def alpha_composite_safe(self, s, x, y):
+        # recorta lo que sale del cuadro (alpha_composite no acepta negativos)
+        l, t = max(0, -x), max(0, -y)
+        r, b = min(s.width, self.im.width - x), min(s.height, self.im.height - y)
+        if r <= l or b <= t:
+            return
+        self.im.alpha_composite(s.crop((l, t, r, b)), (x + l, y + t))
+
+
+def star_poly(cx, cy, r, rot=0.0, k=0.28):
+    pts = []
+    for i in range(8):
+        rr = r if i % 2 == 0 else r * k
+        a = rot + i * math.pi / 4
+        pts.append((cx + rr * math.sin(a), cy - rr * math.cos(a)))
+    return pts
+
+
+# ---------------------------------------------------------------- recursos
+
+
+def build_gift_box():
+    """Caja de regalo dibujada a mano (cuerpo y tapa por separado) para abrirla."""
+    rng = np.random.default_rng(7)
+
+    def wobbly_rect(d, box, fill, outline):
+        x0, y0, x1, y1 = box
+        pts = []
+        for i in range(12):
+            pts.append((x0 + (x1 - x0) * i / 11 + rng.uniform(-2, 2), y0 + rng.uniform(-3, 3)))
+        for i in range(12):
+            pts.append((x1 + rng.uniform(-3, 3), y0 + (y1 - y0) * i / 11))
+        for i in range(12):
+            pts.append((x1 - (x1 - x0) * i / 11, y1 + rng.uniform(-3, 3)))
+        for i in range(12):
+            pts.append((x0 + rng.uniform(-3, 3), y1 - (y1 - y0) * i / 11))
+        d.polygon(pts, fill=fill, outline=outline)
+        d.line(pts + [pts[0]], fill=outline, width=5, joint="curve")
+
+    def texturize(im, seed):
+        a = np.asarray(im).astype(np.float32)
+        tex = paper_texture(im.width, im.height, seed, 14)[..., None]
+        a[..., :3] = np.clip(a[..., :3] + tex, 0, 255)
+        return Image.fromarray(a.astype(np.uint8))
+
+    body = Image.new("RGBA", (470, 340), (0, 0, 0, 0))
+    d = ImageDraw.Draw(body)
+    wobbly_rect(d, (8, 8, 462, 332), RED + (255,), (92, 20, 24, 255))
+    wobbly_rect(d, (205, 10, 265, 330), (214, 172, 92, 255), (140, 100, 40, 255))
+    for _ in range(40):  # lunares blancos tipo acuarela
+        x, y = rng.uniform(25, 445), rng.uniform(25, 315)
+        if 190 < x < 280:
+            continue
+        r = rng.uniform(4, 8)
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(250, 236, 226, 230))
+    body = texturize(body, 3)
+
+    lid = Image.new("RGBA", (530, 120), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lid)
+    wobbly_rect(d, (8, 8, 522, 112), (196, 40, 48, 255), (92, 20, 24, 255))
+    wobbly_rect(d, (233, 10, 297, 110), (222, 182, 100, 255), (140, 100, 40, 255))
+    lid = texturize(lid, 4)
+    return with_shadow(body), with_shadow(lid)
+
+
+def build_title():
+    big = ImageFont.truetype("fonts/Gloock-Regular.ttf", 230)
+    script = ImageFont.truetype("fonts/GreatVibes.ttf", 190)
+    w1 = Image.new("RGBA", (1000, 320), (0, 0, 0, 0))
+    d = ImageDraw.Draw(w1)
+    d.text((500, 160), "Vlogmas", font=big, anchor="mm", fill=BURGUNDY,
+           stroke_width=10, stroke_fill=(252, 247, 238))
+    w2 = Image.new("RGBA", (900, 300), (0, 0, 0, 0))
+    d = ImageDraw.Draw(w2)
+    d.text((450, 150), "by Cami", font=script, anchor="mm", fill=(176, 36, 44),
+           stroke_width=8, stroke_fill=(252, 247, 238))
+    return (with_shadow(w1.crop(w1.getbbox()), off=(6, 10), blur=8, alpha=0.3),
+            with_shadow(w2.crop(w2.getbbox()), off=(6, 10), blur=8, alpha=0.3))
+
+
+def build_label():
+    """Etiqueta de papel crema con borde troquelado detras del titulo."""
+    w, h = 940, 640
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    pts = []
+    for i in range(120):  # borde ondulado (festoneado)
+        a = 2 * math.pi * i / 120
+        r = 1 + 0.018 * math.sin(a * 24)
+        pts.append((w / 2 + (w / 2 - 14) * r * math.cos(a), h / 2 + (h / 2 - 14) * r * math.sin(a)))
+    d.polygon(pts, fill=(251, 246, 236, 255))
+    inner = [(w / 2 + (x - w / 2) * 0.93, h / 2 + (y - h / 2) * 0.9) for x, y in pts]
+    d.line(inner + [inner[0]], fill=GOLD + (255,), width=3)
+    a = np.asarray(im).astype(np.float32)
+    a[..., :3] = np.clip(a[..., :3] + paper_texture(w, h, 9, 8)[..., None], 0, 255)
+    return with_shadow(Image.fromarray(a.astype(np.uint8)))
+
+
+def build_background():
+    tex = paper_texture(W, H, 2, 9)
+    cream = np.zeros((H, W, 3), np.float32) + CREAM
+    yy, xx = np.mgrid[0:H, 0:W]
+    vig = ((xx - W / 2) / W) ** 2 + ((yy - H / 2) / H) ** 2
+    cream = cream * (1 - 0.35 * vig[..., None]) + tex[..., None]
+    plain = Image.fromarray(np.clip(cream, 0, 255).astype(np.uint8)).convert("RGBA")
+
+    pat = Image.open(f"{A}/pattern.png").convert("RGB")
+    PH = 2200
+    pat = pat.resize((round(pat.width * PH / pat.height), PH), Image.LANCZOS)
+    p = np.asarray(pat).astype(np.float32)
+    p = p * 0.82 + np.array(CREAM, np.float32) * 0.18  # algo mas suave para que respire
+    t2 = paper_texture(pat.width, PH, 5, 9)
+    yy, xx = np.mgrid[0:PH, 0:pat.width]
+    vig = ((xx - pat.width / 2) / pat.width) ** 2 + ((yy - PH / 2) / PH) ** 2
+    p = p * (1 - 0.3 * vig[..., None]) + t2[..., None]
+    pattern = Image.fromarray(np.clip(p, 0, 255).astype(np.uint8)).convert("RGBA")
+    return plain, pattern
+
+
+R = {}
+
+
+def init():
+    R["plain"], R["pattern"] = build_background()
+    R["body"], R["lid"] = build_gift_box()
+    R["bow"] = load("bow.png", width=300)
+    R["card"] = load("card.png", width=360)
+    R["car"] = load("car.png", width=600)
+    R["tree"] = load("tree.png", height=980)
+    R["gifts"] = load("gifts.png", width=520)
+    R["mug"] = load("mug.png", width=250)
+    R["doll"] = load("doll.png", height=1250)
+    R["orn"] = [load(f"orn{i}.png", width=wd) for i, wd in ((0, 250), (1, 220), (2, 170))]
+    R["branch"] = load("orn3.png", height=380)
+    R["title1"], R["title2"] = build_title()
+    R["label"] = build_label()
+
+
+# ---------------------------------------------------------------- camara
+
+PAN = 420.0
+
+
+def cam_x(t):
+    return PAN * ease(prog(t, 1.9, 6.6))
+
+
+def zoom(t):
+    z = 1 + 0.07 * ease(prog(t, 3.6, 5.3)) - 0.07 * ease(prog(t, 5.6, 6.6))
+    z += 0.05 * ease(prog(t, 6.8, 8.0))  # push-in final lento
+    return z
+
+
+# ---------------------------------------------------------------- escenas
+
+
+def scene_bg(cv, t):
+    """Escena 1 revela el patron desde la caja (iris de papel); luego paralaje."""
+    pat = R["pattern"]
+    px = (W - pat.width) / 2 + 60 - cam_x(t) * 0.35
+    py = (H - pat.height) / 2 + 20 * math.sin(t * 0.6)
+    reveal = prog(t, 1.0, 1.9)
+    if reveal >= 1:
+        cv.alpha_composite_safe(pat, round(px), round(py))
+        return
+    cv.im.alpha_composite(R["plain"])
+    if reveal <= 0:
+        return
+    rr = ease_out(reveal) * 1300
+    mask = Image.new("L", (W, H), 0)
+    pts = []
+    for i in range(90):
+        a = 2 * math.pi * i / 90
+        r = rr * (1 + 0.04 * math.sin(a * 7 + t * 8)) + (12 if i % 2 else -12)  # borde rasgado
+        pts.append((540 + r * math.cos(a), 1080 + r * math.sin(a)))
+    ImageDraw.Draw(mask).polygon(pts, fill=255)
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    tmp = Canvas(layer)
+    tmp.alpha_composite_safe(pat, round(px), round(py))
+    sh = mask.filter(ImageFilter.GaussianBlur(14)).point(lambda v: int(v * 0.35))
+    shadow = Image.new("RGBA", (W, H), (60, 30, 20, 0))
+    shadow.putalpha(sh)
+    cv.im.alpha_composite(shadow, (8, 12))
+    layer.putalpha(mask)
+    cv.im.alpha_composite(layer)
+
+
+def scene1_gift(cv, t):
+    if t > 2.0:
+        return
+    ts = step(t)
+    cx, base = 540, 1300
+    # caida con rebote
+    drop = back_out(prog(ts, 0.0, 0.35), 1.6)
+    y = base - (1 - drop) * 1300
+    # se sacude (anticipacion)
+    shake = math.sin(ts * 60) * 6 * (prog(ts, 0.4, 0.55) - prog(ts, 0.85, 0.95))
+    sq = 1 + 0.04 * math.sin(ts * 40) * prog(ts, 0.45, 0.6) * (1 - prog(ts, 0.85, 0.95))
+    # la caja baja y sale tras abrirse
+    leave = ease(prog(t, 1.2, 1.7))
+    jx, jy, jr = jitter(t, 1.5, 1)
+    by = y + leave * 1400
+    place(cv, R["body"], cx + jx, by + jy, rot=shake * 0.5 + jr, sx=1 / sq, sy=sq, anchor=(0.5, 1.0))
+    body_top = by - (R["body"].height - 80) * sq
+
+    # tapa + lazo salen volando
+    op = prog(t, 0.95, 1.75)
+    lid_y = body_top + 30 - ease_out(op) * 900 + op * op * 1400
+    lid_x = cx - op * 820
+    place(cv, R["lid"], lid_x + jx, lid_y, rot=op * 38 + shake, anchor=(0.5, 1.0))
+    bow_y = lid_y - 70 - ease_out(prog(t, 1.0, 1.6)) * 700
+    bow_x = cx + prog(t, 1.0, 1.6) * 760
+    place(cv, R["bow"], bow_x, bow_y, rot=-prog(t, 1.0, 1.6) * 70 + shake, scale=0.85 + 0.25 * op)
+
+    # estallido de estrellitas doradas al abrir
+    burst = prog(t, 0.95, 1.7)
+    if 0 < burst < 1:
+        d = ImageDraw.Draw(cv.im)
+        rng = np.random.default_rng(3)
+        for i in range(18):
+            a = rng.uniform(-math.pi * 0.95, -math.pi * 0.05)
+            sp = rng.uniform(300, 650)
+            r = ease_out(burst) * sp
+            sx, sy = cx + math.cos(a) * r, body_top + math.sin(a) * r + burst ** 2 * 200
+            size = rng.uniform(12, 26) * (1 - burst)
+            d.polygon(star_poly(sx, sy, size, t * 4 + i), fill=GOLD if i % 3 else RED)
+
+
+def scene_ornaments(cv, t, front=True):
+    """Adornos colgando (capa de primer plano: paralaje rapido)."""
+    inn = back_out(prog(step(t), 1.85, 2.35), 1.4)
+    out = ease(prog(t, 5.0, 5.5))
+    if inn <= 0 or out >= 1:
+        return
+    off = -(cam_x(t) - cam_x(3.5)) * 1.5
+    d = ImageDraw.Draw(cv.im)
+    specs = [(170, 430, 0, 0.0), (330, 640, 1, 1.3), (930, 520, 2, 2.1)]
+    for x0, length, i, ph in specs:
+        L = length * inn - out * (length + 500)
+        sway = math.sin(step(t) * 3.2 + ph) * 6 * inn
+        ax = x0 + off
+        bx = ax + math.sin(math.radians(sway)) * L
+        by = math.cos(math.radians(sway)) * L
+        d.line([(ax, -10), (bx, by)], fill=(176, 132, 60), width=3)
+        place(cv, R["orn"][i], bx, by - 10, rot=-sway, anchor=(0.5, 0.06))
+    place(cv, R["branch"], 1010 + off * 1.1, -60 - out * 400 + (1 - inn) * -300, rot=-8,
+          anchor=(0.5, 0.0))
+
+
+def scene2_card_car(cv, t):
+    # la tarjeta vuela de izquierda a derecha, revoloteando
+    p = prog(t, 1.95, 3.15)
+    if 0 < p < 1:
+        ts = step(t)
+        x = -260 + ease(p) * (W + 520)
+        y = 760 - math.sin(p * math.pi) * 180 + math.sin(ts * 9) * 30
+        rot = -12 + math.sin(ts * 7) * 14
+        flap = 0.75 + 0.25 * abs(math.cos(ts * 8))  # se "dobla" como papel al volar
+        place(cv, R["card"], x, y, rot=rot, sx=flap)
+    # el carro entra por la derecha y sale por la izquierda
+    p = prog(t, 2.55, 3.75)
+    if 0 < p < 1:
+        ts = step(t)
+        x = W + 360 - ease(p) * (W + 760)
+        bump = -abs(math.sin(ts * 14)) * 10
+        rot = math.sin(ts * 14) * 1.5
+        y = 1430 + bump
+        d = ImageDraw.Draw(cv.im)
+        # nubecitas de humo de papel detras del carro
+        for k in range(3):
+            q = (ts * 3 + k / 3) % 1
+            r = 14 + q * 26
+            cx = x + 300 + q * 120
+            d.ellipse((cx - r, y - 40 - r - q * 40, cx + r, y - 40 + r - q * 40),
+                      fill=(252, 248, 240), outline=(200, 180, 160), width=3)
+        place(cv, R["car"], x, y, rot=rot, anchor=(0.5, 1.0))
+
+
+def world_off(t):
+    return -(cam_x(t) - cam_x(4.9))
+
+
+def tree_state(t):
+    ts = step(t)
+    grow = back_out(prog(ts, 3.55, 4.1), 1.8)
+    fold = ease(prog(t, 6.15, 6.6))  # se pliega como pop-up de libro
+    return grow, fold
+
+
+GIFT_X, GIFT_Y = 700, 1720
+
+
+def scene3_tree_gifts(cv, t, layer):
+    grow, fold = tree_state(t)
+    off = world_off(t)
+    if layer == "back" and grow > 0 and fold < 1:
+        jx, jy, jr = jitter(t, 1.2, 4)
+        sway = math.sin(step(t) * 2.4) * 1.5
+        place(cv, R["tree"], 600 + off + jx, 1640, rot=sway + jr, sx=grow, sy=grow * (1 - fold),
+              anchor=(0.5, 1.0))
+        # taza a un lado
+        mg = back_out(prog(step(t), 4.35, 4.7), 2.0)
+        place(cv, R["mug"], 255 + off * 1.15, 1660, scale=mg * (1 - fold), rot=-6 + jr,
+              anchor=(0.5, 1.0))
+    if layer == "gifts":
+        g = prog(step(t), 4.05, 4.45)
+        if g <= 0:
+            return
+        pick = prog(t, 5.95, 6.1)
+        if pick >= 1:
+            return
+        hop = abs(math.sin(step(t) * 9)) * 22 * (1 - prog(t, 4.45, 5.2))
+        place(cv, R["gifts"], GIFT_X + off, GIFT_Y - hop - (1 - back_out(g, 2.0)) * 300 - pick * 120,
+              scale=0.4 + 0.6 * back_out(g, 2.0), rot=math.sin(step(t) * 9) * 3,
+              anchor=(0.5, 1.0))
+
+
+def scene4_doll(cv, t):
+    if t < 5.15 or t > 6.7:
+        return
+    ts = step(t)
+    off = world_off(t)
+    # entra caminando, se detiene a recoger, sale hacia la derecha
+    walk_in = ease(prog(ts, 5.15, 5.9))
+    walk_out = prog(ts, 6.05, 6.6) ** 1.5
+    x = -380 + walk_in * (GIFT_X + off + 380 - 80) + walk_out * 900
+    walking = (5.15 < ts < 5.9) or ts > 6.05
+    ph = math.floor(t * 12)
+    bob = -abs(math.sin(ph * math.pi / 3)) * 20 if walking else 0
+    rot = (3 if ph % 2 else -3) if walking else 0
+    feet = 1875
+    place(cv, R["doll"], x, feet + bob, rot=rot, anchor=(0.5, 1.0))
+    # regalos en brazos despues de recogerlos
+    if ts >= 6.0:
+        place(cv, R["gifts"], x + 30, feet - 470 + bob, scale=0.62, rot=rot * 1.4 - 4,
+              anchor=(0.5, 0.5))
+
+
+def scene_title(cv, t):
+    p = prog(step(t), 6.4, 6.8)
+    if p <= 0:
+        return
+    float_y = math.sin(t * 2.6) * 12 * prog(t, 6.8, 7.3)
+    float_r = math.sin(t * 1.9) * 1.2 * prog(t, 6.8, 7.3)
+    cy = 930 + float_y
+    place(cv, R["label"], 540, cy + 10, scale=back_out(p, 1.6), rot=float_r * 0.6)
+    p1 = back_out(prog(step(t), 6.5, 6.9), 2.4)
+    p2 = back_out(prog(step(t), 6.65, 7.05), 2.4)
+    place(cv, R["title1"], 540, cy - 75, scale=p1 * 0.95, rot=float_r - 2 * (1 - p1))
+    place(cv, R["title2"], 560, cy + 125, scale=p2 * 0.95, rot=float_r * 1.3 - 3)
+
+    # estrellitas que aparecen y titilan alrededor
+    d = ImageDraw.Draw(cv.im)
+    rng = np.random.default_rng(11)
+    for i in range(16):
+        a = 2 * math.pi * i / 16 + rng.uniform(-0.2, 0.2)
+        rx, ry = rng.uniform(470, 530), rng.uniform(320, 380)
+        sx, sy = 540 + math.cos(a) * rx, cy + math.sin(a) * ry
+        born = 6.7 + i * 0.05
+        if t < born:
+            continue
+        tw = 0.5 + 0.5 * math.sin(t * rng.uniform(5, 9) + i * 1.7)
+        size = rng.uniform(14, 28) * back_out(prog(t, born, born + 0.25), 2.5) * (0.45 + 0.55 * tw)
+        d.polygon(star_poly(sx, sy, size, 0.2 * math.sin(t + i)), fill=GOLD if i % 4 else RED)
+
+
+def render_frame(i):
+    t = i / FPS
+    cv = Canvas(Image.new("RGBA", (W, H), CREAM + (255,)))
+    scene_bg(cv, t)
+    scene3_tree_gifts(cv, t, "back")
+    scene2_card_car(cv, t)
+    scene3_tree_gifts(cv, t, "gifts")
+    scene4_doll(cv, t)
+    scene_title(cv, t)
+    scene1_gift(cv, t)
+    scene_ornaments(cv, t)
+    im = cv.im.convert("RGB")
+    z = zoom(t)
+    if abs(z - 1) > 1e-3:
+        cw, ch = W / z, H / z
+        im = im.resize((W, H), Image.BICUBIC, box=((W - cw) / 2, (H - ch) / 2, (W + cw) / 2, (H + ch) / 2))
+    return im.tobytes()
+
+
+# ---------------------------------------------------------------- sonido
+
+SR = 44100
+
+
+def synth_audio(path):
+    n = int(SR * DUR)
+    out = np.zeros(n, np.float32)
+    rng = np.random.default_rng(0)
+
+    def add(sig, at, gain=1.0):
+        s = int(at * SR)
+        e = min(n, s + len(sig))
+        out[s:e] += sig[: e - s] * gain
+
+    def tt(d):
+        return np.arange(int(d * SR)) / SR
+
+    def bell(f, d=1.2):
+        x = tt(d)
+        env = np.exp(-x * 4)
+        return env * (np.sin(2 * np.pi * f * x) + 0.5 * np.sin(2 * np.pi * f * 2.76 * x)
+                      + 0.25 * np.sin(2 * np.pi * f * 5.4 * x) * np.exp(-x * 10))
+
+    def jingle(d=0.5):  # cascabel: ruido brillante con modulacion rapida
+        x = tt(d)
+        nz = rng.normal(0, 1, len(x))
+        nz = nz - np.convolve(nz, np.ones(4) / 4, "same")
+        return nz * np.exp(-x * 9) * (0.6 + 0.4 * np.sin(2 * np.pi * 28 * x))
+
+    def whoosh(d=0.6, up=True):
+        x = tt(d)
+        nz = rng.normal(0, 1, len(x))
+        k = 30
+        nz = np.convolve(nz, np.ones(k) / k, "same") * 4
+        env = np.sin(np.pi * x / d) ** 2
+        return nz * env
+
+    def pop(f0=500, d=0.12):
+        x = tt(d)
+        f = f0 * (1 + 2 * np.exp(-x * 40))
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 30)
+
+    def tap(d=0.06):
+        x = tt(d)
+        return rng.normal(0, 1, len(x)) * np.exp(-x * 80) * 0.5 + np.sin(2 * np.pi * 120 * x) * np.exp(-x * 50)
+
+    # cajita de musica de fondo (vals suave)
+    notes = [659, 784, 988, 784, 880, 1047, 880, 784, 659, 784, 988, 1175, 1047, 988, 880, 784,
+             659, 784, 988, 1319, 1175, 1047]
+    for k, f in enumerate(notes):
+        add(bell(f, 1.0) * 0.5, 0.15 + k * 0.36, 0.06)
+    add(pop(300), 0.33, 0.35)
+    for k in range(5):
+        add(jingle(0.25), 0.45 + k * 0.09, 0.08)
+    for k in range(6):  # se abre el regalo: cascabeles + campanita
+        add(jingle(0.5), 0.95 + k * 0.05, 0.12)
+    for k, f in enumerate([1319, 1568, 2093]):
+        add(bell(f, 1.4), 1.0 + k * 0.08, 0.12)
+    add(whoosh(0.9), 1.95, 0.25)
+    add(whoosh(0.9), 2.6, 0.22)
+    for k, f in enumerate([523, 659]):  # bocinita del carro: "bip bip"
+        x = tt(0.12)
+        add(np.sign(np.sin(2 * np.pi * f * x)) * np.exp(-x * 8) * 0.3, 2.9 + k * 0.17, 0.12)
+    add(pop(420), 3.6, 0.35)
+    for k in range(3):
+        add(pop(600 + k * 120), 4.08 + k * 0.1, 0.3)
+    add(pop(700), 4.4, 0.25)
+    for k in range(9):
+        add(tap(), 5.2 + k * 0.17, 0.25)
+    add(pop(520), 5.97, 0.35)
+    for k in range(5):
+        add(tap(), 6.1 + k * 0.17, 0.2)
+    for k, f in enumerate([1047, 1319, 1568, 2093, 2637]):  # titulo: glissando de campanitas
+        add(bell(f, 1.6), 6.45 + k * 0.07, 0.11)
+    for k in range(12):
+        add(bell(2637 + 400 * (k % 3), 0.6) * 0.5, 6.9 + k * 0.09, 0.05)
+    add(jingle(0.8), 6.5, 0.1)
+
+    fade = np.ones(n, np.float32)
+    fl = int(0.4 * SR)
+    fade[-fl:] = np.linspace(1, 0, fl)
+    out *= fade
+    out /= max(1e-6, np.abs(out).max()) / 0.85
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((out * 32767).astype(np.int16).tobytes())
+
+
+# ---------------------------------------------------------------- main
+
+
+def main():
+    os.makedirs("out", exist_ok=True)
+    init()
+    if "--still" in sys.argv:
+        for s in sys.argv[sys.argv.index("--still") + 1:]:
+            i = round(float(s) * FPS)
+            Image.frombytes("RGB", (W, H), render_frame(i)).save(f"out/still_{s}.png")
+        return
+    synth_audio("out/audio.wav")
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", "out/audio.wav",
+           "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
+           "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
+           "out/vlogmas_by_cami.mp4"]
+    ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    with Pool(os.cpu_count(), initializer=init) as pool:
+        for k, fr in enumerate(pool.imap(render_frame, range(NF), chunksize=4)):
+            ff.stdin.write(fr)
+            if k % 30 == 0:
+                print("frame", k, flush=True)
+    ff.stdin.close()
+    ff.wait()
+
+
+if __name__ == "__main__":
+    main()
