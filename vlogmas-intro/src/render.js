@@ -27,7 +27,7 @@ const server = http.createServer((req, res) => {
   const si = process.argv.indexOf("--stills");
   const outDir = path.join(ROOT, si > 0 ? "stills" : "frames");
   fs.mkdirSync(outDir, { recursive: true });
-  const list = si > 0 ? process.argv[si + 1].split(",").map(Number).map(t => Math.round(t * 30)) : [...Array(240).keys()];
+  const list = si > 0 ? process.argv[si + 1].split(",").map(Number).map(t => Math.round(t * 30)) : [...Array(await page.evaluate(() => window.FRAMES)).keys()];
   for (const i of list) {
     const url = await page.evaluate(i => window.renderFrame(i), i);
     fs.writeFileSync(path.join(outDir, `f${String(i).padStart(4, "0")}.jpg`), Buffer.from(url.split(",")[1], "base64"));

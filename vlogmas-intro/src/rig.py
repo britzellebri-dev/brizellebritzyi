@@ -97,10 +97,39 @@ shoe = ndi_shoe = (yy > 1640) & (lum > 120)
 shoe = np.asarray(Image.fromarray((shoe * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(31))) > 127
 under = im.copy(); under[..., 3] = np.where((yy >= HIP) & ~shoe & (yy < 1745), im[..., 3], 0)
 layers["rig-piernas-fondo"] = under
+
+# ── brazo que saluda (brazo de la derecha de la pantalla): brazo superior + manga encima ──
+SHOULDER_R = (650, 490)
+HEM = [(604, 503), (688, 461)]
+UP_R = HEM + [(697, 470), (704, 560), (708, 660), (690, 690), (650, 700), (620, 680), (612, 640), (600, 580), (603, 520)]
+upm = poly_mask(UP_R) & (im[..., 3] > 0)
+up = np.zeros_like(im)
+# tapita de hombro (piel) bajo la manga para que el brazo gire sin dejar un corte recto
+capm = Image.new("L", (W, H), 0)
+ImageDraw.Draw(capm).ellipse([SHOULDER_R[0] - 41, SHOULDER_R[1] - 41, SHOULDER_R[0] + 41, SHOULDER_R[1] + 41], fill=255)
+capm = np.asarray(capm) > 127
+up[capm] = (238, 136, 82, 255)
+up[upm] = im[upm]
+layers["rig-brazo-der"] = up
+# la manga (solo la tela negra) se dibuja encima del brazo
+sl = poly_mask([(575, 395), (712, 385), (712, 470), (688, 461), (604, 503), (580, 512)])
+lumi = im[..., :3].astype(int).mean(-1)
+manga = im.copy(); manga[..., 3] = np.where(sl & (lumi < 120) & (im[..., 3] > 0), im[..., 3], 0)
+layers["rig-manga-der"] = manga
+# el cuerpo queda sin ese brazo (detrás hay fondo; el contorno del busto se conserva)
+gone = upm & (xx > 604)
+body[..., 3] = np.where(gone, 0, body[..., 3])
+
+# ── labios (para fruncirlos en el beso) ──
+LIPS = [(413, 233), (424, 225), (439, 221), (450, 225), (463, 227), (473, 237), (480, 251), (469, 259), (450, 265), (431, 260), (419, 249)]
+lm = np.asarray(Image.fromarray((poly_mask(LIPS) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))).astype(np.float32)
+lips = im.copy(); lips[..., 3] = (lm * (im[..., 3] / 255)).astype(np.uint8)
+layers["rig-labios"] = lips
+
 layers["rig-cuerpo"] = body
 
 meta = {"size": [W, H], "elbowL": ELBOW_L, "elbowR": ELBOW_R, "hip": HIP,
-        "hipL": [330, HIP], "hipR": [545, HIP]}
+        "hipL": [330, HIP], "hipR": [545, HIP], "shoulderR": SHOULDER_R}
 for name, a in layers.items():
     Image.fromarray(a, "RGBA").save(C + name + ".png")
 json.dump(meta, open(C + "rig.json", "w"))

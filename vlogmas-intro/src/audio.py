@@ -1,4 +1,5 @@
 """Música instrumental original + efectos, sincronizados con la animación (sin voces).
+Gancho de Britzy (0–3.2 s) y luego el resto, desplazado 2.25 s (OFF).
 
 Uso:  python3 src/audio.py   → assets/audio.wav (8 s, 48 kHz, estéreo)
 4 compases a 120 bpm = 2 s por compás = una escena por compás.
@@ -7,14 +8,15 @@ import numpy as np
 import wave
 
 SR = 48000
-DUR = 8.0
+DUR = 10.25
+OFF = 2.25  # lo que antes empezaba en 0 s ahora empieza tras el gancho
 N = int(SR * DUR)
 rng = np.random.default_rng(3)
 L = np.zeros(N); R = np.zeros(N)
 
 
 def add(sig, t0, gain=1.0, pan=0.0):
-    i = int(t0 * SR)
+    i = int((t0 + OFF) * SR)
     if i >= N: return
     sig = sig[: N - i]
     L[i:i + len(sig)] += sig * gain * np.sqrt((1 - pan) / 2)
@@ -121,8 +123,7 @@ def pop(): t = tt(.15); return np.sin(2 * np.pi * (300 + 600 * np.exp(-t * 40)) 
 def thump(): t = tt(.25); return np.sin(2 * np.pi * (90 + 80 * np.exp(-t * 30)) * t) * np.exp(-t * 18) + paper(.25, 120) * .2
 
 
-# escena 1 · Britzy entra caminando con el regalo (gancho)
-for k in range(3): add(thump() * .45, .05 + k * .4, .22, pan=-.4 + k * .3)
+# escena 1 · el regalo en sus manos
 add(paper(.35, 330), .95, .22, pan=-.1)         # el regalo tiembla en sus manos
 add(paper(.25, 600), 1.2, .32)                  # se rasga
 add(pop(), 1.25, .35)
@@ -148,6 +149,42 @@ for i, m in enumerate([79, 81, 83, 84, 86, 88, 91]):
     add(tink(m), 6.5 + i * .065, .13, pan=-.6 + i * .2)
 add(shimmer(1.4, 96), 7.35, .2)
 add(bell(96, 1.5), 7.15, .1, -.4)
+
+
+# ── GANCHO · Britzy (tiempos reales, sin desplazar) ──────────────────────────
+OFF = 0.0
+def smack():  # besito de labios (chasquido + pop), sin voz
+    t = tt(.12); n = noise(.12); n = n - lowpass(n, .3)
+    return n * np.exp(-t * 60) * .8 + np.sin(2 * np.pi * (900 - 2500 * t) * t) * np.exp(-t * 35) * .6
+def swish(d=.16):
+    return whoosh(d, .05, .35)
+def fall(d=.42):  # silbido que baja mientras el regalo cae
+    t = tt(d); f = 1800 * np.exp(-t * 2.4)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) ** 2 * .5
+# pasitos al caminar
+for k in range(3): add(thump() * .5, .2 + k * .4, .24, pan=-.5 + k * .3)
+# saludo: «swish» de la manita en cada vaivén + campanita de hola
+for k in range(7): add(swish(), .1 + k * .203, .09, pan=.5)
+add(bell(88, 1.4), 1.05, .14, .4); add(bell(92, 1.2), 1.15, .1, .5)
+# parpadeo: tic suave
+add(pop() * .4, .52, .12)
+# guiño: destello mágico
+add(shimmer(.8, 96), 1.64, .2, .5); add(tink(100), 1.68, .16, .6)
+# beso: mano a la boca, besito y el corazón que sale volando
+add(swish(.25), 1.92, .1, .2)
+add(smack(), 2.4, .5, .1)
+add(pop(), 2.46, .3, .3); add(whoosh(.5, .03, .3), 2.46, .18, .6)
+for i, m in enumerate([84, 88, 91, 96]): add(tink(m), 2.5 + i * .06, .12, pan=.2 + i * .15)
+# el regalo cae del cielo y lo atrapa
+add(fall(), 2.62, .22); add(thump(), 3.03, .5); add(pop(), 3.04, .25); add(bell(84, 1.6), 3.05, .12)
+# música de entrada (mismo pulso de 120 bpm, enlaza con la música del resto)
+for k in range(9):
+    add(shaker(), .25 + k * .25 - .25, .05 if k % 2 else .09, pan=.35)
+for k, m in enumerate([48, 55, 48, 55]):
+    add(pluck(m, .5), .25 + k * .5, .14, pan=-.2)
+add(pad([60, 64, 67], 2.3), 0.0, .07)
+for b, m in [(0, 72), (.5, 76), (1, 79), (1.5, 84), (2, 79), (2.5, 76), (3, 74), (3.5, 71)]:
+    add(celesta(m, 1.2), .25 + b * .5, .12, pan=.15)
 
 # ── mezcla ────────────────────────────────────────────────────────────────────
 st = np.stack([L, R], 1)
