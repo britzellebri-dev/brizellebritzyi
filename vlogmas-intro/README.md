@@ -7,7 +7,7 @@ Las ilustraciones (`assets/original/`) y el video final no se suben al repositor
 
 | Escena | Tiempo | Qué pasa |
 |---|---|---|
-| 0 · Gancho: Britzy | 0–3.2 s | Entra caminando (pasos) y saludando con la mano, parpadea, guiña con destello, se lleva la mano a la boca, frunce los labios y lanza un beso con corazones; el regalo cae del cielo y lo atrapa. Cada gesto con su sonido (sin voces). |
+| 0 · Gancho: Britzy | 0–3.2 s | Entra caminando (pose caminando de su hoja de poses, con zancada), cambia a la pose saludando mirando a la cámara (la mano se mueve), parpadea, guiña con destello, se lleva la mano a la boca, frunce los labios y lanza un beso con corazones; el regalo cae del cielo y lo atrapa. Cada gesto con su sonido (sin voces). |
 | 1 · El regalo | 3.2–4.3 s | Lo levanta, tiembla, la tapa sale volando, estallan estrellas y adornos; la cámara entra en la luz. |
 | 2 · La magia | 4.3–6.4 s | Esferas colgando que se balancean, la carta a Santa vuela →, el carrito rosado cruza ←, barrido final. |
 | 3 · El mundo Vlogmas | 6.4–8.3 s | El árbol se dibuja en zig-zag, estrella con destello, regalos, taza, campana y lazo animados. |
@@ -18,7 +18,7 @@ Las ilustraciones (`assets/original/`) y el video final no se suben al repositor
 ```bash
 cd vlogmas-intro
 python3 src/prep.py        # recortes → assets/cut/ + papel de fondo
-python3 src/rig.py         # Britzy en piezas (cuerpo, brazos, piernas, labios) para animarla
+python3 src/rig.py         # Britzy en piezas (cuerpo, brazos, piernas, labios) + poses caminando/saludo de britzy-poses.png
 python3 src/audio.py       # música + efectos → assets/audio.wav
 node src/render.js         # 240 cuadros → frames/
 ffmpeg -y -framerate 30 -i frames/f%04d.jpg -i assets/audio.wav -c:v libx264 -preset slow -crf 17 \

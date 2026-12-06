@@ -164,7 +164,8 @@ def fall(d=.42):  # silbido que baja mientras el regalo cae
 # pasitos al caminar
 for k in range(3): add(thump() * .5, .2 + k * .4, .24, pan=-.5 + k * .3)
 # saludo: «swish» de la manita en cada vaivén + campanita de hola
-for k in range(7): add(swish(), .1 + k * .203, .09, pan=.5)
+for k in range(4): add(swish(), 1.08 + k * .2, .1, pan=.5)
+for tt0 in (1.0, 1.56): add(pop() * .7, tt0, .22); add(tink(98), tt0 + .02, .1, .3)  # cambio de pose
 add(bell(88, 1.4), 1.05, .14, .4); add(bell(92, 1.2), 1.15, .1, .5)
 # parpadeo: tic suave
 add(pop() * .4, .52, .12)

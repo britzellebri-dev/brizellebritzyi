@@ -134,3 +134,41 @@ for name, a in layers.items():
     Image.fromarray(a, "RGBA").save(C + name + ".png")
 json.dump(meta, open(C + "rig.json", "w"))
 print("rig ok", list(layers))
+
+# ── poses nuevas de la hoja de Britzy: caminando y saludando mirando a la cámara ──
+from scipy import ndimage as ndi
+sheet = np.asarray(Image.open("assets/original/britzy-poses.png").convert("RGBA"))
+labs, _ = ndi.label(ndi.binary_dilation(sheet[..., 3] > 20, iterations=2))
+
+
+def pose(name, comps_at, box):
+    keep = np.isin(labs, [labs[y, x] for x, y in comps_at])
+    x0, y0, x1, y1 = box
+    p = sheet.copy(); p[..., 3] = np.where(keep, p[..., 3], 0)
+    Image.fromarray(p[y0:y1, x0:x1], "RGBA").save(C + name)
+    print(name, x1 - x0, y1 - y0)
+
+
+def seed(box):  # un píxel opaco de la figura dentro de la caja
+    x0, y0, x1, y1 = box
+    ys, xs = np.where(sheet[y0:y1, x0:x1, 3] > 200)
+    i = len(ys) // 2
+    return xs[i] + x0, ys[i] + y0
+
+
+pose("pose-caminando.png", [seed((224, 532, 614, 1256))], (220, 528, 618, 1259))
+# saludo: la figura + las rayitas de movimiento junto a la mano
+pose("pose-saludo.png", [seed((863, 300, 1112, 780)), seed((1089, 69, 1118, 107)), seed((1110, 69, 1131, 105))], (858, 3, 1136, 784))
+
+# saludo: antebrazo + mano separados para que la mano se mueva de lado a lado (pivote en el codo ≈ 210,258)
+sp = np.asarray(Image.open(C + "pose-saludo.png")).copy()
+h2, w2 = sp.shape[:2]
+fm = Image.new("L", (w2, h2), 0)
+ImageDraw.Draw(fm).polygon([(176, 82), (226, 82), (255, 104), (254, 126), (241, 180), (237, 268), (220, 276),
+                            (196, 273), (189, 250), (189, 166), (176, 152)], fill=255)
+fm = np.asarray(fm) > 127
+hand = sp.copy(); hand[..., 3] = np.where(fm, sp[..., 3], 0)
+base = sp.copy(); base[..., 3] = np.where(fm, 0, sp[..., 3])
+Image.fromarray(hand, "RGBA").save(C + "pose-saludo-mano.png")
+Image.fromarray(base, "RGBA").save(C + "pose-saludo-base.png")
+print("saludo: base + mano")
