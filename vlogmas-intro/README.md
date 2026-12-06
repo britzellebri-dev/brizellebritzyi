@@ -7,8 +7,8 @@ Las ilustraciones (`assets/original/`) y el video final no se suben al repositor
 
 | Escena | Tiempo | Qué pasa |
 |---|---|---|
-| 0 · Gancho: Britzy | 0–3.2 s | Entra caminando (pose caminando de su hoja de poses, con zancada), cambia a la pose saludando mirando a la cámara (la mano se mueve), parpadea, guiña con destello, se lleva la mano a la boca, frunce los labios y lanza un beso con corazones; el regalo cae del cielo y lo atrapa. Cada gesto con su sonido (sin voces). |
-| 1 · El regalo | 3.2–4.3 s | Lo levanta, tiembla, la tapa sale volando, estallan estrellas y adornos; la cámara entra en la luz. |
+| 0 · Gancho: Britzy | 0–3.2 s | Entra caminando (pose caminando de su hoja de poses, con zancada), cambia a la pose de frente saludando y mirando a la cámara (la mano se mueve), guiña con destello y lanza un beso con corazones; el regalo cae del cielo y queda flotando delante de ella. Cada gesto con su sonido (sin voces). |
+| 1 · El regalo | 3.2–4.3 s | Britzy sigue de frente saludando; el regalo flotante tiembla, la tapa sale volando, estallan estrellas y adornos; la cámara entra en la luz. |
 | 2 · La magia | 4.3–6.4 s | Esferas colgando que se balancean, la carta a Santa vuela →, el carrito rosado cruza ←, barrido final. |
 | 3 · El mundo Vlogmas | 6.4–8.3 s | El árbol se dibuja en zig-zag, estrella con destello, regalos, taza, campana y lazo animados. |
 | 4 · Britzy y el título | 8.3–10.25 s | Hoja de papel rasgada sube, Britzy entra caminando con regalos, «VLOGMAS / by Britzy» en burgundy. |

@@ -239,21 +239,21 @@ function drawHand(g, x, y, ang, spread = 1, flip = 1) {
   g.restore();
 }
 // párpado que baja (parpadeo / guiño)
-function drawLid(g, cx, cy, rx, ry, rot, c) {
+function drawLid(g, cx, cy, rx, ry, rot, c, ls = 1) {
   if (c <= .02) return;
   g.save(); g.translate(cx, cy); g.rotate(rot);
   g.save(); g.beginPath(); g.ellipse(0, 0, rx + 3, ry + 4, 0, 0, 7); g.clip();
-  const yl = -ry - 5 + (2 * ry + 7) * c;
+  const yl = -ry - 5 * ls + (2 * ry + 7 * ls) * c;
   const gr = g.createLinearGradient(0, -ry, 0, yl);
   gr.addColorStop(0, "#c9744b"); gr.addColorStop(1, "#ee9660");
   g.fillStyle = gr; g.fillRect(-rx - 6, -ry - 8, 2 * rx + 12, yl + ry + 8);
   g.restore();
-  g.strokeStyle = "#2a1712"; g.lineWidth = 4; g.lineCap = "round";
-  const sag = 7 * c;
+  g.strokeStyle = "#2a1712"; g.lineWidth = 4 * ls; g.lineCap = "round";
+  const sag = 7 * c * ls;
   g.beginPath(); g.moveTo(-rx - 1, yl - 2 * c); g.quadraticCurveTo(0, yl + sag, rx + 1, yl - 2 * c); g.stroke();
   if (c > .8) { // pestañas del ojo cerrado
-    g.lineWidth = 2.4;
-    for (let i = -2; i <= 2; i++) { const px = i * rx * .38, py = yl + sag * (1 - (i / 3) ** 2) * .9; g.beginPath(); g.moveTo(px, py); g.lineTo(px + i * 2, py + 7); g.stroke(); }
+    g.lineWidth = 2.4 * ls;
+    for (let i = -2; i <= 2; i++) { const px = i * rx * .38, py = yl + sag * (1 - (i / 3) ** 2) * .9; g.beginPath(); g.moveTo(px, py); g.lineTo(px + i * 2 * ls, py + 7 * ls); g.stroke(); }
   }
   g.restore();
 }
@@ -325,112 +325,103 @@ function heart(x, y, s, rot = 0, a = 1) {
 
 
 // poses dibujadas de Britzy (hoja de poses): caminando y saludando mirando a la cámara
-const SW1 = 1.0, SW2 = 1.56, PSC = 1480 / 770;
-function drawPoses(t) {
+const SW1 = 1.0, PSC = 1480 / 770;
+const GIFTF = { x: 420, y: 1350, w: 300 }; // el regalo flota con magia delante de ella
+const floatY = t => Math.sin(t * 3.2) * 10;
+function poseSprite(kind, x, feet, sc, o = {}) {
   const g = BZC.getContext("2d");
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.imageSmoothingQuality = "high";
-  let gx;
-  if (t < SW1) { // caminando hacia el centro: rebote, balanceo y zancada (las piernas se abren y cierran)
+  let toS;
+  if (kind === "walk") { // caminando: rebote, balanceo y zancada (las piernas se abren y cierran)
     const im = IMG["pose-caminando"], w = im.width, h = im.height;
-    const x = lerp(170, 545, eOut(prog(t, 0, SW1 + .05)));
-    const ph = t * Math.PI * 2.5, amp = 1 - .5 * prog(t, .8, SW1);
-    const bob = -Math.abs(Math.sin(ph)) * 18 * amp, rot = Math.sin(ph) * .02 * amp;
-    gx = x;
-    g.translate(x, 1885 + bob); g.rotate(rot); g.scale(PSC, PSC); g.translate(-205, -722);
+    const ph = o.ph || 0, amp = o.amp ?? 1;
+    const bob = -Math.abs(Math.sin(ph)) * 18 * amp * sc / PSC, rot = Math.sin(ph) * .02 * amp;
+    g.translate(x, feet + bob); g.rotate(rot); g.scale(sc, sc); g.translate(-205, -722);
     const HIPY = 300, px = 205, st = .11 * Math.sin(ph) * amp;
     g.drawImage(im, 0, 0, w, HIPY, 0, 0, w, HIPY);
     for (let y = HIPY; y < h; y += 4) {
       const f = 1 + st * (y - HIPY) / (h - HIPY);
       g.drawImage(im, 0, y, w, 4, px - px * f, y, w * f, 4.6);
     }
-  } else { // saludando y mirando a la cámara: la mano va de lado a lado
-    const k = t - SW1;
+    toS = (px2, py) => [x + (px2 - 205) * sc, feet + (py - 722) * sc];
+  } else { // de frente, mirando a la cámara y saludando (la mano va de lado a lado)
+    const k = o.wk || 0;
     const pop = 1 + .06 * Math.exp(-k * 10) * Math.cos(k * 28);
     const base = IMG["pose-saludo-base"], hand = IMG["pose-saludo-mano"];
-    gx = 545;
-    g.translate(545, 1885); g.scale(PSC * (2 - pop), PSC * pop); g.translate(-139, -778);
+    const sx = sc * (2 - pop), sy = sc * pop;
+    g.translate(x, feet); g.scale(sx, sy); g.translate(-139, -778);
     g.drawImage(base, 0, 0);
-    g.save(); g.translate(210, 258); g.rotate(.17 * Math.sin(k * 15.5)); g.translate(-210, -258); g.drawImage(hand, 0, 0); g.restore();
+    drawLid(g, 106, 72, 11.5, 5.2, .15, o.eyeL || 0, .42);
+    drawLid(g, 144.5, 82, 10.5, 4.8, .1, o.eyeR || 0, .42);
+    g.save(); g.translate(210, 258); g.rotate(.17 * Math.sin(k * 15.5) * (o.waveAmp ?? 1)); g.translate(-210, -258); g.drawImage(hand, 0, 0); g.restore();
+    toS = (px2, py) => [x + (px2 - 139) * sx, feet + (py - 778) * sy];
   }
   ctx.save(); paperShadow(1); ctx.drawImage(BZC, 0, 0); ctx.restore();
-  // destellos al cambiar de pose (como en stop-motion)
-  for (const sw of [SW1, SW2]) {
-    const q = prog(t, sw - .03, sw + .3);
-    if (q > 0 && q < 1) for (let i = 0; i < 7; i++) {
-      const an = i / 7 * 6.28 + sw, r = 260 + 160 * eOut(q);
-      sparkle(gx + Math.cos(an) * r * .8, 1150 + Math.sin(an) * r * 1.3, 26 * Math.sin(q * Math.PI), 1 - q, q * 4);
-    }
+  return toS;
+}
+// destellos al cambiar de pose (como en stop-motion)
+function swapSparkles(t, sw, gx, gy, sz = 1) {
+  const q = prog(t, sw - .03, sw + .3);
+  if (q > 0 && q < 1) for (let i = 0; i < 7; i++) {
+    const an = i / 7 * 6.28 + sw, r = (260 + 160 * eOut(q)) * sz;
+    sparkle(gx + Math.cos(an) * r * .8, gy + Math.sin(an) * r * 1.3, 26 * sz * Math.sin(q * Math.PI), 1 - q, q * 4);
   }
-  return gx;
+}
+// el regalo cerrado (caja + tapa) apoyado en el suelo
+function giftOnFloor(x, y, w, rot = 0, sx = 1, sy = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sx, sy);
+  img(IMG["regalo-caja"], 0, 0, w, { ay: 1 }); img(IMG["regalo-tapa"], 0, 0, w, { ay: 1 });
+  ctx.restore();
 }
 
-// ── GANCHO · BRITZY (0 – 3.2 s): camina saludando, guiña, lanza un beso y atrapa el regalo ──
+// ── GANCHO · BRITZY (0 – 3.2 s): camina, saluda mirando a la cámara, guiña, lanza un beso, cae el regalo ──
 const HOOK = 3.2, SHIFT = 2.25;
 const HEARTS = (() => { const r = rng(21), a = []; for (let i = 0; i < 7; i++) a.push({ an: -0.95 + r() * 1.05, v: 220 + r() * 260, s: 26 + r() * 30, d: r() * .2, rot: (r() - .5) * .8 }); return a; })();
 function hookScene(t) {
-  const we = eOut(prog(t, 0, 1.05));
-  const bx = lerp(230, 540, we);
-  const amp = 1 - prog(t, .8, 1.05);
-  const settle = t > 1.05 ? Math.exp(-(t - 1.05) * 7) * Math.sin((t - 1.05) * 24) : 0;
-  // muñeca derecha: saludo → boca → lanzar el beso → sostener el regalo
-  const wvA = 1 - prog(t, 1.6, 1.85);
-  const wv = Math.sin(t * 15.5);
-  let T = [770 + 22 * wv * wvA, 330 + 8 * Math.abs(wv) * wvA];
-  let hr = .38 * wv * wvA;
-  const km = eIO(prog(t, 1.92, 2.28));
-  T = [lerp(T[0], 540, km), lerp(T[1], 268, km)]; hr = lerp(hr, -.25, km);
-  const kt = eOut(prog(t, 2.4, 2.58));
-  T = [lerp(T[0], 780, kt), lerp(T[1], 300, kt)]; hr = lerp(hr, .15, kt);
-  const kh = eIO(prog(t, 2.68, 3.06));
-  const eyeR = Math.max(prog(t, 1.6, 1.68) * (1 - prog(t, 1.9, 1.99)), 0);
-  const blink = Math.max(0, 1 - Math.abs(t - .55) / .07);
-  const pucker = eOut(prog(t, 2.08, 2.22)) * (1 - eIO(prog(t, 2.45, 2.62)));
-  const base = { t, ph: t * Math.PI * 2.5, amp, settle, sway: Math.sin(t * 2.2) * .01 - .03 * eyeR, holdL: kh,
-    eyeL: blink, eyeR: Math.max(eyeR, blink), pucker };
-  const Ph = rigPose(bx, 1885, 1480, base);                 // postura de sostener (para el objetivo final)
-  const holdW = [Ph.rT[0], Ph.rT[1] - Ph.bob];
-  T = [lerp(T[0], holdW[0], kh), lerp(T[1], holdW[1], kh)];
-  const P = rigPose(bx, 1885, 1480, { ...base, rT: T, handRot: hr * (1 - kh) });
-
+  const xw = lerp(170, 545, eOut(prog(t, 0, SW1 + .05)));
+  const eyeWink = prog(t, 1.6, 1.68) * (1 - prog(t, 1.9, 1.99));
+  const blink = Math.max(0, 1 - Math.abs(t - 2.95) / .07);
+  const waveAmp = lerp(1, .5, prog(t, 1.55, 1.8));
   // cámara: se acerca a la cara para el guiño y el beso, y vuelve
-  const [faceX, faceY] = P.toS(462, 200);
+  const face = [545 + (125 - 139) * PSC, 1885 + (88 - 778) * PSC];
   const w = eIO(prog(t, 1.5, 1.78)) * (1 - eIO(prog(t, 2.62, 2.98)));
   const cs = lerp(1, 1.096, eIO(prog(t, 0, HOOK))) * (1 + .42 * w);
-  const fx = lerp(540, faceX, w), fy = lerp(960, faceY, w);
+  const fx = lerp(540, face[0], w), fy = lerp(960, face[1], w);
   const cx = 540, cy = lerp(960, 780, w);
   ctx.save();
   ctx.translate(cx, cy); ctx.scale(cs, cs); ctx.translate(-fx, -fy);
-  if (t < SW2) { groundShadow(lerp(170, 545, eOut(prog(t, 0, SW1 + .05))) + 10, 1880, 600, 1); drawPoses(t); }
-  else { groundShadow(bx + 10, 1880, 600, 1); drawBritzy(P); }
-
+  let toS = null;
+  if (t < SW1) {
+    groundShadow(xw + 10, 1880, 600, 1);
+    poseSprite("walk", xw, 1885, PSC, { ph: t * Math.PI * 2.5, amp: 1 - .5 * prog(t, .8, SW1) });
+  } else {
+    groundShadow(555, 1880, 600, 1);
+    toS = poseSprite("wave", 545, 1885, PSC, { wk: t - SW1, waveAmp, eyeR: Math.max(eyeWink, blink), eyeL: blink });
+  }
+  swapSparkles(t, SW1, 545, 1150);
   // destello del guiño
-  const [eyX, eyY] = P.toS(520, 168);
-  const wk = prog(t, 1.66, 2.0);
-  if (wk > 0 && wk < 1) { sparkle(eyX + 40, eyY - 30, 46 * Math.sin(wk * Math.PI), Math.sin(wk * Math.PI), wk * 3); star5(eyX + 75, eyY + 5, 14 * Math.sin(wk * Math.PI), Math.sin(wk * Math.PI), wk); }
-
-  // el regalo cae del cielo a sus brazos
-  const caja = IMG["regalo-caja"], tapa = IMG["regalo-tapa"];
-  const gw = 300 * P.k, gh = caja.height * gw / caja.width;
+  if (toS) {
+    const [eyX, eyY] = toS(146, 80);
+    const wk = prog(t, 1.66, 2.0);
+    if (wk > 0 && wk < 1) { sparkle(eyX + 40, eyY - 30, 46 * Math.sin(wk * Math.PI), Math.sin(wk * Math.PI), wk * 3); star5(eyX + 75, eyY + 5, 14 * Math.sin(wk * Math.PI), Math.sin(wk * Math.PI), wk); }
+  }
+  // el regalo cae del cielo y queda en el suelo delante de ella
   const fk = prog(t, 2.62, 3.04);
   if (fk > 0) {
     const land = t > 3.04 ? Math.exp(-(t - 3.04) * 10) * Math.sin((t - 3.04) * 40) : 0;
-    const gy = lerp(P.gy - 1500, P.gy, eIn(fk)) + gh / 2;
-    const rot = (1 - fk) * 1.4 + P.grot;
-    if (fk < 1) for (let i = 1; i < 6; i++) sparkle(P.gx + (hash(i) - .5) * 80, gy - gh - i * 60, 16 - i * 2, 1 - i / 6, i);
-    ctx.save(); ctx.translate(P.gx, gy); ctx.rotate(rot); ctx.scale(1 + .1 * land, 1 - .1 * land);
-    img(caja, 0, 0, gw, { ay: 1 }); img(tapa, 0, 0, gw, { ay: 1 });
-    ctx.restore();
+    const gy = lerp(GIFTF.y - 1500, GIFTF.y, eIn(fk)) + (t > 3.04 ? floatY(t) * prog(t, 3.04, 3.2) : 0);
+    if (fk >= 1) sparkle(GIFTF.x - 170, GIFTF.y - 120, 22, .6 + .4 * Math.sin(t * 9), t), sparkle(GIFTF.x + 165, GIFTF.y - 60, 16, .6 + .4 * Math.sin(t * 7 + 1), t);
+    if (fk < 1) for (let i = 1; i < 6; i++) sparkle(GIFTF.x + (hash(i) - .5) * 80, gy - 300 - i * 60, 16 - i * 2, 1 - i / 6, i);
+    giftOnFloor(GIFTF.x, gy, GIFTF.w, (1 - fk) * 1.4, 1 + .12 * land, 1 - .12 * land);
   }
   ctx.restore();
 
-  // el beso: corazón que vuela hacia la cámara + corazoncitos
+  // el beso: corazón que sale de los labios y vuela hacia la cámara + corazoncitos
   const hk = prog(t, 2.44, 3.2);
-  if (hk > 0 && hk < 1) {
-    const [mx, my] = (() => { const c = ctx.getTransform(); return [0, 0]; })();
-    const s0 = P.toS(447, 244), z = cs;
-    const sx = cx + (s0[0] - fx) * z, sy = cy + (s0[1] - fy) * z;
+  if (hk > 0 && hk < 1 && toS) {
+    const s0 = toS(118, 111);
+    const sx = cx + (s0[0] - fx) * cs, sy = cy + (s0[1] - fy) * cs;
     const e = eOut(hk);
-    // sale de los labios y vuela hacia arriba a la derecha, creciendo hacia la cámara
     heart(lerp(sx + 30, sx + 400, e), lerp(sy + 10, sy - 340, eIn(hk) * .6 + e * .4 * hk), lerp(26, 230, eOut(hk)), .25 + Math.sin(t * 8) * .1, 1 - prog(hk, .55, .9));
     for (const h of HEARTS) {
       const k2 = hk - h.d; if (k2 <= 0) continue;
@@ -452,32 +443,25 @@ const FLYERS = [ // elementos navideños que salen del regalo
 function scene1(t) {
   const OPEN = 1.25;
   // cámara: acercamiento lento y, al final, zambullida dentro del regalo
-  // GANCHO: Britzy entra caminando con el regalo en las manos, se detiene y lo levanta
-  const wk = prog(t, 0, 0.95), we = eOut(wk);
-  const bx = lerp(250, 540, we);
-  const amp = 1 - prog(t, 0.7, 0.98);
-  const settle = t > 0.95 ? Math.exp(-(t - 0.95) * 7) * Math.sin((t - 0.95) * 24) : 0;
-  const lift = eBack(prog(t, 0.95, 1.3)) - .3 * eIO(prog(t, 1.6, 2.0));
+  // Britzy de frente saludando; el regalo, en el suelo delante de ella, tiembla y se abre
   const tk = prog(t, 0.95, OPEN), shake = t < OPEN ? tk * tk : 0;
-  const P = rigPose(bx, 1885, 1480, { t, ph: t * Math.PI * 2.5, amp, settle, lift, shake, sway: Math.sin(t * 2.2) * .01 });
-
-  // cámara: acercamiento lento a ella y, al final, zambullida dentro del regalo
   let cs = lerp(1, 1.12, eIO(prog(t, 0, 1.5)));
   cs *= 1 + 5 * eIn(prog(t, 1.55, 2.05));
-  const fx = lerp(540, P.gx, prog(t, 1.2, 1.6)), fy = lerp(960, P.gy - 40, prog(t, 1.0, 1.6));
+  const fx = lerp(540, GIFTF.x, prog(t, 1.2, 1.6)), fy = lerp(960, GIFTF.y - 130, prog(t, 1.0, 1.6));
   ctx.save();
   ctx.translate(fx, fy); ctx.scale(cs, cs); ctx.translate(-fx, -fy);
 
   const caja = IMG["regalo-caja"], tapa = IMG["regalo-tapa"];
-  GIFT.w = 300 * P.k; GIFT.x = P.gx;
+  GIFT.w = GIFTF.w; GIFT.x = GIFTF.x;
   const s = GIFT.w / caja.width, gh = caja.height * s;
-  const pin = 1, hop = 0;
-  const rot = P.grot + Math.sin(step12(t) * 46) * 0.05 * shake;
+  const pin = 1, hop = -Math.abs(Math.sin(step12(t) * 23)) * 16 * shake + floatY(t + SHIFT);
+  const rot = Math.sin(step12(t) * 46) * 0.06 * shake;
   const sq = t > OPEN ? 1 - 0.12 * Math.exp(-(t - OPEN) * 9) * Math.cos((t - OPEN) * 30) : 1;
-  const baseY = P.gy + gh / 2;
+  const baseY = GIFTF.y;
 
-  groundShadow(bx + 10, 1880, 600, 1);
-  drawBritzy(P);
+  groundShadow(555, 1880, 600, 1);
+  poseSprite("wave", 545, 1885, PSC, { wk: TG - SW1, waveAmp: .5 });
+  if (t < OPEN) { sparkle(GIFTF.x - 170, GIFTF.y - 120, 22, .6 + .4 * Math.sin((t + SHIFT) * 9), t); sparkle(GIFTF.x + 165, GIFTF.y - 60, 16, .6 + .4 * Math.sin((t + SHIFT) * 7 + 1), t); }
 
   ctx.save();
   ctx.translate(GIFT.x, baseY + hop); ctx.rotate(rot); ctx.scale(pin * (2 - sq), pin * sq);
@@ -711,17 +695,19 @@ function scene4(t, oy = 0) {
   ctx.translate(540, 1300 + oy); ctx.scale(camS, camS); ctx.translate(-540, -1300);
 
   // Britzy entra caminando con sus regalos
-  const BH = 1130;
-  const wk = prog(t, 6.02, 7.08), we = eOut(wk);
-  const x = lerp(-330, 540, we);
-  const amp = 1 - prog(t, 6.8, 7.08);
-  const settle = t > 7.08 ? Math.exp(-(t - 7.08) * 6) * Math.sin((t - 7.08) * 22) : 0;
-  // al llegar levanta un poquito los regalos (saludo)
-  const lift = .25 * Math.sin(Math.PI * prog(t, 7.1, 7.7));
-  const P = rigPose(x, 1872, BH, { t, ph: (t - 6.02) * Math.PI * 2.3, amp, settle, lift, sway: Math.sin(t * 2.4) * .012 });
-  groundShadow(x + 10, 1868, 520, prog(t, 6.02, 6.3));
-  drawBritzy(P);
-  img(IMG["regalos-pastel"], P.gx, P.gy, 330 * P.k, { rot: P.grot + .02, shadow: .9 });
+  const SC4 = 1130 / 770, ARR = 7.0;
+  if (t < ARR) {
+    const x = lerp(-330, 545, eOut(prog(t, 6.02, ARR + .04)));
+    groundShadow(x + 10, 1868, 480, prog(t, 6.02, 6.3));
+    poseSprite("walk", x, 1872, SC4, { ph: (t - 6.02) * Math.PI * 2.4, amp: 1 - .5 * prog(t, 6.8, ARR) });
+  } else {
+    groundShadow(555, 1868, 480, 1);
+    const bl = Math.max(0, 1 - Math.abs(t - 7.6) / .07);
+    poseSprite("wave", 545, 1872, SC4, { wk: t - ARR, eyeL: bl, eyeR: bl });
+  }
+  swapSparkles(t, ARR, 545, 1300, .75);
+  const gp = eBack(prog(step12(t), 7.05, 7.35));
+  if (gp > 0) { groundShadow(285, 1872, 330 * gp); img(IMG["regalos-pastel"], 285, 1882, 300, { ay: 1, sx: gp, sy: gp, rot: boil(t, 9, .008) }); }
 
   // título · letras que caen como recortes de papel
   ctx.save();
