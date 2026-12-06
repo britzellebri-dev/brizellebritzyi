@@ -1,11 +1,11 @@
-"""Intro "Vlogmas by Cami" — 1080x1920, 30 fps, 8 s.
+"""Intro "Vlogmas del día con Bri" — 1080x1920, 30 fps, 8 s.
 
 Estetica de cuento vintage con recortes de papel: sombras suaves bajo cada
 recorte, paralaje por capas (patron de fondo lento, elementos medios, adornos en
 primer plano rapidos), paneo horizontal continuo y push-in de camara, y los
 personajes animados "en dos" (12 fps escalonado) como stop-motion.
 
-Uso:  python3 render.py            -> out/vlogmas_by_cami.mp4
+Uso:  python3 render.py            -> out/vlogmas_del_dia_con_bri.mp4
       python3 render.py --still 4.5 -> out/still.png (un cuadro para revisar)
 """
 import math
@@ -186,14 +186,14 @@ def build_gift_box():
 
 def build_title():
     big = ImageFont.truetype("fonts/Gloock-Regular.ttf", 230)
-    script = ImageFont.truetype("fonts/GreatVibes.ttf", 190)
+    script = ImageFont.truetype("fonts/GreatVibes.ttf", 165)
     w1 = Image.new("RGBA", (1000, 320), (0, 0, 0, 0))
     d = ImageDraw.Draw(w1)
     d.text((500, 160), "Vlogmas", font=big, anchor="mm", fill=BURGUNDY,
            stroke_width=10, stroke_fill=(252, 247, 238))
-    w2 = Image.new("RGBA", (900, 300), (0, 0, 0, 0))
+    w2 = Image.new("RGBA", (1200, 300), (0, 0, 0, 0))
     d = ImageDraw.Draw(w2)
-    d.text((450, 150), "by Cami", font=script, anchor="mm", fill=(176, 36, 44),
+    d.text((600, 150), "del día con Bri", font=script, anchor="mm", fill=(176, 36, 44),
            stroke_width=8, stroke_fill=(252, 247, 238))
     return (with_shadow(w1.crop(w1.getbbox()), off=(6, 10), blur=8, alpha=0.3),
             with_shadow(w2.crop(w2.getbbox()), off=(6, 10), blur=8, alpha=0.3))
@@ -263,11 +263,11 @@ PAN = 420.0
 
 
 def cam_x(t):
-    return PAN * ease(prog(t, 1.9, 6.6))
+    return PAN * ease(prog(t, 2.6, 6.3))
 
 
 def zoom(t):
-    z = 1 + 0.07 * ease(prog(t, 3.6, 5.3)) - 0.07 * ease(prog(t, 5.6, 6.6))
+    z = 1 + 0.07 * ease(prog(t, 4.3, 5.6)) - 0.07 * ease(prog(t, 5.7, 6.4))
     z += 0.05 * ease(prog(t, 6.8, 8.0))  # push-in final lento
     return z
 
@@ -280,7 +280,7 @@ def scene_bg(cv, t):
     pat = R["pattern"]
     px = (W - pat.width) / 2 + 60 - cam_x(t) * 0.35
     py = (H - pat.height) / 2 + 20 * math.sin(t * 0.6)
-    reveal = prog(t, 1.0, 1.9)
+    reveal = prog(t, 1.85, 2.7)
     if reveal >= 1:
         cv.alpha_composite_safe(pat, round(px), round(py))
         return
@@ -293,7 +293,7 @@ def scene_bg(cv, t):
     for i in range(90):
         a = 2 * math.pi * i / 90
         r = rr * (1 + 0.04 * math.sin(a * 7 + t * 8)) + (12 if i % 2 else -12)  # borde rasgado
-        pts.append((540 + r * math.cos(a), 1080 + r * math.sin(a)))
+        pts.append((540 + r * math.cos(a), 1300 + r * math.sin(a)))
     ImageDraw.Draw(mask).polygon(pts, fill=255)
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     tmp = Canvas(layer)
@@ -306,54 +306,85 @@ def scene_bg(cv, t):
     cv.im.alpha_composite(layer)
 
 
-def scene1_gift(cv, t):
-    if t > 2.0:
+def draw_box(cv, cx, base, scale=1.0, rot=0.0, sq=1.0, open_p=0.0, t=0.0, shake=0.0):
+    """Caja (cuerpo + tapa + lazo). open_p>0: la tapa y el lazo salen volando."""
+    place(cv, R["body"], cx, base, scale=scale, rot=rot, sx=1 / sq, sy=sq, anchor=(0.5, 1.0))
+    body_top = base - (R["body"].height - 80) * sq * scale
+    lid_y = body_top + 30 * scale - ease_out(open_p) * 900 + open_p * open_p * 1400
+    lid_x = cx - open_p * 820
+    place(cv, R["lid"], lid_x, lid_y, scale=scale, rot=open_p * 38 + rot, anchor=(0.5, 1.0))
+    bp = clamp(open_p * 1.3)
+    bow_y = lid_y - 70 * scale - ease_out(bp) * 700
+    bow_x = cx + bp * 760
+    place(cv, R["bow"], bow_x, bow_y, rot=-bp * 70 + rot, scale=scale * (0.85 + 0.25 * open_p))
+    return body_top
+
+
+def burst_stars(cv, cx, cy, p, seed=3, n=18, spread=(300, 650), full=False, big=1.0):
+    if not 0 < p < 1:
+        return
+    d = ImageDraw.Draw(cv.im)
+    rng = np.random.default_rng(seed)
+    for i in range(n):
+        a = rng.uniform(-math.pi, math.pi) if full else rng.uniform(-math.pi * 0.95, -math.pi * 0.05)
+        r = ease_out(p) * rng.uniform(*spread)
+        sx, sy = cx + math.cos(a) * r, cy + math.sin(a) * r + p ** 2 * 200
+        size = rng.uniform(12, 26) * big * (1 - p * p)
+        d.polygon(star_poly(sx, sy, size, p * 6 + i), fill=GOLD if i % 3 else RED)
+
+
+DOLL_FEET = 1860
+BOX_X, BOX_BASE = 540, 1560
+
+
+def scene1_doll_gift(cv, t):
+    """Gancho: la muñequita aparece de golpe con el regalo, salta, lo deja y se va;
+    el regalo se sacude y se abre revelando el fondo."""
+    if t > 2.9:
         return
     ts = step(t)
-    cx, base = 540, 1300
-    # caida con rebote
-    drop = back_out(prog(ts, 0.0, 0.35), 1.6)
-    y = base - (1 - drop) * 1300
-    # se sacude (anticipacion)
-    shake = math.sin(ts * 60) * 6 * (prog(ts, 0.4, 0.55) - prog(ts, 0.85, 0.95))
-    sq = 1 + 0.04 * math.sin(ts * 40) * prog(ts, 0.45, 0.6) * (1 - prog(ts, 0.85, 0.95))
-    # la caja baja y sale tras abrirse
-    leave = ease(prog(t, 1.2, 1.7))
+    # --- muñequita
+    pop = back_out(prog(ts, 0.0, 0.3), 2.2)
+    out = prog(ts, 1.15, 1.7) ** 1.5
+    x = 540 - out * 1000
+    hop = 0.0
+    if 0.35 <= ts < 1.0:  # dos saltitos de emocion
+        hop = -abs(math.sin((ts - 0.35) * math.pi / 0.325)) * 55
+    ph = math.floor(t * 12)
+    walking = ts >= 1.15
+    bob = -abs(math.sin(ph * math.pi / 3)) * 20 if walking else 0
+    rot = (3 if ph % 2 else -3) if walking else (2 * math.sin(ts * 9) if hop else 0)
+    feet = DOLL_FEET + hop + bob
+    if out < 1:
+        burst_stars(cv, 540, 1000, prog(t, 0.05, 0.75), seed=5, n=22, spread=(380, 620), full=True, big=1.8)
+        place(cv, R["doll"], x, feet, scale=pop, rot=rot, anchor=(0.5, 1.0))
+    # --- regalo: en sus manos -> cae al piso -> se sacude -> se abre -> sale
     jx, jy, jr = jitter(t, 1.5, 1)
-    by = y + leave * 1400
-    place(cv, R["body"], cx + jx, by + jy, rot=shake * 0.5 + jr, sx=1 / sq, sy=sq, anchor=(0.5, 1.0))
-    body_top = by - (R["body"].height - 80) * sq
-
-    # tapa + lazo salen volando
-    op = prog(t, 0.95, 1.75)
-    lid_y = body_top + 30 - ease_out(op) * 900 + op * op * 1400
-    lid_x = cx - op * 820
-    place(cv, R["lid"], lid_x + jx, lid_y, rot=op * 38 + shake, anchor=(0.5, 1.0))
-    bow_y = lid_y - 70 - ease_out(prog(t, 1.0, 1.6)) * 700
-    bow_x = cx + prog(t, 1.0, 1.6) * 760
-    place(cv, R["bow"], bow_x, bow_y, rot=-prog(t, 1.0, 1.6) * 70 + shake, scale=0.85 + 0.25 * op)
-
-    # estallido de estrellitas doradas al abrir
-    burst = prog(t, 0.95, 1.7)
-    if 0 < burst < 1:
-        d = ImageDraw.Draw(cv.im)
-        rng = np.random.default_rng(3)
-        for i in range(18):
-            a = rng.uniform(-math.pi * 0.95, -math.pi * 0.05)
-            sp = rng.uniform(300, 650)
-            r = ease_out(burst) * sp
-            sx, sy = cx + math.cos(a) * r, body_top + math.sin(a) * r + burst ** 2 * 200
-            size = rng.uniform(12, 26) * (1 - burst)
-            d.polygon(star_poly(sx, sy, size, t * 4 + i), fill=GOLD if i % 3 else RED)
+    if ts < 1.0:
+        hx, hy = x + 30, feet - 400 * pop
+        draw_box(cv, hx, hy, scale=0.5 * pop, rot=rot * 1.4 - 3)
+        return
+    dp = prog(ts, 1.0, 1.3)
+    hx, hy = 540 + 30, DOLL_FEET - 400
+    bx = hx + (BOX_X - hx) * ease(dp)
+    base = hy + (BOX_BASE - hy) * back_out(dp, 1.4)
+    sc = 0.5 + 0.5 * ease(dp)
+    shake = math.sin(ts * 60) * 6 * (prog(ts, 1.4, 1.5) - prog(ts, 1.75, 1.82))
+    sq = 1 + 0.04 * math.sin(ts * 40) * prog(ts, 1.45, 1.55) * (1 - prog(ts, 1.75, 1.82))
+    leave = ease(prog(t, 2.05, 2.55))
+    op = prog(t, 1.82, 2.6)
+    top = draw_box(cv, bx + jx, base + jy + leave * 1400, scale=sc, rot=shake * 0.5 + jr, sq=sq,
+                   open_p=op, t=t, shake=shake)
+    burst_stars(cv, BOX_X, BOX_BASE - 300, prog(t, 1.82, 2.55))
 
 
 def scene_ornaments(cv, t, front=True):
     """Adornos colgando (capa de primer plano: paralaje rapido)."""
-    inn = back_out(prog(step(t), 1.85, 2.35), 1.4)
-    out = ease(prog(t, 5.0, 5.5))
+    inn = back_out(prog(step(t), 2.65, 3.15), 1.4)
+    out = ease(prog(t, 5.6, 6.1))
     if inn <= 0 or out >= 1:
         return
-    off = -(cam_x(t) - cam_x(3.5)) * 1.5
+    off = -(cam_x(t) - cam_x(4.3)) * 1.5
     d = ImageDraw.Draw(cv.im)
     specs = [(170, 430, 0, 0.0), (330, 640, 1, 1.3), (930, 520, 2, 2.1)]
     for x0, length, i, ph in specs:
@@ -370,7 +401,7 @@ def scene_ornaments(cv, t, front=True):
 
 def scene2_card_car(cv, t):
     # la tarjeta vuela de izquierda a derecha, revoloteando
-    p = prog(t, 1.95, 3.15)
+    p = prog(t, 2.75, 3.85)
     if 0 < p < 1:
         ts = step(t)
         x = -260 + ease(p) * (W + 520)
@@ -379,7 +410,7 @@ def scene2_card_car(cv, t):
         flap = 0.75 + 0.25 * abs(math.cos(ts * 8))  # se "dobla" como papel al volar
         place(cv, R["card"], x, y, rot=rot, sx=flap)
     # el carro entra por la derecha y sale por la izquierda
-    p = prog(t, 2.55, 3.75)
+    p = prog(t, 3.3, 4.45)
     if 0 < p < 1:
         ts = step(t)
         x = W + 360 - ease(p) * (W + 760)
@@ -398,17 +429,17 @@ def scene2_card_car(cv, t):
 
 
 def world_off(t):
-    return -(cam_x(t) - cam_x(4.9))
+    return -(cam_x(t) - cam_x(5.4))
 
 
 def tree_state(t):
     ts = step(t)
-    grow = back_out(prog(ts, 3.55, 4.1), 1.8)
-    fold = ease(prog(t, 6.15, 6.6))  # se pliega como pop-up de libro
+    grow = back_out(prog(ts, 4.3, 4.85), 1.8)
+    fold = ease(prog(t, 5.95, 6.35))  # se pliega como pop-up de libro
     return grow, fold
 
 
-GIFT_X, GIFT_Y = 700, 1720
+GIFT_X, GIFT_Y = 640, 1720
 
 
 def scene3_tree_gifts(cv, t, layer):
@@ -420,19 +451,20 @@ def scene3_tree_gifts(cv, t, layer):
         place(cv, R["tree"], 600 + off + jx, 1640, rot=sway + jr, sx=grow, sy=grow * (1 - fold),
               anchor=(0.5, 1.0))
         # taza a un lado
-        mg = back_out(prog(step(t), 4.35, 4.7), 2.0)
+        mg = back_out(prog(step(t), 5.0, 5.35), 2.0)
         place(cv, R["mug"], 255 + off * 1.15, 1660, scale=mg * (1 - fold), rot=-6 + jr,
               anchor=(0.5, 1.0))
     if layer == "gifts":
-        g = prog(step(t), 4.05, 4.45)
+        g = prog(step(t), 4.75, 5.15)
         if g <= 0:
             return
-        pick = prog(t, 5.95, 6.1)
-        if pick >= 1:
+        pick = 0.0
+        fold = tree_state(t)[1]
+        if fold >= 1:
             return
-        hop = abs(math.sin(step(t) * 9)) * 22 * (1 - prog(t, 4.45, 5.2))
+        hop = abs(math.sin(step(t) * 9)) * 22 * (1 - prog(t, 5.15, 5.9))
         place(cv, R["gifts"], GIFT_X + off, GIFT_Y - hop - (1 - back_out(g, 2.0)) * 300 - pick * 120,
-              scale=0.4 + 0.6 * back_out(g, 2.0), rot=math.sin(step(t) * 9) * 3,
+              scale=0.4 + 0.6 * back_out(g, 2.0), sy=1 - fold, rot=math.sin(step(t) * 9) * 3,
               anchor=(0.5, 1.0))
 
 
@@ -458,17 +490,17 @@ def scene4_doll(cv, t):
 
 
 def scene_title(cv, t):
-    p = prog(step(t), 6.4, 6.8)
+    p = prog(step(t), 6.3, 6.7)
     if p <= 0:
         return
-    float_y = math.sin(t * 2.6) * 12 * prog(t, 6.8, 7.3)
-    float_r = math.sin(t * 1.9) * 1.2 * prog(t, 6.8, 7.3)
+    float_y = math.sin(t * 2.6) * 12 * prog(t, 6.7, 7.2)
+    float_r = math.sin(t * 1.9) * 1.2 * prog(t, 6.7, 7.2)
     cy = 930 + float_y
     place(cv, R["label"], 540, cy + 10, scale=back_out(p, 1.6), rot=float_r * 0.6)
-    p1 = back_out(prog(step(t), 6.5, 6.9), 2.4)
-    p2 = back_out(prog(step(t), 6.65, 7.05), 2.4)
+    p1 = back_out(prog(step(t), 6.4, 6.8), 2.4)
+    p2 = back_out(prog(step(t), 6.55, 6.95), 2.4)
     place(cv, R["title1"], 540, cy - 75, scale=p1 * 0.95, rot=float_r - 2 * (1 - p1))
-    place(cv, R["title2"], 560, cy + 125, scale=p2 * 0.95, rot=float_r * 1.3 - 3)
+    place(cv, R["title2"], 545, cy + 125, scale=p2 * 0.95, rot=float_r * 1.3 - 3)
 
     # estrellitas que aparecen y titilan alrededor
     d = ImageDraw.Draw(cv.im)
@@ -477,7 +509,7 @@ def scene_title(cv, t):
         a = 2 * math.pi * i / 16 + rng.uniform(-0.2, 0.2)
         rx, ry = rng.uniform(470, 530), rng.uniform(320, 380)
         sx, sy = 540 + math.cos(a) * rx, cy + math.sin(a) * ry
-        born = 6.7 + i * 0.05
+        born = 6.6 + i * 0.05
         if t < born:
             continue
         tw = 0.5 + 0.5 * math.sin(t * rng.uniform(5, 9) + i * 1.7)
@@ -492,9 +524,8 @@ def render_frame(i):
     scene3_tree_gifts(cv, t, "back")
     scene2_card_car(cv, t)
     scene3_tree_gifts(cv, t, "gifts")
-    scene4_doll(cv, t)
     scene_title(cv, t)
-    scene1_gift(cv, t)
+    scene1_doll_gift(cv, t)
     scene_ornaments(cv, t)
     im = cv.im.convert("RGB")
     z = zoom(t)
@@ -556,32 +587,38 @@ def synth_audio(path):
              659, 784, 988, 1319, 1175, 1047]
     for k, f in enumerate(notes):
         add(bell(f, 1.0) * 0.5, 0.15 + k * 0.36, 0.06)
-    add(pop(300), 0.33, 0.35)
-    for k in range(5):
-        add(jingle(0.25), 0.45 + k * 0.09, 0.08)
-    for k in range(6):  # se abre el regalo: cascabeles + campanita
-        add(jingle(0.5), 0.95 + k * 0.05, 0.12)
-    for k, f in enumerate([1319, 1568, 2093]):
-        add(bell(f, 1.4), 1.0 + k * 0.08, 0.12)
-    add(whoosh(0.9), 1.95, 0.25)
-    add(whoosh(0.9), 2.6, 0.22)
-    for k, f in enumerate([523, 659]):  # bocinita del carro: "bip bip"
-        x = tt(0.12)
-        add(np.sign(np.sin(2 * np.pi * f * x)) * np.exp(-x * 8) * 0.3, 2.9 + k * 0.17, 0.12)
-    add(pop(420), 3.6, 0.35)
+    # gancho: aparece la muñequita
+    add(pop(380), 0.0, 0.4)
+    for k, f in enumerate([1568, 2093, 2637]):
+        add(bell(f, 1.0), 0.03 + k * 0.06, 0.1)
+    add(jingle(0.6), 0.05, 0.12)
+    for k in range(2):  # saltitos
+        add(pop(650 + 150 * k, 0.1), 0.38 + k * 0.33, 0.25)
+        add(jingle(0.3), 0.38 + k * 0.33, 0.08)
+    add(pop(300), 1.28, 0.35)  # el regalo cae al piso
     for k in range(3):
-        add(pop(600 + k * 120), 4.08 + k * 0.1, 0.3)
-    add(pop(700), 4.4, 0.25)
-    for k in range(9):
-        add(tap(), 5.2 + k * 0.17, 0.25)
-    add(pop(520), 5.97, 0.35)
+        add(tap(), 1.2 + k * 0.17, 0.22)  # pasitos saliendo
     for k in range(5):
-        add(tap(), 6.1 + k * 0.17, 0.2)
-    for k, f in enumerate([1047, 1319, 1568, 2093, 2637]):  # titulo: glissando de campanitas
-        add(bell(f, 1.6), 6.45 + k * 0.07, 0.11)
+        add(jingle(0.25), 1.45 + k * 0.07, 0.08)  # se sacude
+    for k in range(6):  # se abre el regalo
+        add(jingle(0.5), 1.82 + k * 0.05, 0.12)
+    for k, f in enumerate([1319, 1568, 2093]):
+        add(bell(f, 1.4), 1.85 + k * 0.08, 0.12)
+    add(whoosh(0.9), 2.7, 0.25)  # tarjeta
+    add(whoosh(0.9), 3.3, 0.22)  # carro
+    for k, f in enumerate([523, 659]):
+        x = tt(0.12)
+        add(np.sign(np.sin(2 * np.pi * f * x)) * np.exp(-x * 8) * 0.3, 3.65 + k * 0.17, 0.12)
+    add(pop(420), 4.3, 0.35)  # arbol
+    for k in range(3):
+        add(pop(600 + k * 120), 4.78 + k * 0.1, 0.3)  # regalos
+    add(pop(700), 5.05, 0.25)  # taza
+    add(whoosh(0.5), 5.95, 0.18)  # se pliega
+    for k, f in enumerate([1047, 1319, 1568, 2093, 2637]):  # titulo
+        add(bell(f, 1.6), 6.35 + k * 0.07, 0.11)
     for k in range(12):
-        add(bell(2637 + 400 * (k % 3), 0.6) * 0.5, 6.9 + k * 0.09, 0.05)
-    add(jingle(0.8), 6.5, 0.1)
+        add(bell(2637 + 400 * (k % 3), 0.6) * 0.5, 6.8 + k * 0.09, 0.05)
+    add(jingle(0.8), 6.4, 0.1)
 
     fade = np.ones(n, np.float32)
     fl = int(0.4 * SR)
@@ -611,7 +648,7 @@ def main():
            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", "out/audio.wav",
            "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
-           "out/vlogmas_by_cami.mp4"]
+           "out/vlogmas_del_dia_con_bri.mp4"]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     with Pool(os.cpu_count(), initializer=init) as pool:
         for k, fr in enumerate(pool.imap(render_frame, range(NF), chunksize=4)):
