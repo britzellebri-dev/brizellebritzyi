@@ -121,9 +121,9 @@ def pop(): t = tt(.15); return np.sin(2 * np.pi * (300 + 600 * np.exp(-t * 40)) 
 def thump(): t = tt(.25); return np.sin(2 * np.pi * (90 + 80 * np.exp(-t * 30)) * t) * np.exp(-t * 18) + paper(.25, 120) * .2
 
 
-# escena 1 · el regalo
-add(thump(), .12, .5)
-add(paper(.7, 330), .55, .2, pan=-.1)          # tiembla / se desenvuelve
+# escena 1 · Britzy entra caminando con el regalo (gancho)
+for k in range(3): add(thump() * .45, .05 + k * .4, .22, pan=-.4 + k * .3)
+add(paper(.35, 330), .95, .22, pan=-.1)         # el regalo tiembla en sus manos
 add(paper(.25, 600), 1.2, .32)                  # se rasga
 add(pop(), 1.25, .35)
 add(shimmer(), 1.25, .3)

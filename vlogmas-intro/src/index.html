@@ -48,7 +48,8 @@ const boil = (t, id, amp) => (hash(Math.floor(t * 12) * 31 + id) - .5) * 2 * amp
 // ── imágenes ─────────────────────────────────────────────────────────────────
 const IMG = {};
 const files = ["britzy", "arbol", "esfera-roja", "esfera-verde", "esfera-rosa", "regalos-pastel",
-  "regalo-tapa", "regalo-caja", "campana-lazo", "taza", "lazo-cuadros", "carrito"];
+  "regalo-tapa", "regalo-caja", "campana-lazo", "taza", "lazo-cuadros", "carrito",
+  "rig-cuerpo", "rig-antebrazo-izq", "rig-antebrazo-der", "rig-pierna-izq", "rig-pierna-der", "rig-piernas-fondo"];
 function loadImg(src) { return new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = src; }); }
 
 // dibuja una imagen: (x,y) = punto de anclaje; w = ancho en pantalla
@@ -185,8 +186,52 @@ function groundShadow(x, y, w, a = 1) {
   ctx.restore();
 }
 
+// ── Britzy articulada: piernas que dan pasos, antebrazos que sostienen el regalo ─────
+// (piezas recortadas de la ilustración original con src/rig.py; coordenadas de britzy.png 808×1774)
+let BZC;
+function rigPose(x, feet, BH, p = {}) {
+  const k = BH / 1774, ph = p.ph || 0, amp = p.amp || 0, dir = p.dir ?? 1;
+  const sn = Math.sin(ph);
+  const bob = -16 * amp * Math.abs(sn) + (p.settle || 0) * 10;
+  const lift = p.lift || 0, shake = p.shake || 0;
+  const jig = shake ? boil(p.t || 0, 77, 1) * shake : 0;
+  const D = Math.PI / 180;
+  // brazos: base sosteniendo, balanceo al caminar, levantar el regalo, temblor
+  const aL = (50 + 6 * sn * amp + 16 * lift + 5 * jig + (p.wave || 0)) * D;
+  const aR = (50 - 6 * sn * amp + 16 * lift - 5 * jig + (p.wave || 0)) * D;
+  const eL = [222, 640 + bob], eR = [650, 640 + bob], vL = [23, 175], vR = [-38, 195];
+  const wL = [eL[0] + vL[0] * Math.cos(aL) + vL[1] * Math.sin(aL), eL[1] - vL[0] * Math.sin(aL) + vL[1] * Math.cos(aL)];
+  const wR = [eR[0] + vR[0] * Math.cos(aR) - vR[1] * Math.sin(aR), eR[1] + vR[0] * Math.sin(aR) + vR[1] * Math.cos(aR)];
+  const gxi = (wL[0] + wR[0]) / 2, gyi = (wL[1] + wR[1]) / 2 + 22;
+  const sway = (p.sway || 0) + .02 * sn * amp;
+  const c = Math.cos(sway), s = Math.sin(sway);
+  const X = (gxi - 404) * k, Y = (gyi - 1774) * k;
+  return { x, feet, k, ph, amp, dir, bob, aL, aR, sway, sn, gx: x + X * c - Y * s, gy: feet + X * s + Y * c, grot: sway + jig * .06 };
+}
+function drawBritzy(P, shadow = 1) {
+  const g = BZC.getContext("2d");
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
+  g.imageSmoothingQuality = "high";
+  g.translate(P.x, P.feet); g.rotate(P.sway); g.scale(P.k, P.k); g.translate(-404, -1774);
+  const liftL = Math.max(0, P.sn) * P.amp, liftR = Math.max(0, -P.sn) * P.amp;
+  const reach = 1 - P.bob / 814; // la pierna de apoyo se estira para que el pie no se despegue del suelo
+  const leg = (im, px, lift, other) => {
+    g.save(); g.translate(px, 960 + P.bob);
+    g.transform(1, 0, .045 * lift * P.dir, reach - .05 * lift, 0, 0);
+    g.translate(-px, -960); g.drawImage(im, 0, 0); g.restore();
+  };
+  g.save(); g.translate(0, 960 + P.bob); g.scale(1, reach); g.translate(0, -960); g.drawImage(IMG["rig-piernas-fondo"], 0, 0); g.restore();
+  leg(IMG["rig-pierna-der"], 545, liftR, liftL);
+  leg(IMG["rig-pierna-izq"], 330, liftL, liftR);
+  g.drawImage(IMG["rig-cuerpo"], 0, P.bob);
+  const fore = (im, ex, ang) => { g.save(); g.translate(ex, 640 + P.bob); g.rotate(ang); g.translate(-ex, -640); g.drawImage(im, 0, 0); g.restore(); };
+  fore(IMG["rig-antebrazo-izq"], 222, -P.aL);
+  fore(IMG["rig-antebrazo-der"], 650, P.aR);
+  ctx.save(); paperShadow(shadow); ctx.drawImage(BZC, 0, 0); ctx.restore();
+}
+
 // ── ESCENA 1 · EL REGALO (0 – 2 s) ─────────────────────────────────────────────
-const GIFT = { x: 540, y: 1010, w: 460 };
+const GIFT = { x: 540, y: 1010, w: 260 };
 const BURST = (() => { const r = rng(7), a = []; for (let i = 0; i < 46; i++) { const an = -Math.PI / 2 + (r() - .5) * 2.6; a.push({ an, v: 700 + r() * 1100, s: 10 + r() * 22, rot: r() * 6, kind: r() < .5 ? 0 : 1, d: r() * .12 }); } return a; })();
 const FLYERS = [ // elementos navideños que salen del regalo
   { k: "lazo-cuadros", w: 150, an: -2.25, v: 1500, spin: -2.2 },
@@ -198,26 +243,32 @@ const FLYERS = [ // elementos navideños que salen del regalo
 function scene1(t) {
   const OPEN = 1.25;
   // cámara: acercamiento lento y, al final, zambullida dentro del regalo
-  let cs = lerp(1, 1.13, eIO(prog(t, 0, 1.5)));
+  // GANCHO: Britzy entra caminando con el regalo en las manos, se detiene y lo levanta
+  const wk = prog(t, 0, 0.95), we = eOut(wk);
+  const bx = lerp(250, 540, we);
+  const amp = 1 - prog(t, 0.7, 0.98);
+  const settle = t > 0.95 ? Math.exp(-(t - 0.95) * 7) * Math.sin((t - 0.95) * 24) : 0;
+  const lift = eBack(prog(t, 0.95, 1.3)) - .3 * eIO(prog(t, 1.6, 2.0));
+  const tk = prog(t, 0.95, OPEN), shake = t < OPEN ? tk * tk : 0;
+  const P = rigPose(bx, 1885, 1480, { t, ph: t * Math.PI * 2.5, amp, settle, lift, shake, sway: Math.sin(t * 2.2) * .01 });
+
+  // cámara: acercamiento lento a ella y, al final, zambullida dentro del regalo
+  let cs = lerp(1, 1.12, eIO(prog(t, 0, 1.5)));
   cs *= 1 + 5 * eIn(prog(t, 1.55, 2.05));
-  const fx = GIFT.x, fy = GIFT.y - 60;
+  const fx = lerp(540, P.gx, prog(t, 1.2, 1.6)), fy = lerp(960, P.gy - 40, prog(t, 1.0, 1.6));
   ctx.save();
   ctx.translate(fx, fy); ctx.scale(cs, cs); ctx.translate(-fx, -fy);
 
   const caja = IMG["regalo-caja"], tapa = IMG["regalo-tapa"];
+  GIFT.w = 300 * P.k; GIFT.x = P.gx;
   const s = GIFT.w / caja.width, gh = caja.height * s;
-  // aparece con un pequeño rebote (escalonado como stop-motion)
-  const pin = eBack(prog(step12(t), 0.05, 0.5));
-  // temblor que crece antes de abrirse
-  const tk = prog(t, 0.55, OPEN), ts = step12(t);
-  const shake = t < OPEN ? tk * tk : 0;
-  const rot = Math.sin(ts * 46) * 0.07 * shake + boil(t, 1, 0.006);
-  const hop = -Math.abs(Math.sin(ts * 23)) * 22 * shake;
-  // squash al abrir
+  const pin = 1, hop = 0;
+  const rot = P.grot + Math.sin(step12(t) * 46) * 0.05 * shake;
   const sq = t > OPEN ? 1 - 0.12 * Math.exp(-(t - OPEN) * 9) * Math.cos((t - OPEN) * 30) : 1;
-  const baseY = GIFT.y + gh / 2;
+  const baseY = P.gy + gh / 2;
 
-  groundShadow(GIFT.x, baseY - 4, GIFT.w * 1.25 * pin * (1 + hop / 200), pin);
+  groundShadow(bx + 10, 1880, 600, 1);
+  drawBritzy(P);
 
   ctx.save();
   ctx.translate(GIFT.x, baseY + hop); ctx.rotate(rot); ctx.scale(pin * (2 - sq), pin * sq);
@@ -451,25 +502,17 @@ function scene4(t, oy = 0) {
   ctx.translate(540, 1300 + oy); ctx.scale(camS, camS); ctx.translate(-540, -1300);
 
   // Britzy entra caminando con sus regalos
-  const bz = IMG["britzy"], BH = 1130, bw = bz.width * BH / bz.height;
+  const BH = 1130;
   const wk = prog(t, 6.02, 7.08), we = eOut(wk);
   const x = lerp(-330, 540, we);
-  const walking = wk < 1;
-  const ph = (t - 6.02) * Math.PI * 2 * 2.1;           // ~4 pasos
-  const amp = walking ? (1 - we * .7) : 0;
+  const amp = 1 - prog(t, 6.8, 7.08);
   const settle = t > 7.08 ? Math.exp(-(t - 7.08) * 6) * Math.sin((t - 7.08) * 22) : 0;
-  const bob = -Math.abs(Math.sin(ph)) * 20 * amp + settle * 8;
-  const sway = Math.sin(ph) * .035 * amp + settle * .01;
-  const breathe = 1 + .006 * Math.sin(t * 3.2);
-  const feet = 1872;
-  groundShadow(x + 10, feet - 4, bw * 1.05, prog(t, 6.02, 6.3));
-  ctx.save();
-  ctx.translate(x, feet + bob); ctx.rotate(sway); ctx.scale(1, breathe);
-  img(bz, 0, 0, bw, { ay: 1, shadow: 1 });
-  // los regalos que carga (con un pequeño retraso, como si pesaran)
-  const lag = Math.sin(ph - .6) * 6 * amp - settle * 6;
-  img(IMG["regalos-pastel"], 14, -BH * .45 + lag, 300, { ay: .5, rot: -sway * .6 + .02, shadow: .9 });
-  ctx.restore();
+  // al llegar levanta un poquito los regalos (saludo)
+  const lift = .25 * Math.sin(Math.PI * prog(t, 7.1, 7.7));
+  const P = rigPose(x, 1872, BH, { t, ph: (t - 6.02) * Math.PI * 2.3, amp, settle, lift, sway: Math.sin(t * 2.4) * .012 });
+  groundShadow(x + 10, 1868, 520, prog(t, 6.02, 6.3));
+  drawBritzy(P);
+  img(IMG["regalos-pastel"], P.gx, P.gy, 330 * P.k, { rot: P.grot + .02, shadow: .9 });
 
   // título · letras que caen como recortes de papel
   ctx.save();
@@ -582,7 +625,7 @@ function draw(t) {
   v.addColorStop(0, "rgba(120,70,40,0)"); v.addColorStop(1, "rgba(120,70,40,.16)");
   ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   // fundido de salida / entrada muy corto
-  const fi = 1 - prog(t, 0, .12);
+  const fi = .5 * (1 - prog(t, 0, .07));
   if (fi > 0) { ctx.fillStyle = `rgba(246,238,222,${fi})`; ctx.fillRect(0, 0, W, H); }
 }
 function drawWhip(t, wp, fn, which) {
@@ -602,6 +645,7 @@ async function setup() {
   PAPER = await loadImg("../assets/paper.jpg");
   makeGrain();
   LETTER = makeLetter();
+  BZC = document.createElement("canvas"); BZC.width = W; BZC.height = H;
 }
 window.ready = setup().then(() => true);
 window.renderFrame = (i) => { draw(i / FPS); return cv.toDataURL("image/jpeg", 0.94); };
