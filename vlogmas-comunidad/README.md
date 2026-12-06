@@ -1,0 +1,24 @@
+# Tambor Media · «Vlogmas no es para hacerte viral, es para construir comunidad»
+
+Video animado en estilo cartoon 2D, formato 9:16 (1080×1920, 30 fps, 23,6 s), para TikTok y Reels. Usa las ilustraciones de Britzy sin cambiarlas: el rig de la intro, la pose de paz y el saludo de frente.
+
+| Escena | Tiempo | Qué pasa |
+|---|---|---|
+| 1 · El trend | 0–3,6 s | Gancho con impacto: «LO QUE ESTÁ EN TENDENCIA: VLOGMAS». Britzy sube con el celular, entre luces, esferas y regalos. La cámara entra al celular. |
+| 2 · El mito | 3,6–9 s | Vistas, me gusta y seguidores suben sin parar. Glitch, los números se caen y baja el letrero «¿Y SI TE DIGO QUE VLOGMAS NO ES PARA HACERTE VIRAL?». |
+| 3 · Comunidad | 9–13,4 s | Ambiente cálido. Personitas conectadas a su celular con hilos dorados, corazones y comentarios. «VLOGMAS ES PARA CONSTRUIR COMUNIDAD». |
+| 4 · 5 seguidores | 13,4–17,9 s | «+5 seguidores nuevos». Britzy celebra con confeti junto a cinco tarjetas de personas reales que comentan, comparten y la esperan. |
+| 5 · Mensaje final | 17,9–23,6 s | Árbol luminoso. Britzy saluda a cámara: «NO BUSQUES SOLAMENTE VIEWS» (VIEWS se tacha), luego «CONSTRUYE UNA COMUNIDAD QUE QUIERA QUEDARSE». Cierra con el logo de Tambor Media y «¡Feliz Vlogmas!». |
+
+## Regenerar
+
+Las imágenes (assets/) no están en el repositorio. Se copian de `vlogmas-intro/assets/cut/` (rig-*, pose-saludo-*, regalos-pastel, esferas, arbol), junto con la pose de paz, `tambor-logo.png` y `paper.jpg`.
+
+```bash
+python3 src/audio.py                 # assets/audio.wav (música + efectos, sin voces, ≈ -14 LUFS)
+node src/render.js                   # frames/ (708 jpg)
+ffmpeg -framerate 30 -i frames/f%04d.jpg -i assets/audio.wav -c:v libx264 -crf 17 -pix_fmt yuv420p \
+       -c:a aac -b:a 192k -shortest -movflags +faststart tambor-vlogmas-comunidad.mp4
+```
+
+Para revisar cuadros sueltos: `node src/render.js --stills 1.2,7.6,11.5`. Vista previa en vivo: abre `src/index.html` con un servidor local.

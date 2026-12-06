@@ -1,0 +1,6 @@
+frames/
+stills/
+# imágenes personales y video: solo en local
+assets/
+*.mp4
+*.wav

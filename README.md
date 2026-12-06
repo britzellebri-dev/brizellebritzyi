@@ -4,6 +4,8 @@ Plantilla y pruebas de vídeo hechas con código para contenido gastronómico.
 
 | Carpeta | Herramienta | Qué es |
 |---|---|---|
+| [`vlogmas-comunidad/`](vlogmas-comunidad/) | Canvas + rig de ilustración | **Campaña de Tambor Media**: «Vlogmas no es para hacerte viral, es para construir comunidad» (cartoon 2D, 9:16). |
+| [`vlogmas-intro/`](vlogmas-intro/) | Canvas + rig de ilustración | Intro animada «Vlogmas by Britzy» con sus ilustraciones en acuarela. |
 | [`plantilla-comida/`](plantilla-comida/) | HyperFrames | **Plantilla de trabajo**: vídeo vertical 9:16 con gancho, detalles, resultado y CTA; versión con textos y versión limpia. |
 | [`barracuda-pulpo/`](barracuda-pulpo/) | HyperFrames | **Primer vídeo real**: Barracuda Gastro Bar, pulpo + entrada + salón, con la plantilla. |
 | [`boutique-ventas/`](boutique-ventas/) | HyperFrames | Motion graphics: por qué las publicaciones de boutiques no venden (psicología del consumidor). |
