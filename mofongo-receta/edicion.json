@@ -1,0 +1,41 @@
+{
+  "fuente": "copy_B1B626B4-454C-4391-A03D-BC4E8DD2A50E.mov (Drive, 4K 60 fps, 59,5 s, pista de audio en silencio)",
+  "bpm": 100,
+  "_tomas": "src = segundo de inicio en el original; dur = duración en el corte (múltiplos de 0,3 s = medio pulso a 100 BPM); vel = velocidad (0,6 = cámara lenta del material de 60 fps); z0/z1 = zoom inicial y final; cy = altura del encuadre (0 arriba, 1 abajo)",
+  "tomas": [
+    {"id": "gancho", "src": 55.3, "dur": 3.0, "vel": 1.0, "z0": 1.0, "z1": 1.14, "cy": 0.5},
+    {"id": "plato", "src": 3.2, "dur": 1.8, "vel": 1.0, "z0": 1.04, "z1": 1.12, "cy": 0.5},
+    {"id": "mantequilla", "src": 10.3, "dur": 0.6, "vel": 1.0, "z0": 1.22, "z1": 1.26, "cy": 0.62},
+    {"id": "ajo", "src": 10.95, "dur": 0.9, "vel": 0.8, "z0": 1.22, "z1": 1.26, "cy": 0.62},
+    {"id": "tocineta", "src": 11.75, "dur": 0.9, "vel": 1.0, "z0": 1.22, "z1": 1.26, "cy": 0.62},
+    {"id": "especias", "src": 13.5, "dur": 1.2, "vel": 1.0, "z0": 1.22, "z1": 1.28, "cy": 0.62},
+    {"id": "platano", "src": 19.3, "dur": 2.1, "vel": 0.6, "z0": 1.12, "z1": 1.2, "cy": 0.6},
+    {"id": "majado1", "src": 20.5, "dur": 1.5, "vel": 1.2, "z0": 1.1, "z1": 1.14, "cy": 0.62},
+    {"id": "majado2", "src": 28.5, "dur": 1.2, "vel": 1.0, "z0": 1.08, "z1": 1.14, "cy": 0.62},
+    {"id": "majado3", "src": 31.0, "dur": 2.1, "vel": 1.1, "z0": 1.08, "z1": 1.14, "cy": 0.6},
+    {"id": "majado_lento", "src": 35.0, "dur": 1.5, "vel": 0.6, "z0": 1.1, "z1": 1.16, "cy": 0.6},
+    {"id": "majado4", "src": 37.0, "dur": 0.9, "vel": 1.2, "z0": 1.1, "z1": 1.14, "cy": 0.6},
+    {"id": "pollo", "src": 39.1, "dur": 1.8, "vel": 1.0, "z0": 1.04, "z1": 1.12, "cy": 0.5},
+    {"id": "moldear", "src": 41.1, "dur": 1.8, "vel": 0.95, "z0": 1.04, "z1": 1.1, "cy": 0.55},
+    {"id": "bola", "src": 43.1, "dur": 2.1, "vel": 1.2, "z0": 1.12, "z1": 1.18, "cy": 0.62},
+    {"id": "banar", "src": 46.0, "dur": 3.0, "vel": 1.5, "z0": 1.1, "z1": 1.16, "cy": 0.62},
+    {"id": "resultado", "src": 51.0, "dur": 3.9, "vel": 1.0, "z0": 1.05, "z1": 1.2, "cy": 0.62},
+    {"id": "cuchara", "src": 0.3, "dur": 3.0, "vel": 0.6, "z0": 1.0, "z1": 1.1, "cy": 0.5}
+  ],
+  "_textos": "desde/hasta en segundos del corte final; estilo: titulo (Poppins SemiBold grande), elegante (Playfair Italic), etiqueta (Poppins SemiBold mediana con 'Ingredientes' arriba)",
+  "textos": [
+    {"desde": 0.0, "hasta": 3.0, "estilo": "titulo", "texto": "¿Se te antoja<br>un mofongo? 🤤"},
+    {"desde": 3.0, "hasta": 4.8, "estilo": "elegante", "texto": "Así se prepara<br>un buen mofongo"},
+    {"desde": 4.8, "hasta": 5.4, "estilo": "etiqueta", "texto": "Mantequilla"},
+    {"desde": 5.4, "hasta": 6.3, "estilo": "etiqueta", "texto": "Ajo"},
+    {"desde": 6.3, "hasta": 7.2, "estilo": "etiqueta", "texto": "Tocineta"},
+    {"desde": 7.2, "hasta": 8.4, "estilo": "etiqueta", "texto": "Especias"},
+    {"desde": 8.4, "hasta": 10.5, "estilo": "etiqueta", "texto": "Plátano frito"},
+    {"desde": 10.5, "hasta": 17.7, "estilo": "paso", "texto": "Se maja todo<br>en el pilón"},
+    {"desde": 17.7, "hasta": 19.5, "estilo": "paso", "texto": "Pollo dorado<br>en la sartén"},
+    {"desde": 19.5, "hasta": 23.4, "estilo": "paso", "texto": "Se moldea"},
+    {"desde": 23.4, "hasta": 26.4, "estilo": "paso", "texto": "Y se baña<br>con el pollo"},
+    {"desde": 26.4, "hasta": 30.3, "estilo": "elegante", "texto": "Así se prepara<br>un buen mofongo"},
+    {"desde": 30.3, "hasta": 33.3, "estilo": "titulo", "texto": "¡Buen provecho! 🇵🇷"}
+  ]
+}
