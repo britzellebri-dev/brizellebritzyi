@@ -9,7 +9,7 @@ OUT = "assets"
 
 FILES = {
     "doll": "42ee5665-image.png",
-    "pattern": "64cb93e5-image.jpg",
+    "pattern": "cbf0075d-image.jpg",
     "tree": "de28f4ce-image.jpg",
     "card": "f6cd63f6-image.jpg",
     "ornaments": "7727b531-image.jpg",
