@@ -251,8 +251,10 @@ def init():
     R["gifts"] = load("gifts.png", width=520)
     R["mug"] = load("mug.png", width=250)
     R["doll"] = load("doll.png", height=1250)
-    for p in ("walk", "wave_r", "peace", "kiss", "wave_l"):
-        R["pose_" + p] = load(f"pose_{p}.png", height=DOLL_H)
+    # walk y wave_r vienen de la hoja de personaje (caminando / saludando mirando a camara)
+    for p, f in (("walk", "walk2"), ("wave_r", "wave_cam"), ("peace", "peace"), ("kiss", "kiss"),
+                 ("wave_l", "wave_l")):
+        R["pose_" + p] = load(f"pose_{f}.png", height=DOLL_H)
     R["orn"] = [load(f"orn{i}.png", width=wd) for i, wd in ((0, 250), (1, 220), (2, 170))]
     R["branch"] = load("orn3.png", height=380)
     R["title1"], R["title2"] = build_title()
@@ -381,8 +383,10 @@ def scene1_doll_gift(cv, t):
         else:
             x = 540 + prog(ts, 3.05, 3.55) ** 1.3 * 900
         ph = (lp / STEP) % 1
-        bob = -math.sin(ph * math.pi) * 26
-        rot = 2.5 if math.floor(lp / STEP) % 2 else -2.5
+        bob = -math.sin(ph * math.pi) * 38
+        rot = 2.0 if math.floor(lp / STEP) % 2 else -2.0
+        if ph < 0.2:  # el pie toca el piso: se aplasta un poquito
+            sx, sy = 1.03, 0.965
     elif pose in ("wave_r", "wave_l"):
         k = math.floor(lp * 12)
         rot = (2.2 if k % 2 else -2.2) * (1 if pose == "wave_r" else -1)
@@ -398,6 +402,19 @@ def scene1_doll_gift(cv, t):
     if p0 > 0 and lp < 2 / 12:
         sx *= 0.86 if lp < 1 / 12 else 0.95
     feet = DOLL_FEET + bob
+    if pose == "walk" and x < 1500:  # polvito de papel en cada pisada
+        ph = (lp / STEP) % 1
+        if ph < 0.6:
+            q = ph / 0.6
+            d0 = ImageDraw.Draw(cv.im)
+            for fx in (-250, 190):
+                for j in range(3):
+                    r = (18 + 36 * q) * (1 - 0.2 * j)
+                    cx = x + fx + (j - 1) * 48 * (0.6 + q)
+                    cy = DOLL_FEET - 30 - q * 30 - j * 6
+                    a_ = int(235 * (1 - q))
+                    d0.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(252, 248, 240, a_),
+                               outline=(190, 170, 150, a_), width=3)
     if x < 1500:
         place(cv, R["pose_" + pose], x, feet, rot=rot, sx=sx, sy=sy, anchor=(0.5, 1.0))
         if p0 > 0 and lp < 0.3 and pose != "walk":  # estrellitas en cada cambio de pose
@@ -577,6 +594,16 @@ def scene_title(cv, t):
         d.polygon(star_poly(sx, sy, size, 0.2 * math.sin(t + i)), fill=GOLD if i % 4 else RED)
 
 
+def step_shake(t):
+    """La camara 'siente' cada pisada: pequeño golpe vertical al tocar el piso."""
+    for t0, t1 in ((0.0, 1.0), (3.05, 3.6)):
+        if t0 <= t < t1 + 0.05:
+            ph = ((t - t0) / STEP) % 1
+            if ph < 0.15:
+                return 7 * (1 - ph / 0.15)
+    return 0
+
+
 def render_frame(i):
     t = i / FPS
     cv = Canvas(Image.new("RGBA", (W, H), CREAM + (255,)))
@@ -589,9 +616,12 @@ def render_frame(i):
     scene_ornaments(cv, t)
     im = cv.im.convert("RGB")
     z = zoom(t)
-    if abs(z - 1) > 1e-3:
+    dy = step_shake(t)
+    if abs(z - 1) > 1e-3 or dy:
+        z = max(z, 1.012) if dy else z  # margen para el temblor
         cw, ch = W / z, H / z
-        im = im.resize((W, H), Image.BICUBIC, box=((W - cw) / 2, (H - ch) / 2, (W + cw) / 2, (H + ch) / 2))
+        oy = (H - ch) / 2 - dy
+        im = im.resize((W, H), Image.BICUBIC, box=((W - cw) / 2, oy, (W + cw) / 2, oy + ch))
     return im.tobytes()
 
 
@@ -675,7 +705,8 @@ def synth_audio(path):
         add(bell(f, 1.0) * 0.5, 0.2 + k * 0.36, 0.035)
     # entra caminando: pasitos ASMR
     for k in range(4):
-        add(crunch(), k * STEP + 0.01, 0.55)
+        add(crunch(), k * STEP + 0.01, 0.75)  # talon
+        add(crunch(0.15), k * STEP + 0.08, 0.4)  # punta
     for at in (1.0, 1.5, 2.0, 2.7):  # cada cambio de pose
         add(flip(), at, 0.35)
     # saluda: "swish swish" + campanitas de hola
@@ -699,7 +730,8 @@ def synth_audio(path):
     add(bell(1047, 0.6), 2.87, 0.1)
     # se va caminando
     for k in range(2):
-        add(crunch(), 3.06 + k * STEP, 0.5 - k * 0.15)
+        add(crunch(), 3.06 + k * STEP, 0.7 - k * 0.15)
+        add(crunch(0.15), 3.13 + k * STEP, 0.35 - k * 0.08)
     # aparece el regalo, cae, se sacude y se abre
     for k, f in enumerate([1568, 2093, 2637]):
         add(bell(f, 1.0), 3.2 + k * 0.05, 0.1)
