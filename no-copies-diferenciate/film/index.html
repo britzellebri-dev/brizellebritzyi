@@ -1,0 +1,639 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>El secreto no es copiar, es crear tu propia versión · Tambor Media</title>
+<style>html,body{margin:0;background:#141212;overflow:hidden}canvas{display:block;width:540px;height:960px}</style></head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="timeline.js"></script>
+<script>
+// «EL SECRETO NO ES COPIAR, ES CREAR TU PROPIA VERSIÓN» — Tambor Media. 1080×1920, motion graphics on Canvas 2D.
+// Deterministic: draw(t) depends on t only. Scenes are keyed to the voice (word times in timeline.js, from edge-tts).
+const cv = document.getElementById('c'), X = cv.getContext('2d'), W = 1080, H = 1920;
+const INK = '#141212', INK2 = '#221E1D', CREAM = '#F7F3EC', GOLD = '#C8A96A', GOLD2 = '#E6C88A', BEIGE = '#E8D8B5';
+const CORAL = '#FF6B4A', TEAL = '#1FB5A3', VIOLET = '#7B61FF', SUN = '#FFC83D', PINK = '#FF8FB1', SKY = '#4FA8FF';
+const G1 = '#9C9894', G2 = '#BDB9B4', G3 = '#77736F', G4 = '#5A5653', G5 = '#D9D5D0';
+const SKIN = '#F2C7A5', SKIN2 = '#C98F6B';
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), seg = (t, a, b) => clamp((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k;
+const eo = x => 1 - Math.pow(1 - clamp(x), 3), ei = x => Math.pow(clamp(x), 3), eio = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const s = 2.2; x -= 1; return x * x * ((s + 1) * x + s) + 1; };
+const elastic = x => { x = clamp(x); return x === 0 || x === 1 ? x : Math.pow(2, -10 * x) * Math.sin((x * 10 - .75) * 2 * Math.PI / 3) + 1; };
+const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const pop = (t, t0, d = .45) => back(seg(t, t0, t0 + d));
+const inout = (t, a, b, f = .3) => Math.min(eo(seg(t, a, a + f)), 1 - ei(seg(t, b - f, b)));
+
+// ---------- timeline helpers ----------
+const TL = window.TL;
+const L = id => TL[id];
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+function wt(id, needle, k = 0, end = false) {   // time of the k-th word in line id that contains needle
+  const n = norm(needle); let c = 0;
+  for (const w of L(id).words) if (norm(w.w).includes(n)) { if (c++ === k) return end ? w.e : w.s; }
+  console.warn('word not found', id, needle); return L(id).start;
+}
+const lend = id => L(id).start + L(id).dur;
+
+// ---------- drawing helpers ----------
+function rr(x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); X.beginPath(); X.moveTo(x + r, y); X.arcTo(x + w, y, x + w, y + h, r); X.arcTo(x + w, y + h, x, y + h, r); X.arcTo(x, y + h, x, y, r); X.arcTo(x, y, x + w, y, r); X.closePath(); }
+function fillRR(x, y, w, h, r, c) { rr(x, y, w, h, r); X.fillStyle = c; X.fill(); }
+function circ(x, y, r, c) { X.beginPath(); X.arc(x, y, Math.max(0, r), 0, Math.PI * 2); X.fillStyle = c; X.fill(); }
+function ring(x, y, r, lw, c) { X.beginPath(); X.arc(x, y, Math.max(0, r), 0, Math.PI * 2); X.lineWidth = lw; X.strokeStyle = c; X.stroke(); }
+function shadow(b = 30, oy = 14, c = 'rgba(0,0,0,.28)') { X.shadowBlur = b; X.shadowOffsetY = oy; X.shadowColor = c; }
+function noShadow() { X.shadowBlur = 0; X.shadowOffsetY = 0; X.shadowColor = 'transparent'; }
+function at(x, y, s, r, fn) { X.save(); X.translate(x, y); if (r) X.rotate(r); if (s !== 1) X.scale(s, s); fn(); X.restore(); }
+function alpha(a, fn) { if (a <= 0.001) return; X.save(); X.globalAlpha *= a; fn(); X.restore(); }
+const FONT = { b: 'PBlack', x: 'PXB', B: 'PBold', s: 'PSB', m: 'PMed', serif: 'PFI' };
+function txt(s, x, y, o = {}) {
+  X.font = `${o.size || 60}px ${FONT[o.f || 's']}`; X.textAlign = o.align || 'center'; X.textBaseline = o.base || 'middle';
+  if (o.ls) X.letterSpacing = o.ls + 'px'; else X.letterSpacing = '0px';
+  if (o.stroke) { X.lineJoin = 'round'; X.lineWidth = o.stroke; X.strokeStyle = o.sc || INK; X.strokeText(s, x, y); }
+  X.fillStyle = o.color || INK; X.fillText(s, x, y);
+}
+function tw(s, size, f = 's') { X.font = `${size}px ${FONT[f]}`; X.letterSpacing = '0px'; return X.measureText(s).width; }
+// extruded ("3D") type: depth layers toward bottom-right, then the face
+function txt3d(s, x, y, o = {}) {
+  const d = o.depth ?? 14, dc = o.dc || INK;
+  for (let i = d; i >= 1; i--) txt(s, x + i * .7, y + i, { ...o, color: dc, stroke: o.stroke ? o.stroke : 0, sc: dc });
+  txt(s, x, y, o);
+}
+// kinetic word: slams in with overshoot and a little rotation
+function slam(s, x, y, t0, t, o = {}) {
+  const k = seg(t, t0, t0 + (o.d || .38)); if (k <= 0) return;
+  const sc = lerp(o.from ?? 2.4, 1, back(k)), a = clamp(k * 3);
+  alpha(a, () => at(x, y, sc, (o.rot || 0) * (1 - eo(k)), () => (o.flat ? txt : txt3d)(s, 0, 0, o)));
+}
+function chip(s, x, y, o = {}) {   // a rounded label
+  const size = o.size || 44, w = tw(s, size, o.f || 's') + size * 1.3 + (o.icon ? size * 1.1 : 0), h = size * 1.75;
+  X.save(); if (o.shadow !== false) shadow(24, 10, 'rgba(0,0,0,.22)'); fillRR(x - w / 2, y - h / 2, w, h, h / 2, o.bg || INK); noShadow();
+  if (o.border) { rr(x - w / 2, y - h / 2, w, h, h / 2); X.lineWidth = 4; X.strokeStyle = o.border; X.stroke(); }
+  if (o.icon) { o.icon(x - w / 2 + size * 1.05, y, size * .5); txt(s, x + size * .5, y + 2, { size, f: o.f || 's', color: o.color || CREAM }); }
+  else txt(s, x, y + 2, { size, f: o.f || 's', color: o.color || CREAM });
+  X.restore(); return w;
+}
+
+// ---------- icons ----------
+function heart(x, y, s, c) { X.save(); X.translate(x, y); X.scale(s / 16, s / 16); X.beginPath(); X.moveTo(0, 6); X.bezierCurveTo(-16, -6, -8, -18, 0, -9); X.bezierCurveTo(8, -18, 16, -6, 0, 6); X.closePath(); X.fillStyle = c; X.fill(); X.restore(); }
+function bookmark(x, y, s, c, fill) { X.save(); X.translate(x, y); X.beginPath(); X.moveTo(-s * .55, -s * .75); X.lineTo(s * .55, -s * .75); X.lineTo(s * .55, s * .8); X.lineTo(0, s * .38); X.lineTo(-s * .55, s * .8); X.closePath(); X.lineJoin = 'round'; if (fill) { X.fillStyle = c; X.fill(); } X.lineWidth = s * .16; X.strokeStyle = c; X.stroke(); X.restore(); }
+function plane(x, y, s, c) { X.save(); X.translate(x, y); X.beginPath(); X.moveTo(-s, -s * .1); X.lineTo(s, -s * .8); X.lineTo(s * .35, s * .85); X.lineTo(-s * .05, s * .2); X.closePath(); X.fillStyle = c; X.fill(); X.restore(); }
+function mag(x, y, s, c, lw) { X.save(); X.lineCap = 'round'; ring(x - s * .15, y - s * .15, s * .6, lw || s * .2, c); X.beginPath(); X.moveTo(x + s * .28, y + s * .28); X.lineTo(x + s * .85, y + s * .85); X.lineWidth = (lw || s * .2) * 1.3; X.strokeStyle = c; X.stroke(); X.restore(); }
+function bulb(x, y, s, c, glowA = 0) {
+  X.save(); if (glowA > 0) { const g = X.createRadialGradient(x, y, 0, x, y, s * 2.4); g.addColorStop(0, `rgba(255,214,120,${.7 * glowA})`); g.addColorStop(1, 'rgba(255,214,120,0)'); X.fillStyle = g; X.fillRect(x - s * 2.5, y - s * 2.5, s * 5, s * 5); }
+  circ(x, y - s * .15, s * .7, c); fillRR(x - s * .36, y + s * .3, s * .72, s * .5, s * .1, c); fillRR(x - s * .3, y + s * .86, s * .6, s * .14, s * .07, c); X.restore();
+}
+function check(x, y, s, c, k = 1) { X.save(); X.lineCap = 'round'; X.lineJoin = 'round'; X.lineWidth = s * .28; X.strokeStyle = c; X.beginPath(); const p = [[-.6, 0], [-.15, .45], [.7, -.5]]; X.moveTo(x + p[0][0] * s, y + p[0][1] * s); if (k < .4) X.lineTo(x + lerp(p[0][0], p[1][0], k / .4) * s, y + lerp(p[0][1], p[1][1], k / .4) * s); else { X.lineTo(x + p[1][0] * s, y + p[1][1] * s); const q = (k - .4) / .6; X.lineTo(x + lerp(p[1][0], p[2][0], q) * s, y + lerp(p[1][1], p[2][1], q) * s); } X.stroke(); X.restore(); }
+function cross(x, y, s, c, lw) { X.save(); X.lineCap = 'round'; X.lineWidth = lw || s * .3; X.strokeStyle = c; X.beginPath(); X.moveTo(x - s, y - s); X.lineTo(x + s, y + s); X.moveTo(x + s, y - s); X.lineTo(x - s, y + s); X.stroke(); X.restore(); }
+function star(x, y, r, c, rot = 0) { X.save(); X.translate(x, y); X.rotate(rot); X.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr_ = i % 2 ? r * .45 : r; X.lineTo(Math.cos(a) * rr_, Math.sin(a) * rr_); } X.closePath(); X.fillStyle = c; X.fill(); X.restore(); }
+function playIcon(x, y, s, c) { X.beginPath(); X.moveTo(x - s * .4, y - s * .5); X.lineTo(x + s * .55, y); X.lineTo(x - s * .4, y + s * .5); X.closePath(); X.fillStyle = c; X.fill(); }
+function note(x, y, s, c) { X.save(); circ(x - s * .3, y + s * .4, s * .28, c); X.fillStyle = c; X.fillRect(x - s * .06, y - s * .55, s * .12, s * .95); X.fillRect(x - s * .06, y - s * .55, s * .45, s * .14); X.restore(); }
+function target(x, y, s, c) { ring(x, y, s * .8, s * .18, c); ring(x, y, s * .42, s * .18, c); circ(x, y, s * .14, c); }
+function megaphone(x, y, s, c) { X.save(); X.translate(x, y); X.beginPath(); X.moveTo(-s * .7, -s * .25); X.lineTo(s * .5, -s * .75); X.lineTo(s * .5, s * .75); X.lineTo(-s * .7, s * .25); X.closePath(); X.fillStyle = c; X.fill(); fillRR(-s * .9, -s * .3, s * .3, s * .6, s * .08, c); X.restore(); }
+function bookI(x, y, s, c) { X.save(); X.translate(x, y); X.fillStyle = c; X.beginPath(); X.moveTo(0, -s * .55); X.quadraticCurveTo(-s * .5, -s * .75, -s * .9, -s * .6); X.lineTo(-s * .9, s * .6); X.quadraticCurveTo(-s * .5, s * .45, 0, s * .65); X.quadraticCurveTo(s * .5, s * .45, s * .9, s * .6); X.lineTo(s * .9, -s * .6); X.quadraticCurveTo(s * .5, -s * .75, 0, -s * .55); X.fill(); X.strokeStyle = INK; X.lineWidth = s * .08; X.beginPath(); X.moveTo(0, -s * .5); X.lineTo(0, s * .6); X.stroke(); X.restore(); }
+function bubble(x, y, w, h, c, tail = 'bl') { X.save(); rr(x - w / 2, y - h / 2, w, h, h * .45); X.fillStyle = c; X.fill(); X.beginPath(); const tx = tail === 'bl' ? x - w * .28 : x + w * .28; X.moveTo(tx - 18, y + h / 2 - 4); X.lineTo(tx + (tail === 'bl' ? -26 : 26), y + h / 2 + 34); X.lineTo(tx + 22, y + h / 2 - 4); X.closePath(); X.fill(); X.restore(); }
+function finger(x, y, press, s = 1) {   // a stylised pointing hand (tap)
+  at(x, y, s * (1 - .1 * press), -.25, () => {
+    shadow(20, 10, 'rgba(0,0,0,.3)');
+    fillRR(-30, 0, 60, 150, 30, SKIN); fillRR(-30, 70, 120, 120, 50, SKIN); fillRR(28, 60, 44, 70, 22, SKIN); noShadow();
+    fillRR(-20, 8, 40, 34, 16, '#F8DCC6');
+  });
+}
+function ripple(x, y, t0, t, c = GOLD) { const k = seg(t, t0, t0 + .6); if (k <= 0 || k >= 1) return; alpha(1 - k, () => ring(x, y, 20 + 110 * eo(k), 10 * (1 - k) + 2, c)); alpha(.4 * (1 - k), () => circ(x, y, 60 * eo(k), c)); }
+
+// ---------- characters ----------
+// bust: head centre (x, y), scale s (head radius ≈ .62 s). o: {hero, grey, hair, outfit, talk, blink, wave, t, look}
+function bust(x, y, s, o = {}) {
+  const grey = o.grey, skin = grey ? G2 : (o.skin || SKIN), hair = grey ? G4 : (o.hair || '#3A2620'), outfit = grey ? G3 : (o.outfit || CORAL);
+  X.save(); X.translate(x, y); X.scale(s / 100, s / 100);
+  // back hair
+  X.fillStyle = hair; rr(-82, -70, 164, o.short ? 110 : 190, 70); X.fill();
+  // torso
+  X.fillStyle = outfit; X.beginPath(); X.moveTo(-120, 230); X.quadraticCurveTo(-118, 110, -40, 96); X.lineTo(40, 96); X.quadraticCurveTo(118, 110, 120, 230); X.closePath(); X.fill();
+  if (o.hero && !grey) { X.fillStyle = GOLD; X.beginPath(); X.moveTo(-40, 96); X.lineTo(0, 150); X.lineTo(40, 96); X.closePath(); X.fill(); X.fillStyle = INK; X.beginPath(); X.moveTo(-26, 100); X.lineTo(0, 132); X.lineTo(26, 100); X.closePath(); X.fill(); }
+  // neck + head
+  X.fillStyle = grey ? G1 : SKIN2; X.fillRect(-18, 50, 36, 52);
+  X.fillStyle = skin; X.beginPath(); X.ellipse(0, 0, 62, 70, 0, 0, Math.PI * 2); X.fill();
+  // fringe
+  X.fillStyle = hair; X.beginPath(); X.moveTo(-66, -6); X.quadraticCurveTo(-70, -84, 4, -78); X.quadraticCurveTo(72, -76, 66, -4); X.quadraticCurveTo(40, -40, 10, -46); X.quadraticCurveTo(-30, -30, -66, -6); X.fill();
+  if (o.bun) circ(0, -86, 34, hair);
+  // eyes
+  const bl = o.blink ? Math.max(.12, 1 - o.blink) : 1, lx = (o.look || 0) * 6;
+  X.fillStyle = grey ? G4 : INK; X.beginPath(); X.ellipse(-22 + lx, 4, 7, 9 * bl, 0, 0, Math.PI * 2); X.ellipse(22 + lx, 4, 7, 9 * bl, 0, 0, Math.PI * 2); X.fill();
+  if (!grey) { X.fillStyle = 'rgba(255,120,120,.35)'; X.beginPath(); X.ellipse(-36, 26, 12, 7, 0, 0, Math.PI * 2); X.ellipse(36, 26, 12, 7, 0, 0, Math.PI * 2); X.fill(); }
+  // mouth
+  const tk = o.talk || 0;
+  if (tk > .05) { X.fillStyle = grey ? G4 : '#7A2E2A'; X.beginPath(); X.ellipse(0, 34, 12, 3 + 12 * tk, 0, 0, Math.PI * 2); X.fill(); }
+  else { X.strokeStyle = grey ? G4 : '#7A2E2A'; X.lineWidth = 5; X.lineCap = 'round'; X.beginPath(); X.arc(0, 26, 16, .25 * Math.PI, .75 * Math.PI); X.stroke(); }
+  // hero accessories: gold hoops and a star clip
+  if (o.hero && !grey) { ring(-62, 34, 11, 4, GOLD); ring(62, 34, 11, 4, GOLD); star(46, -56, 18, SUN, .3); }
+  // waving hand
+  if (o.wave != null) { const a = -.5 + .35 * Math.sin(o.wave); X.save(); X.translate(100, 150); X.rotate(a); X.fillStyle = outfit; fillRR(-18, -150, 40, 160, 20, outfit); circ(2, -160, 28, skin); X.restore(); }
+  X.restore();
+}
+
+// ---------- reel card ----------
+// o: {grey, hero, bg, bg2, views, bm (bookmark fill 0..1), talk, wave, char options, label, t}
+function reel(x, y, w, h, o = {}) {
+  X.save(); X.translate(x, y);
+  shadow(o.sh ?? 34, 16, 'rgba(0,0,0,.3)'); fillRR(-w / 2, -h / 2, w, h, w * .08, o.grey ? '#8E8A86' : (o.bg || TEAL)); noShadow();
+  X.save(); rr(-w / 2, -h / 2, w, h, w * .08); X.clip();
+  if (o.grey) { const g = X.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, '#A29E9A'); g.addColorStop(1, '#6F6B68'); X.fillStyle = g; X.fillRect(-w / 2, -h / 2, w, h); }
+  else {
+    const g = X.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); g.addColorStop(0, o.bg || TEAL); g.addColorStop(1, o.bg2 || VIOLET); X.fillStyle = g; X.fillRect(-w / 2, -h / 2, w, h);
+    // pattern: confetti dots of personality
+    for (let i = 0; i < 14; i++) { const px = (hash(i + (o.seed || 0)) - .5) * w, py = (hash(i * 3 + 1 + (o.seed || 0)) - .5) * h; alpha(.35, () => (i % 3 ? circ(px, py, w * .02 + w * .03 * hash(i + 9), CREAM) : star(px, py, w * .045, SUN, i))); }
+  }
+  bust(0, h * .08, w * .36, { grey: o.grey, hero: o.hero, talk: o.talk, wave: o.wave, blink: o.blink, hair: o.hair, outfit: o.outfit, bun: o.bun, short: o.short });
+  // UI overlay
+  const u = w / 300;
+  X.fillStyle = 'rgba(0,0,0,.18)'; X.fillRect(-w / 2, h * .28, w, h * .22);
+  if (o.views) { playIcon(-w / 2 + 26 * u, -h / 2 + 28 * u, 18 * u, CREAM); txt(o.views, -w / 2 + 44 * u, -h / 2 + 30 * u, { size: 24 * u, f: 'B', color: CREAM, align: 'left' }); }
+  heart(w / 2 - 26 * u, h * .05, 15 * u, o.liked ? CORAL : CREAM);
+  bookmark(w / 2 - 26 * u, h * .05 + 52 * u, 12 * u, o.bm > .5 ? SUN : CREAM, o.bm > .5);
+  plane(w / 2 - 26 * u, h * .05 + 100 * u, 11 * u, CREAM);
+  if (o.sound !== false) { note(-w / 2 + 26 * u, h / 2 - 30 * u, 18 * u, CREAM); txt(o.grey ? 'sonido en tendencia' : (o.label || 'tu versión'), -w / 2 + 46 * u, h / 2 - 28 * u, { size: 19 * u, f: 'm', color: CREAM, align: 'left' }); }
+  fillRR(-w / 2 + 18 * u, h * .33, w * .55, 12 * u, 6 * u, 'rgba(255,255,255,.75)'); fillRR(-w / 2 + 18 * u, h * .33 + 22 * u, w * .35, 12 * u, 6 * u, 'rgba(255,255,255,.5)');
+  X.restore(); X.restore();
+}
+
+// ---------- phone ----------
+// draws a phone centred at (x,y); tilt in [-1,1] gives a pseudo-3D side; content(t) draws in screen space 600×1240 (origin top-left)
+function phone(x, y, s, tilt, content) {
+  X.save(); X.translate(x, y); X.scale(s, s);
+  const pw = 660, ph = 1340;
+  X.transform(1, tilt * .06, 0, 1, 0, 0);
+  shadow(60, 40, 'rgba(0,0,0,.35)');
+  fillRR(-pw / 2 + tilt * 22, -ph / 2 + 10, pw, ph, 96, '#0A0909'); noShadow();
+  fillRR(-pw / 2, -ph / 2, pw, ph, 96, '#1E1B1A');
+  rr(-pw / 2 + 3, -ph / 2 + 3, pw - 6, ph - 6, 93); X.lineWidth = 4; X.strokeStyle = 'rgba(232,200,138,.55)'; X.stroke();
+  X.save(); rr(-300, -620, 600, 1240, 76); X.clip(); X.translate(-300, -620); content(); X.restore();
+  fillRR(-80, -598, 160, 40, 20, '#0A0909');
+  // glass highlight
+  X.save(); rr(-300, -620, 600, 1240, 76); X.clip(); const g = X.createLinearGradient(-300, -620, 300, 620); g.addColorStop(0, 'rgba(255,255,255,.10)'); g.addColorStop(.35, 'rgba(255,255,255,0)'); X.fillStyle = g; X.fillRect(-300, -620, 600, 1240); X.restore();
+  X.restore();
+}
+function statusBar(c = INK) { txt('9:41', 70, 46, { size: 26, f: 'B', color: c }); fillRR(500, 36, 44, 20, 6, c); }
+// screen: profile
+function scrProfile(hl) {
+  X.fillStyle = CREAM; X.fillRect(0, 0, 600, 1240); statusBar();
+  txt('tu_marca', 300, 120, { size: 34, f: 'B', color: INK });
+  circ(110, 250, 72, GOLD); bust(110, 250, 58, { hero: true, short: false });
+  [['128', 'posts'], ['4,2 mil', 'seguidores'], ['310', 'seguidos']].forEach((v, i) => { txt(v[0], 260 + i * 120, 232, { size: 30, f: 'B' }); txt(v[1], 260 + i * 120, 270, { size: 20, f: 'm', color: G3 }); });
+  fillRR(40, 340, 520, 22, 11, G5); fillRR(40, 374, 380, 22, 11, G5);
+  // the professional dashboard button
+  const k = hl || 0;
+  X.save(); if (k > 0) { shadow(30 * k, 0, `rgba(200,169,106,${k})`); }
+  fillRR(40, 430, 520, 86, 22, k > 0 ? `rgba(200,169,106,${.25 + .6 * k})` : '#ECE6DC'); noShadow(); X.restore();
+  txt('Panel profesional', 300, 474, { size: 32, f: 'B', color: INK });
+  fillRR(40, 540, 250, 70, 18, '#ECE6DC'); fillRR(310, 540, 250, 70, 18, '#ECE6DC');
+  for (let i = 0; i < 9; i++) { const cx = (i % 3) * 200, cy = 650 + Math.floor(i / 3) * 200; X.fillStyle = [G2, G5, G1][(i + Math.floor(i / 3)) % 3]; X.fillRect(cx + 2, cy + 2, 196, 196); }
+}
+function scrPanel(hl) {
+  X.fillStyle = CREAM; X.fillRect(0, 0, 600, 1240); statusBar();
+  txt('Panel profesional', 300, 130, { size: 38, f: 'B' });
+  for (let i = 0; i < 6; i++) {
+    const y = 230 + i * 130, isI = i === 2;
+    if (isI) { X.save(); shadow(40 * hl, 0, `rgba(200,169,106,${hl})`); fillRR(30, y - 50, 540, 104, 26, hl > 0 ? `rgba(200,169,106,${.25 + .6 * hl})` : '#ECE6DC'); noShadow(); X.restore(); bulb(92, y, 26, hl > .3 ? INK : G4, 0); txt('Inspiración', 140, y + 2, { size: 36, f: 'B', align: 'left' }); txt('›', 540, y, { size: 50, f: 'm', color: G3 }); }
+    else { fillRR(30, y - 50, 540, 104, 26, '#ECE6DC'); circ(92, y, 24, G5); fillRR(140, y - 12, 180 + 120 * hash(i), 24, 12, G5); }
+  }
+}
+function scrInspo(t, k) {   // a grid of reels your followers already love
+  X.fillStyle = INK; X.fillRect(0, 0, 600, 1240); statusBar(CREAM);
+  txt('Inspiración', 300, 120, { size: 36, f: 'B', color: CREAM });
+  const cols = [[TEAL, VIOLET], [CORAL, SUN], [SKY, TEAL], [PINK, CORAL], [VIOLET, SKY], [SUN, CORAL]];
+  for (let i = 0; i < 6; i++) { const cx = 152 + (i % 2) * 296, cy = 360 + Math.floor(i / 2) * 330, a = pop(t, k + i * .08);
+    at(cx, cy, a, 0, () => reel(0, 0, 270, 310, { bg: cols[i][0], bg2: cols[i][1], seed: i * 7, hero: false, hair: ['#2A1A14', '#6B3E26', '#1A1A1A', '#8A5A3A', '#3D2A20', '#C48A50'][i], outfit: [SUN, TEAL, CORAL, VIOLET, SKY, PINK][i], sound: false, sh: 10, liked: true })); }
+}
+function scrSearch(t, typed, caret) {
+  X.fillStyle = CREAM; X.fillRect(0, 0, 600, 1240); statusBar();
+  fillRR(30, 100, 540, 84, 42, '#ECE6DC'); mag(82, 140, 24, G4, 6);
+  txt(typed, 124, 143, { size: 32, f: 'm', align: 'left', color: INK });
+  if (caret) { const w = tw(typed, 32, 'm'); X.fillStyle = GOLD; X.fillRect(128 + w, 118, 4, 48); }
+}
+function keyboard(t, typed, t0, rate) {   // highlights keys as letters are typed
+  X.fillStyle = '#DCD6CC'; X.fillRect(0, 760, 600, 480);
+  const rows = ['qwertyuiop', 'asdfghjklñ', 'zxcvbnm'], cur = typed.slice(-1);
+  rows.forEach((r, ri) => [...r].forEach((ch, ci) => { const kw = 52, x0 = 8 + ri * 26 + ci * 58, y0 = 790 + ri * 110;
+    const hot = ch === cur && typed.length > 0; fillRR(x0, y0, kw, 90, 12, hot ? GOLD : '#FFFFFF'); txt(ch, x0 + kw / 2, y0 + 46, { size: 34, f: 'm', color: INK }); }));
+  fillRR(130, 1120, 340, 84, 14, '#FFFFFF');
+}
+
+// ---------- background, grain, transitions ----------
+const grain = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), im = g.createImageData(256, 256);
+  for (let i = 0; i < im.data.length; i += 4) { const v = Math.floor(hash(i * .37) * 255); im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); return c; })();
+function drawGrain(t, a = .055) { const f = Math.floor(t * 24); X.save(); X.globalAlpha = a; X.globalCompositeOperation = 'overlay'; const ox = -hash(f) * 256, oy = -hash(f + 7) * 256; for (let x = ox; x < W; x += 256) for (let y = oy; y < H; y += 256) X.drawImage(grain, x, y); X.restore(); }
+function bg(c1, c2) { const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, c1); g.addColorStop(1, c2 || c1); X.fillStyle = g; X.fillRect(0, 0, W, H); }
+function vignette(a = .35) { const g = X.createRadialGradient(W / 2, H * .45, H * .25, W / 2, H / 2, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${a})`); X.fillStyle = g; X.fillRect(0, 0, W, H); }
+function dots(c, a = .12, sp = 60, t = 0) { X.save(); X.globalAlpha = a; X.fillStyle = c; const oy = (t * 20) % sp; for (let y = -sp; y < H + sp; y += sp) for (let x = 0; x < W + sp; x += sp) { X.beginPath(); X.arc(x + ((y / sp) % 2) * sp / 2, y + oy, 4, 0, 7); X.fill(); } X.restore(); }
+// camera: push-in / drift around the frame centre
+function camera(z, dx = 0, dy = 0, r = 0) { X.translate(W / 2 + dx, H / 2 + dy); X.rotate(r); X.scale(z, z); X.translate(-W / 2, -H / 2); }
+// transition at time tc: diagonal bars sweep across (gold, ink, cream); returns nothing, drawn on top
+function wipe(t, tc, cols = [GOLD, INK, CORAL]) {
+  const k = seg(t, tc - .32, tc + .32); if (k <= 0 || k >= 1) return;
+  X.save(); X.translate(W / 2, H / 2); X.rotate(-.35);
+  cols.forEach((c, i) => { const kk = clamp(k * 1.25 - i * .1), x = lerp(-2200, 2200, eio(kk)); X.fillStyle = c; X.fillRect(x - 900, -1600, 1800, 3200); });
+  X.restore();
+}
+function burst(x, y, t0, t, n = 26, R = 520, seed = 1) {   // confetti of shapes from a point
+  const k = seg(t, t0, t0 + 1.4); if (k <= 0 || k >= 1) return;
+  const cs = [CORAL, TEAL, SUN, VIOLET, GOLD, PINK, SKY];
+  for (let i = 0; i < n; i++) { const a = hash(i + seed) * Math.PI * 2, d = R * (.4 + .6 * hash(i * 2 + seed)) * eo(k), px = x + Math.cos(a) * d, py = y + Math.sin(a) * d + 300 * k * k, c = cs[i % cs.length];
+    alpha(1 - ei(k), () => { const s = 14 + 18 * hash(i + 3); if (i % 3 === 0) star(px, py, s, c, k * 6 + i); else if (i % 3 === 1) circ(px, py, s * .6, c); else at(px, py, 1, k * 8 + i, () => fillRR(-s, -s * .35, s * 2, s * .7, s * .3, c)); }); }
+}
+function shock(x, y, t0, t, c = GOLD, R = 900) { const k = seg(t, t0, t0 + .8); if (k <= 0 || k >= 1) return; alpha(1 - k, () => ring(x, y, R * eo(k), 40 * (1 - k) + 2, c)); }
+function talkAmp(t, id) { const l = L(id); if (t < l.start || t > lend(id)) return 0; return .35 + .65 * Math.abs(Math.sin(t * 17)) * Math.abs(Math.sin(t * 5.3)); }
+const blinkAt = t => { const p = t % 3.1; return p < .12 ? Math.sin(p / .12 * Math.PI) : 0; };
+
+// ===================== SCENES =====================
+// S0 · HOOK: a wall of identical videos → freeze → one breaks out with colour → NO COPIES. DIFERÉNCIATE.
+function S0(t) {
+  const tCopy = wt('v01', 'copiar'), tBreak = tCopy + .55, tNo = lend('v01') - .05, tDif = tNo + .5;
+  const frozen = t > tCopy, tf = frozen ? tCopy : t;
+  bg(INK, '#0B0A0A');
+  // the wall of copies
+  const breakK = seg(t, tBreak, tBreak + .5);
+  alpha(1 - .85 * breakK, () => {
+    X.save(); camera(lerp(1.35, 1.0, eo(seg(tf, 0, tCopy))), 0, 0, frozen ? 0 : -.02 * Math.sin(tf));
+    const cw = 230, ch = 400, gap = 26, scroll = -(tf * 90) % (ch + gap);
+    for (let r = -1; r < 6; r++) for (let c = 0; c < 4; c++) {
+      const cx = 140 + c * (cw + gap) + 8, cy = 120 + r * (ch + gap) + scroll + (c % 2) * 60;
+      const isC = c === 1 && r === 2;
+      if (isC && t > tBreak) continue;
+      reel(cx, cy, cw, ch, { grey: true, talk: frozen ? 0 : .5 + .5 * Math.sin(tf * 12), wave: frozen ? 1.2 : tf * 8, views: '1,2 mil', sh: 14 });
+      // copy stamps popping on cards
+      const tc = .25 + hash(r * 4 + c) * 1.6;
+      if (!isC && t > tc) alpha(clamp((t - tc) * 4) * (frozen ? .9 : 1), () => at(cx, cy - 120, pop(t, tc), 0, () => chip('COPIAR', 0, 0, { size: 26, bg: 'rgba(20,18,18,.85)', color: G5, icon: (x, y, s) => { X.strokeStyle = G5; X.lineWidth = 4; X.strokeRect(x - s * .7, y - s * .5, s, s); X.strokeRect(x - s * .3, y - s * .9, s, s); }, shadow: false })));
+    }
+    X.restore();
+  });
+  // freeze: flash, pause icon, VHS jitter, desaturating veil
+  if (frozen && t < tBreak + .2) {
+    const k = seg(t, tCopy, tCopy + .12); alpha(.5 * (1 - seg(t, tCopy, tCopy + .3)), () => { X.fillStyle = '#fff'; X.fillRect(0, 0, W, H); });
+    alpha(.85 * k, () => { fillRR(W / 2 - 80, H * .42 - 90, 55, 180, 14, CREAM); fillRR(W / 2 + 25, H * .42 - 90, 55, 180, 14, CREAM); });
+    for (let i = 0; i < 6; i++) { const y = hash(Math.floor(t * 30) + i) * H; alpha(.25, () => { X.fillStyle = CREAM; X.fillRect(0, y, W, 3 + 10 * hash(i)); }); }
+  }
+  // the break-out: colour shockwave + the hero's version alive
+  if (t > tBreak) {
+    const k = eo(seg(t, tBreak, tBreak + .55));
+    shock(W / 2, H * .42, tBreak, t, GOLD, 1300); shock(W / 2, H * .42, tBreak + .1, t, CORAL, 1100); shock(W / 2, H * .42, tBreak + .2, t, TEAL, 900);
+    const sc = lerp(.55, 1, back(seg(t, tBreak, tBreak + .6))) * (1 + .03 * Math.sin(t * 3));
+    const dn = seg(t, tNo - .1, tNo + .3);
+    at(W / 2, lerp(H * .42, H * .58, eo(dn)), sc * lerp(1, .78, eo(dn)), .04 * Math.sin(t * 2.5), () => reel(0, 0, 520, 900, { hero: true, bg: CORAL, bg2: VIOLET, talk: talkAmp(t, 'v01') * .8, wave: t * 9, blink: blinkAt(t), views: '¡tu versión!', label: 'tu propia versión', seed: 3 }));
+    burst(W / 2, H * .42, tBreak, t, 40, 700, 5);
+  }
+  // giant type
+  if (t > tNo) {
+    slam('NO COPIES.', W / 2, 330, tNo, t, { size: 150, f: 'b', color: CREAM, dc: CORAL, depth: 16, rot: -.15 });
+    slam('DIFERÉNCIATE', W / 2, 500, tDif, t, { size: 138, f: 'b', color: GOLD2, dc: '#5A4520', depth: 18, rot: .12 });
+  }
+}
+
+// S1 · two tricks inside Instagram, almost nobody talks about them
+function S1(t) {
+  const s = L('v02').start, tDos = wt('v02', 'dos'), tNadie = wt('v02', 'nadie');
+  bg(CREAM, BEIGE); dots(GOLD, .18, 70, t);
+  X.save(); camera(lerp(1.08, 1, eo(seg(t, s - .3, s + 1))), 0, 0, 0);
+  // phone in pseudo-3D, turning slowly
+  const tilt = Math.sin((t - s) * .9) * .6;
+  alpha(eo(seg(t, s - .3, s + .2)), () => phone(W / 2, 1000 + 20 * Math.sin(t * 1.4), .62, tilt, () => scrInspo(t, s)));
+  // two trick cards fly out of the phone on "dos trucos"
+  [[INK, 'INSPIRACIÓN', -1, 0], [GOLD, 'BÚSQUEDA', 1, .18]].forEach(([c, label, side, dl], i) => {
+    const k = back(seg(t, tDos + dl, tDos + dl + .55)); if (k <= 0) return;
+    const x = lerp(W / 2, W / 2 + side * 250, k), y = lerp(1000, 540, k), r = side * .08 * Math.sin(t * 2 + i);
+    at(x, y, k, r, () => { shadow(36, 18); fillRR(-210, -150, 420, 300, 40, c); noShadow();
+      txt('TRUCO ' + (i + 1), 0, -82, { size: 34, f: 'B', color: i ? INK : GOLD2, ls: 4 });
+      if (i) mag(0, 8, 54, INK, 14); else bulb(0, 0, 54, SUN, .8);
+      txt(label, 0, 100, { size: 40, f: 'x', color: i ? INK : CREAM }); });
+  });
+  slam('2 TRUCOS', W / 2, 250, tDos - .05, t, { size: 120, f: 'b', color: INK, dc: GOLD, depth: 12 });
+  // "nobody talks about them": a crowd of muted speech bubbles
+  if (t > tNadie) for (let i = 0; i < 5; i++) { const k = pop(t, tNadie + i * .07), x = 140 + i * 200, y = 1400 + 20 * Math.sin(t * 3 + i);
+    at(x, y, k * .9, 0, () => { bubble(0, 0, 150, 96, i === 2 ? INK : '#E3D9C9', i % 2 ? 'br' : 'bl'); if (i === 2) { txt('🤫', 0, 4, { size: 54 }); } else { for (let j = -1; j <= 1; j++) circ(j * 30, 0, 9, G1); } }); }
+  X.restore();
+}
+
+// S2 · TRUCO 1: panel profesional → Inspiración
+function S2(t) {
+  const s = L('v03').start, tIns = wt('v03', 'inspiracion'), tPanel = wt('v03', 'panel'), tToca = wt('v03', 'toca'), tIns2 = wt('v03', 'inspiracion', 1);
+  bg(INK, '#1C1716'); vignette(.4);
+  // big number + title
+  const intro = 1 - eio(seg(t, tPanel - .5, tPanel + .1));
+  alpha(intro, () => {
+    X.save(); X.translate(0, -900 * (1 - intro));
+    slam('01', W / 2, 640, s - .1, t, { size: 420, f: 'b', color: GOLD2, dc: '#4A3A1C', depth: 26, from: 3 });
+    slam('INSPIRACIÓN', W / 2, 960, tIns - .05, t, { size: 120, f: 'b', color: CREAM, dc: CORAL, depth: 12 });
+    X.restore();
+  });
+  // phone comes up: profile → tap "Panel profesional" → panel → tap "Inspiración"
+  const up = eo(seg(t, tPanel - .5, tPanel + .1));
+  if (up > 0) {
+    const tap1 = tPanel + .55, tap2 = tIns2 + .05, onPanel = t > tap1 + .25;
+    const zoom = lerp(.95, 1.15, eo(seg(t, tap1 + .2, tap2)));
+    X.save(); camera(zoom, 0, lerp(0, -60, eo(seg(t, tap1, tap2))));
+    phone(W / 2, lerp(2300, 1020, up), .95, -.15 + .1 * Math.sin(t), () => {
+      const sl = eo(seg(t, tap1 + .1, tap1 + .45));
+      X.save(); X.translate(-600 * sl, 0); scrProfile(seg(t, tap1 - .2, tap1) * (1 - sl)); X.restore();
+      if (sl > 0) { X.save(); X.translate(600 * (1 - sl), 0); scrPanel(seg(t, tap2 - .15, tap2 + .1)); X.restore(); }
+    });
+    // finger in screen coords → map: phone centre (W/2, 1020), scale .95; screen origin at (-300,-620)
+    const sx = (u, v) => [W / 2 + (u - 300) * .95, 1020 + (v - 620) * .95];
+    let [fx, fy] = onPanel ? sx(300, 490) : sx(380, 520);
+    if (t > tap1 + .25) { const k = eio(seg(t, tap1 + .3, tap2 - .15)); const a = sx(380, 520), b = sx(380, 552 - 30 + 20); fx = lerp(a[0], b[0], k); fy = lerp(a[1] + 400, b[1], k); }
+    const press = Math.max(1 - Math.abs(t - tap1) / .15, 1 - Math.abs(t - tap2) / .15, 0);
+    const fIn = eo(seg(t, tPanel - .1, tPanel + .35));
+    if (fIn > 0) { const p1 = sx(380, 474), p2 = sx(400, 490);
+      const fxx = t < tap1 + .3 ? p1[0] : lerp(p1[0], p2[0], eio(seg(t, tap1 + .3, tap2 - .1))), fyy = t < tap1 + .3 ? p1[1] : lerp(p1[1], p2[1] - 0, eio(seg(t, tap1 + .3, tap2 - .1)));
+      ripple(p1[0], p1[1], tap1, t); ripple(p2[0], p2[1], tap2, t, SUN);
+      finger(fxx + 10, fyy + 10 + 600 * (1 - fIn), press); }
+    X.restore();
+    // labels
+    if (t > tap2 + .1) chip('Panel profesional → Inspiración', W / 2, 250, { size: 40, bg: GOLD, color: INK, f: 'B' });
+    else if (t > tPanel) alpha(eo(seg(t, tPanel, tPanel + .3)), () => chip('Panel profesional', W / 2, 250, { size: 44, bg: CREAM, color: INK, f: 'B' }));
+  }
+}
+
+// S3 · what your followers already love (the algorithm knows)
+function S3(t) {
+  const s = L('v04').start, tAlg = wt('v04', 'algoritmo'), tSeg = wt('v04', 'seguidores'), tEnc = wt('v04', 'encanta');
+  bg('#191514', INK); vignette(.3);
+  X.save(); camera(lerp(1.12, 1, eo(seg(t, s - .2, s + 1.2))), 0, 0, 0);
+  const px = W / 2, py = 900;
+  phone(px, py, .7, .2 * Math.sin(t * .8), () => scrInspo(t, s - .5));
+  // follower avatars around, hearts flying into the phone
+  const N = 10;
+  for (let i = 0; i < N; i++) { const a = -Math.PI / 2 + i / N * Math.PI * 2 + .15, R = 470 + 30 * Math.sin(t * 1.3 + i), ax = px + Math.cos(a) * R * .95, ay = py + Math.sin(a) * R * 1.25;
+    const k = pop(t, tSeg - .2 + i * .05); if (k <= 0) continue;
+    at(ax, ay, k, 0, () => { circ(0, 0, 62, CREAM); ring(0, 0, 62, 6, GOLD); bust(0, 6, 40, { hair: ['#2A1A14', '#6B3E26', '#C48A50', '#1A1A1A'][i % 4], outfit: [TEAL, CORAL, VIOLET, SUN, SKY][i % 5], short: i % 2 === 0, bun: i % 3 === 0, blink: blinkAt(t + i) }); });
+    // hearts travel avatar → phone
+    for (let j = 0; j < 3; j++) { const ph = ((t - tSeg) * .8 + j / 3 + hash(i) * .5) % 1; if (t < tSeg) continue; const hx = lerp(ax, px, ph), hy = lerp(ay, py, ph) - 80 * Math.sin(ph * Math.PI); alpha(Math.sin(ph * Math.PI), () => heart(hx, hy, 26, CORAL)); }
+  }
+  // the algorithm: a gold node that links followers and reels
+  if (t > tAlg) { const k = eo(seg(t, tAlg, tAlg + .6)), ny = 300;
+    for (let i = 0; i < N; i++) { const a = -Math.PI / 2 + i / N * Math.PI * 2 + .15, R = 470, ax = px + Math.cos(a) * R * .95, ay = py + Math.sin(a) * R * 1.25;
+      alpha(.5 * k, () => { X.setLineDash([10, 14]); X.lineDashOffset = -t * 60; X.strokeStyle = GOLD; X.lineWidth = 4; X.beginPath(); X.moveTo(px, py); X.lineTo(lerp(px, ax, k), lerp(py, ay, k)); X.stroke(); X.setLineDash([]); }); }
+    at(px, py, back(seg(t, tAlg, tAlg + .5)) * (1 + .06 * Math.sin(t * 6)), 0, () => { const g = X.createRadialGradient(0, 0, 0, 0, 0, 200); g.addColorStop(0, 'rgba(230,200,138,.8)'); g.addColorStop(1, 'rgba(230,200,138,0)'); X.fillStyle = g; X.fillRect(-200, -200, 400, 400);
+      circ(0, 0, 80, INK); ring(0, 0, 80, 8, GOLD2); X.fillStyle = GOLD2; X.beginPath(); X.ellipse(0, 0, 50, 28, 0, 0, Math.PI * 2); X.fill(); circ(0 + 10 * Math.sin(t * 2), 0, 18, INK); });
+    chip('ALGORITMO', px, 1360, { size: 40, bg: GOLD, color: INK, f: 'x' });
+  }
+  X.restore();
+  if (t > tEnc - .2) { slam('LO QUE TUS SEGUIDORES', W / 2, 200, tEnc - .2, t, { size: 66, f: 'x', color: CREAM, dc: CORAL, depth: 8, from: 1.6 }); slam('YA AMAN ♥', W / 2, 290, tEnc, t, { size: 84, f: 'b', color: GOLD2, dc: '#4A3A1C', depth: 10 }); }
+}
+
+// S4 · create your own version: niche, way of talking, ideas, what you'd change
+function S4(t) {
+  const s = L('v05').start, tN = wt('v05', 'nicho'), tH = wt('v05', 'hablar'), tI = wt('v05', 'ideas'), tC = wt('v05', 'cambiarias'), tV = wt('v05', 'version');
+  bg(CREAM, '#EFE6D6'); dots(GOLD, .14, 64, t);
+  X.save(); camera(lerp(1.0, 1.06, seg(t, s, lend('v05'))), 0, 0, 0);
+  // the reference (grey, small) → an arrow → your version (big, building up)
+  const refK = eo(seg(t, s - .2, s + .4));
+  at(240, 700, refK * .9, -.08, () => { reel(0, 0, 260, 450, { grey: true, views: 'referencia', sh: 18 }); });
+  alpha(refK, () => { txt('LA REFERENCIA', 240, 1000, { size: 30, f: 'B', color: G3, ls: 3 }); });
+  // arrow
+  const ak = eo(seg(t, s + .3, s + .9)); X.save(); X.strokeStyle = INK; X.lineWidth = 10; X.lineCap = 'round'; X.beginPath(); X.moveTo(390, 700); X.lineTo(390 + 120 * ak, 700); X.stroke(); if (ak > .9) { X.beginPath(); X.moveTo(495, 676); X.lineTo(515, 700); X.lineTo(495, 724); X.stroke(); } X.restore();
+  // your version: colour switches on with each attribute
+  const bgc = t > tN ? TEAL : G1, bg2 = t > tI ? VIOLET : (t > tN ? SKY : G4);
+  const big = back(seg(t, tV - .3, tV + .3));
+  at(770, 720 + 8 * Math.sin(t * 2), .92 * big * (1 + .05 * pop(t, tN, .3) - .05 * seg(t, tN + .3, tN + .5)), .04, () => {
+    reel(0, 0, 440, 760, { grey: t < tN, hero: t > tN, bg: bgc, bg2, talk: t > tH ? talkAmp(t, 'v05') : 0, blink: blinkAt(t), views: 'tu versión', seed: 9 });
+    // way of talking: a speech bubble with a waveform
+    if (t > tH) at(-170, -260, pop(t, tH), 0, () => { bubble(0, 0, 220, 120, CREAM); for (let i = 0; i < 9; i++) { const hh = 10 + 60 * Math.abs(Math.sin(t * 9 + i * 1.3)); fillRR(-80 + i * 20 - 5, -hh / 2, 10, hh, 5, CORAL); } });
+    // ideas: bulbs pop around the head
+    if (t > tI) [[-150, -80], [160, -200], [150, 40]].forEach(([x, y], i) => at(x, y + 10 * Math.sin(t * 3 + i), pop(t, tI + i * .1), 0, () => bulb(0, 0, 34, SUN, .9)));
+    // what you'd change: pen scribbles (stars, underline, circle)
+    if (t > tC) { const k = seg(t, tC, tC + .9); X.save(); X.strokeStyle = SUN; X.lineWidth = 10; X.lineCap = 'round';
+      X.beginPath(); X.arc(0, 10, 180, -1.8, -1.8 + Math.PI * 2 * eo(k)); X.stroke();
+      X.beginPath(); X.moveTo(-150, 330); X.lineTo(-150 + 300 * eo(seg(t, tC + .3, tC + .7)), 330 + 10 * Math.sin(t * 20) * 0); X.stroke(); X.restore();
+      star(170, -330, 40 * pop(t, tC + .4), SUN, t); star(-180, 250, 30 * pop(t, tC + .55), CORAL, -t); }
+  });
+  // attribute checklist chips, each lands when said
+  const items = [[tN, 'TU NICHO', (x, y, s) => target(x, y, s, TEAL)], [tH, 'TU FORMA DE HABLAR', (x, y, s) => megaphone(x, y, s, CORAL)], [tI, 'TUS IDEAS', (x, y, s) => bulb(x, y, s * .8, SUN)], [tC, 'LO QUE TÚ CAMBIARÍAS', (x, y, s) => star(x, y, s, SUN)]];
+  items.forEach(([t0, label, ic], i) => { const k = back(seg(t, t0, t0 + .4)); if (k <= 0) return;
+    at(W / 2 + (1 - k) * 600, 1190 + i * 98, .92, 0, () => { chip(label, 0, 0, { size: 46, bg: INK, color: CREAM, f: 'B', icon: ic }); check(330, 0, 30, GOLD, seg(t, t0 + .2, t0 + .5)); }); });
+  X.restore();
+  slam('TU PROPIA VERSIÓN', W / 2, 260, tV - .25, t, { size: 104, f: 'b', color: INK, dc: GOLD, depth: 12 });
+}
+
+// S5 · inspire, don't copy → shown to more followers and to people who don't follow you yet
+function S5(t) {
+  const s = L('v06').start, tIns = wt('v06', 'inspirarse'), tCop = wt('v06', 'copiar'), tAlg = wt('v06', 'algoritmo'), tSeg = wt('v06', 'seguidores'), tPer = wt('v06', 'personas'), tNo = wt('v06', 'siguen');
+  const partB = seg(t, tAlg - .3, tAlg + .2);
+  // part A: INSPIRARSE ✓ / COPIAR ✗
+  if (partB < 1) { X.save(); X.translate(0, -H * eio(partB));
+    bg(INK); vignette(.3);
+    slam('INSPIRARSE', W / 2, 700, tIns - .05, t, { size: 140, f: 'b', color: GOLD2, dc: '#4A3A1C', depth: 16 });
+    if (t > tIns + .3) at(W / 2, 880, pop(t, tIns + .3), 0, () => { circ(0, 0, 80, TEAL); check(0, 0, 60, CREAM, seg(t, tIns + .4, tIns + .8)); });
+    slam('COPIAR', W / 2, 1200, tCop - .05, t, { size: 150, f: 'b', color: '#6F6B68', dc: '#2A2726', depth: 12 });
+    if (t > tCop + .2) { const k = seg(t, tCop + .2, tCop + .45); X.save(); X.strokeStyle = CORAL; X.lineWidth = 22; X.lineCap = 'round'; X.beginPath(); X.moveTo(W / 2 - 330, 1220); X.lineTo(W / 2 - 330 + 660 * eo(k), 1190); X.stroke(); X.restore();
+      at(W / 2 + 260, 1060, lerp(2, 1, back(seg(t, tCop + .35, tCop + .6))), -.2, () => alpha(seg(t, tCop + .35, tCop + .45), () => { rr(-150, -55, 300, 110, 16); X.lineWidth = 10; X.strokeStyle = CORAL; X.stroke(); txt('NO', 0, 6, { size: 80, f: 'b', color: CORAL }); })); }
+    X.restore(); }
+  // part B: reach rings
+  if (partB > 0) { X.save(); X.translate(0, H * (1 - eio(partB)));
+    bg(CREAM, BEIGE); dots(GOLD, .12, 70, t);
+    const cx = W / 2, cy = 820;
+    // pulses
+    for (let i = 0; i < 4; i++) { const ph = ((t - tAlg) * .6 + i / 4) % 1; if (t > tAlg) alpha((1 - ph) * .5, () => ring(cx, cy, 160 + ph * 700, 6, GOLD)); }
+    // ring 1: your followers (gold border) light up
+    const n1 = 8, n2 = 14;
+    for (let i = 0; i < n1; i++) { const a = i / n1 * Math.PI * 2 + .2 + t * .05, x = cx + Math.cos(a) * 330, y = cy + Math.sin(a) * 400; const on = seg(t, tSeg - .2 + i * .06, tSeg + i * .06 + .1);
+      at(x, y, .8 + .2 * back(on), 0, () => { circ(0, 0, 56, on > 0 ? CREAM : G5); ring(0, 0, 56, 6, on > 0 ? GOLD : G2); bust(0, 6, 34, { grey: on <= 0, hair: ['#2A1A14', '#6B3E26', '#C48A50'][i % 3], outfit: [TEAL, CORAL, VIOLET, SUN][i % 4], short: i % 2 === 0 }); }); }
+    // ring 2: people who don't follow you yet
+    for (let i = 0; i < n2; i++) { const a = i / n2 * Math.PI * 2 + t * -.04, x = cx + Math.cos(a) * 470, y = cy + Math.sin(a) * 600; const on = seg(t, tPer - .1 + i * .05, tPer + i * .05 + .1);
+      if (on <= 0) continue;
+      at(x, y, back(on) * .8, 0, () => { circ(0, 0, 50, CREAM); bust(0, 6, 30, { hair: ['#1A1A1A', '#8A5A3A', '#3D2A20', '#C48A50'][i % 4], outfit: [SKY, PINK, SUN, TEAL, CORAL][i % 5], bun: i % 3 === 1 }); circ(36, 36, 20, CORAL); txt('+', 36, 34, { size: 34, f: 'b', color: CREAM }); }); }
+    // your reel at the centre
+    at(cx, cy, .9 + .03 * Math.sin(t * 3), 0, () => reel(0, 0, 300, 520, { hero: true, bg: CORAL, bg2: VIOLET, talk: 0, blink: blinkAt(t), views: 'tu versión', seed: 3 }));
+    if (t > tSeg) chip('MÁS DE TUS SEGUIDORES', W / 2, 1380, { size: 44, bg: INK, color: CREAM, f: 'B', icon: (x, y, s) => heart(x, y, s * 1.1, GOLD) });
+    if (t > tPer) at(W / 2, 1480, pop(t, tPer), 0, () => chip('PERSONAS QUE AÚN NO TE SIGUEN', 0, 0, { size: 40, bg: GOLD, color: INK, f: 'B' }));
+    alpha(eo(seg(t, tAlg, tAlg + .4)), () => { txt('el algoritmo', W / 2, 210, { size: 56, f: 'serif', color: G4 }); txt('PUEDE MOSTRARLO', W / 2, 300, { size: 84, f: 'b', color: INK }); });
+    X.restore(); }
+}
+
+// S6 · TRUCO 2: the search bar
+function S6(t) {
+  const s = L('v07').start, tBar = wt('v07', 'barra'), tEsc = wt('v07', 'escribe'), tNi = wt('v07', 'nicho'), tTema = wt('v07', 'tema');
+  bg(INK, '#1C1716'); vignette(.4);
+  const intro = 1 - eio(seg(t, tBar + .3, tBar + .9));
+  X.save(); X.globalAlpha = intro; X.translate(0, -900 * (1 - intro));
+  slam('02', W / 2, 640, s - .1, t, { size: 420, f: 'b', color: GOLD2, dc: '#4A3A1C', depth: 26, from: 3 });
+  slam('BÚSQUEDA', W / 2, 960, tBar - .1, t, { size: 130, f: 'b', color: CREAM, dc: TEAL, depth: 12 });
+  X.restore();
+  const up = eo(seg(t, tBar + .3, tBar + .9));
+  if (up > 0) {
+    const word = 'marca personal', rate = .085, t0 = tEsc + .15, n = clamp(Math.floor((t - t0) / rate), 0, word.length), typed = word.slice(0, n);
+    X.save(); camera(lerp(1, 1.12, eo(seg(t, tEsc, tEsc + 1.2))), 0, lerp(0, 120, eo(seg(t, tEsc, tEsc + 1.2))));
+    phone(W / 2, lerp(2300, 1060, up), .95, .12 * Math.sin(t), () => { scrSearch(t, typed, Math.floor(t * 3) % 2 === 0 || n < word.length); keyboard(t, typed, t0, rate);
+      if (n >= word.length) { for (let i = 0; i < 4; i++) { const k = pop(t, t0 + word.length * rate + .2 + i * .08); at(160 + (i % 2) * 280, 330 + Math.floor(i / 2) * 210, k, 0, () => { fillRR(-120, -90, 240, 180, 20, '#ECE6DC'); mag(-70, 0, 20, G3, 5); fillRR(-30, -10, 120, 20, 10, G5); }); } }
+    });
+    X.restore();
+    if (t > tNi - .1) at(260, 300, pop(t, tNi - .1), -.06, () => chip('tu nicho', 0, 0, { size: 50, bg: TEAL, color: INK, f: 'B', icon: (x, y, s) => target(x, y, s, INK) }));
+    if (t > tTema - .1) at(800, 380, pop(t, tTema - .1), .06, () => chip('un tema', 0, 0, { size: 50, bg: SUN, color: INK, f: 'B' }));
+  }
+}
+
+// S7 · top-performing reels: 1M → save it, 2M → study it
+function S7(t) {
+  const s = L('v08').start, tRend = wt('v08', 'rendimiento'), tM1 = wt('v08', 'millon'), tGu = wt('v08', 'guardalo'), tM2 = wt('v08', 'dos'), tEs = wt('v08', 'estudialo');
+  bg('#1A1615', INK); vignette(.35);
+  const cols = [[TEAL, VIOLET], [CORAL, SUN], [SKY, TEAL], [PINK, CORAL], [VIOLET, SKY], [SUN, CORAL]];
+  const views = ['1 M', '2 M', '640 mil', '480 mil', '1,3 M', '890 mil'];
+  const focus1 = seg(t, tM1 - .2, tM1 + .3), focus2 = seg(t, tM2 - .2, tM2 + .3);
+  X.save(); camera(lerp(1.06, 1, eo(seg(t, s - .2, s + .8))), 0, 0, 0);
+  for (const i of [2, 3, 4, 5, 0, 1]) {
+    let cx = 280 + (i % 2) * 520, cy = 500 + Math.floor(i / 3 * 1.5) * 0 + Math.floor(i / 2) * 470, sc = .92;
+    const k = pop(t, s - .1 + i * .07);
+    const isA = i === 0, isB = i === 1;
+    let a = 1;
+    if (focus1 > 0 && !isA && !isB) a = 1 - .75 * focus1;
+    if (isA && focus1 > 0) { const m = eo(focus1) * (1 - eo(focus2)); cx = lerp(cx, W / 2, m); cy = lerp(cy, 820, m); sc = lerp(.92, 1.45, m); if (focus2 > 0) { cx = lerp(W / 2, 220, eo(focus2)); cy = lerp(820, 380, eo(focus2)); sc = lerp(1.45, .7, eo(focus2)); } }
+    if (isB && focus2 > 0) { const m = eo(focus2); cx = lerp(cx, W / 2, m); cy = lerp(cy, 900, m); sc = lerp(.92, 1.5, m); }
+    if (isB && focus1 > 0 && focus2 <= 0) a = 1 - .75 * focus1;
+    // views counter rolls up after "rendimiento"
+    const roll = eo(seg(t, tRend, tRend + 1));
+    alpha(a, () => at(cx, cy, k * sc, (i % 2 ? .02 : -.02) * Math.sin(t + i), () => reel(0, 0, 430, 430 * 1.0 + 0, { bg: cols[i][0], bg2: cols[i][1], seed: i * 5, hair: ['#2A1A14', '#6B3E26', '#1A1A1A', '#8A5A3A', '#3D2A20', '#C48A50'][i], outfit: [SUN, TEAL, CORAL, VIOLET, SKY, PINK][i], views: roll > .05 ? views[i] : '', bm: isA ? seg(t, tGu, tGu + .1) : 0, sound: false, talk: (isA && focus1 > 0 && focus2 <= 0) || (isB && focus2 > 0) ? .4 + .4 * Math.sin(t * 14) : 0 })));
+    // rendimiento: performance bars rising on each card
+    if (t > tRend && focus1 <= 0) alpha(seg(t, tRend, tRend + .3), () => { const bh = (.4 + .6 * [1, .9, .55, .45, .8, .7][i]) * 120 * eo(seg(t, tRend, tRend + .8)); fillRR(cx + 150, cy + 190 - bh, 34, bh, 10, GOLD2); });
+  }
+  X.restore();
+  // big counters and actions
+  if (focus1 > 0 && focus2 < 1) alpha(1 - focus2, () => { const n = Math.floor(lerp(0, 1000000, eo(seg(t, tM1 - .2, tM1 + .5))));
+    txt3d(n >= 1000000 ? '1 MILLÓN' : n.toLocaleString('es'), W / 2, 260, { size: 120, f: 'b', color: CREAM, dc: TEAL, depth: 12 }); txt('de vistas', W / 2, 370, { size: 52, f: 'serif', color: GOLD2 });
+    if (t > tGu) { at(W / 2, 1480, back(seg(t, tGu, tGu + .4)), 0, () => { chip('GUÁRDALO', 0, 0, { size: 60, bg: SUN, color: INK, f: 'b', icon: (x, y, s) => bookmark(x, y, s * 1.2, INK, true) }); }); burst(W / 2 + 200, 1000, tGu, t, 16, 300, 11); } });
+  if (focus2 > 0) { const n = Math.floor(lerp(1000000, 2000000, eo(seg(t, tM2 - .1, tM2 + .5))));
+    txt3d(n >= 2000000 ? '2 MILLONES' : n.toLocaleString('es'), W / 2, 260, { size: 112, f: 'b', color: CREAM, dc: CORAL, depth: 12 }); txt('de vistas', W / 2, 370, { size: 52, f: 'serif', color: GOLD2 });
+    if (t > tEs) { at(W / 2, 1460, back(seg(t, tEs, tEs + .4)), 0, () => chip('ESTÚDIALO', 0, 0, { size: 60, bg: CREAM, color: INK, f: 'b', icon: (x, y, s) => mag(x, y, s, INK, s * .25) }));
+      const k = eo(seg(t, tEs, tEs + .6)); at(lerp(W + 200, W / 2 + 190, k), lerp(1300, 1000, k) + 30 * Math.sin(t * 3), 1, -.3, () => { mag(0, 0, 160, GOLD2, 26); }); } }
+}
+
+// S8 · analyse why it went viral → your own version with personality, experience, way of communicating
+function S8(t) {
+  const s = L('v09').start, tAn = wt('v09', 'analiza'), tDes = wt('v09', 'despues'), tPer = wt('v09', 'personalidad'), tExp = wt('v09', 'experiencia'), tCom = wt('v09', 'comunicarlo');
+  const tr = seg(t, tDes - .2, tDes + .35);
+  // part A: under the magnifier
+  if (tr < 1) { bg(INK, '#1C1716'); vignette(.35);
+    const cx = W / 2, cy = 960;
+    at(cx, cy, 1.25, 0, () => reel(0, 0, 430, 640, { bg: CORAL, bg2: SUN, seed: 5, hair: '#6B3E26', outfit: TEAL, views: '2 M', sound: false, talk: .3 + .3 * Math.sin(t * 13) }));
+    // scanning line
+    const sy = cy - 400 + ((t - s) * 600) % 800; alpha(.7, () => { const g = X.createLinearGradient(0, sy - 60, 0, sy + 4); g.addColorStop(0, 'rgba(230,200,138,0)'); g.addColorStop(1, 'rgba(230,200,138,.7)'); X.fillStyle = g; X.fillRect(cx - 270, sy - 60, 540, 64); });
+    // question marks orbit
+    for (let i = 0; i < 6; i++) { const a = t * .8 + i / 6 * Math.PI * 2, k = pop(t, tAn + i * .08); at(cx + Math.cos(a) * 420, cy + Math.sin(a) * 520, k, Math.sin(t * 2 + i) * .3, () => txt('?', 0, 0, { size: 110, f: 'b', color: [GOLD2, CORAL, TEAL][i % 3] })); }
+    const mk = eo(seg(t, s - .1, s + .5)); at(lerp(W + 300, cx + 120 * Math.sin(t * 1.6), mk), cy - 60 + 160 * Math.sin(t * 1.1), 1, -.4, () => { alpha(.18, () => circ(-40, -40, 150, CREAM)); mag(0, 0, 230, GOLD2, 30); });
+    slam('¿POR QUÉ', W / 2, 220, tAn - .05, t, { size: 118, f: 'b', color: CREAM, dc: CORAL, depth: 12 });
+    slam('SE HIZO VIRAL?', W / 2, 350, tAn + .35, t, { size: 104, f: 'b', color: GOLD2, dc: '#4A3A1C', depth: 12 });
+  }
+  // part B: your version
+  if (tr > 0) { X.save(); X.beginPath(); X.arc(W / 2, 960, 2200 * eio(tr), 0, Math.PI * 2); X.clip();
+    bg(CREAM, BEIGE); dots(GOLD, .14, 64, t);
+    at(W / 2, 740, .88 + .03 * Math.sin(t * 2), 0, () => reel(0, 0, 470, 760, { hero: true, bg: TEAL, bg2: VIOLET, talk: talkAmp(t, 'v09'), wave: t > tPer ? t * 8 : null, blink: blinkAt(t), views: 'tu versión', seed: 12 }));
+    shock(W / 2, 820, tDes, t, GOLD, 1000); burst(W / 2, 820, tDes + .05, t, 30, 620, 21);
+    const items = [[tPer, 'PERSONALIDAD', (x, y, s) => star(x, y, s, SUN), 270, 1230, -.05], [tExp, 'EXPERIENCIA', (x, y, s) => bookI(x, y, s, TEAL), 800, 1330, .05], [tCom, 'TU MANERA DE COMUNICAR', (x, y, s) => megaphone(x, y, s, CORAL), W / 2, 1450, 0]];
+    items.forEach(([t0, label, ic, x, y, r]) => { if (t > t0 - .05) at(x, y, pop(t, t0 - .05), r, () => chip(label, 0, 0, { size: 50, bg: INK, color: CREAM, f: 'x', icon: ic })); });
+    slam('CREA TU PROPIA VERSIÓN', W / 2, 230, tDes + .1, t, { size: 70, f: 'b', color: INK, dc: GOLD, depth: 10 });
+    X.restore(); }
+}
+
+// S9 · the reflection (a strategic pause): discover good ideas and make them yours
+function S9(t) {
+  const s = L('v10').start, tInv = wt('v10', 'inventar'), tVec = wt('v10', 'veces'), tDesc = wt('v10', 'descubrir'), tSab = wt('v10', 'saber'), tTu = wt('v10', 'tuyas');
+  bg(CREAM, '#EFE7DA');
+  X.save(); camera(lerp(1, 1.08, seg(t, s, lend('v10'))), 0, 0, 0);
+  // part A: serif statement
+  const A = 1 - eio(seg(t, tVec - .3, tVec + .1));
+  alpha(A, () => {
+    alpha(eo(seg(t, s - .1, s + .5)), () => txt('Crear contenido', W / 2, 640, { size: 110, f: 'serif', color: INK }));
+    alpha(eo(seg(t, s + .9, s + 1.4)), () => txt('no siempre significa', W / 2, 790, { size: 70, f: 'm', color: G3 }));
+    if (t > tInv - .1) { slam('INVENTAR ALGO NUEVO', W / 2, 960, tInv - .1, t, { size: 86, f: 'b', color: INK, dc: GOLD, depth: 10, from: 1.5 });
+      const k = seg(t, tInv + .9, tInv + 1.3); if (k > 0) { X.save(); X.strokeStyle = CORAL; X.lineWidth = 14; X.lineCap = 'round'; X.beginPath(); X.moveTo(W / 2 - 470, 965); X.lineTo(W / 2 - 470 + 940 * eo(k), 955); X.stroke(); X.restore(); } }
+  });
+  // part B: a field of ideas; one is picked and becomes yours
+  if (t > tVec - .3) {
+    const B = eo(seg(t, tVec - .3, tVec + .2));
+    alpha(B, () => {
+      txt('A veces significa', W / 2, 300, { size: 64, f: 'm', color: G3 });
+      if (t > tDesc - .1) slam('DESCUBRIR BUENAS IDEAS', W / 2, 410, tDesc - .1, t, { size: 70, f: 'b', color: INK, dc: GOLD, depth: 8, from: 1.5 });
+      const pick = 4, tPick = tSab - .2;
+      for (let i = 0; i < 9; i++) { let x = 200 + (i % 3) * 340 + 30 * Math.sin(t * .9 + i), y = 760 + Math.floor(i / 3) * 280 + 24 * Math.cos(t * 1.1 + i * 2);
+        const k = pop(t, tDesc + i * .05); if (k <= 0) continue;
+        const isP = i === pick; let sc = k, col = G1, gl = 0;
+        if (t > tDesc + .6) { gl = isP ? 0 : 0; }
+        if (isP && t > tPick) { const m = eo(seg(t, tPick, tPick + .6)); x = lerp(x, W / 2, m); y = lerp(y, 1000, m); sc = lerp(1, 2.4, back(seg(t, tPick, tPick + .7))); col = t > tTu - .1 ? GOLD : SUN; gl = 1; }
+        else if (t > tPick) alpha(1 - .7 * seg(t, tPick, tPick + .5), () => {});
+        const fade = !isP && t > tPick ? 1 - .75 * seg(t, tPick, tPick + .5) : 1;
+        alpha(fade, () => at(x, y, sc, 0, () => { bulb(0, 0, 52, col, gl); if (!isP || t < tPick) { X.save(); X.strokeStyle = CREAM; X.lineWidth = 5; X.beginPath(); X.arc(0, -8, 22, Math.PI * 1.1, Math.PI * 1.6); X.stroke(); X.restore(); } }));
+      }
+      // the stamp: TUYA
+      if (t > tTu - .1) { at(W / 2 + 190, 1180, lerp(2.4, 1, back(seg(t, tTu - .1, tTu + .25))), -.18, () => alpha(seg(t, tTu - .1, tTu), () => { rr(-170, -70, 340, 140, 20); X.lineWidth = 12; X.strokeStyle = CORAL; X.stroke(); txt('TUYA', 0, 8, { size: 96, f: 'b', color: CORAL }); }));
+        burst(W / 2, 1000, tTu, t, 30, 560, 33); }
+      if (t > tSab) alpha(eo(seg(t, tSab, tSab + .4)), () => txt('y saber hacerlas tuyas', W / 2, 1440, { size: 76, f: 'serif', color: INK }));
+    });
+  }
+  X.restore();
+}
+
+// S10 · save it and send it to the friend who still wonders what to post
+function S10(t) {
+  const s = L('v11').start, tGu = wt('v11', 'guarda'), tEnv = wt('v11', 'enviaselo'), tAm = wt('v11', 'amiga'), tPen = wt('v11', 'pensando'), tPub = wt('v11', 'publicar');
+  bg(INK, '#1C1716'); vignette(.35);
+  // left: save + share buttons
+  at(300, 560, back(seg(t, tGu - .1, tGu + .3)) * (1 + .08 * Math.sin(t * 6)), 0, () => { circ(0, 0, 150, SUN); bookmark(0, 0, 80, INK, true); });
+  alpha(seg(t, tGu, tGu + .3), () => txt('GUARDA', 300, 780, { size: 64, f: 'b', color: CREAM }));
+  if (t > tEnv - .1) { at(300, 1060, back(seg(t, tEnv - .1, tEnv + .3)), 0, () => { circ(0, 0, 150, CREAM); plane(0, 0, 80, INK); }); alpha(seg(t, tEnv, tEnv + .3), () => txt('COMPARTE', 300, 1280, { size: 64, f: 'b', color: CREAM }));
+    // a paper plane flies to the friend
+    const k = seg(t, tEnv + .2, tAm + .4); if (k > 0 && k < 1) { const px = lerp(360, 760, eio(k)), py = lerp(1020, 760, eio(k)) - 260 * Math.sin(k * Math.PI); at(px, py, 1, -.4 + k * .8, () => plane(0, 0, 50, GOLD2)); } }
+  // right: the friend, in front of a camera, thinking
+  const fk = eo(seg(t, tAm - .3, tAm + .2));
+  if (fk > 0) alpha(fk, () => { const fx = 780, fy = 900;
+    // tripod + camera
+    X.save(); X.strokeStyle = G1; X.lineWidth = 10; X.beginPath(); X.moveTo(fx - 40, 1600); X.lineTo(fx, 1340); X.lineTo(fx + 40, 1600); X.stroke(); X.restore();
+    fillRR(fx - 70, 1270, 140, 90, 16, G4); circ(fx, 1315, 30, INK); ring(fx, 1315, 30, 6, G2); circ(fx + 46, 1288, 8, CORAL);
+    bust(fx, fy + 80 * (1 - fk), 120, { hair: '#6B3E26', outfit: VIOLET, bun: true, blink: blinkAt(t + 1), look: -.6 });
+    if (t > tPen - .2) at(fx - 40, fy - 330, pop(t, tPen - .2), 0, () => { circ(70, 170, 16, CREAM); circ(40, 130, 24, CREAM); fillRR(-260, -110, 520, 200, 90, CREAM); txt('¿qué voy a', 0, -36, { size: 56, f: 'B', color: INK }); txt('publicar?', 0, 34, { size: 64, f: 'x', color: CORAL }); });
+  });
+}
+
+// S11 · trends change; your identity sets you apart
+function S11(t) {
+  const s = L('v12').start, tCam = wt('v12', 'cambian'), tId = wt('v12', 'identidad'), tDif = wt('v12', 'diferencia');
+  const B = seg(t, tId - .35, tId + .1);
+  if (B < 1) { bg('#2A2625', INK);
+    // trend cards whoosh past and dissolve
+    for (let i = 0; i < 14; i++) { const ph = ((t - s + 1) * .55 + hash(i)) % 1.3, x = lerp(-400, W + 400, ph), y = 200 + hash(i + 2) * 1500, k = clamp(1 - Math.abs(ph - .6) * 1.7);
+      alpha(k * (1 - B), () => at(x, y, .8 + .5 * hash(i + 4), (hash(i + 5) - .5) * .5, () => { fillRR(-170, -60, 340, 120, 30, i % 3 ? '#4A4645' : '#5E5A58'); txt(['#trend', '#viral', '#reto', '#audio', '#tendencia'][i % 5], 0, 4, { size: 46, f: 'B', color: G2 }); })); }
+    alpha(1 - B, () => { slam('LAS TENDENCIAS', W / 2, 820, s - .05, t, { size: 104, f: 'b', color: CREAM, dc: G4, depth: 12, from: 1.6 }); slam('CAMBIAN.', W / 2, 960, tCam - .05, t, { size: 128, f: 'b', color: G2, dc: G4, depth: 12 }); });
+  }
+  if (B > 0) { alpha(eo(B), () => { bg(INK);
+    // spotlight
+    const g = X.createRadialGradient(W / 2, 860, 50, W / 2, 860, 760); g.addColorStop(0, 'rgba(230,200,138,.45)'); g.addColorStop(1, 'rgba(230,200,138,0)'); X.fillStyle = g; X.fillRect(0, 0, W, H);
+    at(W / 2, 880 + 10 * Math.sin(t * 2), 2.0, 0, () => bust(0, 0, 100, { hero: true, blink: blinkAt(t), wave: null }));
+    slam('TU IDENTIDAD', W / 2, 360, tId - .05, t, { size: 124, f: 'b', color: GOLD2, dc: '#4A3A1C', depth: 16 });
+    if (t > tDif - .5) { alpha(eo(seg(t, tDif - .5, tDif - .1)), () => txt('es lo que te', W / 2, 1330, { size: 70, f: 'serif', color: CREAM, stroke: 14, sc: INK })); slam('DIFERENCIA', W / 2, 1480, tDif - .05, t, { size: 140, f: 'b', color: CREAM, dc: CORAL, depth: 14 }); }
+    for (let i = 0; i < 24; i++) { const ph = ((t - tId) * .25 + hash(i)) % 1; alpha(.6 * Math.sin(ph * Math.PI), () => circ(hash(i + 1) * W, 1700 - ph * 1500, 3 + 4 * hash(i + 2), GOLD2)); }
+  }); }
+}
+
+// S12 · brand close (the logo is drawn as supplied, never altered)
+const logo = new Image(); logo.src = 'assets/tambor-logo.png';
+function S12(t) {
+  const s = L('v13').start - .25, tIdeas = wt('v13', 'ideas');
+  bg(CREAM, '#F1EADD');
+  // drum-hit sound waves
+  for (let i = 0; i < 4; i++) { const ph = seg(t, s + .1 + i * .18, s + 1.4 + i * .18); if (ph > 0 && ph < 1) alpha(1 - ph, () => ring(W / 2, 760, 330 + ph * 700, 6, GOLD)); }
+  const k = back(seg(t, s, s + .7)), lw = 760, lh = lw * logo.naturalHeight / (logo.naturalWidth || 1);
+  if (logo.complete && logo.naturalWidth) alpha(clamp(seg(t, s, s + .3)), () => at(W / 2, 800, k, 0, () => X.drawImage(logo, -lw / 2, -lh / 2, lw, lh)));
+  if (t > tIdeas - .1) { alpha(eo(seg(t, tIdeas - .1, tIdeas + .4)), () => { X.save(); X.translate(0, 30 * (1 - eo(seg(t, tIdeas - .1, tIdeas + .4)))); txt('Ideas que se convierten', W / 2, 1290, { size: 76, f: 'serif', color: INK }); txt('en contenido', W / 2, 1390, { size: 76, f: 'serif', color: GOLD }); X.restore(); }); }
+}
+
+// ===================== the cut =====================
+const SC = [['v01', S0], ['v02', S1], ['v03', S2], ['v04', S3], ['v05', S4], ['v06', S5], ['v07', S6], ['v08', S7], ['v09', S8], ['v10', S9], ['v11', S10], ['v12', S11], ['v13', S12]];
+const cut = i => i === 0 ? -1 : (i === 1 ? L('v02').start + .45 : L(SC[i][0]).start - .12);   // hook holds its giant type a beat into v02
+function draw(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.globalCompositeOperation = 'source-over';
+  let i = 0; for (let j = 0; j < SC.length; j++) if (t >= cut(j)) i = j;
+  X.save(); SC[i][1](t); X.restore();
+  // transitions (bar wipes at most cuts; the reflection and the close get softer ones)
+  for (let j = 1; j < SC.length; j++) { const c = cut(j);
+    if (j === 9 || j === 12) { const k = 1 - Math.abs(t - c) / .3; if (k > 0) alpha(k, () => { X.fillStyle = j === 12 ? CREAM : '#fff'; X.fillRect(0, 0, W, H); }); }
+    else wipe(t, c, j % 2 ? [GOLD, INK, CORAL] : [CREAM, GOLD, TEAL]); }
+  drawGrain(t);
+}
+window.draw = draw; window.ready = false;
+Promise.all([
+  ['PBlack', 'Poppins-Black'], ['PXB', 'Poppins-ExtraBold'], ['PBold', 'Poppins-Bold'], ['PSB', 'Poppins-SemiBold'], ['PMed', 'Poppins-Medium'], ['PFI', 'PlayfairDisplay-Italic']
+].map(([n, f]) => new FontFace(n, `url(assets/${f}.ttf)`).load().then(ff => document.fonts.add(ff))).concat([logo.decode()])).then(() => { window.ready = true; if (!location.search.includes('render')) { const t0 = performance.now(); (function loop() { draw(((performance.now() - t0) / 1000) % window.DUR); requestAnimationFrame(loop); })(); } });
+</script>
+</body></html>

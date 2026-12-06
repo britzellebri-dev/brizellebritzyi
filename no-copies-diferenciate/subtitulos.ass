@@ -1,0 +1,215 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins ExtraBold,104,&H00ECF3F7,&H00ECF3F7,&H00121214,&H64000000,0,0,0,0,100,100,0,0,1,9,4,2,70,70,290,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.27,0:00:00.37,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}¿Y{\c&H00ECF3F7&} si el secreto
+Dialogue: 0,0:00:00.37,0:00:00.48,Cap,,0,0,0,,¿Y {\c&H008AC8E6&}si{\c&H00ECF3F7&} el secreto
+Dialogue: 0,0:00:00.48,0:00:00.59,Cap,,0,0,0,,¿Y si {\c&H008AC8E6&}el{\c&H00ECF3F7&} secreto
+Dialogue: 0,0:00:00.59,0:00:01.01,Cap,,0,0,0,,¿Y si el {\c&H008AC8E6&}secreto{\c&H00ECF3F7&}
+Dialogue: 0,0:00:01.01,0:00:01.19,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}para{\c&H00ECF3F7&} hacerte viral no
+Dialogue: 0,0:00:01.19,0:00:01.56,Cap,,0,0,0,,para {\c&H008AC8E6&}hacerte{\c&H00ECF3F7&} viral no
+Dialogue: 0,0:00:01.56,0:00:01.91,Cap,,0,0,0,,para hacerte {\c&H008AC8E6&}viral{\c&H00ECF3F7&} no
+Dialogue: 0,0:00:01.91,0:00:02.01,Cap,,0,0,0,,para hacerte viral {\c&H008AC8E6&}no{\c&H00ECF3F7&}
+Dialogue: 0,0:00:02.01,0:00:02.25,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}fuera{\c&H00ECF3F7&} copiar lo que
+Dialogue: 0,0:00:02.25,0:00:02.67,Cap,,0,0,0,,fuera {\c&H008AC8E6&}copiar{\c&H00ECF3F7&} lo que
+Dialogue: 0,0:00:02.67,0:00:02.78,Cap,,0,0,0,,fuera copiar {\c&H008AC8E6&}lo{\c&H00ECF3F7&} que
+Dialogue: 0,0:00:02.78,0:00:02.91,Cap,,0,0,0,,fuera copiar lo {\c&H008AC8E6&}que{\c&H00ECF3F7&}
+Dialogue: 0,0:00:02.91,0:00:03.19,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}hacen{\c&H00ECF3F7&} los demás?
+Dialogue: 0,0:00:03.19,0:00:03.35,Cap,,0,0,0,,hacen {\c&H008AC8E6&}los{\c&H00ECF3F7&} demás?
+Dialogue: 0,0:00:03.35,0:00:04.25,Cap,,0,0,0,,hacen los {\c&H008AC8E6&}demás?{\c&H00ECF3F7&}
+Dialogue: 0,0:00:04.80,0:00:05.38,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}Instagram{\c&H00ECF3F7&} tiene dos trucos
+Dialogue: 0,0:00:05.38,0:00:05.59,Cap,,0,0,0,,Instagram {\c&H008AC8E6&}tiene{\c&H00ECF3F7&} dos trucos
+Dialogue: 0,0:00:05.59,0:00:05.83,Cap,,0,0,0,,Instagram tiene {\c&H008AC8E6&}dos{\c&H00ECF3F7&} trucos
+Dialogue: 0,0:00:05.83,0:00:06.19,Cap,,0,0,0,,Instagram tiene dos {\c&H008AC8E6&}trucos{\c&H00ECF3F7&}
+Dialogue: 0,0:00:06.19,0:00:06.31,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}para{\c&H00ECF3F7&} encontrar ideas
+Dialogue: 0,0:00:06.31,0:00:06.77,Cap,,0,0,0,,para {\c&H008AC8E6&}encontrar{\c&H00ECF3F7&} ideas
+Dialogue: 0,0:00:06.77,0:00:07.11,Cap,,0,0,0,,para encontrar {\c&H008AC8E6&}ideas{\c&H00ECF3F7&}
+Dialogue: 0,0:00:07.11,0:00:07.22,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}que{\c&H00ECF3F7&} funcionan…
+Dialogue: 0,0:00:07.22,0:00:08.06,Cap,,0,0,0,,que {\c&H008AC8E6&}funcionan…{\c&H00ECF3F7&}
+Dialogue: 0,0:00:08.06,0:00:08.13,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}y{\c&H00ECF3F7&} casi nadie habla
+Dialogue: 0,0:00:08.13,0:00:08.45,Cap,,0,0,0,,y {\c&H008AC8E6&}casi{\c&H00ECF3F7&} nadie habla
+Dialogue: 0,0:00:08.45,0:00:08.84,Cap,,0,0,0,,y casi {\c&H008AC8E6&}nadie{\c&H00ECF3F7&} habla
+Dialogue: 0,0:00:08.84,0:00:09.10,Cap,,0,0,0,,y casi nadie {\c&H008AC8E6&}habla{\c&H00ECF3F7&}
+Dialogue: 0,0:00:09.10,0:00:09.35,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}de{\c&H00ECF3F7&} ellos.
+Dialogue: 0,0:00:09.35,0:00:10.07,Cap,,0,0,0,,de {\c&H008AC8E6&}ellos.{\c&H00ECF3F7&}
+Dialogue: 0,0:00:10.07,0:00:10.38,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}Truco{\c&H00ECF3F7&} número uno:
+Dialogue: 0,0:00:10.38,0:00:10.78,Cap,,0,0,0,,Truco {\c&H008AC8E6&}número{\c&H00ECF3F7&} uno:
+Dialogue: 0,0:00:10.78,0:00:11.36,Cap,,0,0,0,,Truco número {\c&H008AC8E6&}uno:{\c&H00ECF3F7&}
+Dialogue: 0,0:00:11.36,0:00:12.56,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}Inspiración.{\c&H00ECF3F7&}
+Dialogue: 0,0:00:12.96,0:00:13.19,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}Ve{\c&H00ECF3F7&} a tu panel
+Dialogue: 0,0:00:13.19,0:00:13.29,Cap,,0,0,0,,Ve {\c&H008AC8E6&}a{\c&H00ECF3F7&} tu panel
+Dialogue: 0,0:00:13.29,0:00:13.43,Cap,,0,0,0,,Ve a {\c&H008AC8E6&}tu{\c&H00ECF3F7&} panel
+Dialogue: 0,0:00:13.43,0:00:13.72,Cap,,0,0,0,,Ve a tu {\c&H008AC8E6&}panel{\c&H00ECF3F7&}
+Dialogue: 0,0:00:13.72,0:00:14.35,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}profesional{\c&H00ECF3F7&} y toca «Inspiración».
+Dialogue: 0,0:00:14.35,0:00:14.46,Cap,,0,0,0,,profesional {\c&H008AC8E6&}y{\c&H00ECF3F7&} toca «Inspiración».
+Dialogue: 0,0:00:14.46,0:00:14.96,Cap,,0,0,0,,profesional y {\c&H008AC8E6&}toca{\c&H00ECF3F7&} «Inspiración».
+Dialogue: 0,0:00:14.96,0:00:15.93,Cap,,0,0,0,,profesional y toca {\c&H008AC8E6&}«Inspiración».{\c&H00ECF3F7&}
+Dialogue: 0,0:00:15.93,0:00:16.15,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}Ahí{\c&H00ECF3F7&} Instagram te muestra
+Dialogue: 0,0:00:16.15,0:00:16.69,Cap,,0,0,0,,Ahí {\c&H008AC8E6&}Instagram{\c&H00ECF3F7&} te muestra
+Dialogue: 0,0:00:16.69,0:00:16.79,Cap,,0,0,0,,Ahí Instagram {\c&H008AC8E6&}te{\c&H00ECF3F7&} muestra
+Dialogue: 0,0:00:16.79,0:00:17.12,Cap,,0,0,0,,Ahí Instagram te {\c&H008AC8E6&}muestra{\c&H00ECF3F7&}
+Dialogue: 0,0:00:17.12,0:00:17.64,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}contenido{\c&H00ECF3F7&} que el algoritmo
+Dialogue: 0,0:00:17.64,0:00:17.78,Cap,,0,0,0,,contenido {\c&H008AC8E6&}que{\c&H00ECF3F7&} el algoritmo
+Dialogue: 0,0:00:17.78,0:00:17.89,Cap,,0,0,0,,contenido que {\c&H008AC8E6&}el{\c&H00ECF3F7&} algoritmo
+Dialogue: 0,0:00:17.89,0:00:18.39,Cap,,0,0,0,,contenido que el {\c&H008AC8E6&}algoritmo{\c&H00ECF3F7&}
+Dialogue: 0,0:00:18.39,0:00:18.70,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}sabe{\c&H00ECF3F7&} que a tus
+Dialogue: 0,0:00:18.70,0:00:18.81,Cap,,0,0,0,,sabe {\c&H008AC8E6&}que{\c&H00ECF3F7&} a tus
+Dialogue: 0,0:00:18.81,0:00:18.87,Cap,,0,0,0,,sabe que {\c&H008AC8E6&}a{\c&H00ECF3F7&} tus
+Dialogue: 0,0:00:18.87,0:00:19.03,Cap,,0,0,0,,sabe que a {\c&H008AC8E6&}tus{\c&H00ECF3F7&}
+Dialogue: 0,0:00:19.03,0:00:19.61,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}seguidores{\c&H00ECF3F7&} ya les encanta.
+Dialogue: 0,0:00:19.61,0:00:19.80,Cap,,0,0,0,,seguidores {\c&H008AC8E6&}ya{\c&H00ECF3F7&} les encanta.
+Dialogue: 0,0:00:19.80,0:00:20.01,Cap,,0,0,0,,seguidores ya {\c&H008AC8E6&}les{\c&H00ECF3F7&} encanta.
+Dialogue: 0,0:00:20.01,0:00:20.76,Cap,,0,0,0,,seguidores ya les {\c&H008AC8E6&}encanta.{\c&H00ECF3F7&}
+Dialogue: 0,0:00:20.76,0:00:21.13,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}Ahora{\c&H00ECF3F7&} crea tu propia
+Dialogue: 0,0:00:21.13,0:00:21.42,Cap,,0,0,0,,Ahora {\c&H008AC8E6&}crea{\c&H00ECF3F7&} tu propia
+Dialogue: 0,0:00:21.42,0:00:21.57,Cap,,0,0,0,,Ahora crea {\c&H008AC8E6&}tu{\c&H00ECF3F7&} propia
+Dialogue: 0,0:00:21.57,0:00:21.89,Cap,,0,0,0,,Ahora crea tu {\c&H008AC8E6&}propia{\c&H00ECF3F7&}
+Dialogue: 0,0:00:21.89,0:00:22.59,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}versión:{\c&H00ECF3F7&}
+Dialogue: 0,0:00:22.59,0:00:22.79,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}con{\c&H00ECF3F7&} tu nicho,
+Dialogue: 0,0:00:22.79,0:00:22.89,Cap,,0,0,0,,con {\c&H008AC8E6&}tu{\c&H00ECF3F7&} nicho,
+Dialogue: 0,0:00:22.89,0:00:23.57,Cap,,0,0,0,,con tu {\c&H008AC8E6&}nicho,{\c&H00ECF3F7&}
+Dialogue: 0,0:00:23.57,0:00:23.69,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}tu{\c&H00ECF3F7&} forma de hablar,
+Dialogue: 0,0:00:23.69,0:00:24.01,Cap,,0,0,0,,tu {\c&H008AC8E6&}forma{\c&H00ECF3F7&} de hablar,
+Dialogue: 0,0:00:24.01,0:00:24.10,Cap,,0,0,0,,tu forma {\c&H008AC8E6&}de{\c&H00ECF3F7&} hablar,
+Dialogue: 0,0:00:24.10,0:00:24.73,Cap,,0,0,0,,tu forma de {\c&H008AC8E6&}hablar,{\c&H00ECF3F7&}
+Dialogue: 0,0:00:24.73,0:00:24.94,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}tus{\c&H00ECF3F7&} ideas…
+Dialogue: 0,0:00:24.94,0:00:25.70,Cap,,0,0,0,,tus {\c&H008AC8E6&}ideas…{\c&H00ECF3F7&}
+Dialogue: 0,0:00:25.70,0:00:25.83,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}y{\c&H00ECF3F7&} todo lo que
+Dialogue: 0,0:00:25.83,0:00:26.11,Cap,,0,0,0,,y {\c&H008AC8E6&}todo{\c&H00ECF3F7&} lo que
+Dialogue: 0,0:00:26.11,0:00:26.23,Cap,,0,0,0,,y todo {\c&H008AC8E6&}lo{\c&H00ECF3F7&} que
+Dialogue: 0,0:00:26.23,0:00:26.37,Cap,,0,0,0,,y todo lo {\c&H008AC8E6&}que{\c&H00ECF3F7&}
+Dialogue: 0,0:00:26.37,0:00:26.49,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}tú{\c&H00ECF3F7&} le cambiarías.
+Dialogue: 0,0:00:26.49,0:00:26.61,Cap,,0,0,0,,tú {\c&H008AC8E6&}le{\c&H00ECF3F7&} cambiarías.
+Dialogue: 0,0:00:26.61,0:00:27.63,Cap,,0,0,0,,tú le {\c&H008AC8E6&}cambiarías.{\c&H00ECF3F7&}
+Dialogue: 0,0:00:27.63,0:00:27.92,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}Eso{\c&H00ECF3F7&} es inspirarse,
+Dialogue: 0,0:00:27.92,0:00:28.08,Cap,,0,0,0,,Eso {\c&H008AC8E6&}es{\c&H00ECF3F7&} inspirarse,
+Dialogue: 0,0:00:28.08,0:00:28.94,Cap,,0,0,0,,Eso es {\c&H008AC8E6&}inspirarse,{\c&H00ECF3F7&}
+Dialogue: 0,0:00:28.94,0:00:29.11,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}no{\c&H00ECF3F7&} copiar.
+Dialogue: 0,0:00:29.11,0:00:30.00,Cap,,0,0,0,,no {\c&H008AC8E6&}copiar.{\c&H00ECF3F7&}
+Dialogue: 0,0:00:30.42,0:00:30.54,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}Y{\c&H00ECF3F7&} el algoritmo puede
+Dialogue: 0,0:00:30.54,0:00:30.64,Cap,,0,0,0,,Y {\c&H008AC8E6&}el{\c&H00ECF3F7&} algoritmo puede
+Dialogue: 0,0:00:30.64,0:00:31.15,Cap,,0,0,0,,Y el {\c&H008AC8E6&}algoritmo{\c&H00ECF3F7&} puede
+Dialogue: 0,0:00:31.15,0:00:31.36,Cap,,0,0,0,,Y el algoritmo {\c&H008AC8E6&}puede{\c&H00ECF3F7&}
+Dialogue: 0,0:00:31.36,0:00:32.08,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}mostrárselo{\c&H00ECF3F7&} a más de
+Dialogue: 0,0:00:32.08,0:00:32.15,Cap,,0,0,0,,mostrárselo {\c&H008AC8E6&}a{\c&H00ECF3F7&} más de
+Dialogue: 0,0:00:32.15,0:00:32.44,Cap,,0,0,0,,mostrárselo a {\c&H008AC8E6&}más{\c&H00ECF3F7&} de
+Dialogue: 0,0:00:32.44,0:00:32.55,Cap,,0,0,0,,mostrárselo a más {\c&H008AC8E6&}de{\c&H00ECF3F7&}
+Dialogue: 0,0:00:32.55,0:00:32.69,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}tus{\c&H00ECF3F7&} seguidores…
+Dialogue: 0,0:00:32.69,0:00:33.51,Cap,,0,0,0,,tus {\c&H008AC8E6&}seguidores…{\c&H00ECF3F7&}
+Dialogue: 0,0:00:33.51,0:00:33.60,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}y{\c&H00ECF3F7&} también a personas
+Dialogue: 0,0:00:33.60,0:00:33.94,Cap,,0,0,0,,y {\c&H008AC8E6&}también{\c&H00ECF3F7&} a personas
+Dialogue: 0,0:00:33.94,0:00:34.01,Cap,,0,0,0,,y también {\c&H008AC8E6&}a{\c&H00ECF3F7&} personas
+Dialogue: 0,0:00:34.01,0:00:34.49,Cap,,0,0,0,,y también a {\c&H008AC8E6&}personas{\c&H00ECF3F7&}
+Dialogue: 0,0:00:34.49,0:00:34.64,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}que{\c&H00ECF3F7&} todavía no te
+Dialogue: 0,0:00:34.64,0:00:35.14,Cap,,0,0,0,,que {\c&H008AC8E6&}todavía{\c&H00ECF3F7&} no te
+Dialogue: 0,0:00:35.14,0:00:35.30,Cap,,0,0,0,,que todavía {\c&H008AC8E6&}no{\c&H00ECF3F7&} te
+Dialogue: 0,0:00:35.30,0:00:35.45,Cap,,0,0,0,,que todavía no {\c&H008AC8E6&}te{\c&H00ECF3F7&}
+Dialogue: 0,0:00:35.45,0:00:36.29,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}siguen.{\c&H00ECF3F7&}
+Dialogue: 0,0:00:36.37,0:00:36.68,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}Truco{\c&H00ECF3F7&} número dos:
+Dialogue: 0,0:00:36.68,0:00:37.06,Cap,,0,0,0,,Truco {\c&H008AC8E6&}número{\c&H00ECF3F7&} dos:
+Dialogue: 0,0:00:37.06,0:00:37.65,Cap,,0,0,0,,Truco número {\c&H008AC8E6&}dos:{\c&H00ECF3F7&}
+Dialogue: 0,0:00:37.65,0:00:37.79,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}la{\c&H00ECF3F7&} barra de búsqueda.
+Dialogue: 0,0:00:37.79,0:00:38.10,Cap,,0,0,0,,la {\c&H008AC8E6&}barra{\c&H00ECF3F7&} de búsqueda.
+Dialogue: 0,0:00:38.10,0:00:38.22,Cap,,0,0,0,,la barra {\c&H008AC8E6&}de{\c&H00ECF3F7&} búsqueda.
+Dialogue: 0,0:00:38.22,0:00:39.19,Cap,,0,0,0,,la barra de {\c&H008AC8E6&}búsqueda.{\c&H00ECF3F7&}
+Dialogue: 0,0:00:39.59,0:00:40.00,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}Escribe{\c&H00ECF3F7&} una palabra de
+Dialogue: 0,0:00:40.00,0:00:40.19,Cap,,0,0,0,,Escribe {\c&H008AC8E6&}una{\c&H00ECF3F7&} palabra de
+Dialogue: 0,0:00:40.19,0:00:40.56,Cap,,0,0,0,,Escribe una {\c&H008AC8E6&}palabra{\c&H00ECF3F7&} de
+Dialogue: 0,0:00:40.56,0:00:40.70,Cap,,0,0,0,,Escribe una palabra {\c&H008AC8E6&}de{\c&H00ECF3F7&}
+Dialogue: 0,0:00:40.70,0:00:40.84,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}tu{\c&H00ECF3F7&} nicho o un
+Dialogue: 0,0:00:40.84,0:00:41.33,Cap,,0,0,0,,tu {\c&H008AC8E6&}nicho{\c&H00ECF3F7&} o un
+Dialogue: 0,0:00:41.33,0:00:41.40,Cap,,0,0,0,,tu nicho {\c&H008AC8E6&}o{\c&H00ECF3F7&} un
+Dialogue: 0,0:00:41.40,0:00:41.62,Cap,,0,0,0,,tu nicho o {\c&H008AC8E6&}un{\c&H00ECF3F7&}
+Dialogue: 0,0:00:41.62,0:00:41.89,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}tema{\c&H00ECF3F7&} que quieras tocar.
+Dialogue: 0,0:00:41.89,0:00:42.05,Cap,,0,0,0,,tema {\c&H008AC8E6&}que{\c&H00ECF3F7&} quieras tocar.
+Dialogue: 0,0:00:42.05,0:00:42.42,Cap,,0,0,0,,tema que {\c&H008AC8E6&}quieras{\c&H00ECF3F7&} tocar.
+Dialogue: 0,0:00:42.42,0:00:43.06,Cap,,0,0,0,,tema que quieras {\c&H008AC8E6&}tocar.{\c&H00ECF3F7&}
+Dialogue: 0,0:00:43.06,0:00:43.65,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}Instagram{\c&H00ECF3F7&} te muestra
+Dialogue: 0,0:00:43.65,0:00:43.74,Cap,,0,0,0,,Instagram {\c&H008AC8E6&}te{\c&H00ECF3F7&} muestra
+Dialogue: 0,0:00:43.74,0:00:44.10,Cap,,0,0,0,,Instagram te {\c&H008AC8E6&}muestra{\c&H00ECF3F7&}
+Dialogue: 0,0:00:44.10,0:00:44.30,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}los{\c&H00ECF3F7&} reels con más
+Dialogue: 0,0:00:44.30,0:00:44.58,Cap,,0,0,0,,los {\c&H008AC8E6&}reels{\c&H00ECF3F7&} con más
+Dialogue: 0,0:00:44.58,0:00:44.77,Cap,,0,0,0,,los reels {\c&H008AC8E6&}con{\c&H00ECF3F7&} más
+Dialogue: 0,0:00:44.77,0:00:44.98,Cap,,0,0,0,,los reels con {\c&H008AC8E6&}más{\c&H00ECF3F7&}
+Dialogue: 0,0:00:44.98,0:00:45.56,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}rendimiento{\c&H00ECF3F7&} en ese tema.
+Dialogue: 0,0:00:45.56,0:00:45.68,Cap,,0,0,0,,rendimiento {\c&H008AC8E6&}en{\c&H00ECF3F7&} ese tema.
+Dialogue: 0,0:00:45.68,0:00:45.95,Cap,,0,0,0,,rendimiento en {\c&H008AC8E6&}ese{\c&H00ECF3F7&} tema.
+Dialogue: 0,0:00:45.95,0:00:46.65,Cap,,0,0,0,,rendimiento en ese {\c&H008AC8E6&}tema.{\c&H00ECF3F7&}
+Dialogue: 0,0:00:47.07,0:00:47.25,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}¿Un{\c&H00ECF3F7&} millón de vistas?
+Dialogue: 0,0:00:47.25,0:00:47.59,Cap,,0,0,0,,¿Un {\c&H008AC8E6&}millón{\c&H00ECF3F7&} de vistas?
+Dialogue: 0,0:00:47.59,0:00:47.67,Cap,,0,0,0,,¿Un millón {\c&H008AC8E6&}de{\c&H00ECF3F7&} vistas?
+Dialogue: 0,0:00:47.67,0:00:48.68,Cap,,0,0,0,,¿Un millón de {\c&H008AC8E6&}vistas?{\c&H00ECF3F7&}
+Dialogue: 0,0:00:49.10,0:00:50.17,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}Guárdalo.{\c&H00ECF3F7&}
+Dialogue: 0,0:00:50.58,0:00:50.84,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}¿Dos{\c&H00ECF3F7&} millones?
+Dialogue: 0,0:00:50.84,0:00:51.92,Cap,,0,0,0,,¿Dos {\c&H008AC8E6&}millones?{\c&H00ECF3F7&}
+Dialogue: 0,0:00:52.34,0:00:53.40,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}Estúdialo.{\c&H00ECF3F7&}
+Dialogue: 0,0:00:53.40,0:00:54.01,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}Analiza{\c&H00ECF3F7&} por qué se
+Dialogue: 0,0:00:54.01,0:00:54.23,Cap,,0,0,0,,Analiza {\c&H008AC8E6&}por{\c&H00ECF3F7&} qué se
+Dialogue: 0,0:00:54.23,0:00:54.39,Cap,,0,0,0,,Analiza por {\c&H008AC8E6&}qué{\c&H00ECF3F7&} se
+Dialogue: 0,0:00:54.39,0:00:54.56,Cap,,0,0,0,,Analiza por qué {\c&H008AC8E6&}se{\c&H00ECF3F7&}
+Dialogue: 0,0:00:54.56,0:00:54.85,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}hizo{\c&H00ECF3F7&} viral.
+Dialogue: 0,0:00:54.85,0:00:55.66,Cap,,0,0,0,,hizo {\c&H008AC8E6&}viral.{\c&H00ECF3F7&}
+Dialogue: 0,0:00:56.09,0:00:56.19,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}Y{\c&H00ECF3F7&} después,
+Dialogue: 0,0:00:56.19,0:00:56.96,Cap,,0,0,0,,Y {\c&H008AC8E6&}después,{\c&H00ECF3F7&}
+Dialogue: 0,0:00:56.96,0:00:57.27,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}crea{\c&H00ECF3F7&} tu propia versión:
+Dialogue: 0,0:00:57.27,0:00:57.42,Cap,,0,0,0,,crea {\c&H008AC8E6&}tu{\c&H00ECF3F7&} propia versión:
+Dialogue: 0,0:00:57.42,0:00:57.76,Cap,,0,0,0,,crea tu {\c&H008AC8E6&}propia{\c&H00ECF3F7&} versión:
+Dialogue: 0,0:00:57.76,0:00:58.48,Cap,,0,0,0,,crea tu propia {\c&H008AC8E6&}versión:{\c&H00ECF3F7&}
+Dialogue: 0,0:00:58.48,0:00:58.65,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}con{\c&H00ECF3F7&} tu personalidad,
+Dialogue: 0,0:00:58.65,0:00:58.75,Cap,,0,0,0,,con {\c&H008AC8E6&}tu{\c&H00ECF3F7&} personalidad,
+Dialogue: 0,0:00:58.75,0:00:59.88,Cap,,0,0,0,,con tu {\c&H008AC8E6&}personalidad,{\c&H00ECF3F7&}
+Dialogue: 0,0:00:59.88,0:00:59.97,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}tu{\c&H00ECF3F7&} experiencia y tu
+Dialogue: 0,0:00:59.97,0:01:00.70,Cap,,0,0,0,,tu {\c&H008AC8E6&}experiencia{\c&H00ECF3F7&} y tu
+Dialogue: 0,0:01:00.70,0:01:00.80,Cap,,0,0,0,,tu experiencia {\c&H008AC8E6&}y{\c&H00ECF3F7&} tu
+Dialogue: 0,0:01:00.80,0:01:00.90,Cap,,0,0,0,,tu experiencia y {\c&H008AC8E6&}tu{\c&H00ECF3F7&}
+Dialogue: 0,0:01:00.90,0:01:01.26,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}manera{\c&H00ECF3F7&} de comunicarlo.
+Dialogue: 0,0:01:01.26,0:01:01.38,Cap,,0,0,0,,manera {\c&H008AC8E6&}de{\c&H00ECF3F7&} comunicarlo.
+Dialogue: 0,0:01:01.38,0:01:02.50,Cap,,0,0,0,,manera de {\c&H008AC8E6&}comunicarlo.{\c&H00ECF3F7&}
+Dialogue: 0,0:01:02.62,0:01:02.90,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}Porque{\c&H00ECF3F7&} crear contenido
+Dialogue: 0,0:01:02.90,0:01:03.26,Cap,,0,0,0,,Porque {\c&H008AC8E6&}crear{\c&H00ECF3F7&} contenido
+Dialogue: 0,0:01:03.26,0:01:03.82,Cap,,0,0,0,,Porque crear {\c&H008AC8E6&}contenido{\c&H00ECF3F7&}
+Dialogue: 0,0:01:03.82,0:01:03.99,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}no{\c&H00ECF3F7&} siempre significa
+Dialogue: 0,0:01:03.99,0:01:04.37,Cap,,0,0,0,,no {\c&H008AC8E6&}siempre{\c&H00ECF3F7&} significa
+Dialogue: 0,0:01:04.37,0:01:05.00,Cap,,0,0,0,,no siempre {\c&H008AC8E6&}significa{\c&H00ECF3F7&}
+Dialogue: 0,0:01:05.00,0:01:05.47,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}inventar{\c&H00ECF3F7&} algo nuevo.
+Dialogue: 0,0:01:05.47,0:01:05.72,Cap,,0,0,0,,inventar {\c&H008AC8E6&}algo{\c&H00ECF3F7&} nuevo.
+Dialogue: 0,0:01:05.72,0:01:06.54,Cap,,0,0,0,,inventar algo {\c&H008AC8E6&}nuevo.{\c&H00ECF3F7&}
+Dialogue: 0,0:01:07.01,0:01:07.14,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}A{\c&H00ECF3F7&} veces significa descubrir
+Dialogue: 0,0:01:07.14,0:01:07.47,Cap,,0,0,0,,A {\c&H008AC8E6&}veces{\c&H00ECF3F7&} significa descubrir
+Dialogue: 0,0:01:07.47,0:01:08.03,Cap,,0,0,0,,A veces {\c&H008AC8E6&}significa{\c&H00ECF3F7&} descubrir
+Dialogue: 0,0:01:08.03,0:01:08.57,Cap,,0,0,0,,A veces significa {\c&H008AC8E6&}descubrir{\c&H00ECF3F7&}
+Dialogue: 0,0:01:08.57,0:01:08.94,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}buenas{\c&H00ECF3F7&} ideas…
+Dialogue: 0,0:01:08.94,0:01:09.69,Cap,,0,0,0,,buenas {\c&H008AC8E6&}ideas…{\c&H00ECF3F7&}
+Dialogue: 0,0:01:09.69,0:01:09.75,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}y{\c&H00ECF3F7&} saber hacerlas tuyas.
+Dialogue: 0,0:01:09.75,0:01:10.08,Cap,,0,0,0,,y {\c&H008AC8E6&}saber{\c&H00ECF3F7&} hacerlas tuyas.
+Dialogue: 0,0:01:10.08,0:01:10.62,Cap,,0,0,0,,y saber {\c&H008AC8E6&}hacerlas{\c&H00ECF3F7&} tuyas.
+Dialogue: 0,0:01:10.62,0:01:11.62,Cap,,0,0,0,,y saber hacerlas {\c&H008AC8E6&}tuyas.{\c&H00ECF3F7&}
+Dialogue: 0,0:01:11.94,0:01:12.24,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}Guarda{\c&H00ECF3F7&} este video y
+Dialogue: 0,0:01:12.24,0:01:12.43,Cap,,0,0,0,,Guarda {\c&H008AC8E6&}este{\c&H00ECF3F7&} video y
+Dialogue: 0,0:01:12.43,0:01:12.82,Cap,,0,0,0,,Guarda este {\c&H008AC8E6&}video{\c&H00ECF3F7&} y
+Dialogue: 0,0:01:12.82,0:01:12.94,Cap,,0,0,0,,Guarda este video {\c&H008AC8E6&}y{\c&H00ECF3F7&}
+Dialogue: 0,0:01:12.94,0:01:13.49,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}envíaselo{\c&H00ECF3F7&} a esa amiga
+Dialogue: 0,0:01:13.49,0:01:13.57,Cap,,0,0,0,,envíaselo {\c&H008AC8E6&}a{\c&H00ECF3F7&} esa amiga
+Dialogue: 0,0:01:13.57,0:01:13.79,Cap,,0,0,0,,envíaselo a {\c&H008AC8E6&}esa{\c&H00ECF3F7&} amiga
+Dialogue: 0,0:01:13.79,0:01:14.11,Cap,,0,0,0,,envíaselo a esa {\c&H008AC8E6&}amiga{\c&H00ECF3F7&}
+Dialogue: 0,0:01:14.11,0:01:14.25,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}que{\c&H00ECF3F7&} todavía se sienta
+Dialogue: 0,0:01:14.25,0:01:14.67,Cap,,0,0,0,,que {\c&H008AC8E6&}todavía{\c&H00ECF3F7&} se sienta
+Dialogue: 0,0:01:14.67,0:01:14.80,Cap,,0,0,0,,que todavía {\c&H008AC8E6&}se{\c&H00ECF3F7&} sienta
+Dialogue: 0,0:01:14.80,0:01:15.13,Cap,,0,0,0,,que todavía se {\c&H008AC8E6&}sienta{\c&H00ECF3F7&}
+Dialogue: 0,0:01:15.13,0:01:15.40,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}frente{\c&H00ECF3F7&} a la cámara
+Dialogue: 0,0:01:15.40,0:01:15.44,Cap,,0,0,0,,frente {\c&H008AC8E6&}a{\c&H00ECF3F7&} la cámara
+Dialogue: 0,0:01:15.44,0:01:15.56,Cap,,0,0,0,,frente a {\c&H008AC8E6&}la{\c&H00ECF3F7&} cámara
+Dialogue: 0,0:01:15.56,0:01:15.89,Cap,,0,0,0,,frente a la {\c&H008AC8E6&}cámara{\c&H00ECF3F7&}
+Dialogue: 0,0:01:15.89,0:01:16.71,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}pensando:{\c&H00ECF3F7&}
+Dialogue: 0,0:01:16.71,0:01:16.85,Cap,,0,0,0,,{\fscx106\fscy106\t(0,90,\fscx100\fscy100)}{\c&H008AC8E6&}¿qué{\c&H00ECF3F7&} voy a publicar?
+Dialogue: 0,0:01:16.85,0:01:17.04,Cap,,0,0,0,,¿qué {\c&H008AC8E6&}voy{\c&H00ECF3F7&} a publicar?
+Dialogue: 0,0:01:17.04,0:01:17.11,Cap,,0,0,0,,¿qué voy {\c&H008AC8E6&}a{\c&H00ECF3F7&} publicar?
+Dialogue: 0,0:01:17.11,0:01:17.82,Cap,,0,0,0,,¿qué voy a {\c&H008AC8E6&}publicar?{\c&H00ECF3F7&}
