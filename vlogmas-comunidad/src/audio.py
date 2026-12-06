@@ -7,16 +7,24 @@ import numpy as np
 import wave
 
 SR = 48000
-DUR = 23.6
+DUR = 28.6
+# la animación va más lenta en algunos tramos para dar espacio a la voz (mismo mapa que index.html)
+WARP = [(0, 0), (4.0, 4.0), (6.75, 6.1), (7.4, 6.75), (10.35, 8.55), (10.8, 9.0), (15.4, 13.1), (21.0, 17.6),
+        (23.15, 19.75), (23.35, 19.95), (25.95, 21.6), (26.2, 21.85), (28.6, 23.6)]
+def V(ta):  # tiempo de animación → tiempo del video
+    return float(np.interp(ta, [a for _, a in WARP], [v for v, _ in WARP]))
+LIMIT = [1e9]
+VIDEO_TIME = [False]
 N = int(SR * DUR)
 rng = np.random.default_rng(11)
 L = np.zeros(N); R = np.zeros(N)
 
 
 def add(sig, t0, gain=1.0, pan=0.0):
+    if not VIDEO_TIME[0]: t0 = V(t0)
     i = int(t0 * SR)
     if i >= N or i < 0: return
-    sig = sig[: N - i]
+    sig = sig[: max(0, min(N, int(LIMIT[0] * SR)) - i)]
     L[i:i + len(sig)] += sig * gain * np.sqrt((1 - pan) / 2)
     R[i:i + len(sig)] += sig * gain * np.sqrt((1 + pan) / 2)
 
@@ -152,8 +160,9 @@ hook = [(0, 76), (.5, 79), (1, 83), (1.75, 81), (2.5, 79), (3, 78), (3.5, 79),
 CUT = 6.15
 
 
-def section(t0, t1, drums=True, melody=True, warm=False, gain=1.0):
-    nbar = int(round((t1 - t0) / (4 * B)))
+def section(t0, t1, drums=True, melody=True, warm=False, gain=1.0):  # en tiempo de video
+    LIMIT[0] = t1
+    nbar = int(np.ceil((t1 - t0) / (4 * B)))
     for bar in range(nbar):
         tb = t0 + bar * 4 * B
         ch, bn = prog_[bar % 4]
@@ -176,22 +185,21 @@ def section(t0, t1, drums=True, melody=True, warm=False, gain=1.0):
 
 
 # Escena 1–2 (hasta el corte del mito)
-section(0, 6.0, drums=True)
-add(pad([64, 67, 71, 76], .5), 6.0, .06)
-# Silencio tenso + riser hasta que cae el letrero; luego base suave mientras se lee
-add(riser(.7), 6.4, .12)
-section(7.0, 9.0, drums=False, melody=False, gain=.8)
-for k in range(4): add(kick() * .6, 7.0 + k * B, .35)
-# Escena 3 · cálida (vuelve todo)
-section(9.0, 13.0, drums=True, warm=True)
-# Escena 4 · celebración (más energía)
-section(13.0, 18.0, drums=True, gain=1.1)
-for k in range(20): add(hat(True), 13.0 + k * B + B / 2, .06, -.3)
-# Escena 5 · mensaje: media parte, sin batería al inicio y entra al final
-section(18.0, 20.0, drums=False, gain=.9)
-section(20.0, 22.0, drums=True, gain=1.0)
-add(pad([64, 67, 71, 76, 79], 2.0, .5), 21.9, .14)
-add(bell(88, 2), 21.9, .14); add(bell(95, 2), 21.95, .08)
+VIDEO_TIME[0] = True
+section(0, V(6.12), drums=True)
+LIMIT[0] = 1e9
+add(riser(.7), V(6.4), .12)
+section(V(6.95), V(9.0), drums=False, melody=False, gain=.8)
+for k in range(6): add(kick() * .6, V(6.95) + k * B, .35)
+section(V(9.0), V(13.1), drums=True, warm=True)
+section(V(13.1), V(17.6), drums=True, gain=1.1)
+for k in range(22): add(hat(True), V(13.1) + k * B + B / 2, .06, -.3)
+section(V(17.6), V(19.95), drums=False, gain=.9)
+section(V(19.95), V(21.85), drums=True, gain=1.0)
+LIMIT[0] = 1e9
+add(pad([64, 67, 71, 76, 79], 2.6, .5), V(21.85), .14)
+add(bell(88, 2), V(21.85), .14); add(bell(95, 2), V(21.9), .08)
+VIDEO_TIME[0] = False
 
 # ── efectos por escena ─────────────────────────────────────────────────────────
 # 1 · gancho
@@ -235,6 +243,23 @@ for i in range(7): add(pop() * .6, 19.95 + i * .09, .12, -.5 + i * .15)
 add(whoosh(.4, .03, .4), 21.55, .2)
 add(drum(120), 21.75, .55); add(drum(95), 21.88, .65)
 add(shimmer(1.6, 96), 22.15, .16)
+
+# ── voz en off (Kokoro, vo/*.wav) con la música agachada debajo ───────────────
+VO = {"v1": .15, "v2": 3.8, "v3": 7.45, "v4": 10.95, "v5": 15.7, "v6": 21.6, "v7": 23.45, "v8": 26.25}  # tiempo de video
+voice = np.zeros(N)
+for k, t0 in VO.items():
+    with wave.open(f"vo/{k}.wav") as w:
+        sr = w.getframerate(); a = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768
+    a = np.interp(np.arange(int(len(a) * SR / sr)) / SR, np.arange(len(a)) / sr, a)
+    i = int(t0 * SR); voice[i:i + len(a)] += a[: N - i]
+from scipy.ndimage import maximum_filter1d, uniform_filter1d
+env = uniform_filter1d(maximum_filter1d(np.abs(voice), int(.12 * SR)), int(.15 * SR))  # envolvente suave
+duck = 1 - .6 * np.clip(env / (env.max() * .25), 0, 1)
+L *= duck; R *= duck
+mus = np.sqrt((np.stack([L, R], 1) ** 2).mean())
+vr = np.sqrt((voice[np.abs(voice) > .01] ** 2).mean())
+L /= mus; R /= mus
+L += voice / vr * 1.4; R += voice / vr * 1.4
 
 # ── mezcla ────────────────────────────────────────────────────────────────────
 st = np.stack([L, R], 1)

@@ -26,6 +26,11 @@
 //  4 Cinco seguidores (13,4–17,9) · 5 Mensaje final (17,9–21,8) · Logo (21,6–23,6)
 // ─────────────────────────────────────────────────────────────────────────────
 const W = 1080, H = 1920, FPS = 30, DUR = 23.6;
+// mapa video → animación: algunos tramos van más lentos para dar espacio a la voz en off
+const WARP = [[0, 0], [4.0, 4.0], [6.75, 6.1], [7.4, 6.75], [10.35, 8.55], [10.8, 9.0], [15.4, 13.1], [21.0, 17.6],
+  [23.15, 19.75], [23.35, 19.95], [25.95, 21.6], [26.2, 21.85], [28.6, 23.6]];
+const DUR_V = 28.6;
+function warp(tv) { for (let i = 1; i < WARP.length; i++) if (tv <= WARP[i][0]) { const [v0, a0] = WARP[i - 1], [v1, a1] = WARP[i]; return a0 + (a1 - a0) * (tv - v0) / (v1 - v0); } return DUR; }
 const cv = document.getElementById("c");
 const ctx = cv.getContext("2d");
 ctx.imageSmoothingQuality = "high";
@@ -779,10 +784,10 @@ async function setup() {
   BZC = document.createElement("canvas"); BZC.width = W; BZC.height = H;
 }
 window.ready = setup().then(() => true);
-window.FRAMES = Math.round(DUR * FPS);
-window.renderFrame = (i) => { draw(i / FPS); return cv.toDataURL("image/jpeg", 0.93); };
+window.FRAMES = Math.round(DUR_V * FPS);
+window.renderFrame = (i) => { draw(warp(i / FPS)); return cv.toDataURL("image/jpeg", 0.93); };
 if (!location.search.includes("render")) {
-  window.ready.then(() => { const t0 = performance.now(); const loop = () => { draw(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); }; loop(); });
+  window.ready.then(() => { const t0 = performance.now(); const loop = () => { draw(warp(((performance.now() - t0) / 1000) % DUR_V)); requestAnimationFrame(loop); }; loop(); });
 } else document.body.classList.add("render");
 </script>
 </body>
