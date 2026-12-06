@@ -11,6 +11,7 @@ Plantilla y pruebas de vídeo hechas con código para contenido gastronómico.
 | [`pizarra-guacamole/`](pizarra-guacamole/) | Lemo-Opuscar (Chalkboard) | Prueba: receta escrita con tiza en una pizarra, con música. |
 | [`publicar-no-es-estrategia/`](publicar-no-es-estrategia/) | three.js (3D) | Pieza educativa 3D: por qué publicar todos los días no es estrategia (Campbell y Keller, 2003). |
 | [`tamborcito-pro/`](tamborcito-pro/) | Animación + 3D + imagen real | **Spot de agencia** de Tambor Media: qué contenido publicar (hook, neurociencia, 5 tipos, cierre). |
+| [`tamborcito-regalos/`](tamborcito-regalos/) | Claude Animation Base | Corto animado de Tamborcito (60 s): regalos para ella y para él de menos de $20. |
 | [`tamborcito-que-publicar/`](tamborcito-que-publicar/) | Claude Animation Base | Corto animado de Tamborcito (mascota de Tambor Media): qué publicar en la página de un restaurante. |
 | [`agua-animacion/`](agua-animacion/) | Claude Animation Base | Corto animado «¡Toma agua!» con Gota, voz en español y subtítulos. |
 | [`tortita-animacion/`](tortita-animacion/) | Claude Animation Base | Prueba: corto animado pintado a mano. |
