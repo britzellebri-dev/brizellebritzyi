@@ -1,16 +1,16 @@
-"""Sound for "Café nuevo" -> WORK/mix.wav (48 kHz stereo, 20 s). numpy only.
-    python3 render_audio.py RAW_DIR WORK_DIR
- - Music: an original cozy lo-fi bed at 120 bpm (half-time feel): electric-piano chords, soft bass, brushed drums,
-   vinyl crackle. Every cut in the edit lands on this grid. Kept low (it is a bed, not the star).
- - Original sound of each shot (drive-thru / car ambience), high-passed so only the air of the place stays.
-   The clips carry no speech and no coffee-making sounds, so there is no ASMR to feature.
- - Effects only on what is seen: soft whooshes on the four light-flash transitions, a shutter click on the two
-   photos, a light "pop" as each caption appears, a soft chime on the closing line."""
+"""Sound for "Café nuevo" v2 -> WORK/mix.wav (48 kHz stereo, 20 s, -14 LUFS). numpy only.
+    python3 render_audio.py RAW_DIR WORK_DIR     (WORK/sfx holds the effects cut from Bri's Drive, see README)
+ - Voice: AI voice (Kokoro ef_dora, vo/*.wav), requested by Bri for this video; music and ambience duck under it.
+ - Music: an original cozy lo-fi bed at 120 bpm, generated here; every cut lands on its grid.
+ - Original sound of each clip (drive-thru / car ambience), high-passed and low.
+ - Effects from the "Efectos de sonido" folder: whoosh on the light-flash cuts, iPhone camera as each Polaroid lands,
+   pop on the stickers, Mac typing while the Notes card fills, ding on the highlighter and the closing line."""
 import os, subprocess, sys
 import numpy as np
-from edl import SHOTS, TEXTS, FLASHES, SHUTTERS, DUR
+from edl import SHOTS, FLASHES, DUR, VO, GYM_TITLE, GYM_STICKER, COOKIE_STICKER, NOTES_TYPING
 
 RAW, WORK = sys.argv[1], sys.argv[2]
+HERE = os.path.dirname(os.path.abspath(__file__)); SFX = os.path.join(WORK, 'sfx')
 SR = 48000; N = int(DUR * SR); rng = np.random.default_rng(7)
 def t_(d): return np.arange(int(d * SR)) / SR
 def add(buf, x, t, g=1.0, pan=0.0):
@@ -63,8 +63,10 @@ fade[-tail:] = np.linspace(1, 0, tail) ** 1.5; mus *= fade[:, None]
 
 # ---------------- original ambience per shot ----------------
 amb = np.zeros((N, 2)); t = 0.0
-for (sid, src, a, b, d, *_r, g) in SHOTS:
-    if g > 0 and src.endswith(".MOV"):
+for sh in SHOTS:
+    if sh[1] != 'clip': t += sh[4]; continue
+    (sid, _k, src, a, b, d, *_r, g) = sh
+    if g > 0:
         raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(a), "-t", str(b - a), "-i", f"{RAW}/{src}",
                               "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
         x = np.frombuffer(raw, np.float32).astype(float)
@@ -75,27 +77,39 @@ for (sid, src, a, b, d, *_r, g) in SHOTS:
         add(amb, x * env * .02 * g / .3, t)
     t += d
 
-# ---------------- effects ----------------
+# ---------------- voice (AI voice requested by Bri: Kokoro ef_dora) ----------------
+voice = np.zeros((N, 2))
+def load(path):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                         capture_output=True).stdout
+    return np.frombuffer(raw, np.float32).astype(float)
+for vid, tv in VO.items():
+    x = fft_filter(load(os.path.join(HERE, "vo", vid + ".wav")), 90, 11000)
+    x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * .11
+    add(voice, x, tv, 1.0, 0)
+env = np.abs(voice[:, 0]); k = int(.12 * SR); env = np.convolve(env, np.ones(k) / k, "same")
+duck = 1 - .6 * np.clip(env / (env.max() + 1e-9) * 4, 0, 1)          # music/ambience dip under the voice
+k2 = int(.25 * SR); duck = np.convolve(duck, np.ones(k2) / k2, "same")
+
+# ---------------- effects: sounds taken from Bri's Drive ("Efectos de sonido") ----------------
 fx = np.zeros((N, 2))
-for tf in FLASHES:  # whoosh that peaks on the cut
-    d = .55; tt = t_(d); env = np.exp(-((tt - .42) / .14) ** 2)
-    w = rng.standard_normal(len(tt)); out = np.zeros_like(w)
-    for s in range(0, len(w), 1200):  # sweeping band
-        c = 600 + 3800 * (s / len(w)); seg = w[s:s + 1200]
-        out[s:s + 1200] = fft_filter(seg, c * .6, c * 1.6)
-    add(fx, out * env * .16, tf - .42, 1, -.3)
-for ts in SHUTTERS:  # soft shutter: two clicks
-    for k, dt in enumerate((0, .07)):
-        c = fft_filter(rng.standard_normal(int(.03 * SR)), 1500, 8000) * np.exp(-t_(.03) * 160)
-        add(fx, c, ts - .02 + dt, .22 if k == 0 else .14, .15)
-for (a, *_r) in TEXTS:  # caption pop
-    d = .09; tt = t_(d); f = 520 * (1 + 1.2 * tt / d)
-    add(fx, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / .025) * .06, a, 1, .1)
-for j, n in enumerate([88, 91, 95, 100]):  # closing chime
-    tt = t_(1.4); add(fx, np.sin(2 * np.pi * midi(n) * tt) * np.exp(-tt * 3) * .035, 17.35 + .09 * j, 1, -.3 + .2 * j)
+def sfx(name): return load(os.path.join(SFX, name + ".wav"))
+WH, CAM, POP, DING, TYP = (sfx(n) for n in ("whoosh", "camera", "pop", "ding", "typing"))
+for tf in FLASHES: add(fx, WH, tf - .40, .22, -.2)          # whoosh peaks on the light-flash cut
+t = 0.0
+for s in SHOTS:
+    d = s[5] if s[1] == "clip" else s[4]
+    if s[1] == "polaroid": add(fx, CAM, t + .40, .30, .1)  # camera as the Polaroid lands
+    t += d
+add(fx, POP, GYM_STICKER, .30, .3); add(fx, POP, COOKIE_STICKER[0], .30, .2)   # sticker pops
+add(fx, DING, GYM_TITLE[0] + .35, .10, -.2)                 # highlighter
+ta, tb = NOTES_TYPING; tt = ta
+while tt < tb - .1:                                          # typing while the Notes card fills
+    seg = TYP[: int(min(len(TYP), (tb - tt) * SR))]; add(fx, seg, tt, .16, .25); tt += len(TYP) / SR
+add(fx, DING, 17.35, .14, 0)                                 # closing line
 
 # ---------------- mix ----------------
-mix = mus * .55 + amb + fx
+mix = (mus * .42 + amb) * duck[:, None] + voice + fx
 peak = np.max(np.abs(mix)); mix = mix / peak * .89
 np.save(f"{WORK}/mix.npy", mix)
 pcm = (np.clip(mix, -1, 1) * 32767).astype("<i2").tobytes()
