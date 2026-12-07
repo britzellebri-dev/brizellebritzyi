@@ -1,5 +1,7 @@
 """Arma el mofongo 9:16 a partir del original y edicion.json.
-Uso: python3 render.py <original.mov> [carpeta_trabajo]
+Uso: python3 render.py <original.mov> [carpeta_trabajo] [carpeta_efectos]
+Con carpeta_efectos (los clips de Drive «Efectos de sonido», ver sfx_carpeta.py) usa esos sonidos;
+sin ella, usa los efectos sintetizados de sfx.py.
 Salen en entregas/: Bri_Mofongo_Textos_9x16.mp4 y Bri_Mofongo_Limpia_9x16.mp4
 """
 import json, os, subprocess, sys
@@ -71,7 +73,9 @@ frames = os.path.join(work, 'texto_frames')
 subprocess.run(['rm', '-rf', frames]); os.makedirs(frames)
 run(['node', os.path.join(D, 'textos.js'), tlp, frames])
 ui, coc, mus = (os.path.join(work, n) for n in ('fx_ui.wav', 'fx_cocina.wav', 'musica.wav'))
-run([sys.executable, os.path.join(D, 'sfx.py'), tlp, os.path.join(frames, 'teclas.json'), ui, coc])
+efx = sys.argv[3] if len(sys.argv) > 3 else None
+run([sys.executable, os.path.join(D, 'sfx_carpeta.py' if efx else 'sfx.py'), tlp,
+     os.path.join(frames, 'teclas.json'), ui, coc] + ([efx] if efx else []))
 run([sys.executable, os.path.join(D, 'musica.py'), f'{total}', mus])
 
 

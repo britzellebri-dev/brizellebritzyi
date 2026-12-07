@@ -23,17 +23,20 @@ El caldo criollo no aparece en el material: solo se menciona en el texto. No apa
 
 ## Audio
 
-El original no tiene sonido (pista en silencio). Todo el audio es nuevo y sin derechos, hecho por código:
-- `musica.py`: instrumental con sabor a plena (pandero, güiro, bajo, cuatro), 100 BPM.
-- `sfx.py`: efectos al estilo de las referencias de la carpeta «Efectos de sonido» de Drive:
-  - Interfaz: teclas del gancho, whoosh en cada cambio de paso, pop al entrar cada texto, riser y campanita al revelar el plato.
-  - Cocina, solo lo que se ve: pimienta molida, plátano cayendo en el pilón, majado, chisporroteo del pollo, salsa al servir.
+El original no tiene sonido (pista en silencio).
+- **Efectos: sacados de la carpeta de Drive «Claude / Efectos de sonido»** (`sfx_carpeta.py`):
+  - Interfaz: teclas del gancho («Mac Typing»), whoosh en cada cambio de paso, pop al entrar cada texto, riser + foto de iPhone + impacto cinemático al revelar el plato, ding en el cierre.
+  - Cocina, solo lo que se ve: pimienta molida («grind pepper»), majado («mixing w/ fork»), sartén («sizzle» + «bacon frying»), salsa al servir («pouring liquid», muy bajo).
+  - Los clips de la carpeta traen un tono grave de fondo; las teclas y los sonidos de cocina llevan un filtro de graves para quitarlo.
+  - Los clips no están en el repo: se descargan de Drive y se renombran `cocina.mp4`, `capcut.mp4`, `food_ads.mp4` y `basicos.mp4` (detalle en `sfx_carpeta.py`).
+- Música: `musica.py`, instrumental original con sabor a plena (pandero, güiro, bajo, cuatro), 100 BPM, a volumen bajo.
+- `sfx.py` es la versión anterior con efectos sintetizados (se usa si no se pasa la carpeta).
 - Mezcla a −14 LUFS (aprox.).
 
 ## Regenerar
 
 ```sh
-python3 render.py /ruta/original.mov [carpeta_trabajo]   # requiere ffmpeg, node + playwright, numpy, scipy
+python3 render.py /ruta/original.mov <carpeta_trabajo> <carpeta_efectos>   # requiere ffmpeg, node + playwright, numpy, scipy
 ```
 
 Tomas (inicio, duración, velocidad, zoom) y textos en `edicion.json`; los textos se colocan por toma, así que si cambias una duración se mueven solos.
