@@ -96,15 +96,15 @@ for i, (a, b, small, bold, emo, y0) in enumerate(TEXTS):
     card(f"{WORK}/text/t{i}.png", small, bold, emo, y0, big=(small is None))
 # location tag under the closing line
 lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-f = ImageFont.truetype(SEMI, 40); txt = LOCATION[2].upper()
-pin = emoji_img("1f4cd", 40); w = d.textlength(txt, font=f) + 8 * (len(txt) - 1)
+f = ImageFont.truetype(SEMI, 34); txt = LOCATION[2].upper()
+pin = emoji_img("1f4cd", 36); w = d.textlength(txt, font=f) + 5 * (len(txt) - 1)
 x = (W - w - pin.width - 14) / 2; y = 590
 sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
 xx = x + pin.width + 14
-for ch in txt: sd.text((xx, y + 3), ch, font=f, fill=(20, 12, 6, 200)); xx += d.textlength(ch, font=f) + 8
+for ch in txt: sd.text((xx, y + 3), ch, font=f, fill=(20, 12, 6, 200)); xx += d.textlength(ch, font=f) + 5
 sh = sh.filter(ImageFilter.GaussianBlur(6)); lay = Image.alpha_composite(lay, sh); d = ImageDraw.Draw(lay)
 lay.alpha_composite(pin, (int(x), y + 2)); xx = x + pin.width + 14
-for ch in txt: d.text((xx, y), ch, font=f, fill=(232, 216, 181, 255)); xx += d.textlength(ch, font=f) + 8
+for ch in txt: d.text((xx, y), ch, font=f, fill=(232, 216, 181, 255)); xx += d.textlength(ch, font=f) + 5
 lay.save(f"{WORK}/text/loc.png")
 
 # ---------- 3. finishing: flashes, grain, vignette (clean version), then text ----------

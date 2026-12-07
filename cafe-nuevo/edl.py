@@ -34,13 +34,13 @@ SHOTS = [
 # On-screen text: (start, end, small italic line, bold line, emoji or None, y of the block top)
 TEXTS = [
     (0.15, 2.85, "creo que acabo de encontrar", "mi nuevo spot\nfavorito de café", "2615", 330),
-    (3.20, 6.85, "y tiene", "servicarro", "1f697", 330),
+    (3.20, 6.85, "está en Aguada y tiene", "servicarro", "1f697", 330),
     (7.15, 10.4, "lattes, frappés", "y batidas", "2615", 330),
     (10.55, 12.85, "y algo nuevo", "de temporada", "2728", 330),
     (13.15, 16.85, "recién horneados", "pa' picar", "1f924", 330),
     (17.35, 19.95, None, "Definitivamente,\nvuelvo.", "1f90e", 300),
 ]
-LOCATION = (17.75, 19.95, "Pa'Llevar Coffee Shop")  # read off the drive-thru signs
+LOCATION = (17.75, 19.95, "Pa'Llevar Coffee Shop · Aguada")  # name from the signs, town from Bri
 
 # Light flashes (white dip) on the section changes, and the whooshes that go with them
 FLASHES = [3.0, 7.0, 13.0, 17.0]
