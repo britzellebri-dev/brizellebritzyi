@@ -5,7 +5,7 @@ Plantilla y pruebas de vídeo hechas con código para contenido gastronómico.
 | Carpeta | Herramienta | Qué es |
 |---|---|---|
 | [`plantilla-comida/`](plantilla-comida/) | HyperFrames | **Plantilla de trabajo**: vídeo vertical 9:16 con gancho, detalles, resultado y CTA; versión con textos y versión limpia. |
-| [`mofongo-receta/`](mofongo-receta/) | ffmpeg | **Receta**: «Así se prepara un buen mofongo», 33 s, con textos y versión limpia. |
+| [`mofongo-receta/`](mofongo-receta/) | ffmpeg + Playwright | **Receta**: «Así se prepara un buen mofongo», 61,5 s para TikTok, letra Tambor Media, efectos de sonido, con textos y versión limpia. |
 | [`barracuda-pulpo/`](barracuda-pulpo/) | HyperFrames | **Primer vídeo real**: Barracuda Gastro Bar, pulpo + entrada + salón, con la plantilla. |
 | [`boutique-ventas/`](boutique-ventas/) | HyperFrames | Motion graphics: por qué las publicaciones de boutiques no venden (psicología del consumidor). |
 | [`hf-pan-con-tomate/`](hf-pan-con-tomate/) | HyperFrames | Prueba: receta en 3 pasos con tarjetas. |
