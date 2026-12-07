@@ -64,7 +64,10 @@ textos = []
 for tx in cfg['textos']:
     d = T[tx['de']]['inicio'] + tx.get('+ini', 0.0)
     h = fin[tx['a']] - tx.get('-fin', 0.0)
-    textos.append(dict(tx, desde=round(d, 3), hasta=round(h, 3)))
+    x = dict(tx, desde=round(d, 3), hasta=round(h, 3))
+    if 'items' in tx:  # lista: cada ingrediente se marca al empezar su toma
+        x['items'] = [{'t': round(T[toma]['inicio'] + 0.2, 3), 'texto': txt} for toma, txt in tx['items']]
+    textos.append(x)
 tlp = os.path.join(work, 'linea_tiempo.json')
 json.dump({'total': total, 'fps': FPS, 'tomas': tomas, 'textos': textos}, open(tlp, 'w'), ensure_ascii=False)
 

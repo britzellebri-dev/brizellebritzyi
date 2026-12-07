@@ -86,7 +86,11 @@ if teclas:
 for c in ('plato', 'pilon', 'majado1', 'pollo', 'moldear', 'banar', 'cierre'):
     put(ui, whoosh(0.42), T[c]['inicio'] - 0.21, 0.35, rng.uniform(-.3, .3))
 for tx in tl['textos']:
-    if tx['estilo'] != 'teclas':
+    if tx['estilo'] == 'lista':
+        put(ui, whoosh(0.42), tx['desde'] - 0.21, 0.3)
+        for it in tx['items']:
+            put(ui, pop(), it['t'], 0.22)
+    elif tx['estilo'] != 'teclas':
         put(ui, pop(), tx['desde'] + 0.02, 0.22)
 put(ui, riser(1.5), T['resultado']['inicio'] - 1.5, 0.3)
 put(ui, chime(), T['resultado']['inicio'], 0.35)

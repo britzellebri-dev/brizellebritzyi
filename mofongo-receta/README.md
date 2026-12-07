@@ -12,7 +12,7 @@ Entregas en `entregas/`:
 |---|---|---|
 | 0–3,6 s | La cuchara abre el mofongo (gancho, cámara lenta) | «¿Se te antoja un **mofongo**? 🤤», escrito letra a letra con sonido de teclado |
 | 3,6–6 s | El plato terminado | «Así se prepara *un buen mofongo\** » |
-| 6–18,9 s | Pilón: mantequilla, ajo, bacon, adobo, pimienta, plátano frito | «Todo empieza en el **pilón**» · «Ingredientes» + nombre |
+| 6–18,9 s | Pilón: mantequilla, ajo, bacon, adobo, pimienta, plátano frito | «Todo empieza en el **pilón**» · nota «Ingredientes · pa'l mofongo» (efecto Planner de la carpeta «Efectos de videos»): cada ingrediente se marca, se resalta y se tacha en su toma |
 | 18,9–30,3 s | Majado (con plano lento) | «Se maja de abajo **hacia arriba**» · «Hasta que quede **rico y blandito**» |
 | 30,3–33,6 s | Pollo en la sartén | «El pollo, **doradito**» · «…y luego al **caldo criollo**» |
 | 33,6–39,3 s | Sale del pilón y se forma en el plato | «Se moldea en el **pilón**» |
@@ -51,3 +51,5 @@ Tomas (inicio, duración, velocidad, zoom) y textos en `edicion.json`; los texto
 | 30,3–33,6 s | «El pollo, doradito… y luego al caldo criollo.» |
 | 33,6–49,5 s | «Lo moldeas en el pilón… y lo sirves con el pollo en caldo criollo.» |
 | 49,5–61,5 s | (…) «Así se prepara un buen mofongo. ¡Buen provecho!» |
+
+**Efecto de la lista de ingredientes.** Sale del video de la carpeta de Drive «Efectos de videos» («10 efectos»), efecto *Planner*: una nota de papel con clip que entra desde arriba. Cada ingrediente se marca en su toma con una palomita y un pop. El ingrediente actual lleva un resaltador dorado y el anterior se tacha. La letra a mano es Gochi Hand (`fonts/GochiHand-Regular.woff2`, licencia OFL).

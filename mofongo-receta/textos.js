@@ -11,7 +11,7 @@ const [tlPath, out] = process.argv.slice(2);
 const tl = JSON.parse(fs.readFileSync(tlPath, 'utf8'));
 const FPS = tl.fps;
 const N = Math.round(tl.total * FPS);
-const font = f => 'data:font/ttf;base64,' + fs.readFileSync(path.join(dir, 'fonts', f)).toString('base64');
+const font = f => `data:font/${f.endsWith('.woff2') ? 'woff2' : 'ttf'};base64,` + fs.readFileSync(path.join(dir, 'fonts', f)).toString('base64');
 
 // colores de Tambor Media
 const BLANCO = '#F7F5F2', BEIGE = '#E8D8B5', DORADO = '#C8A96A';
@@ -37,6 +37,20 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 .paso #t{font-size:72px;line-height:1.12}
 .etiqueta #t{font-size:84px}
 .cierre #t{font-size:88px}
+/* lista: efecto «Planner» de la carpeta Efectos de videos (nota de papel con clip, se marca y se tacha) */
+@font-face{font-family:Gochi;src:url('${font('GochiHand-Regular.woff2')}')}
+#lista{position:absolute;left:140px;top:200px;width:800px;box-sizing:border-box;padding:44px 58px 30px;
+  background:${BLANCO};border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.25);
+  font-family:Gochi;color:#0F0F0F;transform-origin:20% 0}
+#lista .clip{position:absolute;left:18px;top:-38px;width:96px;height:96px}
+#lista .cab{display:flex;justify-content:space-between;align-items:baseline;border-bottom:4px solid ${DORADO};padding:0 0 8px 46px;margin-bottom:14px}
+#lista .tit{font-size:68px;line-height:1}
+#lista .nota{font-size:46px;color:#A8843E}
+#lista .it{display:flex;align-items:center;height:70px}
+#lista svg.box{width:44px;height:44px;flex:none;margin-right:22px}
+#lista .tx{position:relative;z-index:0;font-size:56px;line-height:1;padding:2px 8px}
+#lista .hl{position:absolute;left:0;top:14%;height:72%;background:rgba(200,169,106,.55);border-radius:4px;z-index:-1}
+#lista .st{position:absolute;left:0;top:52%;height:5px;background:#0F0F0F;border-radius:3px}
 `;
 const ast = s => s.replace(/\*/g, '<span class="ast">*</span>');
 
@@ -63,7 +77,8 @@ const letras = html => [...html.replace(/<[^>]+>/g, '')];
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   await page.setContent(`<html><head><style>${css}</style></head><body><div id="sombra"></div>
-    <div id="caja"><div id="k"></div><div id="t"></div><div id="s"></div><div id="bar"></div></div></body></html>`);
+    <div id="caja"><div id="k"></div><div id="t"></div><div id="s"></div><div id="bar"></div></div>
+    <div id="lista" style="display:none"></div></body></html>`);
   await page.evaluate(() => document.fonts.ready);
 
   // tiempos de tecleo
@@ -86,7 +101,19 @@ const letras = html => [...html.replace(/<[^>]+>/g, '')];
       const prev = tl.textos[idx - 1];
       const seguida = prev && prev.estilo === 'etiqueta' && tx.estilo === 'etiqueta' && Math.abs(prev.hasta - tx.desde) < 0.05;
       let esc = 1, op = 1, html = ast(tx.texto);
-      if (tx.estilo === 'teclas') {
+      if (tx.estilo === 'lista') {
+        const cl = x => Math.max(0, Math.min(1, x)), ease = x => 1 - Math.pow(1 - x, 3), r3 = x => +x.toFixed(3);
+        const e = ease(cl(a / 0.35)), sal = cl((0.3 - rest) / 0.3);
+        const its = tx.items.map((it, i) => {
+          const sig = tx.items[i + 1];
+          const ps = sig ? cl((t - sig.t) / 0.25) : 0;               // se tacha cuando entra el siguiente
+          return { texto: it.texto, c: r3(cl((t - it.t) / 0.2)),    // palomita
+                   h: r3(cl((t - it.t - 0.1) / 0.25) * (1 - ps)),   // resaltador en el ingrediente actual
+                   s: r3(ps) };
+        });
+        st = { vis: true, lista: true, titulo: tx.texto, nota: tx.nota || '', its,
+               op: r3(e * (1 - sal)), y: r3(-70 * (1 - e) - 50 * sal), rot: r3(-2 - 3 * (1 - e)) };
+      } else if (tx.estilo === 'teclas') {
         const n = Math.max(0, Math.floor((a - T0) / PASO) + 1);
         const total = letras(tx.texto).length;
         html = ast(prefijo(tx.texto, n)) + ((n < total || Math.floor(a / 0.4) % 2 === 0) ? '<span class="cur"></span>' : '');
@@ -97,7 +124,7 @@ const letras = html => [...html.replace(/<[^>]+>/g, '')];
         op = Math.min(1, a / 0.08);
       }
       if (rest < 0.12) op *= rest / 0.12;
-      st = { vis: true, cls: tx.estilo, html, esc: +esc.toFixed(3), op: +op.toFixed(2),
+      if (!st.lista) st = { vis: true, cls: tx.estilo, html, esc: +esc.toFixed(3), op: +op.toFixed(2),
              k: tx.estilo === 'etiqueta' ? 'Ingredientes' : '', kop: seguida ? 1 : +op.toFixed(2),
              s: tx.sub ? ast(tx.sub) : '', bar: tx.estilo !== 'teclas' };
     }
@@ -107,7 +134,29 @@ const letras = html => [...html.replace(/<[^>]+>/g, '')];
     await page.evaluate(s => {
       const caja = document.getElementById('caja');
       document.getElementById('sombra').style.display = 'block';
-      caja.style.display = s.vis ? 'flex' : 'none';
+      const li = document.getElementById('lista');
+      caja.style.display = s.vis && !s.lista ? 'flex' : 'none';
+      li.style.display = s.lista ? 'block' : 'none';
+      if (s.lista) {
+        if (li.dataset.t !== s.titulo) {
+          li.dataset.t = s.titulo;
+          const clip = '<svg class="clip" viewBox="0 0 96 96"><path d="M30 44 L22 8 L74 8 L66 44" fill="none" stroke="#2a2a2a" stroke-width="6" stroke-linejoin="round"/>' +
+                       '<rect x="14" y="40" width="68" height="40" rx="6" fill="#0F0F0F"/><rect x="18" y="44" width="60" height="8" rx="3" fill="#3a3a3a"/></svg>';
+          li.innerHTML = clip + `<div class="cab"><span class="tit">${s.titulo}</span><span class="nota">${s.nota}</span></div>` +
+            s.its.map(it => `<div class="it"><svg class="box" viewBox="0 0 44 44"><rect x="3" y="3" width="38" height="38" rx="4" fill="none" stroke="#0F0F0F" stroke-width="4"/>` +
+              `<path class="ck" d="M9 23 L19 33 L38 6" fill="none" stroke="#0F0F0F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/></svg>` +
+              `<span class="tx"><span class="hl"></span>${it.texto}<span class="st"></span></span></div>`).join('');
+        }
+        li.style.opacity = s.op; li.style.transform = `translateY(${s.y}px) rotate(${s.rot}deg)`;
+        li.querySelectorAll('.it').forEach((el, i) => {
+          const it = s.its[i];
+          el.querySelector('.ck').style.strokeDashoffset = 1 - it.c;
+          el.querySelector('.hl').style.width = `${it.h * 100}%`;
+          el.querySelector('.st').style.width = `${it.s * 100}%`;
+          el.querySelector('.tx').style.color = it.s > 0 ? `rgba(15,15,15,${1 - 0.45 * it.s})` : '#0F0F0F';
+        });
+        return;
+      }
       if (!s.vis) return;
       caja.className = s.cls;
       const t = document.getElementById('t');

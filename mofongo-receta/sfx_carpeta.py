@@ -90,7 +90,11 @@ for k in teclas:
 for c in ('plato', 'pilon', 'majado1', 'pollo', 'moldear', 'banar', 'cierre'):
     put(ui, WHOOSH, T[c]['inicio'] - 0.5, 0.45, rng.uniform(-.3, .3))
 for tx in tl['textos']:
-    if tx['estilo'] != 'teclas':
+    if tx['estilo'] == 'lista':  # la nota del planner entra con whoosh y cada palomita suena con un pop
+        put(ui, WHOOSH, tx['desde'] - 0.45, 0.4)
+        for it in tx['items']:
+            put(ui, POP, it['t'], 0.3)
+    elif tx['estilo'] != 'teclas':
         put(ui, POP, tx['desde'], 0.3)
 r = T['resultado']['inicio']
 put(ui, RISER, r - len(RISER) / SR, 0.45)
