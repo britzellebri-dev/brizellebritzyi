@@ -51,6 +51,20 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 #lista .tx{position:relative;z-index:0;font-size:56px;line-height:1;padding:2px 8px}
 #lista .hl{position:absolute;left:0;top:14%;height:72%;background:rgba(200,169,106,.55);border-radius:4px;z-index:-1}
 #lista .st{position:absolute;left:0;top:52%;height:5px;background:#0F0F0F;border-radius:3px}
+/* notas: efecto «Notas de iPhone» de la carpeta Efectos de videos (se escribe letra a letra con sonido de teclas) */
+#notas{position:absolute;left:90px;right:90px;top:230px;background:${BLANCO};border-radius:22px;padding:26px 40px 36px;
+  box-shadow:0 18px 40px rgba(0,0,0,.35);font-family:Poppins,'Noto Color Emoji';color:#0F0F0F;transform-origin:50% 0}
+#notas .bar{display:flex;justify-content:space-between;font:600 30px Poppins;color:#C89B3C;margin-bottom:14px}
+#notas .tx{font-size:54px;line-height:1.22;font-weight:600;min-height:66px}
+#notas .tx .l2{font-weight:600;color:#3a3a3a;font-size:48px}
+#notas .cur{display:inline-block;width:5px;height:.95em;background:#C89B3C;margin-left:4px;vertical-align:-.1em}
+/* resaltador: marcador dorado que barre detrás de la palabra clave */
+.resaltar #t b{color:${BLANCO};padding:0 10px;margin:0 -4px;border-radius:6px;
+  background:linear-gradient(rgba(200,169,106,.92),rgba(200,169,106,.92)) no-repeat 0 60%/var(--hl,0%) 78%}
+/* subtítulos palabra por palabra */
+#subt{position:absolute;left:70px;right:70px;top:1330px;text-align:center;font:600 64px Poppins;color:${BLANCO};
+  text-shadow:0 3px 10px rgba(0,0,0,.75),0 0 26px rgba(0,0,0,.45);letter-spacing:-.5px;line-height:1.15}
+#subt .on{color:${DORADO}}
 `;
 const ast = s => s.replace(/\*/g, '<span class="ast">*</span>');
 
@@ -78,21 +92,24 @@ const letras = html => [...html.replace(/<[^>]+>/g, '')];
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   await page.setContent(`<html><head><style>${css}</style></head><body><div id="sombra"></div>
     <div id="caja"><div id="k"></div><div id="t"></div><div id="s"></div><div id="bar"></div></div>
-    <div id="lista" style="display:none"></div></body></html>`);
+    <div id="lista" style="display:none"></div><div id="notas" style="display:none"><div class="bar"><span>‹ Notas</span><span>OK</span></div><div class="tx"></div></div>
+    <div id="subt"></div></body></html>`);
   await page.evaluate(() => document.fonts.ready);
 
   // tiempos de tecleo
   const teclas = [];
   const T0 = 0.15, PASO = 0.06;
-  for (const tx of tl.textos) if (tx.estilo === 'teclas') {
+  for (const tx of tl.textos) if (tx.estilo === 'teclas' || tx.estilo === 'notas') {
     letras(tx.texto).forEach((ch, k) => teclas.push({ t: tx.desde + T0 + k * PASO, espacio: ch === ' ' }));
     tx.finTecleo = tx.desde + T0 + letras(tx.texto).length * PASO;
   }
   fs.writeFileSync(path.join(out, 'teclas.json'), JSON.stringify(teclas));
 
   let prevKey = null, prevFile = null;
+  const subs = tl.subs || [];
   for (let f = 0; f < N; f++) {
     const t = f / FPS;
+    const sb = subs.find(x => t >= x.desde && t < x.hasta);
     const idx = tl.textos.findIndex(x => t >= x.desde && t < x.hasta);
     const tx = tl.textos[idx];
     let st = { vis: false };
@@ -101,7 +118,12 @@ const letras = html => [...html.replace(/<[^>]+>/g, '')];
       const prev = tl.textos[idx - 1];
       const seguida = prev && prev.estilo === 'etiqueta' && tx.estilo === 'etiqueta' && Math.abs(prev.hasta - tx.desde) < 0.05;
       let esc = 1, op = 1, html = ast(tx.texto);
-      if (tx.estilo === 'lista') {
+      if (tx.estilo === 'notas') {
+        const n = Math.max(0, Math.floor((a - T0) / PASO) + 1), total = letras(tx.texto).length;
+        const e = 1 - Math.pow(1 - Math.min(1, a / 0.3), 3);
+        st = { vis: true, notas: true, html: ast(prefijo(tx.texto, n)) + ((n < total || Math.floor(a / 0.4) % 2 === 0) ? '<span class="cur"></span>' : ''),
+               op: +(e * Math.min(1, rest / 0.25)).toFixed(3), esc: +(0.92 + 0.08 * e).toFixed(3) };
+      } else if (tx.estilo === 'lista') {
         const cl = x => Math.max(0, Math.min(1, x)), ease = x => 1 - Math.pow(1 - x, 3), r3 = x => +x.toFixed(3);
         const e = ease(cl(a / 0.35)), sal = cl((0.3 - rest) / 0.3);
         const its = tx.items.map((it, i) => {
@@ -124,19 +146,32 @@ const letras = html => [...html.replace(/<[^>]+>/g, '')];
         op = Math.min(1, a / 0.08);
       }
       if (rest < 0.12) op *= rest / 0.12;
-      if (!st.lista) st = { vis: true, cls: tx.estilo, html, esc: +esc.toFixed(3), op: +op.toFixed(2),
+      if (!st.lista && !st.notas) st = { vis: true, cls: tx.estilo + (tx.resaltar ? ' resaltar' : ''),
+             hl: tx.resaltar ? Math.round(Math.max(0, Math.min(1, (a - 0.3) / 0.35)) * 100) : 0, html, esc: +esc.toFixed(3), op: +op.toFixed(2),
              k: tx.estilo === 'etiqueta' ? 'Ingredientes' : '', kop: seguida ? 1 : +op.toFixed(2),
              s: tx.sub ? ast(tx.sub) : '', bar: tx.estilo !== 'teclas' };
     }
+    // subtítulo: palabra actual en dorado (se oculta mientras la nota de iPhone escribe lo mismo)
+    st.sub = sb && !st.notas ? sb.palabras.map((w, i) => {
+      const on = t >= w.t && (i === sb.palabras.length - 1 || t < sb.palabras[i + 1].t);
+      return on ? `<span class="on">${w.w}</span>` : w.w;
+    }).join(' ') : '';
+    if (sb && !st.notas) { const a2 = t - sb.desde; st.subEsc = +(a2 < 0.12 ? 0.85 + 0.15 * a2 / 0.12 : 1).toFixed(3); }
     const key = JSON.stringify(st);
     const file = path.join(out, `f${String(f).padStart(5, '0')}.png`);
     if (key === prevKey) { fs.copyFileSync(prevFile, file); continue; }
     await page.evaluate(s => {
       const caja = document.getElementById('caja');
       document.getElementById('sombra').style.display = 'block';
-      const li = document.getElementById('lista');
-      caja.style.display = s.vis && !s.lista ? 'flex' : 'none';
+      const li = document.getElementById('lista'), no = document.getElementById('notas'), su = document.getElementById('subt');
+      su.innerHTML = s.sub || ''; su.style.transform = `scale(${s.subEsc || 1})`;
+      caja.style.display = s.vis && !s.lista && !s.notas ? 'flex' : 'none';
       li.style.display = s.lista ? 'block' : 'none';
+      no.style.display = s.notas ? 'block' : 'none';
+      if (s.notas) {
+        no.querySelector('.tx').innerHTML = s.html; no.style.opacity = s.op; no.style.transform = `scale(${s.esc})`;
+        return;
+      }
       if (s.lista) {
         if (li.dataset.t !== s.titulo) {
           li.dataset.t = s.titulo;
@@ -160,7 +195,7 @@ const letras = html => [...html.replace(/<[^>]+>/g, '')];
       if (!s.vis) return;
       caja.className = s.cls;
       const t = document.getElementById('t');
-      t.innerHTML = s.html; t.style.transform = `scale(${s.esc})`; t.style.opacity = s.op;
+      t.innerHTML = s.html; t.style.transform = `scale(${s.esc})`; t.style.opacity = s.op; t.style.setProperty('--hl', `${s.hl || 0}%`);
       const k = document.getElementById('k'); k.textContent = s.k; k.style.display = s.k ? 'block' : 'none'; k.style.opacity = s.kop;
       const sb = document.getElementById('s'); sb.innerHTML = s.s; sb.style.display = s.s ? 'block' : 'none'; sb.style.opacity = s.op;
       const bar = document.getElementById('bar'); bar.style.display = s.bar ? 'block' : 'none'; bar.style.opacity = s.op;

@@ -1,0 +1,20 @@
+{
+  "fuente": "copy_FF81D39D-2277-4C3B-A35F-AEC9A2ABB658.mov (Drive «Receta de mofongo», edición de Bri con su voz, 4K 60 fps, 61,3 s)",
+  "_notas": "Se respeta el corte y la voz de Bri; encima van los efectos de la carpeta «Efectos de videos» (Planner, Notas de iPhone, Resaltador, subtítulos palabra por palabra) con letra y colores de Tambor Media. Los tiempos (s) salen de transcripcion.json.",
+  "cortes": [1.93, 2.22, 4.4, 8.55, 9.73, 10.35, 13.9, 15.23, 37.33, 39.0, 39.78, 44.5, 53.93, 57.0],
+  "textos": [
+    {"desde": 0.0,  "hasta": 4.4,  "estilo": "teclas", "texto": "¿Se te antoja<br>un <b>mofongo</b>? 🤤"},
+    {"desde": 4.6,  "hasta": 8.95, "estilo": "notas",  "texto": "No soy chef ni nada…<br><span class=\"l2\">aprendí mientras trabajaba de mesera ✨</span>"},
+    {"desde": 9.1,  "hasta": 21.2, "estilo": "lista",  "texto": "Ingredientes", "nota": "pa'l mofongo",
+     "items": [{"t": 10.6, "texto": "Mantequilla"}, {"t": 11.85, "texto": "Ajo"}, {"t": 12.45, "texto": "Bacon"},
+               {"t": 15.1, "texto": "Adobo"}, {"t": 16.4, "texto": "Pimienta"}, {"t": 17.7, "texto": "Plátano frito"}]},
+    {"desde": 22.0, "hasta": 27.8, "estilo": "paso", "resaltar": true, "texto": "Comienza a<br><b>majar</b>"},
+    {"desde": 27.8, "hasta": 32.5, "estilo": "paso", "resaltar": true, "texto": "De derecha a izquierda,<br><b>de abajo hacia arriba</b>"},
+    {"desde": 32.5, "hasta": 36.0, "estilo": "paso", "resaltar": true, "texto": "Poquito a poco,<br>hasta que <b>se mezcle</b>"},
+    {"desde": 36.0, "hasta": 39.7, "estilo": "paso", "resaltar": true, "texto": "¡Vamos a <b>servir</b>!"},
+    {"desde": 47.0, "hasta": 53.9, "estilo": "paso", "resaltar": true, "texto": "Pollito <b>a la criolla</b><br>por encima"},
+    {"desde": 53.9, "hasta": 57.0, "estilo": "paso", "resaltar": true, "texto": "Y su <b>caldito</b> al lado"},
+    {"desde": 57.0, "hasta": 59.3, "estilo": "titulo", "texto": "Súper <b>blandito</b>,<br><i>rico y delicioso</i> 🤤"},
+    {"desde": 59.3, "hasta": 61.25, "estilo": "cierre", "texto": "¡Buen provecho! 🇵🇷", "sub": "Sígueme para más recetas boricuas*"}
+  ]
+}
