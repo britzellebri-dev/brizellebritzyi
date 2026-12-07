@@ -7,7 +7,7 @@
    pop on the stickers, Mac typing while the Notes card fills, ding on the highlighter and the closing line."""
 import os, subprocess, sys
 import numpy as np
-from edl import SHOTS, FLASHES, DUR, VO, GYM_TITLE, GYM_STICKER, COOKIE_STICKER, NOTES_TYPING
+from edl import SHOTS, HOOK, FLASHES, DUR, VO, GYM_TITLE, GYM_STICKER, COOKIE_STICKER, NOTES_TYPING
 
 RAW, WORK = sys.argv[1], sys.argv[2]
 HERE = os.path.dirname(os.path.abspath(__file__)); SFX = os.path.join(WORK, 'sfx')
@@ -95,7 +95,10 @@ k2 = int(.25 * SR); duck = np.convolve(duck, np.ones(k2) / k2, "same")
 fx = np.zeros((N, 2))
 def sfx(name): return load(os.path.join(SFX, name + ".wav"))
 WH, CAM, POP, DING, TYP = (sfx(n) for n in ("whoosh", "camera", "pop", "ding", "typing"))
-for tf in FLASHES: add(fx, WH, tf - .40, .22, -.2)          # whoosh peaks on the light-flash cut
+for tf in FLASHES:                                           # whoosh peaks on the light-flash cut
+    if tf - .40 >= 0: add(fx, WH, tf - .40, .22, -.2)
+    else: add(fx, WH[int((.40 - tf) * SR):], 0.0, .30, -.2)   # hook: start right on the whoosh peak
+for ht in (HOOK[0][0], HOOK[1][0]): add(fx, POP, ht, .28, .15)   # hook text pops
 t = 0.0
 for s in SHOTS:
     d = s[5] if s[1] == "clip" else s[4]

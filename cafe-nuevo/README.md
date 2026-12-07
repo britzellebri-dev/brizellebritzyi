@@ -1,4 +1,4 @@
-# Café nuevo · Pa'Llevar Coffee Shop, Aguada (Reel 20 s) — v2
+# Café nuevo · Pa'Llevar Coffee Shop, Aguada (Reel 20 s) — v3 (hook más fuerte)
 
 Reel vertical 1080×1920, 30 fps, exactamente 20 s, ~−15 LUFS. Material: carpeta de Drive «Cafe nuevo» (10 videos de iPhone en 4K a 60 fps y 3 fotos HEIC) y la carpeta «Claude» (estilos de «Efectos de videos» y sonidos de «Efectos de sonido»).
 
@@ -12,8 +12,8 @@ Las dos llevan voz, música y efectos de sonido.
 
 | Tiempo | Toma | Voz | En pantalla / efecto |
 |---|---|---|---|
-| 0–2,5 s | Taza en la mano (IMG_7581), cámara lenta | «Creo que encontré mi nuevo spot favorito de café.» | *creo que encontré* / **mi nuevo spot favorito de café ☕** |
-| 2,5–5 s | Camino (acelerado) · SERVI CARRO · ventanilla | «Está en Aguada, y tiene servicarro.» | *está en Aguada y tiene* / **servicarro 🚗** · destello + whoosh |
+| 0–2,5 s | Taza en la mano (IMG_7581): arranca con destello + whoosh y un *punch-in* (zoom de 1,38× que entra de golpe y sigue acercándose lento), en cámara lenta | «Si vas al gym en Aguada… guarda este café.» | **HOOK** en dos golpes con rebote y pop: *si vas al gym en Aguada…* → **guarda este café ☕** (aparece justo cuando la voz dice «guarda») |
+| 2,5–5 s | Camino (acelerado) · SERVI CARRO · ventanilla | «Mi nuevo spot favorito… y tiene servicarro.» | *mi nuevo spot favorito* / **con servicarro 🚗** · destello + whoosh |
 | 5–7,5 s | Máquinas de espresso + bebida · **Polaroid** del menú NUEVO | «Hay lattes, iced lattes nuevos, y frappés.» | *lattes, iced lattes* / **y frappés ☕** · Polaroid «iced lattes nuevos» + cámara |
 | 7,5–9 s | Tablero FROZEN COFFEE & BATIDAS (IMG_7573) | «Pero si vienes después del gym, pide la batida de proteína.» | *¿después del gym?* / **batida de proteína** con **resaltador** en «proteína» + sticker 💪 (pop) · destello + whoosh |
 | 9–12,5 s | Foto de la Batida Proteína (IMG_7579) | «Escoge tu sabor, y ponle avena o guineo.» | **Notas de iPhone** escribiéndose (sonido de teclado): Batida Proteína · 16 oz · $6 / vainilla · chocolate · choco coco / cappuccino · coco · peanut butter / cookies & cream / + avena · guineo · almond butter / leches: oat · almond · coco |
@@ -22,6 +22,9 @@ Las dos llevan voz, música y efectos de sonido.
 | 17–20 s | Salida junto al letrero SALIDA | «Definitivamente, vuelvo.» | ***Definitivamente, vuelvo. 🤎*** · 📍 PA'LLEVAR COFFEE SHOP · AGUADA · ding |
 
 Todo lo del menú sale de los carteles que se ven en las fotos: el tablero FROZEN COFFEE & BATIDAS (Batida Proteína 16 oz, precio $6.00, sabores, «Añade» y «Leches alterna»), el menú NUEVO y el cartel de Power Cookies. Que está en Aguada lo indicó Bri. El ángulo «después del gym» también es de Bri.
+
+## Por qué este hook
+Le habla directo a un público concreto (quien va al gym en Aguada), crea curiosidad (¿qué tiene este café?) y pide guardar el video, lo que favorece el alcance. Todo lo que promete se cumple en el video: la batida de proteína, el servicarro y Aguada.
 
 ## Efectos de video (estilos de la carpeta «Efectos de videos»)
 De los 10 estilos del video de referencia se usan los que encajan con un café: **Polaroid Drop** (las dos fotos caen como Polaroid sobre un fondo beige), **Notas de iPhone** (la tarjeta se escribe sola con cursor), **Resaltador** (barra dorada que crece detrás de «proteína») y **Sticker Pop** (💪 y la etiqueta de las galletas aparecen con rebote). Los estilos se recrearon con código; no se copió nada del video de referencia. Además se mantienen los destellos cálidos en los cambios de sección, los acercamientos suaves, la cámara lenta, el color cálido, la viñeta y el grano.

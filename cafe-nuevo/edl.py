@@ -35,16 +35,19 @@ SHOTS = [
 ]
 
 # Voice-over (AI voice, vo/<id>.wav) start times
-VO = {"v1": 0.15, "v2": 2.70, "v3": 4.95, "v4": 7.50, "v5": 10.65, "v7": 14.05, "v8": 17.35}
+VO = {"v1": 0.10, "v2": 2.60, "v3": 5.10, "v4": 7.55, "v5": 10.65, "v7": 14.05, "v8": 17.35}
 
 # Caption cards: (start, end, small italic line, bold line, emoji, y)
 TEXTS = [
-    (0.15, 2.40, "creo que encontré", "mi nuevo spot\nfavorito de café", "2615", 330),
-    (2.65, 4.85, "está en Aguada y tiene", "servicarro", "1f697", 330),
+    (2.65, 4.95, "mi nuevo spot favorito", "con servicarro", "1f697", 330),
     (5.05, 7.35, "lattes, iced lattes", "y frappés", "2615", 250),
     (14.10, 16.90, "recién horneados", "pa' picar", "1f924", 330),
     (17.35, 19.95, None, "Definitivamente,\nvuelvo.", "1f90e", 300),
 ]
+# HOOK (0-2.5 s): punch-in on the cup, flash, two-beat kinetic text synced to the voice
+HOOK = ((0.08, "si vas al gym en Aguada..."), (1.55, "guarda\neste café", "2615"), 2.45)
+HOOK_ZOOM = "(1.04+0.34*exp(-t/0.13)+0.08*t/2.5)"   # starts at 1.38, snaps in, then a slow push
+
 LOCATION = (17.75, 19.95, "Pa'Llevar Coffee Shop · Aguada")
 
 # Highlighter title for the protein section, with a 💪 sticker pop
@@ -65,4 +68,4 @@ NOTES_TYPING = (9.15, 12.1)
 # Sticker on the Power Cookies Polaroid (words printed on the poster)
 COOKIE_STICKER = (12.85, 13.95, "100% veganas · gluten free")
 
-FLASHES = [2.5, 7.5, 14.0, 17.0]
+FLASHES = [0.0, 2.5, 7.5, 14.0, 17.0]

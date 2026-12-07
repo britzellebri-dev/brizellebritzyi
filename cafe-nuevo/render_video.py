@@ -5,7 +5,7 @@ Output: WORK/clean.mp4 (no text) and WORK/textos.mp4 (captions, Notes card, high
 import math, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
-from edl import (SHOTS, TEXTS, LOCATION, GYM_TITLE, GYM_STICKER, NOTES, COOKIE_STICKER, FLASHES, FPS, DUR)
+from edl import (SHOTS, TEXTS, LOCATION, HOOK, HOOK_ZOOM, GYM_TITLE, GYM_STICKER, NOTES, COOKIE_STICKER, FLASHES, FPS, DUR)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW, WORK = sys.argv[1], sys.argv[2]
@@ -81,7 +81,7 @@ for s in SHOTS:
     if kind == "clip":
         _, _, src, a, b, d, z0, z1, temp, _amb = s
         n = int(round(d * FPS)); sp = (b - a) / d
-        zoom = f"({z0}+({z1}-{z0})*(t/{d})*(t/{d})*(3-2*t/{d}))"
+        zoom = HOOK_ZOOM if sid == "s01_taza" else f"({z0}+({z1}-{z0})*(t/{d})*(t/{d})*(3-2*t/{d}))"
         vf = (f"setpts=(PTS-STARTPTS)/{sp:.5f},fps={FPS},scale={BIG_W}:{BIG_H},"
               f"scale=w='trunc(iw*{zoom}/2)*2':h=-2:eval=frame:flags=bicubic,"
               f"crop={BIG_W}:{BIG_H}:x='(iw-{BIG_W})/2':y='(ih-{BIG_H})/2',scale={W}:{H}:flags=lanczos,"
@@ -166,6 +166,43 @@ def fade_rise(t, a, b, fin=0.28, fout=0.22):
 def with_alpha(im, al):
     if al >= 1: return im
     r = im.copy(); r.putalpha(r.getchannel("A").point(lambda v: int(v * al))); return r
+
+# hook: small italic question, then a big bold answer that pops in with a bounce
+(h1_t, h1), (h2_t, h2, h2_e), h_end = HOOK
+fh1 = ImageFont.truetype(SEMI, 60); fh2 = ImageFont.truetype(SEMI, 108)
+_d = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+HY = 200
+H1_ITEMS = [("t", h1, fh1, (W - _d.textlength(h1, font=fh1)) / 2, HY, (232, 216, 181, 255))]
+H2 = Image.new("RGBA", (W, 330), (0, 0, 0, 0)); h2d = ImageDraw.Draw(H2); h2_items = []
+lines = h2.split("\n"); yy = 0
+for i, ln in enumerate(lines):
+    e = emoji_img(h2_e, 96) if i == len(lines) - 1 else None
+    w = h2d.textlength(ln, font=fh2); x = (W - w - (e.width + 20 if e else 0)) / 2
+    h2_items.append((ln, x, yy, e, w)); yy += 128
+H2S = Image.new("RGBA", H2.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(H2S)
+for ln, x, y, e, w in h2_items: sd.text((x, y + 5), ln, font=fh2, fill=(20, 12, 6, 200))
+H2 = Image.alpha_composite(H2S.filter(ImageFilter.GaussianBlur(10)), H2); h2d = ImageDraw.Draw(H2)
+for ln, x, y, e, w in h2_items:
+    h2d.text((x, y), ln, font=fh2, fill=(255, 255, 255, 255))
+    if e: H2.alpha_composite(e, (int(x + w + 20), int(y + 18)))
+H_BASE = scrim_and_shadow(H1_ITEMS, HY - 200, HY + 110 + 300 + 150)
+_hd = ImageDraw.Draw(H_BASE); _hd.text(H1_ITEMS[0][3:5], h1, font=fh1, fill=H1_ITEMS[0][5])
+def hook_layer(t):
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    a1 = min(1, (t - h1_t) / 0.15, (h_end - t) / 0.12)
+    if a1 <= 0: return lay
+    s1 = ease_out_back((t - h1_t) / 0.3, 2.0)
+    base = with_alpha(H_BASE, a1)
+    if s1 < 0.999:
+        sc = base.resize((int(W * s1), int(H * s1)), Image.LANCZOS) if s1 > 0.05 else None
+        if sc: lay.alpha_composite(sc, (int((W - sc.width) / 2), int(HY + 40 - (HY + 40) * s1)))
+    else: lay.alpha_composite(base)
+    if t >= h2_t:
+        s2 = ease_out_back((t - h2_t) / 0.32, 2.4)
+        if s2 > 0.05:
+            im = with_alpha(H2, a1).resize((max(1, int(W * s2)), max(1, int(330 * s2))), Image.LANCZOS)
+            lay.alpha_composite(im, (int((W - im.width) / 2), int(HY + 95 + 165 - im.height / 2)))
+    return lay
 
 # gym title with highlighter
 g_a, g_b, g_small, g_bold, g_word = GYM_TITLE
@@ -266,6 +303,7 @@ for s in SHOTS:
 N = int(DUR * FPS)
 for i in range(N):
     t = i / FPS; lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if t <= h_end: lay.alpha_composite(hook_layer(t))
     for a, b, im in CARDS:
         al, dy = fade_rise(t, a, b)
         if al > 0:
