@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buzón de Reyes · Tambor Media</title>
+<meta name="description" content="Déjale un regalo de Reyes: una imagen, unas palabras y, si quieres, un donativo. Se abren el 6 de enero.">
+<meta name="theme-color" content="#F7F5F2">
+<!-- Vista previa en WhatsApp: tras publicar, cambia og:image y og:url por direcciones absolutas -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tus Reyes ya están en camino 🎁">
+<meta property="og:description" content="Déjale un regalo en su buzón de Reyes. Nadie puede abrirlo hasta el 6 de enero.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="cielo" aria-hidden="true"></div>
+
+<main class="pagina">
+  <header class="cabecera">
+    <img class="logo" src="assets/tambor-logo.png" alt="Tambor Media" width="891" height="786">
+    <p class="rotulo"><span>Día de Reyes</span></p>
+  </header>
+
+  <!-- Portada sin buzón: crear uno -->
+  <section id="vista-inicio" class="vista" hidden>
+    <h1 class="titulo">Tu buzón<br><em>de Reyes</em></h1>
+    <p class="entradilla">Crea tu buzón, compártelo por WhatsApp y deja que tu gente te llene de regalos: una imagen, unas palabras y, si quieren, un donativo. Nadie podrá abrirlos hasta el 6 de enero.</p>
+    <form id="form-crear" class="tarjeta form-crear" autocomplete="off">
+      <label class="campo">
+        <span>¿Cómo te llamas?</span>
+        <input id="crear-nombre" name="nombre" maxlength="40" required placeholder="Tu nombre">
+      </label>
+      <button class="boton boton-oro" type="submit">Crear mi buzón</button>
+    </form>
+    <div class="cuenta-atras" data-cuenta></div>
+  </section>
+
+  <!-- Buzón de una persona -->
+  <section id="vista-buzon" class="vista" hidden>
+    <p class="para">Regalos de Reyes para</p>
+    <h1 class="titulo nombre" id="buzon-nombre"></h1>
+
+    <div class="contador" aria-live="polite">
+      <span class="contador-num" id="contador">0</span>
+      <span class="contador-txt" id="contador-txt">regalos recibidos</span>
+    </div>
+
+    <div class="cuenta-atras" data-cuenta></div>
+
+    <div id="aviso-dueno" class="tarjeta aviso" hidden>
+      <p><strong>Este es tu enlace privado.</strong> Guárdalo: lo necesitarás para abrir tus regalos el 6 de enero. Para pedir regalos, comparte el botón de WhatsApp, que envía el enlace público.</p>
+      <button class="boton boton-linea boton-peq" id="copiar-privado" type="button">Copiar enlace privado</button>
+    </div>
+
+    <div class="acciones">
+      <button class="boton boton-oro" id="btn-dejar" type="button">Dejar un regalo</button>
+      <button class="boton boton-whatsapp" id="btn-compartir" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.9a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Compartir por WhatsApp
+      </button>
+    </div>
+
+    <p class="estado" id="estado-apertura"></p>
+    <ul class="arbol" id="arbol" aria-label="Regalos"></ul>
+    <p class="vacio" id="vacio" hidden>Todavía no hay regalos bajo el árbol.<br>Comparte el buzón y deja que los Reyes hagan su magia.</p>
+  </section>
+
+  <section id="vista-error" class="vista" hidden>
+    <h1 class="titulo">Este buzón<br><em>no existe</em></h1>
+    <p class="entradilla">Puede que el enlace esté incompleto. Pide a quien te lo envió que lo comparta de nuevo.</p>
+    <a class="boton boton-oro" href="./">Crear mi propio buzón</a>
+  </section>
+
+  <footer class="pie">
+    <p class="modo-demo" id="modo-demo" hidden>Modo demo: los regalos se guardan solo en este dispositivo.</p>
+    <p class="lema"><span>Hacemos sonar tu marca</span></p>
+    <p>Un detalle de <strong>Tambor Media</strong></p>
+  </footer>
+</main>
+
+<!-- Hoja: dejar un regalo -->
+<dialog id="hoja-regalo" class="hoja">
+  <form id="form-regalo" method="dialog" class="hoja-cuerpo" autocomplete="off">
+    <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
+    <h2 class="hoja-titulo">Un regalo para <em data-nombre></em></h2>
+    <p class="hoja-sub">Se envolverá al instante y no se podrá abrir hasta el 6 de enero.</p>
+
+    <label class="campo">
+      <span>Tu nombre</span>
+      <input name="de" maxlength="40" required placeholder="Quién lo envía">
+    </label>
+    <label class="campo">
+      <span>Tu mensaje</span>
+      <textarea name="texto" maxlength="600" rows="4" required placeholder="Escribe unas palabras…"></textarea>
+    </label>
+
+    <div class="campo">
+      <span>Una imagen <small>(opcional)</small></span>
+      <label class="subir" id="subir">
+        <input type="file" name="imagen" accept="image/*" hidden>
+        <img id="vista-imagen" alt="" hidden>
+        <span class="subir-txt" id="subir-txt">Toca para elegir una foto</span>
+      </label>
+    </div>
+
+    <label class="interruptor">
+      <input type="checkbox" name="con_donativo" id="con-donativo">
+      <span class="pista" aria-hidden="true"></span>
+      <span>Incluir un donativo en su nombre</span>
+    </label>
+    <fieldset class="donativo" id="campos-donativo" disabled hidden>
+      <label class="campo">
+        <span>Causa</span>
+        <input name="causa" maxlength="80" placeholder="Ej.: banco de alimentos de mi barrio">
+      </label>
+      <div class="fila">
+        <label class="campo">
+          <span>Importe (€)</span>
+          <input name="importe" type="number" min="1" step="0.01" inputmode="decimal" placeholder="20">
+        </label>
+        <label class="campo">
+          <span>Enlace <small>(opcional)</small></span>
+          <input name="enlace" type="url" placeholder="https://…">
+        </label>
+      </div>
+    </fieldset>
+
+    <p class="error" id="error-regalo" role="alert"></p>
+    <button class="boton boton-oro boton-ancho" type="submit" id="enviar-regalo">Envolver y dejar bajo el árbol</button>
+  </form>
+
+  <div class="hoja-cuerpo hecho" id="regalo-hecho" hidden>
+    <div class="caja-grande" aria-hidden="true"></div>
+    <h2 class="hoja-titulo">¡Regalo <em>envuelto!</em></h2>
+    <p class="hoja-sub" id="hecho-txt"></p>
+    <button class="boton boton-whatsapp boton-ancho" type="button" data-compartir>Avisar por WhatsApp</button>
+    <button class="boton boton-linea boton-ancho" type="button" data-cerrar>Volver al buzón</button>
+  </div>
+</dialog>
+
+<!-- Hoja: regalo abierto -->
+<dialog id="hoja-abierto" class="hoja">
+  <article class="hoja-cuerpo abierto">
+    <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
+    <p class="rotulo"><span>De parte de <b id="abierto-de"></b></span></p>
+    <img id="abierto-imagen" class="abierto-imagen" alt="" hidden>
+    <p id="abierto-texto" class="abierto-texto"></p>
+    <div id="abierto-donativo" class="donativo-tarjeta" hidden>
+      <p class="donativo-etq">Donativo en tu nombre</p>
+      <p class="donativo-importe" id="donativo-importe"></p>
+      <p class="donativo-causa" id="donativo-causa"></p>
+      <a class="boton boton-linea boton-peq" id="donativo-enlace" target="_blank" rel="noopener noreferrer" hidden>Ver donativo</a>
+    </div>
+  </article>
+</dialog>
+
+<div class="aviso-flotante" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
