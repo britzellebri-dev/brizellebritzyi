@@ -5,7 +5,7 @@ Reel vertical 720×1280, 30 fps, 22 s, para @lafruterapr. Recopilación de cierr
 | Tiempo | Pantalla | Voz |
 |---|---|---|
 | 0–3,4 s | Mapa vacío, «Todo el año presentándoles nuestras localidades... una a una» | «Todo el año estuvimos presentándoles nuestras localidades, una a una.» (0,3 s) |
-| 3,4–13,9 s | 20 pins con pop; tarjeta con foto, número y nombre | «Y para cerrar el año, aquí les presentamos las que faltaban.» (4,5 s) |
+| 3,4–13,9 s | 20 pins con pop; tarjeta con foto, número y nombre | «Y para cerrar el año, aquí les dejamos una recopilación de todas juntas, por si aún no nos conocían.» (4,5 s) |
 | 13,9–16,5 s | «¡YA NOS CONOCISTE!» · 20 localidades · Un mismo sabor fresco (campanitas al caer el pin 20) | «Ya nos conociste: somos veinte localidades...» (12,4 s) |
 | 16,5–19,5 s | «Y esto no termina aquí...» · VIENEN MÁS COSAS | «Y esto no termina aquí... vienen más cosas.» (17,35 s) |
 | 19,5–22 s | ¿Cuál es la tuya? · Comenta tu pueblo · ¡Feliz Año Nuevo! | «¿Cuál es la tuya? Comenta tu pueblo.» (19,75 s) |
