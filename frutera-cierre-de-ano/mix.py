@@ -23,7 +23,7 @@ def place(buf, a, t, g=1.0):
 def db(x): return 10 ** (x / 20)
 
 # --- voz ---
-VO_AT = {"v1": 0.30, "v2": 4.50, "v3": 12.40, "v4": 17.35, "v5": 19.75}
+VO_AT = {"v1": 0.30, "v2": 4.20, "v3": 12.40, "v4": 17.35, "v5": 19.75}
 voice = np.zeros(N, "float32")
 for k, t in VO_AT.items():
     a = load(os.path.join(HERE, "vo", k + ".wav"))
