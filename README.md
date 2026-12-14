@@ -15,6 +15,7 @@ Plantilla y pruebas de vídeo hechas con código para contenido gastronómico.
 | [`tamborcito-que-publicar/`](tamborcito-que-publicar/) | Claude Animation Base | Corto animado de Tamborcito (mascota de Tambor Media): qué publicar en la página de un restaurante. |
 | [`agua-animacion/`](agua-animacion/) | Claude Animation Base | Corto animado «¡Toma agua!» con Gota, voz en español y subtítulos. |
 | [`tortita-animacion/`](tortita-animacion/) | Claude Animation Base | Prueba: corto animado pintado a mano. |
+| [`frutera-cierre-de-ano/`](frutera-cierre-de-ano/) | Python (PIL) + Kokoro | **Reel de La Frutera**: despedida de año con las 20 localidades cayendo en el mapa de PR. |
 | [`remotion-shaders/`](remotion-shaders/) | Remotion + Paper Shaders | Pruebas: título sobre fondo animado y tres fondos de shaders. |
 
 Cada carpeta tiene su README con cómo regenerar el vídeo.
