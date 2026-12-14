@@ -1,4 +1,4 @@
--- Buzón de Reyes · Tambor Media
+-- Buzón de Reyes
 -- Pega este archivo en Supabase > SQL Editor y pulsa «Run».
 -- Las tablas no tienen políticas de acceso: nadie puede leerlas directamente.
 -- Todo pasa por estas funciones, que cierran el contenido hasta el 6 de enero

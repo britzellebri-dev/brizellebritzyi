@@ -1,4 +1,4 @@
-/* Buzón de Reyes · estilo Tambor Media */
+/* Buzón de Reyes */
 @font-face { font-family: 'Poppins'; font-weight: 600; font-display: swap; src: local('Poppins SemiBold'), url('fonts/Poppins-SemiBold.ttf') format('truetype'); }
 @font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400; font-display: swap; src: local('Playfair Display Italic'), url('fonts/PlayfairDisplay-Italic.ttf') format('truetype'); }
 
@@ -59,7 +59,9 @@ body {
 
 /* Cabecera */
 .cabecera { text-align: center; padding-top: 8px; }
-.logo { width: 104px; height: auto; mix-blend-mode: multiply; }
+.estrella { width: 46px; height: 46px; fill: var(--oro); filter: drop-shadow(0 0 12px rgba(216,180,110,.7)); animation: brillar 3s ease-in-out infinite alternate; }
+.estrella circle { fill: var(--papel); }
+@keyframes brillar { to { filter: drop-shadow(0 0 22px rgba(216,180,110,.95)); transform: scale(1.06); } }
 .rotulo {
   display: flex; align-items: center; gap: 14px; justify-content: center;
   margin: 10px 0 0; font-size: 11px; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: var(--tinta-suave);

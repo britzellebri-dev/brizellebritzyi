@@ -1,4 +1,4 @@
-// Configuración del buzón de Reyes · Tambor Media
+// Configuración del buzón de Reyes
 // Sin SUPABASE_URL la página funciona en «modo demo»: los regalos se guardan
 // solo en este navegador. Para compartir de verdad por WhatsApp, crea un
 // proyecto gratuito en Supabase, ejecuta supabase.sql y rellena estas dos líneas.

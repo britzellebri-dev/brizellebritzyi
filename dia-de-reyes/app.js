@@ -1,4 +1,4 @@
-/* Buzón de Reyes · Tambor Media */
+/* Buzón de Reyes */
 (() => {
   'use strict';
   const CFG = window.REYES_CONFIG || {};
@@ -243,7 +243,7 @@
     if (!info) { mostrar('vista-error'); return; }
 
     const estado = { id, nombre: info.nombre, total: Number(info.total) || 0, esDueno: !!llave, regalos: null };
-    document.title = `Buzón de Reyes de ${info.nombre} · Tambor Media`;
+    document.title = `Buzón de Reyes de ${info.nombre}`;
     $('#buzon-nombre').textContent = info.nombre;
     for (const el of document.querySelectorAll('[data-nombre]')) el.textContent = info.nombre;
     $('#aviso-dueno').hidden = !estado.esDueno || abierto();

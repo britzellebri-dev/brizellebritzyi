@@ -1,8 +1,8 @@
-# Buzón de Reyes · Tambor Media
+# Buzón de Reyes
 
 Página web para recibir regalos de Reyes. Cada persona crea su buzón y lo comparte por WhatsApp. Sus amigos dejan regalos con una imagen, un texto y, si quieren, un donativo. En la portada se ven el **contador de regalos recibidos** y una cuenta atrás. Nadie puede abrir los regalos hasta el **6 de enero de 2027**.
 
-Estilo Tambor Media: Poppins y Playfair Display Italic, oro `#C8A96A`, tinta `#0F0F0F`, crema `#F7F5F2`, beige `#E8D8B5` y el rojo `#D7261B` como acento.
+Colores y tipografía de Tambor Media (sin logo ni menciones en la página): Poppins y Playfair Display Italic, oro `#C8A96A`, tinta `#0F0F0F`, crema `#F7F5F2`, beige `#E8D8B5` y el rojo `#D7261B` como acento.
 
 ## Cómo funciona
 
@@ -42,4 +42,4 @@ Abre http://localhost:8765. En modo demo, añade `&fecha=2027-01-06` al enlace p
 - `config.js`: Supabase y fecha de apertura
 - `supabase.sql`: base de datos y funciones
 - `assets/og.jpg`: imagen de vista previa para WhatsApp (1200×630)
-- `assets/tambor-logo.png`, `fonts/`: marca Tambor Media
+- `fonts/`: Poppins y Playfair Display
