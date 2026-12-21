@@ -1,0 +1,972 @@
+[
+ {
+  "titulo": "El desayuno que te cambia la mañana",
+  "tomas": [
+   {
+    "clip": "IMG_6811",
+    "in": 2.45,
+    "out": 4.75,
+    "speed": 0.8,
+    "z": [
+     1.35,
+     1.55
+    ],
+    "cx": 0.45,
+    "cy": 0.7
+   },
+   {
+    "clip": "IMG_6799",
+    "in": 0.0,
+    "out": 1.0,
+    "z": [
+     1.0,
+     1.12
+    ],
+    "cx": 0.3,
+    "cy": 0.55,
+    "mute": true
+   },
+   {
+    "clip": "IMG_6812",
+    "in": 2.3,
+    "out": 4.3,
+    "z": [
+     1.1,
+     1.2
+    ],
+    "cx": 0.5,
+    "cy": 0.6
+   },
+   {
+    "clip": "IMG_6751",
+    "in": 0.2,
+    "out": 1.9,
+    "z": [
+     1.1,
+     1.2
+    ],
+    "cx": 0.4,
+    "cy": 0.6
+   },
+   {
+    "clip": "IMG_4315",
+    "in": 1.15,
+    "out": 2.6,
+    "z": [
+     1.25,
+     1.4
+    ],
+    "cx": 0.3,
+    "cy": 0.6,
+    "mute": true
+   },
+   {
+    "clip": "IMG_6754",
+    "in": 0.9,
+    "out": 2.6,
+    "z": [
+     1.15,
+     1.3
+    ],
+    "cx": 0.35,
+    "cy": 0.65
+   },
+   {
+    "clip": "IMG_4305",
+    "in": 3.2,
+    "out": 5.3,
+    "z": [
+     1.0,
+     1.1
+    ],
+    "cx": 0.5,
+    "cy": 0.5
+   },
+   {
+    "clip": "IMG_6781",
+    "in": 1.6,
+    "out": 3.6,
+    "z": [
+     1.3,
+     1.4
+    ],
+    "cx": 0.35,
+    "cy": 0.55,
+    "mute": true
+   },
+   {
+    "clip": "IMG_4313",
+    "in": 0.0,
+    "out": 2.6,
+    "z": [
+     1.0,
+     1.08
+    ],
+    "cx": 0.5,
+    "cy": 0.6,
+    "mute": true
+   }
+  ],
+  "textos": [
+   {
+    "toma": 0,
+    "t0": 0.0,
+    "items": [
+     {
+      "txt": "Así se ve un desayuno",
+      "y": 300,
+      "size": 70,
+      "style": "title",
+      "maxw": 960
+     },
+     {
+      "txt": "que te cambia la mañana",
+      "y": 390,
+      "size": 70,
+      "style": "title",
+      "color": [
+       242,
+       230,
+       209
+      ],
+      "maxw": 960
+     }
+    ]
+   },
+   {
+    "toma": 2,
+    "t0": 0.2,
+    "items": [
+     {
+      "txt": "pancakes, huevo, jamón y tocineta",
+      "y": 330,
+      "size": 52,
+      "style": "italic",
+      "maxw": 960
+     }
+    ]
+   },
+   {
+    "toma": 3,
+    "items": [
+     {
+      "txt": "y el cafecito como debe ser",
+      "y": 330,
+      "size": 52,
+      "style": "italic",
+      "maxw": 960
+     }
+    ],
+    "hasta": 4
+   },
+   {
+    "toma": 6,
+    "hasta": 7,
+    "items": [
+     {
+      "txt": "o el waffle, si eres team waffle",
+      "y": 330,
+      "size": 52,
+      "style": "italic",
+      "maxw": 960
+     }
+    ]
+   },
+   {
+    "toma": 8,
+    "t0": 0.0,
+    "items": [
+     {
+      "txt": "Guárdalo pa' tu próximo desayuno",
+      "y": 760,
+      "size": 58,
+      "style": "title",
+      "maxw": 860
+     }
+    ]
+   }
+  ],
+  "portada": {
+   "toma": 0,
+   "t": 1.6,
+   "items": [
+    {
+     "txt": "El desayuno que te cambia la mañana",
+     "y": 360,
+     "size": 92,
+     "style": "title",
+     "maxw": 900
+    }
+   ]
+  }
+ },
+ {
+  "titulo": "POV: encontraste tu nuevo spot de desayuno",
+  "tomas": [
+   {
+    "clip": "IMG_4166",
+    "in": 0.9,
+    "out": 2.6,
+    "z": [
+     1.0,
+     1.1
+    ],
+    "cx": 0.5,
+    "cy": 0.5
+   },
+   {
+    "clip": "IMG_6798",
+    "in": 2.55,
+    "out": 7.75,
+    "z": [
+     1.08,
+     1.15
+    ],
+    "cx": 0.55,
+    "cy": 0.45,
+    "vol": 4
+   },
+   {
+    "clip": "IMG_6789",
+    "in": 0.2,
+    "out": 1.8,
+    "z": [
+     1.0,
+     1.05
+    ],
+    "cx": 0.5,
+    "cy": 0.6,
+    "mute": true
+   },
+   {
+    "clip": "IMG_6807",
+    "in": 3.0,
+    "out": 5.7,
+    "z": [
+     1.0,
+     1.08
+    ],
+    "cx": 0.5,
+    "cy": 0.6,
+    "vol": 3
+   },
+   {
+    "clip": "IMG_6799",
+    "in": 0.0,
+    "out": 1.0,
+    "z": [
+     1.0,
+     1.1
+    ],
+    "cx": 0.3,
+    "cy": 0.55,
+    "mute": true
+   },
+   {
+    "clip": "IMG_6811",
+    "in": 2.6,
+    "out": 4.4,
+    "z": [
+     1.3,
+     1.4
+    ],
+    "cx": 0.45,
+    "cy": 0.7
+   },
+   {
+    "clip": "IMG_6812",
+    "in": 2.3,
+    "out": 4.3,
+    "z": [
+     1.05,
+     1.15
+    ],
+    "cx": 0.5,
+    "cy": 0.55
+   },
+   {
+    "clip": "IMG_4310",
+    "in": 0.5,
+    "out": 2.6,
+    "z": [
+     1.0,
+     1.12
+    ],
+    "cx": 0.5,
+    "cy": 0.6
+   },
+   {
+    "clip": "IMG_4166",
+    "in": 3.4,
+    "out": 5.6,
+    "z": [
+     1.0,
+     1.06
+    ],
+    "cx": 0.5,
+    "cy": 0.5
+   }
+  ],
+  "textos": [
+   {
+    "t1": 3.6,
+    "items": [
+     {
+      "txt": "POV: encontraste tu nuevo spot de desayuno",
+      "y": 300,
+      "size": 68,
+      "style": "title",
+      "maxw": 900
+     }
+    ],
+    "t0": 0
+   },
+   {
+    "toma": 1,
+    "t0": 0.2,
+    "t1": 2.3,
+    "items": [
+     {
+      "txt": "—Buenos días, ¿le puedo tomar su pedido?",
+      "y": 1300,
+      "size": 46,
+      "style": "body",
+      "pill": [
+       13,
+       45,
+       77,
+       200
+      ],
+      "maxw": 960
+     }
+    ]
+   },
+   {
+    "toma": 1,
+    "t0": 2.4,
+    "items": [
+     {
+      "txt": "—¿Qué me recomiendas? Quiero algo bien rico.",
+      "y": 1300,
+      "size": 46,
+      "style": "body",
+      "pill": [
+       13,
+       45,
+       77,
+       200
+      ],
+      "maxw": 860
+     }
+    ]
+   },
+   {
+    "toma": 3,
+    "t0": 0.2,
+    "items": [
+     {
+      "txt": "—¡Buen provecho!",
+      "y": 1300,
+      "size": 46,
+      "style": "body",
+      "pill": [
+       13,
+       45,
+       77,
+       200
+      ],
+      "maxw": 960
+     }
+    ]
+   },
+   {
+    "toma": 5,
+    "hasta": 6,
+    "items": [
+     {
+      "txt": "y tú pensando que ibas a compartir",
+      "y": 330,
+      "size": 52,
+      "style": "italic",
+      "maxw": 960
+     }
+    ]
+   },
+   {
+    "toma": 8,
+    "t0": 0.0,
+    "items": [
+     {
+      "txt": "Mándaselo a quien te debe un desayuno",
+      "y": 300,
+      "size": 58,
+      "style": "title",
+      "maxw": 860
+     }
+    ]
+   },
+   {
+    "toma": 8,
+    "t0": 0.25,
+    "logo": true,
+    "y": 1450,
+    "w": 300
+   }
+  ],
+  "portada": {
+   "toma": 3,
+   "t": 2.6,
+   "items": [
+    {
+     "txt": "POV:",
+     "y": 330,
+     "size": 70,
+     "style": "title",
+     "color": [
+      242,
+      230,
+      209
+     ]
+    },
+    {
+     "txt": "encontraste tu nuevo spot de desayuno",
+     "y": 425,
+     "size": 84,
+     "style": "title",
+     "maxw": 900
+    }
+   ]
+  }
+ },
+ {
+  "titulo": "Esto debería ser ilegal de lo bueno que se ve",
+  "tomas": [
+   {
+    "clip": "IMG_6811",
+    "in": 2.4,
+    "out": 5.0,
+    "speed": 0.6,
+    "z": [
+     1.55,
+     1.75
+    ],
+    "cx": 0.45,
+    "cy": 0.72
+   },
+   {
+    "clip": "IMG_6781",
+    "in": 1.5,
+    "out": 3.5,
+    "z": [
+     1.45,
+     1.55
+    ],
+    "cx": 0.35,
+    "cy": 0.55,
+    "mute": true
+   },
+   {
+    "clip": "IMG_6754",
+    "in": 0.9,
+    "out": 2.6,
+    "speed": 0.7,
+    "z": [
+     1.35,
+     1.5
+    ],
+    "cx": 0.3,
+    "cy": 0.72
+   },
+   {
+    "clip": "IMG_6812",
+    "in": 2.4,
+    "out": 4.4,
+    "speed": 0.8,
+    "z": [
+     1.2,
+     1.3
+    ],
+    "cx": 0.5,
+    "cy": 0.5
+   },
+   {
+    "clip": "IMG_6799",
+    "in": 0.0,
+    "out": 1.0,
+    "z": [
+     1.15,
+     1.3
+    ],
+    "cx": 0.2,
+    "cy": 0.55,
+    "mute": true
+   },
+   {
+    "clip": "IMG_6757",
+    "in": 0.3,
+    "out": 2.2,
+    "z": [
+     1.2,
+     1.3
+    ],
+    "cx": 0.3,
+    "cy": 0.5
+   },
+   {
+    "clip": "IMG_6767",
+    "in": 2.6,
+    "out": 5.6,
+    "z": [
+     1.0,
+     1.06
+    ],
+    "cx": 0.5,
+    "cy": 0.6
+   }
+  ],
+  "textos": [
+   {
+    "toma": 0,
+    "t0": 0.0,
+    "items": [
+     {
+      "txt": "Esto debería ser ilegal",
+      "y": 300,
+      "size": 76,
+      "style": "title",
+      "maxw": 960
+     },
+     {
+      "txt": "de lo bueno que se ve",
+      "y": 395,
+      "size": 56,
+      "style": "italic",
+      "color": [
+       242,
+       230,
+       209
+      ],
+      "maxw": 960
+     }
+    ]
+   },
+   {
+    "toma": 1,
+    "items": [
+     {
+      "txt": "Prueba #2: queso derretido y tocineta",
+      "y": 330,
+      "size": 52,
+      "style": "italic",
+      "maxw": 900
+     }
+    ]
+   },
+   {
+    "toma": 2,
+    "items": [
+     {
+      "txt": "Prueba #3: el frappé",
+      "y": 330,
+      "size": 52,
+      "style": "italic",
+      "maxw": 960
+     }
+    ]
+   },
+   {
+    "toma": 3,
+    "items": [
+     {
+      "txt": "Sin más preguntas, su señoría",
+      "y": 330,
+      "size": 52,
+      "style": "italic",
+      "maxw": 960
+     }
+    ]
+   },
+   {
+    "toma": 6,
+    "t0": 0.0,
+    "items": [
+     {
+      "txt": "¿Culpable o inocente?",
+      "y": 290,
+      "size": 66,
+      "style": "title",
+      "maxw": 960
+     },
+     {
+      "txt": "Te leemos en los comentarios",
+      "y": 380,
+      "size": 46,
+      "style": "body",
+      "color": [
+       242,
+       230,
+       209
+      ],
+      "maxw": 960
+     }
+    ]
+   }
+  ],
+  "portada": {
+   "toma": 1,
+   "t": 1.0,
+   "items": [
+    {
+     "txt": "Esto debería ser ilegal",
+     "y": 350,
+     "size": 96,
+     "style": "title",
+     "maxw": 900
+    },
+    {
+     "txt": "de lo bueno que se ve",
+     "y": 590,
+     "size": 64,
+     "style": "italic",
+     "color": [
+      242,
+      230,
+      209
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "titulo": "¿Con quién compartirías este desayuno?",
+  "tomas": [
+   {
+    "clip": "IMG_6799",
+    "in": 0.0,
+    "out": 1.0,
+    "z": [
+     1.0,
+     1.1
+    ],
+    "cx": 0.3,
+    "cy": 0.55,
+    "mute": true
+   },
+   {
+    "clip": "IMG_6811",
+    "in": 2.6,
+    "out": 3.9,
+    "z": [
+     1.3,
+     1.4
+    ],
+    "cx": 0.45,
+    "cy": 0.7
+   },
+   {
+    "clip": "IMG_6809",
+    "in": 2.0,
+    "out": 4.0,
+    "z": [
+     1.1,
+     1.2
+    ],
+    "cx": 0.4,
+    "cy": 0.6
+   },
+   {
+    "clip": "IMG_4304",
+    "in": 2.0,
+    "out": 4.6,
+    "z": [
+     1.0,
+     1.08
+    ],
+    "cx": 0.5,
+    "cy": 0.6
+   },
+   {
+    "clip": "IMG_6775",
+    "in": 0.9,
+    "out": 2.6,
+    "z": [
+     1.0,
+     1.08
+    ],
+    "cx": 0.5,
+    "cy": 0.6,
+    "mute": true
+   },
+   {
+    "clip": "IMG_6782",
+    "in": 0.3,
+    "out": 1.6,
+    "z": [
+     1.3,
+     1.4
+    ],
+    "cx": 0.35,
+    "cy": 0.55,
+    "mute": true
+   },
+   {
+    "clip": "IMG_4316",
+    "in": 0.0,
+    "out": 1.6,
+    "z": [
+     1.2,
+     1.3
+    ],
+    "cx": 0.4,
+    "cy": 0.65,
+    "mute": true
+   },
+   {
+    "clip": "IMG_6767",
+    "in": 0.2,
+    "out": 2.4,
+    "z": [
+     1.0,
+     1.06
+    ],
+    "cx": 0.5,
+    "cy": 0.5
+   },
+   {
+    "clip": "IMG_6807",
+    "in": 3.0,
+    "out": 6.6,
+    "z": [
+     1.0,
+     1.06
+    ],
+    "cx": 0.5,
+    "cy": 0.6,
+    "vol": 3
+   }
+  ],
+  "textos": [
+   {
+    "toma": 0,
+    "hasta": 1,
+    "items": [
+     {
+      "txt": "Escoge tu desayuno",
+      "y": 300,
+      "size": 74,
+      "style": "title",
+      "maxw": 960
+     },
+     {
+      "txt": "(y a quién te llevas)",
+      "y": 395,
+      "size": 54,
+      "style": "italic",
+      "color": [
+       242,
+       230,
+       209
+      ],
+      "maxw": 960
+     }
+    ]
+   },
+   {
+    "toma": 2,
+    "items": [
+     {
+      "txt": "1",
+      "y": 230,
+      "size": 104,
+      "style": "brand",
+      "color": [
+       242,
+       230,
+       209
+      ],
+      "maxw": 960
+     },
+     {
+      "txt": "Pancakes con huevo, jamón y tocineta",
+      "y": 380,
+      "size": 46,
+      "style": "title",
+      "maxw": 820,
+      "pill": [
+       13,
+       45,
+       77,
+       205
+      ]
+     }
+    ]
+   },
+   {
+    "toma": 3,
+    "items": [
+     {
+      "txt": "2",
+      "y": 230,
+      "size": 104,
+      "style": "brand",
+      "color": [
+       242,
+       230,
+       209
+      ],
+      "maxw": 960
+     },
+     {
+      "txt": "Waffle con pollo, tocineta y queso",
+      "y": 380,
+      "size": 46,
+      "style": "title",
+      "maxw": 820,
+      "pill": [
+       13,
+       45,
+       77,
+       205
+      ]
+     }
+    ]
+   },
+   {
+    "toma": 4,
+    "hasta": 5,
+    "items": [
+     {
+      "txt": "3",
+      "y": 230,
+      "size": 104,
+      "style": "brand",
+      "color": [
+       242,
+       230,
+       209
+      ],
+      "maxw": 960
+     },
+     {
+      "txt": "Waffle con queso derretido y tocineta",
+      "y": 380,
+      "size": 46,
+      "style": "title",
+      "maxw": 820,
+      "pill": [
+       13,
+       45,
+       77,
+       205
+      ]
+     }
+    ]
+   },
+   {
+    "toma": 6,
+    "items": [
+     {
+      "txt": "4",
+      "y": 230,
+      "size": 104,
+      "style": "brand",
+      "color": [
+       242,
+       230,
+       209
+      ],
+      "maxw": 960
+     },
+     {
+      "txt": "Latte",
+      "y": 380,
+      "size": 46,
+      "style": "title",
+      "maxw": 820,
+      "pill": [
+       13,
+       45,
+       77,
+       205
+      ]
+     }
+    ]
+   },
+   {
+    "toma": 7,
+    "items": [
+     {
+      "txt": "5",
+      "y": 230,
+      "size": 104,
+      "style": "brand",
+      "color": [
+       242,
+       230,
+       209
+      ],
+      "maxw": 960
+     },
+     {
+      "txt": "Frappé de café",
+      "y": 380,
+      "size": 46,
+      "style": "title",
+      "maxw": 820,
+      "pill": [
+       13,
+       45,
+       77,
+       205
+      ]
+     }
+    ]
+   },
+   {
+    "toma": 8,
+    "t0": 0.0,
+    "items": [
+     {
+      "txt": "¿Con quién compartirías este desayuno?",
+      "y": 280,
+      "size": 62,
+      "style": "title",
+      "maxw": 880
+     },
+     {
+      "txt": "Etiquétalo",
+      "y": 460,
+      "size": 48,
+      "style": "body",
+      "color": [
+       242,
+       230,
+       209
+      ],
+      "maxw": 960
+     }
+    ]
+   },
+   {
+    "toma": 8,
+    "t0": 0.4,
+    "logo": true,
+    "y": 620,
+    "w": 220
+   }
+  ],
+  "portada": {
+   "toma": 2,
+   "t": 0.8,
+   "items": [
+    {
+     "txt": "¿Con quién compartirías este desayuno?",
+     "y": 340,
+     "size": 88,
+     "style": "title",
+     "maxw": 900
+    }
+   ]
+  }
+ }
+]
