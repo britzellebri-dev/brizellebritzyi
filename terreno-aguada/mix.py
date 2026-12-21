@@ -4,7 +4,7 @@
 - Música de fondo hecha aquí (sin licencias de terceros): 96 bpm, cálida, intro filtrada que «cae» en el whip al dron,
   con ducking bajo la voz.
 - Efectos con causa en pantalla: whoosh + sub en el whip, tic al contar 937 m², impacto en $60,000, whoosh suave en
-  el corte a la escritura, riser + golpe al entrar la tarjeta final, campanita al aparecer el logo.
+  el corte a la escritura, riser + golpe al entrar la tarjeta final, campanita al cerrar la frase final.
 """
 import os, subprocess
 import numpy as np, soundfile as sf
@@ -107,7 +107,7 @@ add(fx, kick(1.0), hit); add(fx, sub(.8, .4), hit); add(fx, ffilt(noise(.6), 200
 add(fx, whoosh(.32, .22, 600, 7000), 10.65 - .2, 1, -.2)     # corte a la escritura
 add(fx, riser(1.0, .22), END - 1.0)                          # entrada de la tarjeta final
 add(fx, kick(.7), END); add(fx, whoosh(.5, .25), END - .1)
-for i, n in enumerate([84, 88, 91]): add(fx, pluck(n, 1.2, .05), 15.75 + i * .07, 1, .3)   # logo
+for i, n in enumerate([84, 88, 91]): add(fx, pluck(n, 1.2, .05), 15.24 + i * .07, 1, .3)   # «saber.» en dorado
 
 # ---------------------------------------------------------------- mezcla
 duck = (1 - .78 * vp)[:, None]

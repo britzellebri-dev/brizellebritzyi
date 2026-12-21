@@ -9,7 +9,7 @@ Plantilla y pruebas de vídeo hechas con código para contenido gastronómico.
 | [`boutique-ventas/`](boutique-ventas/) | HyperFrames | Motion graphics: por qué las publicaciones de boutiques no venden (psicología del consumidor). |
 | [`hf-pan-con-tomate/`](hf-pan-con-tomate/) | HyperFrames | Prueba: receta en 3 pasos con tarjetas. |
 | [`pizarra-guacamole/`](pizarra-guacamole/) | Lemo-Opuscar (Chalkboard) | Prueba: receta escrita con tiza en una pizarra, con música. |
-| [`terreno-aguada/`](terreno-aguada/) | Python + ffmpeg | **Video real editado**: terreno en venta en Aguada (Bri a cámara + dron + recorrido), subtítulos y tarjetas Tambor Media, versión limpia. |
+| [`terreno-aguada/`](terreno-aguada/) | Python + ffmpeg | **Video real editado (4K)**: terreno en venta en Aguada (Bri a cámara + dron + recorrido), subtítulos minimalistas, versión limpia. |
 | [`publicar-no-es-estrategia/`](publicar-no-es-estrategia/) | three.js (3D) | Pieza educativa 3D: por qué publicar todos los días no es estrategia (Campbell y Keller, 2003). |
 | [`dia-de-reyes/`](dia-de-reyes/) | HTML + Supabase | **Web**: buzón de Reyes (colores de Tambor Media, sin marca); contador de regalos que no se abren hasta el 6 de enero, compartible por WhatsApp. |
 | [`tamborcito-pro/`](tamborcito-pro/) | Animación + 3D + imagen real | **Spot de agencia** de Tambor Media: qué contenido publicar (hook, neurociencia, 5 tipos, cierre). |
