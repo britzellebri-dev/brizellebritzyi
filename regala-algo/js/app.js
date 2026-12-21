@@ -22,15 +22,20 @@ const app = $('#app');
 
 /* ---------------- Router ---------------- */
 const ROUTES = {
-  '': landing, 'registro': register, 'entrar': login, 'panel': panel, 'crear': create,
+  '': landing, 'inicio': landing, 'registro': register, 'entrar': login, 'panel': panel, 'crear': create,
   'intercambio': status, 'descubrir': discover, 'privacidad': legal, 'terminos': legal, 'reglas': legal, 'sobre': legal, 'contacto': legal,
 };
 const PRIVATE = new Set(['panel', 'crear', 'intercambio', 'descubrir']);
 
 async function route() {
-  const [path, arg] = location.hash.replace(/^#\/?/, '').split('/');
+  if (location.hash === '#main') return; // enlace «Saltar al contenido»
+  // Rutas con nombre simple: #registro, #crear-story, #descubrir-<id>
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/, '').replace('/', '-'));
+  let path = Object.keys(ROUTES).find(k => k && (h === k || h.startsWith(k + '-'))) || '';
+  const arg = path ? h.slice(path.length + 1) || undefined : undefined;
+  if (path === 'inicio') path = '';
   const view = ROUTES[path] || landing;
-  if (PRIVATE.has(path) && !user) { location.hash = '#/registro'; return; }
+  if (PRIVATE.has(path) && !user) { location.hash = '#registro'; return; }
   document.body.dataset.view = path || 'home';
   app.innerHTML = shell(`<main id="main" class="view view-${path || 'home'}" tabindex="-1"><div class="loading" aria-hidden="true"></div></main>`);
   bindShell();
@@ -45,7 +50,7 @@ const errKey = (e) => ({ exists: 'err.exists', login: 'err.login', network: 'err
 
 /* ---------------- Marco: cabecera y pie ---------------- */
 function logo() {
-  return `<a class="logo" href="#/" aria-label="Regala algo esta Navidad">
+  return `<a class="logo" href="#inicio" aria-label="Regala algo esta Navidad">
     <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.4"/>
       <path d="M3 20h34M20 3c5 4.6 7.5 10.3 7.5 17S25 32.4 20 37c-5-4.6-7.5-10.3-7.5-17S15 7.6 20 3z" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".55"/>
       <path d="M20 13c-2.2-4-7-4.6-7-1.6S17.6 13 20 13zm0 0c2.2-4 7-4.6 7-1.6S22.4 13 20 13z" fill="none" stroke="var(--gold)" stroke-width="1.5"/></svg>
@@ -57,23 +62,23 @@ function langSelect(id = 'lang') {
 }
 function shell(inner) {
   const authLinks = user
-    ? `<a href="#/panel" class="nav-link">${t('nav.panel')}</a><button class="nav-link" data-logout>${t('nav.logout')}</button>`
-    : `<a href="#/entrar" class="nav-link">${t('nav.login')}</a>`;
+    ? `<a href="#panel" class="nav-link">${t('nav.panel')}</a><button class="nav-link" data-logout>${t('nav.logout')}</button>`
+    : `<a href="#entrar" class="nav-link">${t('nav.login')}</a>`;
   return `
   ${MODE === 'demo' ? `<div class="demo-bar" role="note"><span>${t('demo.banner')}</span></div>` : ''}
   <header class="top">
     <div class="wrap top-in">
       ${logo()}
       <nav class="nav" id="nav" aria-label="${t('nav.menu')}">
-        <a href="#/" data-scroll="como" class="nav-link">${t('nav.how')}</a>
-        <a href="#/" data-scroll="categorias" class="nav-link">${t('nav.cats')}</a>
-        <a href="#/" data-scroll="preguntas" class="nav-link">${t('nav.faq')}</a>
+        <a href="#inicio" data-scroll="como" class="nav-link">${t('nav.how')}</a>
+        <a href="#inicio" data-scroll="categorias" class="nav-link">${t('nav.cats')}</a>
+        <a href="#inicio" data-scroll="preguntas" class="nav-link">${t('nav.faq')}</a>
         ${authLinks}
         ${langSelect('lang-m')}
       </nav>
       <div class="top-actions">
         ${langSelect()}
-        <a class="btn btn-sm btn-gold" href="${user ? '#/crear' : '#/registro'}">${t('nav.give')}</a>
+        <a class="btn btn-sm btn-gold" href="${user ? '#crear' : '#registro'}">${t('nav.give')}</a>
         <button class="burger" aria-expanded="false" aria-controls="nav" data-burger><span class="sr">${t('nav.menu')}</span>${icon('menu')}</button>
       </div>
     </div>
@@ -86,8 +91,8 @@ function footer() {
     <div class="wrap foot-in">
       <div class="foot-brand">${logo()}<p>${t('footer.tag')}</p></div>
       <nav class="foot-links" aria-label="Footer">
-        <a href="#/sobre">${t('footer.about')}</a><a href="#/privacidad">${t('footer.privacy')}</a>
-        <a href="#/terminos">${t('footer.terms')}</a><a href="#/reglas">${t('footer.rules')}</a><a href="#/contacto">${t('footer.contact')}</a>
+        <a href="#sobre">${t('footer.about')}</a><a href="#privacidad">${t('footer.privacy')}</a>
+        <a href="#terminos">${t('footer.terms')}</a><a href="#reglas">${t('footer.rules')}</a><a href="#contacto">${t('footer.contact')}</a>
       </nav>
     </div>
     <div class="wrap foot-sign"><span>${t('footer.sign')}</span><span>© ${new Date().getFullYear()}</span></div>
@@ -99,7 +104,7 @@ function bindShell() {
     if (user) { try { user = await api.updateProfile({ lang: e.target.value }); } catch {} }
     route();
   }));
-  $$('[data-logout]').forEach(b => b.addEventListener('click', async () => { await api.signOut(); user = null; go('#/'); }));
+  $$('[data-logout]').forEach(b => b.addEventListener('click', async () => { await api.signOut(); user = null; go('#inicio'); }));
   const burger = $('[data-burger]');
   burger?.addEventListener('click', () => {
     const open = document.body.classList.toggle('menu-open');
@@ -110,7 +115,7 @@ function bindShell() {
     const id = a.dataset.scroll;
     const doScroll = () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (document.body.dataset.view === 'home') doScroll();
-    else { location.hash = '#/'; setTimeout(doScroll, 120); }
+    else { location.hash = '#inicio'; setTimeout(doScroll, 120); }
   }));
 }
 function reveal() {
@@ -134,8 +139,8 @@ async function landing(main) {
         <p class="hero-sub rv">${t('hero.sub')}</p>
         <p class="lead rv">${t('hero.lead')}</p>
         <div class="cta-row rv">
-          <a class="btn btn-primary" href="${user ? '#/crear' : '#/registro'}">${t('hero.cta')} ${icon('arrow')}</a>
-          <a class="btn btn-ghost" href="#/" data-scroll="como">${t('hero.how')}</a>
+          <a class="btn btn-primary" href="${user ? '#crear' : '#registro'}">${t('hero.cta')} ${icon('arrow')}</a>
+          <a class="btn btn-ghost" href="#inicio" data-scroll="como">${t('hero.how')}</a>
         </div>
       </div>
       <div class="hero-art rv" aria-hidden="true">${heroArt(words)}</div>
@@ -158,7 +163,7 @@ async function landing(main) {
     <div class="wrap">
       <header class="sec-head rv"><p class="kicker">${t('cats.kicker')}</p><h2 class="h2">${t('cats.title')}</h2><p class="muted">${t('cats.sub')}</p></header>
       <ul class="cats">${CATEGORIES.map((c, i) => `<li class="cat rv" style="--d:${(i % 5) * 50}ms">
-        <a href="${user ? `#/crear/${c}` : '#/registro'}">${icon(c)}<span>${t('cat.' + c)}</span></a></li>`).join('')}</ul>
+        <a href="${user ? `#crear-${c}` : '#registro'}">${icon(c)}<span>${t('cat.' + c)}</span></a></li>`).join('')}</ul>
     </div>
   </section>
 
@@ -195,7 +200,7 @@ async function landing(main) {
   <section class="sec cta-band">
     <div class="wrap narrow rv">
       <h2 class="h2">${t('hero.claim')}</h2>
-      <a class="btn btn-gold" href="${user ? '#/crear' : '#/registro'}">${t('hero.cta')} ${icon('arrow')}</a>
+      <a class="btn btn-gold" href="${user ? '#crear' : '#registro'}">${t('hero.cta')} ${icon('arrow')}</a>
     </div>
   </section>`;
   bindShell();
@@ -278,7 +283,7 @@ function countUp(el, n) {
  * 2. REGISTRO Y ACCESO
  * ===================================================================*/
 async function register(main) {
-  if (user) return go('#/panel');
+  if (user) return go('#panel');
   const lang = getLang();
   main.innerHTML = `
   <section class="auth">
@@ -296,13 +301,13 @@ async function register(main) {
         </div>
         <label class="check"><input type="checkbox" name="adult" required><span>${t('auth.adult')}</span></label>
         <label class="check"><input type="checkbox" name="accept" required><span>${t('auth.accept', {
-          terms: `<a href="#/terminos" target="_blank">${t('auth.terms')}</a>`,
-          privacy: `<a href="#/privacidad" target="_blank">${t('auth.privacyL')}</a>`,
-          rules: `<a href="#/reglas" target="_blank">${t('auth.rules')}</a>` })}</span></label>
+          terms: `<a href="#terminos">${t('auth.terms')}</a>`,
+          privacy: `<a href="#privacidad">${t('auth.privacyL')}</a>`,
+          rules: `<a href="#reglas">${t('auth.rules')}</a>` })}</span></label>
         <p class="alert" role="alert" hidden></p>
         <button class="btn btn-primary btn-block" type="submit">${t('auth.submit')}</button>
       </form>
-      <p class="auth-alt">${t('auth.have')} <a href="#/entrar">${t('auth.login')}</a></p>
+      <p class="auth-alt">${t('auth.have')} <a href="#entrar">${t('auth.login')}</a></p>
     </div>
   </section>`;
   // País sugerido según el idioma del navegador (solo como valor inicial)
@@ -322,8 +327,8 @@ async function register(main) {
     const btn = $('button[type=submit]', f); btn.disabled = true;
     try {
       const r = await api.signUp({ name: fd.name, email: fd.email, password: fd.password, country: fd.country, lang: fd.lang, adult: true });
-      if (r.needsConfirm) { main.querySelector('.auth-card').innerHTML = `<h1 class="h2">${t('auth.register')}</h1><p class="lead">${t('auth.checkEmail')}</p><a class="btn btn-ghost" href="#/entrar">${t('auth.login')}</a>`; return; }
-      user = r.user; setLang(user.lang); go('#/crear');
+      if (r.needsConfirm) { main.querySelector('.auth-card').innerHTML = `<h1 class="h2">${t('auth.register')}</h1><p class="lead">${t('auth.checkEmail')}</p><a class="btn btn-ghost" href="#entrar">${t('auth.login')}</a>`; return; }
+      user = r.user; setLang(user.lang); go('#crear');
     } catch (ex) { err(errKey(ex)); btn.disabled = false; }
   });
 }
@@ -331,7 +336,7 @@ function field(id, label, control, hint) {
   return `<div class="field" id="fld-${id}"><label for="${id}">${label}</label>${control}${hint ? `<small>${hint}</small>` : ''}</div>`;
 }
 async function login(main) {
-  if (user) return go('#/panel');
+  if (user) return go('#panel');
   main.innerHTML = `
   <section class="auth">
     <div class="auth-card rv">
@@ -343,13 +348,13 @@ async function login(main) {
         <p class="alert" role="alert" hidden></p>
         <button class="btn btn-primary btn-block" type="submit">${t('auth.loginSubmit')}</button>
       </form>
-      <p class="auth-alt">${t('auth.noAccount')} <a href="#/registro">${t('auth.create')}</a></p>
+      <p class="auth-alt">${t('auth.noAccount')} <a href="#registro">${t('auth.create')}</a></p>
     </div>
   </section>`;
   $('#f').addEventListener('submit', async e => {
     e.preventDefault();
     const fd = Object.fromEntries(new FormData(e.target)), alert = $('.alert', e.target);
-    try { user = await api.signIn(fd.email, fd.password); if (user?.lang) setLang(user.lang); go('#/panel'); }
+    try { user = await api.signIn(fd.email, fd.password); if (user?.lang) setLang(user.lang); go('#panel'); }
     catch (ex) { alert.textContent = t(errKey(ex)); alert.hidden = false; }
   });
 }
@@ -374,7 +379,7 @@ async function panel(main) {
         ${statusBadge(st)}
         <p>${t(`status.${st}D`)}</p>
         ${round ? `<p class="muted small">${t('wait.round', { name: esc(round.name) })} · ${round.status === 'open' ? t('wait.closes', { date: fmtDate(round.closes_at) }) : t('wait.closed')}</p>` : ''}
-        <div class="card-actions">${!gift || st === 'rejected' ? `<a class="btn btn-primary" href="#/crear">${t('panel.create')}</a>` : `<a class="btn btn-ghost" href="#/intercambio">${t('panel.view')}</a>`}</div>
+        <div class="card-actions">${!gift || st === 'rejected' ? `<a class="btn btn-primary" href="#crear">${t('panel.create')}</a>` : `<a class="btn btn-ghost" href="#intercambio">${t('panel.view')}</a>`}</div>
       </article>
 
       <article class="card rv">
@@ -421,8 +426,8 @@ async function panel(main) {
     $('.ok', e.target).hidden = false;
   });
   $('[data-delete]').addEventListener('click', async () => {
-    if (!confirm(t('panel.deleteConfirm'))) return;
-    await api.deleteAccount(); user = null; go('#/');
+    if (!await ask(t('panel.deleteConfirm'))) return;
+    await api.deleteAccount(); user = null; go('#inicio');
   });
   bindDemoTools();
 }
@@ -432,7 +437,7 @@ function statusBadge(st) {
   <ol class="timeline" aria-hidden="true">${[1, 2, 3, 4].map(n => `<li class="${n <= idx ? 'done' : ''}"><span></span>${t(`wait.timeline${n}`)}</li>`).join('')}</ol>`;
 }
 function miniGift(r) {
-  return `<a class="mini mini-link" href="#/descubrir/${r.exchange_id}"><span class="mini-ico">${icon(r.category)}</span>
+  return `<a class="mini mini-link" href="#descubrir-${r.exchange_id}"><span class="mini-ico">${icon(r.category)}</span>
     <div><b>${r.opened ? esc(r.title) : t('discover.ready')}</b><small>${r.from_country ? t('discover.from', { country: countryName(r.from_country, getLang()) }) : t('discover.fromUnknown')}${r.example ? ' · ' + t('discover.example') : ''}</small></div>${icon('arrow')}</a>`;
 }
 function demoTools() {
@@ -452,8 +457,8 @@ function bindDemoTools() {
     } catch (e) { out.textContent = e.message === 'need_gift' ? t('status.noneD') : t('err.generic'); }
   });
   $('[data-reset]')?.addEventListener('click', async () => {
-    if (!confirm(t('demo.resetConfirm'))) return;
-    await api.demoReset(); user = null; go('#/');
+    if (!await ask(t('demo.resetConfirm'))) return;
+    await api.demoReset(); user = null; go('#inicio');
   });
 }
 
@@ -462,7 +467,7 @@ function bindDemoTools() {
  * ===================================================================*/
 async function create(main, preset) {
   const existing = await api.myGift();
-  if (existing && existing.status !== 'rejected') return go('#/intercambio');
+  if (existing && existing.status !== 'rejected') return go('#intercambio');
   const d = { category: CATEGORIES.includes(preset) ? preset : null, title: '', description: '', body: '', note: '', photos: [], video: null, audio: null, consent: false, show_country: user.show_country !== false };
   let step = d.category ? 2 : 1;
   let rec = null;
@@ -616,7 +621,7 @@ async function create(main, preset) {
         await api.submitGift({ category: d.category, title: d.title, description: d.description, body: d.body, note: d.note, show_country: d.show_country,
           photos: d.photos.map(p => p.blob), video: d.video?.blob, audio: d.audio?.blob });
         if (user.show_country !== d.show_country) user = await api.updateProfile({ show_country: d.show_country });
-        go('#/intercambio');
+        go('#intercambio');
       } catch (ex) { err.textContent = t(errKey(ex)); err.hidden = false; btn.disabled = false; btn.textContent = t('create.send'); }
     });
   }
@@ -646,7 +651,7 @@ function mediaDuration(file, kind) {
  * ===================================================================*/
 async function status(main) {
   const [gift, round, received] = await Promise.all([api.myGift(), api.currentRound(), api.received()]);
-  if (!gift) return go('#/crear');
+  if (!gift) return go('#crear');
   const pending = received.find(r => !r.opened);
   const st = gift.status;
   main.innerHTML = `
@@ -664,12 +669,12 @@ async function status(main) {
         ${round ? `<p class="small">${t('wait.round', { name: esc(round.name) })} · ${round.status === 'open' ? t('wait.closes', { date: fmtDate(round.closes_at) }) : t('wait.closed')}</p>
           <p class="small muted">${t('wait.min', { n: round.min_participants })}</p>
           <p class="small muted">${MODE === 'demo' ? t('wait.pDemo') : t('wait.participants', { n: round.participants ?? '—' })}</p>` : ''}
-        ${pending ? `<a class="btn btn-gold btn-block" href="#/descubrir/${pending.exchange_id}">${icon('gift')} ${t('discover.ready')}</a>` : ''}
-        ${!pending && received.length ? `<a class="btn btn-ghost btn-block" href="#/descubrir/${received[0].exchange_id}">${t('panel.received')}</a>` : ''}
-        ${st === 'rejected' ? `<a class="btn btn-primary btn-block" href="#/crear">${t('panel.create')}</a>` : ''}
+        ${pending ? `<a class="btn btn-gold btn-block" href="#descubrir-${pending.exchange_id}">${icon('gift')} ${t('discover.ready')}</a>` : ''}
+        ${!pending && received.length ? `<a class="btn btn-ghost btn-block" href="#descubrir-${received[0].exchange_id}">${t('panel.received')}</a>` : ''}
+        ${st === 'rejected' ? `<a class="btn btn-primary btn-block" href="#crear">${t('panel.create')}</a>` : ''}
       </div>
       ${MODE === 'demo' && round?.status === 'open' && ['approved', 'carried'].includes(st) ? demoTools() : ''}
-      <a class="link light" href="#/panel">${t('nav.panel')} ${icon('arrow')}</a>
+      <a class="link light" href="#panel">${t('nav.panel')} ${icon('arrow')}</a>
     </div>
   </section>`;
   bindDemoTools();
@@ -682,7 +687,7 @@ async function discover(main, exId) {
   const list = await api.received();
   const g = list.find(r => r.exchange_id === exId) || list.find(r => !r.opened) || list[0];
   if (!g) {
-    main.innerHTML = `<section class="wrap narrow pad center"><div class="empty-gift">${icon('gift')}</div><h1 class="h2">${t('discover.nothing')}</h1><p class="muted">${t('discover.nothingD')}</p><a class="btn btn-ghost" href="#/intercambio">${t('status.kicker')}</a></section>`;
+    main.innerHTML = `<section class="wrap narrow pad center"><div class="empty-gift">${icon('gift')}</div><h1 class="h2">${t('discover.nothing')}</h1><p class="muted">${t('discover.nothingD')}</p><a class="btn btn-ghost" href="#intercambio">${t('status.kicker')}</a></section>`;
     return;
   }
   const opened = () => {
@@ -809,8 +814,18 @@ function reportDialog(g) {
     if (dlg.returnValue === 'send') {
       const reason = $('input[name=r]:checked', dlg).value;
       await api.report(g.gift_id, reason, $('#rd', dlg).value.trim());
-      dlg.remove(); toast(t('report.done')); go('#/panel');
+      dlg.remove(); toast(t('report.done')); go('#panel');
     } else dlg.remove();
+  });
+}
+// Confirmación dentro de la página (los avisos del navegador pueden estar bloqueados)
+function ask(msg) {
+  return new Promise(res => {
+    const dlg = document.createElement('dialog'); dlg.className = 'dialog';
+    dlg.innerHTML = `<form method="dialog" class="dialog-in"><p>${esc(msg)}</p>
+      <div class="row-between"><button class="btn btn-ghost" value="no">${t('common.cancel')}</button><button class="btn btn-primary" value="yes">OK</button></div></form>`;
+    document.body.append(dlg); dlg.showModal();
+    dlg.addEventListener('close', () => { res(dlg.returnValue === 'yes'); dlg.remove(); });
   });
 }
 function toast(msg) {
@@ -826,7 +841,7 @@ async function legal(main, _arg, path) {
   const es = getLang() === 'es';
   const body = LEGAL[path][es ? 'es' : 'en'];
   main.innerHTML = `<section class="wrap narrow pad legal">
-    <a class="link" href="#/">${icon('back')} ${t('common.back')}</a>
+    <a class="link" href="#inicio">${icon('back')} ${t('common.back')}</a>
     <h1 class="h2">${t(titles[path])}</h1>
     ${['privacidad', 'terminos', 'reglas'].includes(path) ? `<p class="warn small">${t('legal.draft')}</p>` : ''}
     <div class="prose">${body}</div></section>`;
