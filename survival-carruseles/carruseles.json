@@ -1,0 +1,292 @@
+[
+ {
+  "carpeta": "carrusel-1",
+  "prefijo": "Survival_C1_6Platos",
+  "tema": "6 platos que tienes que probar",
+  "laminas": [
+   {
+    "tipo": "collage",
+    "antetitulo": "Guárdalo pa' tu próxima visita",
+    "titulo": "6 platos que tienes que probar en Survival",
+    "sub": "(el #4 no falla)",
+    "size": 72,
+    "fotos": [
+     {
+      "foto": "HM1A0084",
+      "fx": 0.5,
+      "fy": 0.45,
+      "zoom": 1.3
+     },
+     {
+      "foto": "HM1A1885",
+      "fx": 0.42,
+      "fy": 0.5,
+      "zoom": 1.3
+     },
+     {
+      "foto": "HM1A1794",
+      "fx": 0.55,
+      "fy": 0.5,
+      "zoom": 1.2
+     },
+     {
+      "foto": "DSC07620",
+      "fx": 0.45,
+      "fy": 0.6,
+      "zoom": 1.4
+     }
+    ]
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A0113",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.05,
+    "num": "01",
+    "titulo": "Timbalitos de “Spicy Crab”",
+    "texto_largo": "Mini mofonguitos cubiertos con ensalada de spicy crab."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1794",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "num": "02",
+    "titulo": "Bolitas de queso",
+    "texto_largo": "Receta de la casa, con salsa de guayaba y mayonesa de cilantro."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1866",
+    "fx": 0.33,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "num": "03",
+    "titulo": "Quesadilla de churrasco a la parrilla",
+    "texto_largo": "Churrasco con cebolla, pimientos y cilantro, en tortilla de ajo con mozzarella."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1885",
+    "fx": 0.42,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "num": "04",
+    "titulo": "Pulpo a la parrilla",
+    "texto_largo": "Doradito por fuera, tierno por dentro. Con ensalada fresca."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A0084",
+    "fx": 0.5,
+    "fy": 0.6,
+    "zoom": 1.0,
+    "num": "05",
+    "titulo": "Hamburguesa Bistro",
+    "texto_largo": "Cebolla salteada, tomate, lechuga y mayonesa de cilantro."
+   },
+   {
+    "tipo": "foto",
+    "foto": "DSC07620",
+    "fx": 0.47,
+    "fy": 0.58,
+    "zoom": 1.0,
+    "num": "06",
+    "titulo": "Tabla Parrillera de la Isla",
+    "texto_largo": "Costillas BBQ, masitas, chuleta kan-kan, churrasco, chorizo y más. Pa' compartir (o no)."
+   },
+   {
+    "tipo": "cierre",
+    "foto": "HM1A0086",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.3,
+    "titulo": "¿Con cuál empiezas?",
+    "texto_largo": "Comenta el número y etiqueta a quien te va a acompañar.",
+    "acciones": [
+     "Comenta",
+     "Guarda",
+     "Comparte"
+    ]
+   }
+  ]
+ },
+ {
+  "carpeta": "carrusel-2",
+  "prefijo": "Survival_C2_DetrasDelPlato",
+  "tema": "La gente detrás de tu plato",
+  "laminas": [
+   {
+    "tipo": "portada",
+    "foto": "HM1A1818",
+    "fx": 0.5,
+    "fy": 0.4,
+    "zoom": 1.0,
+    "antetitulo": "Detrás de cada plato",
+    "titulo": "Lo que no ves cuando pides en Survival",
+    "size": 80
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1691",
+    "fx": 0.5,
+    "fy": 0.45,
+    "zoom": 1.0,
+    "titulo": "Todo se prepara al momento",
+    "texto_largo": "Nada está hecho de antes. Tu plato empieza cuando lo pides."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A0072",
+    "fx": 0.5,
+    "fy": 0.55,
+    "zoom": 1.15,
+    "titulo": "La carne, directo a la parrilla",
+    "texto_largo": "Así empieza tu hamburguesa."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1695",
+    "fx": 0.45,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "titulo": "El último toque, a mano",
+    "texto_largo": "Cada plato sale de la cocina terminado con cuidado."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1777",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "titulo": "En la barra, igual de en serio",
+    "texto_largo": "Los tragos se preparan uno a uno, frente a ti."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1617",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "titulo": "Y te lo entregan así",
+    "texto_largo": "Con una sonrisa. Siempre."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1895",
+    "fx": 0.5,
+    "fy": 0.45,
+    "zoom": 1.0,
+    "texto": "abajo",
+    "titulo": "Esto es Survival",
+    "texto_largo": "Un equipo que cocina pa' que te sientas en casa."
+   },
+   {
+    "tipo": "cierre",
+    "foto": "HM1A1684",
+    "fx": 0.5,
+    "fy": 0.35,
+    "zoom": 1.4,
+    "titulo": "Ven a conocerlos",
+    "texto_largo": "Déjale un saludo al equipo en los comentarios.",
+    "acciones": [
+     "Comenta",
+     "Comparte"
+    ]
+   }
+  ]
+ },
+ {
+  "carpeta": "carrusel-3",
+  "prefijo": "Survival_C3_PlanPerfecto",
+  "tema": "Tu plan perfecto en Survival, de día a noche",
+  "laminas": [
+   {
+    "tipo": "portada",
+    "foto": "IMG_4308",
+    "fx": 0.5,
+    "fy": 0.58,
+    "zoom": 1.0,
+    "antetitulo": "Guía Survival",
+    "titulo": "Tu día perfecto en Survival, de la mañana a la noche",
+    "size": 76
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1854",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.1,
+    "num": "9:00",
+    "titulo": "Empieza con un cafecito",
+    "texto_largo": "Latte con arte, como debe ser."
+   },
+   {
+    "tipo": "foto",
+    "foto": "IMG_4309",
+    "fx": 0.5,
+    "fy": 0.62,
+    "zoom": 1.15,
+    "num": "10:00",
+    "titulo": "Desayuno con vista a la piscina",
+    "texto_largo": "Waffle con pollo, tocineta y queso. Así sí."
+   },
+   {
+    "tipo": "foto",
+    "foto": "DSC07536",
+    "fx": 0.5,
+    "fy": 0.55,
+    "zoom": 1.0,
+    "num": "11:30",
+    "titulo": "Un brindis, porque sí",
+    "texto_largo": "La mimosa no necesita excusa."
+   },
+   {
+    "tipo": "foto",
+    "foto": "DSC05937",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "num": "1:00",
+    "titulo": "Almuerzo al aire libre",
+    "texto_largo": "Quesadilla de churrasco con la piscina de fondo."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A0134",
+    "fx": 0.5,
+    "fy": 0.6,
+    "zoom": 1.0,
+    "num": "4:00",
+    "titulo": "La tarde es pa' picar y compartir",
+    "texto_largo": "Unos nachos en el medio de la mesa y que empiece el corillo."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1620",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "num": "6:00",
+    "titulo": "Cae el sol, sube el trago",
+    "texto_largo": "Cócteles de la casa pa' cerrar el día en grande."
+   },
+   {
+    "tipo": "cierre",
+    "foto": "HM1A1932",
+    "fx": 0.5,
+    "fy": 0.35,
+    "zoom": 1.5,
+    "titulo": "¿A quién te llevas pa' este plan?",
+    "texto_largo": "Mándaselo y cuadren el día.",
+    "acciones": [
+     "Guarda",
+     "Envía",
+     "Etiqueta"
+    ]
+   }
+  ]
+ }
+]
