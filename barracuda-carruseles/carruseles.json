@@ -1,0 +1,337 @@
+[
+ {
+  "carpeta": "carrusel-1",
+  "prefijo": "Barracuda_C1_6Platos",
+  "tema": "6 platos que tienes que pedir",
+  "laminas": [
+   {
+    "tipo": "collage",
+    "antetitulo": "Guárdalo pa' tu próxima salida",
+    "titulo": "6 platos que tienes que pedir en Barracuda",
+    "sub": "(el #2 se roba la mesa)",
+    "size": 68,
+    "fotos": [
+     {
+      "foto": "HM1A0128",
+      "fx": 0.5,
+      "fy": 0.5,
+      "zoom": 1.15
+     },
+     {
+      "foto": "IMG_6197",
+      "fx": 0.45,
+      "fy": 0.5,
+      "zoom": 1.25
+     },
+     {
+      "foto": "IMG_5337",
+      "fx": 0.45,
+      "fy": 0.5,
+      "zoom": 1.0
+     },
+     {
+      "foto": "HM1A1099",
+      "fx": 0.55,
+      "fy": 0.5,
+      "zoom": 1.2
+     }
+    ]
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A0128",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "num": "01",
+    "titulo": "Paella de mariscos",
+    "texto_largo": "Camarones, mejillones y pimientos sobre arroz amarillo. Pa' compartir (o no)."
+   },
+   {
+    "tipo": "foto",
+    "foto": "IMG_6197",
+    "fx": 0.5,
+    "fy": 0.42,
+    "zoom": 1.0,
+    "grad": 800,
+    "num": "02",
+    "titulo": "Langosta",
+    "texto_largo": "Entera, con ensalada fresca y sus acompañantes."
+   },
+   {
+    "tipo": "foto",
+    "foto": "IMG_5337",
+    "fx": 0.4,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "num": "03",
+    "titulo": "Pescado entero frito",
+    "texto_largo": "Con tostones, limón y ensalada. Clásico de costa."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1062",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.05,
+    "num": "04",
+    "titulo": "Ceviche con chips",
+    "texto_largo": "Fresco, con cebolla roja y limón, y chips crujientes pa' acompañar."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A0032",
+    "fx": 0.5,
+    "fy": 0.62,
+    "zoom": 1.0,
+    "grad": 820,
+    "num": "05",
+    "titulo": "Tartar con mango y aguacate",
+    "texto_largo": "Fresco, colorido y montado a mano."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1099",
+    "fx": 0.6,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "num": "06",
+    "titulo": "Hamburguesa",
+    "texto_largo": "Jugosa, con queso derretido, vegetales frescos y pan tostado al lado."
+   },
+   {
+    "tipo": "cierre",
+    "foto": "IMG_5336",
+    "fx": 0.55,
+    "fy": 0.55,
+    "zoom": 1.1,
+    "titulo": "¿Cuál pides primero?",
+    "texto_largo": "Comenta el número y etiqueta a quien te acompaña.",
+    "acciones": [
+     "Comenta",
+     "Guarda",
+     "Comparte"
+    ]
+   }
+  ]
+ },
+ {
+  "carpeta": "carrusel-2",
+  "prefijo": "Barracuda_C2_Atardecer",
+  "tema": "Atardecer y cócteles",
+  "laminas": [
+   {
+    "tipo": "portada",
+    "foto": "IMG_6118",
+    "fx": 0.55,
+    "fy": 0.25,
+    "zoom": 1.2,
+    "grad": 700,
+    "antetitulo": "Plan de hoy",
+    "titulo": "Ven por el atardecer, quédate por los cócteles",
+    "sub": "Momentos que se quedan.",
+    "size": 68
+   },
+   {
+    "tipo": "foto",
+    "foto": "IMG_1437",
+    "fx": 0.5,
+    "fy": 0.45,
+    "zoom": 1.0,
+    "titulo": "Primero, el show",
+    "texto_largo": "El sol bajando sobre el mar, desde tu mesa."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1060",
+    "fx": 0.5,
+    "fy": 0.45,
+    "zoom": 1.0,
+    "titulo": "Después, el primer brindis",
+    "texto_largo": "Ese momento en que el cielo se pone naranja… y el trago también."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1079",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "titulo": "Cócteles de autor",
+    "texto_largo": "Hechos en la barra, con fruta y detalles de verdad."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1084",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "titulo": "Pa' todos los gustos",
+    "texto_largo": "Frescos, dulces, amargos o con espuma. Tú escoges."
+   },
+   {
+    "tipo": "carta",
+    "foto": "IMG_6124",
+    "fx": 0.5,
+    "fy": 0.55,
+    "zoom": 1.0,
+    "titulo": "La carta de cócteles",
+    "sub": "¿Cuál te llama?",
+    "items": [
+     [
+      "Niuyorrican Sour",
+      "Redemption Bourbon, lima, espuma de vino tinto"
+     ],
+     [
+      "BQN",
+      "Bravada, Aperol, acerola, jengibre y cilantro"
+     ],
+     [
+      "El Survivor",
+      "Ron Abuelo añejo blanco, ginebra, piña, absenta"
+     ],
+     [
+      "María Bibiana",
+      "Ginebra, lima, albahaca especiada"
+     ],
+     [
+      "Barracuda",
+      "Mezcal, Fernet Branca, piña guayaba, aire de coco salado"
+     ],
+     [
+      "Muelle de Azúcar",
+      "Tequila, triple sec, melón, lima"
+     ],
+     [
+      "Costa Blanca",
+      "Bravado, Italicus, guanábana, lima"
+     ],
+     [
+      "Don Rafa",
+      "Redemption Bourbon, sirope de croissant, naranja"
+     ],
+     [
+      "Jardín del Atlántico",
+      "Ginebra, Luxardo Bianco, lavanda, lima"
+     ],
+     [
+      "Ojo de Agua",
+      "Vodka, pepino, menta, espuma de coco y almendra"
+     ]
+    ],
+    "pie": "Solo mayores de 18. Se requiere identificación."
+   },
+   {
+    "tipo": "foto",
+    "foto": "IMG_6125",
+    "fx": 0.5,
+    "fy": 0.55,
+    "zoom": 1.0,
+    "texto": "arriba",
+    "grad": 620,
+    "titulo": "Y cuando se va el sol, la barra se prende",
+    "texto_largo": "Quédate. La noche apenas empieza."
+   },
+   {
+    "tipo": "cierre",
+    "foto": "HM1A1058",
+    "fx": 0.5,
+    "fy": 0.6,
+    "zoom": 1.3,
+    "titulo": "¿A quién invitas al atardecer?",
+    "texto_largo": "Envíaselo y cuadren el día.",
+    "acciones": [
+     "Envía",
+     "Guarda",
+     "Etiqueta"
+    ]
+   }
+  ]
+ },
+ {
+  "carpeta": "carrusel-3",
+  "prefijo": "Barracuda_C3_DetrasDelPlato",
+  "tema": "Detrás de cámaras",
+  "laminas": [
+   {
+    "tipo": "portada",
+    "foto": "HM1A0023",
+    "fx": 0.5,
+    "fy": 0.6,
+    "zoom": 1.0,
+    "grad": 640,
+    "antetitulo": "Detrás de cámaras",
+    "titulo": "Lo que pasa antes de que llegue a tu mesa",
+    "size": 74
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1090",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "titulo": "Todo empieza en la parrilla",
+    "texto_largo": "Calor, humo y paciencia."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1093",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "texto": "arriba",
+    "titulo": "Fuego alto en la cocina",
+    "texto_largo": "Sartén en mano, al ritmo del servicio."
+   },
+   {
+    "tipo": "foto",
+    "foto": "IMG_6231",
+    "fx": 0.5,
+    "fy": 0.45,
+    "zoom": 1.0,
+    "titulo": "El emplatado, pieza por pieza",
+    "texto_largo": "Cada plato se monta con cuidado antes de salir."
+   },
+   {
+    "tipo": "foto",
+    "foto": "IMG_6210",
+    "fx": 0.55,
+    "fy": 0.4,
+    "zoom": 1.0,
+    "titulo": "Revisado antes de salir",
+    "texto_largo": "Si no está como debe, no sale."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A0127",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "titulo": "Platos pa' compartir",
+    "texto_largo": "Porque aquí se come en grupo."
+   },
+   {
+    "tipo": "foto",
+    "foto": "IMG_6175",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "texto": "arriba",
+    "titulo": "Y te llega así",
+    "texto_largo": "Con una sonrisa incluida."
+   },
+   {
+    "tipo": "cierre",
+    "foto": "IMG_6235",
+    "fx": 0.5,
+    "fy": 0.4,
+    "zoom": 1.5,
+    "titulo": "Tu mesa ya está lista",
+    "texto_largo": "No es solo un lugar para comer, es una experiencia que se siente.",
+    "acciones": [
+     "Guarda",
+     "Comparte"
+    ]
+   }
+  ]
+ }
+]
