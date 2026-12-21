@@ -10,6 +10,7 @@ Plantilla y pruebas de vídeo hechas con código para contenido gastronómico.
 | [`hf-pan-con-tomate/`](hf-pan-con-tomate/) | HyperFrames | Prueba: receta en 3 pasos con tarjetas. |
 | [`pizarra-guacamole/`](pizarra-guacamole/) | Lemo-Opuscar (Chalkboard) | Prueba: receta escrita con tiza en una pizarra, con música. |
 | [`publicar-no-es-estrategia/`](publicar-no-es-estrategia/) | three.js (3D) | Pieza educativa 3D: por qué publicar todos los días no es estrategia (Campbell y Keller, 2003). |
+| [`regala-algo/`](regala-algo/) | HTML + Supabase | **Plataforma web** REGALA ALGO ESTA NAVIDAD: intercambio gratuito de regalos que no se compran entre personas de todo el mundo (MVP, modo demo y backend preparado). |
 | [`dia-de-reyes/`](dia-de-reyes/) | HTML + Supabase | **Web**: buzón de Reyes (colores de Tambor Media, sin marca); contador de regalos que no se abren hasta el 6 de enero, compartible por WhatsApp. |
 | [`tamborcito-pro/`](tamborcito-pro/) | Animación + 3D + imagen real | **Spot de agencia** de Tambor Media: qué contenido publicar (hook, neurociencia, 5 tipos, cierre). |
 | [`tamborcito-que-publicar/`](tamborcito-que-publicar/) | Claude Animation Base | Corto animado de Tamborcito (mascota de Tambor Media): qué publicar en la página de un restaurante. |
