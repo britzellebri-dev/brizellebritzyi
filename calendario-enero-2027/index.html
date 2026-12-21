@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario de contenido · Enero 2027</title>
+<meta name="claude:search" content="Calendario de contenido de Instagram para enero de 2027, con un día por publicación, Reels y carruseles que se pueden ver en la página. El cliente marca cada publicación como aprobada o con cambios, deja un comentario y envía sus respuestas por WhatsApp. Funciona como una hoja de aprobación de contenido para redes sociales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Playfair+Display:ital@1&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f2e6d1,#0b1a2b);--card:light-dark(#fffaf1,#11263d);--ink:light-dark(#0d2d4d,#f2e6d1);--soft:light-dark(#4d6178,#a9bccd);
+  --brand:#0d2d4d;--brandInk:#f2e6d1;--acc:#2fa7c7;--line:light-dark(#e2d3b8,#21405f);--ok:#1f8a5b;--chg:#c7542f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body.bc{--bg:light-dark(#efe5da,#0d0d0d);--card:light-dark(#fbf7f2,#1a1716);--ink:light-dark(#0d0d0d,#efe5da);--soft:light-dark(#6e655d,#b3a99f);
+  --brand:#0d0d0d;--brandInk:#e6d7c6;--acc:#c73d30;--line:light-dark(#e2d4c3,#332c28)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:170px}
+h1,h2,h3{line-height:1.08;margin:0}
+button,textarea,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header.top{background:var(--brand);color:var(--brandInk);padding:28px 0 30px}
+header.top .who{font-size:14px;opacity:.8}
+header.top h1{font-size:clamp(32px,6vw,50px);font-weight:800;margin:8px 0 6px}
+body.sv header.top h1 .cl{font-family:Cinzel,serif;font-weight:600}
+body.bc header.top h1 .cl{font-family:"Playfair Display",serif;font-style:italic;font-weight:400}
+header.top p{margin:6px 0 0;max-width:62ch;font-size:16px}
+.prog{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.prog span{background:color-mix(in srgb,var(--brandInk) 16%,transparent);border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px}
+/* calendario */
+.cal{margin:26px 0 8px}
+.cal h2{font-size:22px;font-weight:700;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{font-size:13px;font-weight:700;color:var(--soft);text-align:center;padding:4px 0}
+.day{background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:74px;padding:6px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.day.empty{background:transparent;border:0}
+.day b{font-size:13px;color:var(--soft)}
+.day a{display:block;background:var(--brand);color:var(--brandInk);border-radius:6px;padding:3px 5px;font-weight:600;font-size:12px;line-height:1.2;text-decoration:none;overflow-wrap:anywhere}
+.day a.reel{background:var(--acc);color:#fff}
+.day a.st-ok{box-shadow:inset 0 0 0 2px var(--ok)}
+.day a.st-chg{box-shadow:inset 0 0 0 2px var(--chg)}
+.day .note{color:var(--soft);font-size:12px;line-height:1.2}
+@media(max-width:600px){.day{min-height:58px;padding:4px}.day a{font-size:11px;padding:2px 3px}.day .note{display:none}}
+/* tarjetas */
+.posts{display:grid;gap:22px;margin-top:26px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr)}
+@media(max-width:760px){.post{grid-template-columns:minmax(0,1fr)}}
+.media{background:#000;position:relative}
+.media video{width:100%;display:block;aspect-ratio:9/16;object-fit:cover;background:#000}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;display:block}
+.nav{position:absolute;inset:auto 0 10px 0;display:flex;justify-content:space-between;align-items:center;padding:0 10px;pointer-events:none}
+.nav button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px}
+.nav span{background:rgba(0,0,0,.55);color:#fff;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.tag{border-radius:99px;padding:3px 12px;background:var(--brand);color:var(--brandInk)}
+.tag.reel{background:var(--acc);color:#fff}
+.when{color:var(--soft)}
+.post h3{font-size:clamp(22px,3vw,28px);font-weight:800}
+.why{margin:0;color:var(--soft);font-size:15px}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{font-weight:700;cursor:pointer;min-height:32px}
+.cap{white-space:pre-line;font-size:15px;margin:8px 0}
+.copy{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600}
+.check{background:color-mix(in srgb,var(--acc) 12%,transparent);border-left:4px solid var(--acc);border-radius:8px;padding:10px 12px;font-size:15px}
+.story{font-size:15px}.story b{font-weight:700}
+.vote{display:flex;gap:10px;flex-wrap:wrap}
+.vote button{flex:1 1 150px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
+.vote button.ok[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.vote button.chg[aria-pressed=true]{background:var(--chg);border-color:var(--chg);color:#fff}
+textarea{width:100%;min-height:84px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font-size:16px;resize:vertical}
+label.lb{font-weight:700;font-size:15px}
+/* barra de envío */
+.send{position:fixed;left:0;right:0;bottom:0;background:var(--brand);color:var(--brandInk);padding:12px 0;z-index:5;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+.send .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.send input{flex:1 1 180px;min-height:46px;border-radius:12px;border:0;padding:0 12px;font-size:16px;background:var(--brandInk);color:#0d0d0d}
+.send a,.send button{min-height:46px;border-radius:12px;padding:0 18px;display:inline-flex;align-items:center;font-weight:700;text-decoration:none;border:0}
+.send a{background:#25d366;color:#05351b}
+.send button{background:transparent;color:var(--brandInk);border:1px solid color-mix(in srgb,var(--brandInk) 50%,transparent)}
+.send small{flex-basis:100%;font-size:13px;opacity:.85}
+@media(max-width:600px){.send{padding:8px 0}.send .wrap{gap:6px}.send small{display:none}.send input{flex:1 1 100%;min-height:44px}.send a{flex:1 1 auto;justify-content:center;padding:0 10px;font-size:15px}.send button{padding:0 12px;font-size:15px}.day a .lg{display:none}}
+@media(min-width:601px){.day a .sh{display:none}}
+/* portada (sin cliente) */
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:28px 0}
+.pick a{display:block;border-radius:18px;overflow:hidden;color:#fff;text-decoration:none;position:relative;min-height:260px;background:#000}
+.pick img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.75}
+.pick div{position:relative;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;min-height:260px;background:linear-gradient(transparent 30%,rgba(0,0,0,.75))}
+.pick h2{font-size:30px;font-weight:800}
+.howto{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:30px}
+.howto ol{margin:8px 0 0;padding-left:22px}
+.foot{color:var(--soft);font-size:14px;margin:30px 0}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="sv">
+<header class="top"><div class="wrap">
+  <div class="who">Tambor Media · Propuesta de contenido</div>
+  <h1 id="ttl">Calendario de enero 2027</h1>
+  <p id="intro">Cargando…</p>
+  <div class="prog" id="prog"></div>
+</div></header>
+<main class="wrap" id="main"></main>
+<div class="send" id="send" hidden><div class="wrap">
+  <input id="nombre" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="name">
+  <a id="wa" href="https://wa.me/" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+  <button id="cp" type="button">Copiar</button>
+  <small id="sendmsg">Marca cada publicación y luego toca «Enviar por WhatsApp». Se abre WhatsApp con tus respuestas listas pa' mandarlas a Bri.</small>
+</div></div>
+<script>
+{
+const M='media/';
+const CL={
+ survival:{name:'Survival Bistro Bar',cls:'sv',cover:'sv-c3-1.jpg'},
+ barracuda:{name:'Barracuda Gastrobar',cls:'bc',cover:'bc-c2-1.jpg'}
+};
+const POSTS=[
+ {id:'sv-r1',c:'survival',d:2,h:'7:30 a.m.',t:'Reel',title:'El desayuno que te cambia la mañana',vid:'sv-r1',
+  why:'Abre el año con el plato más fuerte: la yema corriendo en el primer segundo y un «guárdalo» al final.',
+  cap:'Hay mañanas que se arreglan con café… y hay mañanas que necesitan ESTO 🍳🥞\nPancakes con huevo, jamón y tocineta, waffle con pollo, latte con arte y frappé bien frío. Todo en Survival Bistro Bar ☀️\n¿Tú eres team pancakes o team waffle? Te leemos 👇\nGuárdalo pa\' cuando te dé el antojo 📌',
+  story:'Encuesta: «¿Team pancakes o team waffle?»'},
+ {id:'sv-c2',c:'survival',d:5,h:'12:00 p.m.',t:'Carrusel',title:'Lo que no ves cuando pides en Survival',car:'sv-c2',
+  why:'El equipo detrás del plato. Las caras generan confianza y comentarios.',
+  cap:'Detrás de cada plato que llega a tu mesa hay alguien que lo hizo pensando en ti 💙\nAquí todo se prepara al momento: desde la parrilla hasta el último toque de salsa, y en la barra igual.\nEste es el equipo de Survival. Déjales un saludo en los comentarios 👇 (y si ya los conoces, dinos quién te atendió 😉)',
+  check:'¿El equipo está de acuerdo con salir en redes? ¿Quieren que pongamos sus nombres en las láminas?',
+  story:'Repostear el carrusel con la pregunta «¿Quién te atendió la última vez?»'},
+ {id:'sv-r2',c:'survival',d:9,h:'7:30 a.m.',t:'Reel',title:'POV: encontraste tu nuevo spot de desayuno',vid:'sv-r2',
+  why:'Cuenta la visita completa en 20 segundos, con el diálogo real de la mesera. Invita a mandarlo por DM.',
+  cap:'POV: pediste «algo bien rico» y te trajeron esto 😮‍💨\nDesayuno con vista a la piscina, café bien hecho y un servicio que te hace sentir en casa. Así se empieza el día en Survival Bistro Bar 🌴\nEtiqueta a la persona que te debe este desayuno 👇',
+  story:'Sticker de ubicación + «¿Ya viniste a desayunar?» (Sí / Todavía no)'},
+ {id:'sv-c1',c:'survival',d:14,h:'12:00 p.m.',t:'Carrusel',title:'6 platos que tienes que probar en Survival',car:'sv-c1',
+  why:'Lista numerada pa\' guardar. Sale el jueves, cuando la gente decide dónde comer el fin de semana.',
+  cap:'Si es tu primera vez en Survival (o la décima y siempre pides lo mismo 👀), aquí van 6 que tienes que probar:\n1️⃣ Timbalitos de «Spicy Crab»\n2️⃣ Bolitas de queso con salsa de guayaba\n3️⃣ Quesadilla de churrasco a la parrilla\n4️⃣ Pulpo a la parrilla\n5️⃣ Hamburguesa Bistro\n6️⃣ Tabla Parrillera de la Isla (pa\'l corillo)\n¿Con cuál empiezas? Comenta el número 👇 y guárdalo pa\' tu próxima visita 📌',
+  story:'Encuesta con 4 opciones: «¿Cuál pides primero?»'},
+ {id:'sv-r3',c:'survival',d:16,h:'7:30 a.m.',t:'Reel',title:'Esto debería ser ilegal de lo bueno que se ve',vid:'sv-r3',
+  why:'Humor de «juicio» y cámara lenta: invita a repetir el video y a comentar «culpable o inocente».',
+  cap:'Su señoría, las pruebas hablan solas 🧑‍⚖️🍳\nYema, queso derretido, tocineta y un frappé que no tiene perdón.\n¿Culpable o inocente? Comenta tu veredicto 👇\n(Y compártelo con el que siempre dice que está a dieta 😅)',
+  story:'Encuesta: «¿Culpable o inocente?»'},
+ {id:'sv-c3',c:'survival',d:22,h:'11:00 a.m.',t:'Carrusel',title:'Tu día perfecto en Survival, de la mañana a la noche',car:'sv-c3',
+  why:'Sale el viernes, justo cuando la gente está cuadrando planes. Pide mandárselo a alguien.',
+  cap:'Plan pa\' este fin de semana, cortesía de Survival ☀️🌴\n☕ Cafecito con arte\n🧇 Desayuno con vista a la piscina\n🥂 Un brindis porque sí\n🌮 Almuerzo al aire libre\n🧀 Algo pa\' picar en la tarde\n🍹 Y un trago cuando cae el sol\nMándaselo a quien te vas a llevar 📲 y guárdalo pa\' cuando necesites un día libre.',
+  check:'Las horas de las láminas (9:00, 10:00, 11:30, 1:00, 4:00 y 6:00) son una sugerencia. ¿Caen dentro del horario real del restaurante y de la piscina?',
+  story:'Sticker de pregunta: «¿Con quién vienes este finde?»'},
+ {id:'sv-r4',c:'survival',d:30,h:'7:30 a.m.',t:'Reel',title:'¿Con quién compartirías este desayuno?',vid:'sv-r4',
+  why:'Cierra el mes pidiendo etiquetar a alguien: cada etiqueta le enseña el Reel a una persona nueva.',
+  cap:'Escoge con el número 👇\n1️⃣ Pancakes con huevo, jamón y tocineta\n2️⃣ Waffle con pollo, tocineta y queso\n3️⃣ Waffle con queso derretido y tocineta\n4️⃣ Latte\n5️⃣ Frappé de café\nY ahora lo importante: ¿a quién te llevas? Etiquétalo pa\' que sepa que este fin de semana te toca 😏\nSurvival Bistro Bar ☀️',
+  story:'Repostear el Reel con «Etiqueta a tu compañero de desayuno»'},
+
+ {id:'bc-c2',c:'barracuda',d:8,h:'4:30 p.m.',t:'Carrusel',title:'Ven por el atardecer, quédate por los cócteles',car:'bc-c2',
+  why:'Sale el viernes antes del atardecer, pa\' que se convierta en plan esa misma tarde. Incluye la carta real de cócteles.',
+  cap:'El plan es sencillo: llegas antes de que baje el sol, pides tu primer trago y dejas que el cielo haga lo suyo 🌅🍹\nDesliza pa\' ver la carta completa. ¿Cuál te llama: Niuyorrican Sour, Muelle de Azúcar o el Barracuda?\nEnvíaselo a quien te llevas este finde 👀',
+  check:'Los cócteles de las fotos no tienen nombre. Si nos dicen cuál es cuál, se lo ponemos a cada foto.',
+  story:'Video corto del atardecer en vivo + encuesta «¿Atardecer o noche?»'},
+ {id:'bc-c3',c:'barracuda',d:12,h:'12:00 p.m.',t:'Carrusel',title:'Lo que pasa antes de que llegue a tu mesa',car:'bc-c3',
+  why:'Detrás de cámaras: parrilla, fuego, emplatado y el equipo. Le pone cara al restaurante.',
+  cap:'Antes de que el plato llegue a tu mesa, pasa por muchas manos 🔥\nParrilla, sartén, emplatado y una última mirada antes de salir. Este es el equipo que lo hace posible.\nDéjales un saludo en los comentarios 👇',
+  check:'¿Las personas que salen están de acuerdo con aparecer en redes?',
+  story:'Repostear el carrusel con «¿Quién es tu favorito del equipo?»'},
+ {id:'bc-c1',c:'barracuda',d:21,h:'12:00 p.m.',t:'Carrusel',title:'6 platos que tienes que pedir en Barracuda',car:'bc-c1',
+  why:'Lista numerada pa\' guardar. Sale el jueves, cuando la gente decide a dónde ir el fin de semana.',
+  cap:'Si es tu primera vez en Barracuda, empieza por aquí 👇\n01 Paella de mariscos\n02 Langosta\n03 Pescado entero frito con tostones\n04 Ceviche con chips\n05 Tartar con mango y aguacate\n06 Hamburguesa\n¿Cuál pides primero? Comenta el número 👇 y guárdalo pa\' tu próxima salida.',
+  check:'Los nombres de los platos describen lo que se ve en la foto. Si tienen nombres oficiales en el menú, dígannos cuáles son.',
+  story:'Encuesta: «¿Paella o langosta?»'}
+];
+const NOTES={survival:{6:'Día de Reyes'},barracuda:{6:'Día de Reyes'}};
+const N=8;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DOW=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const dname=d=>{const w=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][new Date(2027,0,d).getDay()];return w+' '+d+' de enero'};
+
+let st={nombre:'',items:{}};
+const KEY='tm-cal-ene27';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){};window.claude?.hot?.snapshot?.(()=>st)};
+const main=document.getElementById('main');
+
+function home(){
+  document.body.className='sv';
+  document.getElementById('ttl').textContent='Calendario de enero 2027';
+  document.getElementById('intro').textContent='Escoge el cliente. Cada uno tiene su propio enlace pa\' revisar y aprobar sus publicaciones.';
+  document.getElementById('prog').innerHTML='';
+  document.getElementById('send').hidden=true;
+  main.innerHTML='<div class="pick">'+Object.entries(CL).map(([k,c])=>{
+    const n=POSTS.filter(p=>p.c===k).length;
+    return `<a href="#${k}"><img src="${M+c.cover}" alt=""><div><h2>${esc(c.name)}</h2><span>${n} publicaciones en enero</span></div></a>`}).join('')+'</div>'+
+  `<div class="howto"><b>Cómo compartirlo con cada cliente</b><ol>
+   <li>Toca el cliente para abrir su calendario.</li>
+   <li>Usa «Compartir» → «Copiar enlace» de esta página. El enlace copiado ya termina en <b>#survival</b> o <b>#barracuda</b>, así cada cliente ve solo lo suyo.</li>
+   <li>Pégalo en WhatsApp. El cliente marca «Aprobado» o «Necesita cambios», deja su comentario y toca «Enviar respuestas por WhatsApp».</li></ol></div>`;
+}
+
+function client(k){
+  const c=CL[k],ps=POSTS.filter(p=>p.c===k).sort((a,b)=>a.d-b.d);
+  document.body.className=c.cls;
+  document.getElementById('ttl').innerHTML=`Enero 2027 · <span class="cl">${esc(c.name)}</span>`;
+  document.getElementById('intro').textContent=`${ps.length} publicaciones pa' enero. Mira cada una, márcala como aprobada o con cambios y déjanos tu comentario. Al final, envía tus respuestas por WhatsApp.`;
+  document.getElementById('send').hidden=false;
+  // calendario
+  const first=(new Date(2027,0,1).getDay()+6)%7;
+  let cells=DOW.map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<first;i++)cells+='<div class="day empty"></div>';
+  for(let d=1;d<=31;d++){
+    const here=ps.filter(p=>p.d===d);
+    cells+=`<div class="day"><b>${d}</b>${here.map(p=>`<a href="#${k}" data-go="${p.id}" class="${p.t==='Reel'?'reel':''}" id="cal-${p.id}"><span class="lg">${p.t}</span><span class="sh">${p.t==='Reel'?'Reel':'Carr.'}</span></a>`).join('')}${NOTES[k]?.[d]?`<span class="note">${NOTES[k][d]}</span>`:''}</div>`;
+  }
+  main.innerHTML=`<section class="cal"><h2>El mes de un vistazo</h2><div class="grid">${cells}</div></section><section class="posts">`+
+   ps.map(p=>{
+     const s=st.items[p.id]||{};
+     const media=p.vid?`<video controls playsinline preload="none" poster="${M+p.vid}.jpg" src="${M+p.vid}.mp4"></video>`:
+      `<div class="strip" id="s-${p.id}">${Array.from({length:N},(_,i)=>`<img loading="lazy" src="${M+p.car}-${i+1}.jpg" alt="Lámina ${i+1} de ${N}">`).join('')}</div>
+       <div class="nav"><button type="button" data-prev="${p.id}" aria-label="Lámina anterior">‹</button><span id="n-${p.id}">1/${N}</span><button type="button" data-next="${p.id}" aria-label="Lámina siguiente">›</button></div>`;
+     return `<article class="post" id="p-${p.id}"><div class="media">${media}</div><div class="body">
+      <div class="meta"><span class="tag ${p.t==='Reel'?'reel':''}">${p.t}</span><span class="when">${dname(p.d)} · ${p.h}</span></div>
+      <h3>${esc(p.title)}</h3><p class="why">${esc(p.why)}</p>
+      ${p.check?`<div class="check"><b>Pa' confirmar:</b> ${esc(p.check)}</div>`:''}
+      <div class="story"><b>Story ese día:</b> ${esc(p.story)}</div>
+      <details><summary>Ver el texto (caption)</summary><p class="cap">${esc(p.cap)}</p><button class="copy" type="button" data-copy="${p.id}">Copiar texto</button></details>
+      <div class="vote"><button type="button" class="ok" data-v="ok" data-id="${p.id}" aria-pressed="${s.s==='ok'}">✓ Aprobado</button><button type="button" class="chg" data-v="chg" data-id="${p.id}" aria-pressed="${s.s==='chg'}">✎ Necesita cambios</button></div>
+      <label class="lb" for="c-${p.id}">Comentario (opcional)</label>
+      <textarea id="c-${p.id}" data-c="${p.id}" placeholder="Escribe aquí lo que quieras cambiar o comentar…">${esc(s.c||'')}</textarea>
+     </div></article>`}).join('')+'</section><p class="foot">Las horas son sugeridas según cuándo tu público está más activo. Cualquier cambio se ajusta antes de publicar.</p>';
+  document.getElementById('nombre').value=st.nombre||'';
+  refresh(k);
+  ps.filter(p=>p.car).forEach(p=>{const el=document.getElementById('s-'+p.id);
+    el.addEventListener('scroll',()=>{document.getElementById('n-'+p.id).textContent=(Math.round(el.scrollLeft/el.clientWidth)+1)+'/'+N},{passive:true});});
+}
+
+function summary(k){
+  const c=CL[k],ps=POSTS.filter(p=>p.c===k).sort((a,b)=>a.d-b.d);
+  const lines=[`Calendario de enero 2027 · ${c.name}`,st.nombre?`Respuestas de: ${st.nombre}`:'',''];
+  ps.forEach(p=>{const s=st.items[p.id]||{};
+    lines.push(`${p.d} ene · ${p.t}: ${p.title}`);
+    lines.push(s.s==='ok'?'✅ Aprobado':s.s==='chg'?'✏️ Necesita cambios':'⏳ Sin revisar');
+    if(s.c)lines.push('Comentario: '+s.c);
+    lines.push('');});
+  return lines.filter((l,i)=>l!==''||i>1).join('\n').trim();
+}
+function refresh(k){
+  const ps=POSTS.filter(p=>p.c===k);
+  const ok=ps.filter(p=>st.items[p.id]?.s==='ok').length,chg=ps.filter(p=>st.items[p.id]?.s==='chg').length;
+  document.getElementById('prog').innerHTML=`<span>${ok} aprobadas</span><span>${chg} con cambios</span><span>${ps.length-ok-chg} por revisar</span>`;
+  ps.forEach(p=>{const a=document.getElementById('cal-'+p.id);if(a)a.className=(p.t==='Reel'?'reel ':'')+(st.items[p.id]?.s?'st-'+st.items[p.id].s:'')});
+  document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(summary(k));
+}
+const cur=()=>CL[location.hash.slice(1)]?location.hash.slice(1):null;
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a[data-go]');if(!b)return;
+  const k=cur();
+  if(b.dataset.go){e.preventDefault();document.getElementById('p-'+b.dataset.go)?.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.dataset.v){const id=b.dataset.id,s=st.items[id]=st.items[id]||{};s.s=s.s===b.dataset.v?'':b.dataset.v;
+    b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===s.s)));save();refresh(k);return}
+  if(b.dataset.prev||b.dataset.next){const el=document.getElementById('s-'+(b.dataset.prev||b.dataset.next));el.scrollBy({left:(b.dataset.prev?-1:1)*el.clientWidth,behavior:'smooth'});return}
+  if(b.dataset.copy){const p=POSTS.find(x=>x.id===b.dataset.copy);navigator.clipboard?.writeText(p.cap).then(()=>{b.textContent='¡Copiado!'},()=>{b.textContent='No se pudo copiar'});return}
+  if(b.id==='cp'){navigator.clipboard?.writeText(summary(k)).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',2000)},()=>{document.getElementById('sendmsg').textContent='No se pudo copiar. Usa el botón de WhatsApp.'})}
+});
+document.addEventListener('input',e=>{
+  const k=cur();if(!k)return;
+  if(e.target.dataset.c){const id=e.target.dataset.c;(st.items[id]=st.items[id]||{}).c=e.target.value}
+  else if(e.target.id==='nombre')st.nombre=e.target.value;
+  else return;
+  save();refresh(k);
+});
+addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  const el=e.target.closest?.('.post')?.querySelector('.strip');if(!el||e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;
+  el.scrollBy({left:(e.key==='ArrowLeft'?-1:1)*el.clientWidth,behavior:'smooth'});
+});
+addEventListener('claude:export',e=>{const k=cur();if(!k)return;
+  e.detail.setRows('.posts',POSTS.filter(p=>p.c===k).map(p=>({Fecha:p.d+' de enero',Hora:p.h,Tipo:p.t,'Título':p.title,Caption:p.cap,Estado:st.items[p.id]?.s==='ok'?'Aprobado':st.items[p.id]?.s==='chg'?'Necesita cambios':'Sin revisar',Comentario:st.items[p.id]?.c||''})))});
+const route=()=>{const k=cur();k?client(k):home();scrollTo(0,0)};
+addEventListener('hashchange',route);
+const start=d=>{if(d&&d.items)st=d;route()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
