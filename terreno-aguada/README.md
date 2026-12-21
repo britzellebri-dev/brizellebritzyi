@@ -10,7 +10,7 @@ Video vertical **4K (2160×3840)**, 30 fps, 17,6 s, H.264 High 5.1 + AAC 256 kbp
 | 7,4–9,2 s | Terreno y lomas (4K) | «cuenta con» **937 m²** (contador) |
 | 9,2–10,7 s | Árbol y lomas en cámara lenta (4K 60 fps), punch-in en el precio | «el precio» **$60,000** |
 | 10,7–14,2 s | Acceso asfaltado y vista del terreno (4K) | «La **escritura** y registro del **CRIM** / sin ningún tipo de **gravamen**.» |
-| 14,2–17,6 s | Tarjeta final sobre el terreno desenfocado | Resumen (937 m² · $60,000 · Escritura · CRIM · Sin gravamen) y «Cualquier pregunta, me dejas saber.» |
+| 14,2–17,6 s | Tarjeta final sobre el terreno desenfocado | Información (Bo. Jagüey Chiquito, Aguada · 937 m² · $60,000 · Escritura · CRIM · Sin gravamen) y «Para más información, comunícate al inbox.» |
 
 Subtítulos: estilo minimalista (frase completa, Poppins SemiBold, sombra suave, sin caja), palabras clave en dorado `#C8A96A`.
 Sin logo ni menciones de marca. Sin tipografías cursivas.

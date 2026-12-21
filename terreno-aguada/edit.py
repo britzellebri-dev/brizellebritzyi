@@ -178,7 +178,7 @@ def endcard(layer, T):
     t0 = 14.15
     if T < t0: return
     u = T - t0; k = ease(u / .35)
-    cw, ch = int(900 * K), int(900 * K)
+    cw, ch = int(900 * K), int(930 * K)
     card = Image.new('RGBA', (cw, ch), (0, 0, 0, 0)); d = ImageDraw.Draw(card)
     d.rounded_rectangle((0, 0, cw - 1, ch - 1), int(48 * K), fill=BLANCO + (246,))
     def ctext(txt, y, sz, col, t_in=0, sp=0):
@@ -205,13 +205,13 @@ def endcard(layer, T):
             d.rounded_rectangle((x, 660 * K, x + w, 730 * K), int(35 * K), outline=DORADO + (int(255 * a),), width=int(3 * K), fill=BEIGE + (int(110 * a),))
             d.text((x + 28 * K, 672 * K), c, font=f, fill=NEGRO + (int(255 * a),))
         x += w + 20 * K
-    # CTA con las palabras de la voz («Cualquier pregunta, me dejas saber»), palabra por palabra
-    cta = [('Cualquier', 20.14), ('pregunta,', 20.44), ('me', 20.72), ('dejas', 20.88), ('saber.', 21.04)]
-    f = font(42); sp = f.getlength(' '); ws = [f.getlength(w) for w, _ in cta]; x = cw / 2 - (sum(ws) + sp * 4) / 2
-    for (w, ts), wd in zip(cta, ws):
-        a = ease((T - (ts + V4)) / .14)
-        if a > 0: d.text((x, (790 + 12 * (1 - a)) * K), w, font=f, fill=(DORADO if w == 'saber.' else NEGRO) + (int(255 * a),))
-        x += wd + sp
+    # cierre: texto pedido por Bri
+    f = font(42)
+    for li, parts in enumerate([[('Para más información,', NEGRO)], [('comunícate al ', NEGRO), ('inbox.', DORADO)]]):
+        a = ease((u - 1.1 - .12 * li) / .3)
+        if a <= 0: continue
+        x = cw / 2 - sum(f.getlength(t) for t, _ in parts) / 2
+        for t, c in parts: d.text((x, (775 + 58 * li + 12 * (1 - a)) * K), t, font=f, fill=c + (int(255 * a),)); x += f.getlength(t)
     paste(layer, card, 540, 960 + 60 * (1 - k), .92 + .08 * k, k)
 
 # ---------------------------------------------------------------- render
