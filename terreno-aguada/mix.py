@@ -35,10 +35,18 @@ raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', SRC, '-ac', '1', '-ar', str
                      capture_output=True, check=True).stdout
 v = np.frombuffer(raw, np.float32)
 voice = np.zeros((N, 2), np.float32)
-for s0, s1, off in [(0.00, 4.72, 0.0), (5.66, 11.14, -0.75), (16.10, 19.62, -5.55), (20.06, 21.36, -5.80)]:
+# «Cualquier pregunta, me dejas saber» se quitó a pedido de Bri
+for s0, s1, off in [(0.00, 4.72, 0.0), (5.66, 11.14, -0.75), (16.10, 19.62, -5.55)]:
     seg = v[int(s0 * SR):int(s1 * SR)].copy(); fd = int(.012 * SR)
     seg[:fd] *= np.linspace(0, 1, fd); seg[-fd:] *= np.linspace(1, 0, fd)
     add(voice, seg, s0 + off)
+CIERRE = os.path.join(HERE, 'vo', 'cierre.wav')   # «Para más información, comunícate al inbox» grabado por Bri (si existe)
+if os.path.exists(CIERRE):
+    c = subprocess.run(['ffmpeg', '-v', 'error', '-i', CIERRE, '-ac', '1', '-ar', str(SR), '-af',
+                        'silenceremove=start_periods=1:start_threshold=-40dB,areverse,silenceremove=start_periods=1:start_threshold=-40dB,areverse,'
+                        'highpass=f=85,afftdn=nr=8:nf=-40,equalizer=f=3200:t=q:w=1.2:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=2',
+                        '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    add(voice, np.frombuffer(c, np.float32), 14.45)
 voice /= np.sqrt(np.mean(voice[np.abs(voice[:, 0]) > 1e-4] ** 2)) + 1e-9; voice *= .12
 vp = np.abs(voice[:, 0]); k = int(.2 * SR); vp = np.convolve(vp, np.ones(k) / k, 'same'); vp = np.clip(vp / (vp.max() + 1e-9) * 4, 0, 1)
 
