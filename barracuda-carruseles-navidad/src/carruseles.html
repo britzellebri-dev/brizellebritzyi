@@ -1,0 +1,84 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Play;src:url(fonts/PlayfairDisplay.ttf);font-weight:400 900}
+:root{--negro:#0D0D0D;--rojo:#C73D30;--arena:#E6D7C6;--claro:#F5F0EA;--piedra:#A79E95;--cobre:#B8734A}
+*{margin:0;box-sizing:border-box}
+body{background:#777;font-family:Mont;display:flex;flex-wrap:wrap;gap:20px}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--negro);color:var(--claro);flex:none}
+.arena{background:var(--arena);color:var(--negro)}
+.f{position:absolute;background-size:cover;background-position:center}
+.full{inset:0}
+.g{position:absolute;inset:0}
+.logo{position:absolute;left:84px;top:72px;width:230px;aspect-ratio:var(--lr);background:url(logo-negro.png) center/contain no-repeat}
+.oscuro .logo{background-image:url(logo.png)}
+h1,h2{font-family:Play;font-weight:500;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:112px;line-height:1.03} h2{font-size:92px;line-height:1.03}
+i{font-style:normal;color:var(--rojo)}
+.oscuro i{color:#E4574A}
+p{font-size:36px;line-height:1.38;font-weight:500;text-wrap:pretty}
+.n{font-size:30px;font-weight:600;letter-spacing:.1em;color:var(--rojo)}
+.oscuro .n{color:#F0796D}
+.b{position:absolute;left:84px;right:84px}
+.ing{font-size:29px;line-height:1.45;font-weight:500;border-top:2px solid;padding-top:24px}
+.oscuro .ing{border-color:#ffffff55}
+.arena .ing{border-color:#0D0D0D33}
+.sw{display:flex;align-items:center;gap:22px;font-size:30px;font-weight:600}
+.sw svg{width:92px;height:22px;stroke:var(--rojo);fill:none;stroke-width:4}
+.oscuro .sw svg{stroke:#E4574A}
+.leg{font-size:23px;line-height:1.4;font-weight:500;opacity:.8}
+.ola{position:absolute;left:0;width:1080px;height:90px;stroke:var(--cobre);fill:none;stroke-width:3}
+</style>
+<body><script>
+const fl='<svg viewBox="0 0 92 22"><path d="M0 11H88M78 2l10 9-10 9"/></svg>';
+const foto=(n,pos='center',st='inset:0',z='cover')=>`<div class="f" style="${st};background-image:url(fotos/${n}.jpg);background-position:${pos};background-size:${z}"></div>`;
+const gr=g=>`<div class="g" style="background:${g}"></div>`;
+const L=(d='')=>`<div class="logo ${d}"></div>`;
+// olas de la marca: continúan de una lámina a la siguiente
+const olas=t=>[0,22,44].map(k=>`<svg class="ola" style="top:${t+k}px" viewBox="0 0 1080 90"><path d="M0 45${Array.from({length:4},(_,i)=>`q67.5 -44 135 0t135 0`).join('')}"/></svg>`).join('');
+const abajo='linear-gradient(to top,#0D0D0Dfa 0%,#0D0D0Dec 26%,#0D0D0D99 44%,#0D0D0D00 64%),linear-gradient(#0D0D0D88,#0D0D0D00 22%)';
+
+const C1=[
+`<section class="s oscuro">${foto('HM1A1056','50% 100%')}${gr('linear-gradient(#0D0D0Dd9 0%,#0D0D0Dcc 34%,#0D0D0D55 48%,#0D0D0D00 60%)')}${L()}
+ <div class="b" style="top:246px"><h1>¿Qué cóctel eres esta Navidad?<i>*</i></h1></div>
+ <div class="b sw" style="bottom:76px;justify-content:flex-end;text-shadow:0 1px 14px #000">Desliza ${fl}</div></section>`,
+...[['BQN','HM1A1057','50% 40%','Llegas temprano a la parranda y te vas cuando sale el sol.','Bravada, Aperol, acerola, lima y sirope de jengibre y cilantro'],
+ ['Ojo de Agua','HM1A1069','60% 84%','Todo el mundo corre con los regalos. Tú ya estás sentado, brindando.','Vodka, pepino, menta, soda de lima y espuma de coco y almendra'],
+ ['Niuyorrican Sour','HM1A1082','50% 68%','Bajaste del avión y lo primero que preguntaste fue dónde se come.','Bourbon, lima y espuma de vino tinto']
+].map(([t,f,p,q,g],i)=>`<section class="s oscuro">${foto(f,p,'left:0;right:0;top:0;height:'+[1010,960,980][i]+'px')}${gr(`linear-gradient(to top,#0D0D0D 0%,#0D0D0D ${[33,34,34][i]}%,#0D0D0D00 ${[50,48,48][i]}%),linear-gradient(#0D0D0D99,#0D0D0D00 20%)`)}${L()}
+ <div class="b" style="bottom:80px"><div class="n">0${i+1}</div><h2 style="margin:6px 0 18px">${t}<i>*</i></h2><p style="margin-bottom:30px">${q}</p><div class="ing">${g}</div></div></section>`),
+`<section class="s arena">${L()}
+ <div class="b" style="top:236px"><h2>¿Ya sabes cuál eres?<i>*</i></h2><p style="margin-top:22px">Comenta tu trago y etiqueta a quien te debe uno.</p></div>
+ ${[['HM1A1056','62% 72%','BQN'],['HM1A1069','66% 74%','Ojo de Agua'],['HM1A1082','40% 84%','Niuyorrican Sour']].map(([f,p,t],i)=>`<div style="position:absolute;top:606px;left:${84+i*312}px;width:288px">${foto(f,p,'position:relative;height:400px','auto 660px')}<p style="font-size:27px;font-weight:600;margin-top:18px">${t}</p></div>`).join('')}
+ <div class="b" style="bottom:76px"><div class="ing"><b>Paseo Real Marina, Aguadilla</b><div class="leg" style="margin-top:8px">No se vende alcohol a menores de 18 años. Se requiere identificación.</div></div></div></section>`];
+
+const plato=(t,f,p,q,d,h=720,z='cover')=>`<section class="s arena">${foto(f,p,`left:0;right:0;top:0;height:${h}px`,z)}
+ <div class="b" style="top:${h+58}px"><h2>${t}<i>*</i></h2><p style="margin-top:20px">${q}</p></div>${d}${olas(1200)}</section>`;
+const C2=[
+`<section class="s arena">${L()}<div class="b" style="top:264px"><h1 style="font-size:96px">Si vinieras a cenar esta Navidad, <span style="color:var(--rojo)">esto te serviríamos.</span></h1></div>
+ ${foto('IMG_6233','0 78%','left:84px;right:0;top:724px;bottom:0')}
+ <div class="sw" style="position:absolute;right:60px;bottom:60px;background:var(--arena);padding:18px 28px">Desliza ${fl}</div></section>`,
+plato('Langosta entera','IMG_6231','40% 28%','Con mofongo y ensalada. Para cuando el año merece cerrar en grande.','',780,'1270px'),
+plato('Chillo entero','IMG_5337','50% 50%','Frito, con tostones y ensalada. De lo más que nos piden.','',780),
+plato('Paella','HM1A0127','50% 60%','Barracuda, Marinera o de Carnes. Ideal para dos… si es que quieres compartir.','',780),
+plato('Burger de la casa','HM1A1099','70% 50%','Carne hecha en casa, cebolla crispy y mayonesa de cilantro en pan brioche.','',780),
+`<section class="s oscuro">${L()}
+ <div class="b" style="top:392px"><h1>¿Con cuál<br>empiezas?<i>*</i></h1><p style="margin-top:36px;max-width:760px;font-size:40px">Envíaselo a quien va a pagar la cuenta.</p></div>
+ <div class="b" style="bottom:240px"><div class="ing" style="font-size:34px">Separa tu mesa<br><b style="font-size:52px;font-weight:600">(939) 609-6012</b><br>Paseo Real Marina, Aguadilla</div></div>${olas(1200)}</section>`];
+
+const rincon=(i,t,f,p,q,z)=>`<section class="s arena">${foto(f,p,'left:44px;right:44px;top:44px;height:966px',z)}
+ <div class="b" style="top:1052px;display:flex;gap:44px;align-items:flex-start"><div style="font-family:Play;font-weight:500;font-size:150px;line-height:.86;color:var(--rojo);width:100px">${i}</div><div style="flex:1"><h2 style="font-size:66px">${t}</h2><p style="margin-top:14px;font-size:33px">${q}</p></div></div></section>`;
+const C3=[
+`<section class="s oscuro">${foto('HM1A1053','0 6%','inset:0','1260px')}${gr('linear-gradient(to top,#0D0D0Dfc 0%,#0D0D0Df0 30%,#0D0D0D88 46%,#0D0D0D00 60%),linear-gradient(#0D0D0Dcc,#0D0D0D00 24%)')}${L()}
+ <div class="b" style="bottom:80px"><h1>5 rincones para tu foto de Navidad<i>*</i></h1><div class="sw" style="margin-top:36px">Todos en Barracuda ${fl}</div></div></section>`,
+rincon(1,'El árbol','IMG_6037','88% 66%','Párate al lado del lazo dorado. Las luces hacen lo demás.','1300px'),
+rincon(2,'El reno','IMG_6003','50% 48%','Con Santa al lado y el letrero de fondo. Trae a los nenes.'),
+rincon(3,'La escalera','IMG_6034','50% 30%','Neón de un lado, guirnalda del otro. Sube despacio.'),
+rincon(4,'La barra','IMG_6124','50% 55%','Pide tu cóctel primero. También sale en la foto.'),
+rincon(5,'El rooftop','IMG_1440','50% 60%','Llega antes de que baje el sol y coge silla al frente.'),
+`<section class="s oscuro">${L()}
+ <div class="b" style="top:392px"><h1>¿En cuál te vas a retratar?<i>*</i></h1><p style="margin-top:36px;font-size:40px;max-width:800px">Guarda este post para cuando vengas y etiquétanos en tu foto.</p></div>
+ <div class="b" style="bottom:240px"><div class="ing" style="font-size:34px"><b>@barracudagastrobarandrooftop</b><br>Paseo Real Marina, Aguadilla</div></div>${olas(1200)}</section>`];
+const q=new URLSearchParams(location.search).get('c');
+const im=new Image();im.src='logo.png';im.onload=()=>{document.documentElement.style.setProperty('--lr',im.width/im.height);document.body.insertAdjacentHTML('beforeend',({1:C1,2:C2,3:C3})[q].join(''));document.body.dataset.ok=1};
+</script></body></html>
