@@ -36,7 +36,17 @@ raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', SRC, '-ac', '1', '-ar', str
 v = np.frombuffer(raw, np.float32)
 voice = np.zeros((N, 2), np.float32)
 # «Cualquier pregunta, me dejas saber» se quitó a pedido de Bri
-for s0, s1, off in [(0.00, 4.72, 0.0), (5.66, 11.14, -0.75), (16.10, 19.62, -5.55)]:
+# gancho: audio propio de la selfie (7AC6.mp4), «¿Estás buscando un terreno…? …te tengo este.»
+CLIPS = os.environ.get('CLIPS', os.path.join(HERE, 'src', 'clips'))
+raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(CLIPS, '7AC6.mp4'), '-ac', '1', '-ar', str(SR), '-af',
+                      'highpass=f=85,afftdn=nr=8:nf=-40,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=2.5,'
+                      'acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=2', '-f', 'f32le', '-'],
+                     capture_output=True, check=True).stdout
+sv = np.frombuffer(raw, np.float32)[int(.95 * SR):int(5.22 * SR)].copy(); fd = int(.012 * SR)
+sv[:fd] *= np.linspace(0, 1, fd); sv[-fd:] *= np.linspace(1, 0, fd)
+sv *= np.sqrt(np.mean(v[int(5.7 * SR):int(11 * SR)] ** 2)) / (np.sqrt(np.mean(sv ** 2)) + 1e-9)   # mismo nivel que el resto de la voz
+add(voice, sv, 0.0)
+for s0, s1, off in [(5.66, 11.14, -0.75), (16.10, 19.62, -5.55)]:
     seg = v[int(s0 * SR):int(s1 * SR)].copy(); fd = int(.012 * SR)
     seg[:fd] *= np.linspace(0, 1, fd); seg[-fd:] *= np.linspace(1, 0, fd)
     add(voice, seg, s0 + off)
