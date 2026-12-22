@@ -32,19 +32,13 @@ def probe(path):
 def ease(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
 def lerp(a, b, x): return a + (b - a) * x
 
-def th_zoom(t):           # punch-ins sobre la frase del gancho
-    if t < .74: return lerp(1.0, 1.03, t / .74)
-    if t < 2.92: return lerp(1.13, 1.16, (t - .74) / 2.18)
-    if t < 3.96: return lerp(1.03, 1.05, (t - 2.92) / 1.04)
-    return lerp(1.15, 1.17, (t - 3.96) / .9)
-
-HABLA = '8938.mp4'       # Bri a cámara (720p); su audio coincide con el borrador desplazado 1,07 s
 DRON = 'auth.mp4'        # dron (720p, trae texto quemado abajo: se reencuadra desde arriba)
 REC = 'IMG_8621.MOV'     # recorrido del terreno, 4K 60 fps
-O = 1.07
 SHOTS = [  # c = centro del zoom en coordenadas 1080x1920
-    dict(n='presentadora', f=HABLA, T0=0.00, T1=4.62, s0=0.00 + O, s1=4.62 + O, z=lambda u, T: th_zoom(T), c=(540, 1240)),
-    dict(n='ramp', f=HABLA, T0=4.62, T1=4.86, s0=4.62 + O, s1=5.10 + O, z=lambda u, T: 1.17 + .05 * u, c=(540, 1240), blur=2),
+    # Gancho sin Bri en cámara (a pedido suyo): solo su voz sobre el terreno
+    dict(n='dron-amplio', f=DRON, T0=0.00, T1=1.34, s0=6.40, s1=7.74, z=lambda u, T: lerp(1.25, 1.31, ease(u)), c=(540, 0)),
+    dict(n='lomas', f=REC, T0=1.34, T1=2.92, s0=5.75, s1=7.33, z=lambda u, T: lerp(1.10, 1.03, ease(u)), c=(540, 900)),
+    dict(n='sol', f=REC, T0=2.92, T1=4.86, s0=17.50, s1=19.44, z=lambda u, T: lerp(1.04, 1.12, ease(u)), c=(540, 960)),
     dict(n='dron', f=DRON, T0=4.86, T1=6.86, s0=0.20, s1=2.20, z=lambda u, T: lerp(1.32, 1.40, ease(u)), c=(540, 0)),
     dict(n='calle', f=REC, T0=6.86, T1=7.43, s0=0.00, s1=0.57, z=lambda u, T: lerp(1.04, 1.08, u), c=(540, 960)),
     dict(n='terreno-lomas', f=REC, T0=7.43, T1=9.17, s0=12.20, s1=13.94, z=lambda u, T: lerp(1.02, 1.07, u), c=(540, 960)),
@@ -230,8 +224,8 @@ def main():
             sh['frames'] = decode(sh)
         u = (T - sh['T0']) / (sh['T1'] - sh['T0']); s = lerp(sh['s0'], sh['s1'], u)
         img = reframe(frame_at(sh, s), sh['z'](u, T), sh['c'], sh['size'])
-        img = sharpen(grade(img, 1.05 if sh['n'] not in ('presentadora', 'ramp') else 1.03), sh['size'])
-        if 4.70 <= T < 4.86: img = whip(img, (T - 4.70) / .16, 1)          # whip pan presentadora -> dron
+        img = sharpen(grade(img, 1.05), sh['size'])
+        if 4.70 <= T < 4.86: img = whip(img, (T - 4.70) / .16, 1)          # whip pan -> dron sobre el terreno
         if 4.86 <= T < 5.02: img = whip(img, 1 - (T - 4.86) / .16, 1)
         if T >= 14.15 and not LIMPIA:                                       # tarjeta final: fondo desenfocado
             k = ease((T - 14.15) / .45)
