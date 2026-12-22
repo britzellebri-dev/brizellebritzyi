@@ -10,4 +10,4 @@
 
 Tomas: IMG_8027, 8029, 8030, 8032, 8034, 8043 y 8044.
 En IMG_8029 se cubrió con follaje el letrero de la esquina.
-Montaje: `python3 montar.py <tomas> <fuentes> <salida.mp4> [--limpio]`
+Montaje: `python3 montar.py <tomas> <fuentes> <salida.mp4> [--limpio | --sin-marca]`

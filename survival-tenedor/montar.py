@@ -1,10 +1,10 @@
 """Survival Bistro Bar: el tenedor cae de fondo en fondo hasta las papas.
-Uso: python3 montar.py <carpeta_tomas> <carpeta_fuentes> <salida.mp4> [--limpio]"""
+Uso: python3 montar.py <carpeta_tomas> <carpeta_fuentes> <salida.mp4> [--limpio | --sin-marca]"""
 import sys, subprocess, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
-SRC, FONTS, OUT = sys.argv[1:4]; CLEAN = '--limpio' in sys.argv
+SRC, FONTS, OUT = sys.argv[1:4]; CLEAN = '--limpio' in sys.argv; MARCA = not CLEAN and '--sin-marca' not in sys.argv
 W, H, FPS = 1080, 1920, 30
 NAVY = (13, 45, 77)
 # toma, ventana (x,y,ancho) en 2160x3840, [(t_salida, t_toma)...], gamma, ganancias RGB
@@ -94,12 +94,12 @@ def load_logo():
     col = np.array([255, 255, 255.])*(1-turq[..., None])+np.array([64, 184, 220.])*turq[..., None]
     return a, col
 ease = lambda x: (lambda x: x*x*(3-2*x))(min(1, max(0, x)))
-HANDLE = '@survivalbistrobarpr'
-IGs, IGb = ig_mask(56), ig_mask(120); TXs, TXb = text_mask(HANDLE, font(19, 600), .4), text_mask(HANDLE, font(40, 600), 1)
+HANDLE = 'Instagram'
+IGs, IGb = ig_mask(56), ig_mask(120); TXs, TXb = text_mask(HANDLE, font(24, 600), .4), text_mask(HANDLE, font(40, 600), 1)
 LOGO, LCOL = load_logo()
 CTA = text_mask('AGUADILLA, PUERTO RICO', font(24, 500), 6)
 def watermark(f, t, total):
-    op = ease((t-.25)/.3)*(1-ease((t-(total-.45))/.3)); mix = ease((t-1.9)/.5)*(1-ease((t-3.9)/.5))
+    op = 1.; mix = ease((t-1.9)/.5)*(1-ease((t-3.9)/.5))
     put(f, IGs, ig_color(56, mix), 945, 440, op, .45); put(f, TXs, (255,)*3, 945, 494, op, .6)
 def endcard(t):
     f = np.empty((H, W, 3), np.float32); f[:] = NAVY
@@ -122,7 +122,7 @@ for (name, box, tm, gm, rgb), k in zip(SHOTS, nf):
     for j, fr in enumerate(decode(name, box, t0, tm[-1][1])):
         while i < k and want[i] == j:
             f = grade(fix(fr) if fix else fr, gm, rgb)
-            if not CLEAN: f = f.astype(np.float32); watermark(f, n/FPS, T1); f = np.uint8(np.clip(f, 0, 255))
+            if MARCA: f = f.astype(np.float32); watermark(f, n/FPS, T1); f = np.uint8(np.clip(f, 0, 255))
             enc.stdin.write(f.tobytes()); i += 1; n += 1; last = f
         if i == k: break
     while i < k: enc.stdin.write(last.tobytes()); i += 1; n += 1
