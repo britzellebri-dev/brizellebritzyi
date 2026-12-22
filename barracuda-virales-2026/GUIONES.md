@@ -1,57 +1,55 @@
 # Guiones para la voz de Bri
 
-Graba con el teléfono a un palmo de la boca, en un cuarto pequeño o clóset. Una nota de voz por video. No tiene que caer exacta: la sincronizo yo. Habla como si le mandaras un audio a una amiga. Las pausas son a propósito, para que se oiga la cocina.
+Una nota de voz por video, en un cuarto pequeño o clóset, con el teléfono a un palmo. Dilo como un audio a una amiga: si te ríes o te trabas, mejor. No tiene que caer exacto; se sincroniza después.
 
-## 1. Manos (26,9 s)
+## 1. Voy por ahí (24,7 s)
 | Tiempo | Di |
 |---|---|
-| 0:00 – 0:02 | Esto no lo hizo una inteligencia artificial. |
-| 0:02.5 – 0:06 | Lo hicieron estas manos. |
-| 0:06 – 0:11 | Manos que limpian, que mueven, que sirven. *(pausa)* |
-| 0:11 – 0:15.5 | Que le ponen cariño a lo que tú te vas a comer. |
-| 0:15.5 – 0:23.5 | Porque detrás de cada plato… hay alguien. *(pausa larga, deja ver las caras)* |
-| 0:24 – 0:26.5 | Barracuda. Hecho por gente, para gente. |
+| 0:00 – 0:02.6 | Mi amiga me dijo: «voy por ahí». |
+| 0:02.7 – 0:05.2 | Mentira. Se estaba bañando. |
+| 0:05.5 – 0:10 | Pues yo pedí lo mío. *(pausa)* |
+| 0:12.7 – 0:14.5 | Este era el de ella… |
+| 0:14.8 – 0:16.5 | Era. |
+| 0:16.8 – 0:20.5 | El sol no espera por nadie, mi amor. |
+| 0:21 – 0:24.5 | En Barracuda. Y sal ya, que te conozco. |
 
-## 2. ¿Con o sin cabeza? (25,5 s)
+**Caption:** Etiqueta a la que siempre dice «voy por ahí» 🌅
+
+## 2. Yo no tengo hambre (20,9 s)
 | Tiempo | Di |
 |---|---|
-| 0:00 – 0:03 | Dime la verdad: ¿tú te comes el pescado con cabeza? |
-| 0:03 – 0:06.5 | Aquí se limpia a mano, sin prisa. |
-| 0:06.7 – 0:10 | Unos cortes, pa’ que coja sabor. |
-| 0:10.5 – 0:12 | Y ahora… shhh. Escucha. |
-| 0:12 – 0:15.7 | *(silencio: que suene la fritura)* |
-| 0:15.7 – 0:18 | Crujiente hasta la cola. |
-| 0:18 – 0:21.7 | Y se come como en casa: con las manos, y con los tuyos. |
-| 0:22 – 0:25 | Así que dime: ¿con o sin cabeza? |
+| 0:00 – 0:02.5 | «Pide tú, que yo no tengo hambre». |
+| 0:02.8 – 0:04.4 | Ajá. |
+| 0:04.7 – 0:07.7 | Llega el mofongo… |
+| 0:07.9 – 0:09.7 | …y ya está mirando. |
+| 0:09.9 – 0:12.3 | «Déjame probar un chin». |
+| 0:12.4 – 0:13.6 | ¿Un chin? |
+| 0:13.8 – 0:17.4 | ¡Se comió la langosta! |
+| 0:17.8 – 0:20.7 | En Barracuda, pide dos. Hazme caso. |
 
-## 3. No grabes este atardecer (26,7 s)
+**Caption:** Mándaselo al que nunca tiene hambre 👀
+
+## 3. La mesa callá (23,3 s)
 | Tiempo | Di |
 |---|---|
-| 0:00 – 0:03 | No grabes este atardecer. |
-| 0:03.3 – 0:05.8 | En serio. Baja el celular. |
-| 0:05.8 – 0:12.5 | Pide algo frío. *(pausa: que suene el hielo)* |
-| 0:12.5 – 0:15.8 | Mira a quien tienes al frente. |
-| 0:15.8 – 0:20 | Ríete. Brinda. |
-| 0:20 – 0:22.5 | Hay momentos que no se suben. Se quedan. |
-| 0:22.8 – 0:26 | Y si te lo perdiste… mañana hay otro. Te espero en Barracuda. |
+| 0:00 – 0:03 | ¿Tú sabes cuándo el pescao está bueno? |
+| 0:03.2 – 0:06.5 | No es cuando lo limpian. |
+| 0:06.9 – 0:08.8 | Ni cuando lo cortan. |
+| 0:09 – 0:14 | *(callada: que suene la fritura)* |
+| 0:14.4 – 0:16.4 | Es cuando llega a la mesa… |
+| 0:16.7 – 0:18.6 | …y to’ el mundo se calla. |
+| 0:19.2 – 0:23 | Ven a callarte un ratito a Barracuda. |
 
-## 4. ¿A quién le debes una cena? (26,4 s)
+**Caption:** ¿Quién en tu casa se queda callao cuando llega el pescao? 🐟
+
+## 4. Esto está empezando (23,0 s)
 | Tiempo | Di |
 |---|---|
-| 0:00 – 0:02.8 | ¿A quién tú le debes una cena? |
-| 0:02.9 – 0:05 | ¿Al amigo de «tenemos que vernos»? |
-| 0:05 – 0:09.3 | ¿A quien te crió cocinándote? *(pausa)* |
-| 0:09.3 – 0:15.7 | ¿A quien estuvo cuando no había nadie más? |
-| 0:15.7 – 0:20 | Este año, el regalo no se envuelve… |
-| 0:20 – 0:22.5 | se sirve. |
-| 0:23 – 0:26 | Mándale este video, y nos vemos en Barracuda. |
+| 0:00 – 0:03 | El 26, en otros sitios recogen el árbol. |
+| 0:03.3 – 0:06.3 | ¿Aquí? Aquí estamos empezando. |
+| 0:06.5 – 0:10 | Falta despedir el año. Faltan los Reyes. |
+| 0:10.4 – 0:14.5 | Y faltan las octavitas, que nadie sabe cuándo se acaban. |
+| 0:14.8 – 0:19 | Así que la dieta… en febrero. |
+| 0:19.4 – 0:22.8 | Barracuda. Aquí la Navidad es larga. |
 
-# Captions
-
-**1.** Aquí no hay filtro que cocine. Hay gente. 🤎 ¿Quién cocina rico en tu casa? Etiquétalo. 📍 Paseo Real Marina, Aguadilla
-
-**2.** Esto divide familias: ¿con cabeza o sin cabeza? 👇 Te leemos.
-
-**3.** Mándaselo a quien vive pega’o al celular. Mañana hay otro atardecer. 🌅 📍 Paseo Real Marina, Aguadilla
-
-**4.** Todos le debemos una cena a alguien. Mándale este video y que se dé por entera’o. 🎄
+**Caption:** El 26 no se recoge na’. ¿Hasta cuándo dura la Navidad en tu casa? 🎄

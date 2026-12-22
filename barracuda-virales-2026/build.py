@@ -12,7 +12,20 @@ ARENA=(247,240,230);ROJO=(199,61,48)
 def run(c): sp.run(c,check=True)
 F=lambda n,s: ImageFont.truetype(f"{D}/fonts/Montserrat_{n}.ttf",s)
 
+def burbuja(text,y,path):
+    im=Image.new("RGBA",(1080,1920),(0,0,0,0)); f=F("400Regular",56); L=[""]
+    for w in text.split():
+        t=(L[-1]+" "+w).strip()
+        if f.getlength(t)>700: L.append(w)
+        else: L[-1]=t
+    W=max(f.getlength(l) for l in L)+84; H=len(L)*70+56; x=110
+    sh=Image.new("L",im.size,0); ImageDraw.Draw(sh).rounded_rectangle((x,y+10,x+W,y+H+10),44,fill=130); im.paste((0,0,0,255),mask=sh.filter(ImageFilter.GaussianBlur(18)))
+    d=ImageDraw.Draw(im); d.rounded_rectangle((x,y,x+W,y+H),44,fill=(250,246,240,255)); d.polygon([(x-26,y+H),(x+4,y+H-60),(x+60,y+H)],fill=(250,246,240,255))
+    for i,l in enumerate(L): d.text((x+42,y+24+i*70),l,font=f,fill=(13,13,13,255))
+    im.save(path)
+
 def png(style,text,y,path):
+    if style=="chat": return burbuja(text,y,path)
     im=Image.new("RGBA",(1080,1920),(0,0,0,0)); big,_,small=text.partition("|")
     size={"hook":84,"sub":60,"fin":76}[style]; f=F("600SemiBold",size); maxw=860; sp_=f.getlength(" ")
     words=[];red=False
@@ -129,7 +142,8 @@ def musica(n,N,beat):
     wet=np.stack([fftconvolve(M[:,j],ir[:,j])[:len(M)] for j in(0,1)],1); M=sosfilt(butter(2,9000,"lp",fs=SR,output="sos"),M+.28*wet,axis=0)[:N]
     env=np.ones(N); fo=int(1.4*SR); env[-fo:]=np.linspace(1,0,fo)**1.5
     if "silencio" in c:
-        a,b=[int(x*beat*SR) for x in c["silencio"]]; r=int(.35*SR); env[a:b]=0; env[a:a+r]=np.linspace(1,0,r); env[b-40:b]=np.linspace(0,1,40)
+        for par in c["silencio"]:
+            a,b=[int(x*beat*SR) for x in par]; r=int(.25*SR); env[a:b]=0; env[a:a+r]=np.linspace(1,0,r); env[b-40:b]=np.linspace(0,1,40)
     M*=env[:,None]; return M/np.sqrt((M**2).mean())
 
 def make(n):
@@ -155,7 +169,7 @@ def make(n):
     for i,(a,b,st,tx,y) in enumerate(c["textos"]):
         p=f"{TMP}/{n}_t{i}.png"; png(st,tx,y,p); s,e=a*beat,min(b*beat,T); d=e-s
         cmd+=["-loop","1","-framerate","30","-t",f"{d:.3f}","-i",p]
-        fin="" if i==0 else "fade=in:st=0:d=0.22:alpha=1,"
+        fin="" if s==0 else "fade=in:st=0:d=0.22:alpha=1,"
         fout="" if st=="fin" else f"fade=out:st={d-.16:.3f}:d=0.16:alpha=1,"
         fc+= [f"[{i+2}:v]format=rgba,{fin}{fout}setpts=PTS+{s:.3f}/TB[t{i}]",f"[{last}][t{i}]overlay=0:0:eof_action=pass[o{i}]"]; last=f"o{i}"
     run(cmd+["-filter_complex",";".join(fc),"-map",f"[{last}]","-map","1:a","-af",ln]+enc+[f"{D}/entregas/Barracuda_{n}_Textos_9x16.mp4"])

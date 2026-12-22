@@ -1,13 +1,13 @@
-# Barracuda · 4 videos sobre los temas de 2026
+# Barracuda · 4 videos de situaciones boricuas
 
 Verticales 1080×1920, 30 fps, montados con ffmpeg a partir de los clips de la carpeta de Drive «baracuda fotos y videos».
 
-| Video | Tema de 2026 | Hook |
+| Video | Situación | Hook |
 |---|---|---|
-| Manos | Hecho por humanos frente a la IA | Esto no lo hizo una inteligencia artificial |
-| Con-o-sin-cabeza | Detrás de cámaras sin filtro, ASMR y debate | ¿Tú te comes el pescado con cabeza? |
-| No-grabes-el-atardecer | Vida análoga, soltar el celular | No grabes este atardecer |
-| Le-debes-una-cena | Conexión, videos para mandarle a alguien (Navidad) | ¿A quién le debes una cena? |
+| Voy-por-ahi | La amiga que siempre llega tarde | Mi amiga me dijo: «voy por ahí» |
+| Yo-no-tengo-hambre | El que no pide y se come lo tuyo | «Pide tú, que yo no tengo hambre» |
+| La-mesa-calla | El silencio cuando llega el pescado | ¿Tú sabes cuándo el pescao está bueno? |
+| Esto-esta-empezando | La Navidad larga de Puerto Rico | El 26, en otros sitios recogen el árbol |
 
 - `videos.py`: tomas (número de `IMG_####` en Drive, segundo de entrada, pulsos, velocidad) y textos.
 - `python3 build.py <clips> <temporal> [video]`: genera `_Textos_` (textos, sonido real y música original) y `_Limpia_` (solo imagen y sonido real, para poner audio trending). Los clips van como `6205.mov`; la foto final del pescado, como `f6211.jpg`.
