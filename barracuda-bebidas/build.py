@@ -89,9 +89,11 @@ def audio(k,v,B):
             x=pcm(clip(s['c']),s['i'],s['d'],'highpass=f=220,afftdn=nr=14:nf=-38'); x=np.pad(x,(0,max(0,n-len(x))))[:n]
             # el shaker va al frente; el resto, ambiente contenido sin subir el ruido más de 14 dB
             obj=-19 if s['c']=='6108' and s['i']>7 else -33; g=min(10**(obj/20)/rms(x),10**(14/20)); out[p:p+n]+=x*g*10**(s['amb']/20)*e
+        if not any(a[0] in('mar','bar') for a in s['s']): i=p%(3*SR); out[p:p+n]+=np.tile(B['bar'],3)[i:i+n]*e   # nunca queda mudo
         for nom,des,db in s['s']:
             b=B[nom]; i=int(des*SR); x=b[i:i+n]; x=np.pad(x,(0,n-len(x))); out[p:p+n]+=x*10**(db/20)*e
         p+=n
+    out=np.tanh(out/.22)*.22   # redondea golpes sueltos (hielo, shaker) antes del limitador
     f=int(.5*SR); out[-f:]*=np.linspace(1,0,f)
     w=wave.open(f'{W}/{k}.wav','w'); w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR); w.writeframes((np.clip(out,-1,1)*32767).astype('<i2').tobytes()); w.close()
 B=biblioteca()
@@ -99,7 +101,7 @@ def montar(k):
     v=VIDEOS[k]; D=sum(s['d'] for s in v['cortes'])
     with ThreadPoolExecutor(3) as ex: P=list(ex.map(lambda a:corte(k,*a),enumerate(v['cortes'])))
     open(f'{W}/{k}.lst','w').write(''.join(f"file '{p}'\n" for p in P)); audio(k,v,B)
-    A='volume=6dB,alimiter=limit=0.8:level=0,loudnorm=I=-14.5:TP=-2:LRA=11,aresample=192000,alimiter=limit=0.8:level=0,aresample=48000,pan=stereo|c0=c0|c1=c0'
+    A='volume=6dB,alimiter=limit=0.8:level=0,loudnorm=I=-14.5:TP=-2:LRA=11,aresample=192000,alimiter=limit=0.75:attack=2:level=0,volume=-2.5dB,aresample=48000,pan=stereo|c0=c0|c1=c0'
     base=['-f','concat','-safe',0,'-i',f'{W}/{k}.lst','-i',f'{W}/{k}.wav']; X=f'-t {D} -c:v libx264 -preset fast -crf 19 -maxrate 14M -bufsize 28M -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -movflags +faststart -color_primaries bt709 -color_trc bt709 -colorspace bt709'.split()
     img=[];f='';u='0:v'
     C=np.r_[0,np.cumsum([s['d'] for s in v['cortes']])]; pega=lambda x:min(C,key=lambda c:abs(c-x)) if min(abs(C-x))<.21 else x
