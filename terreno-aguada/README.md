@@ -4,7 +4,7 @@ Video vertical **4K (2160×3840)**, 30 fps, 17,6 s, H.264 High 5.1 + AAC 256 kbp
 
 | Tiempo | Toma (clip) | En pantalla |
 |---|---|---|
-| 0–4,9 s | **Gancho**: Bri en selfie mirando a cámara (`7AC6.mp4`, con su audio, sin el «Hola, buenas»), punch-in en «Aguada»; señala el terreno y **whip** al dron cenital (whoosh + caída de bajo, entra la música) | Etiqueta «TERRENO EN VENTA · AGUADA, PR» + subtítulos |
+| 0–4,9 s | **Gancho** solo con la voz en off de Bri (ella no sale): dron amplio con lomas y mar, árbol y lomas (4K) y el dron bajando sin cortes hasta quedar sobre el terreno, punch-in en «este» (whoosh + entra la música) | Etiqueta «TERRENO EN VENTA · AGUADA, PR» + subtítulos |
 | 4,9–7,4 s | Dron (`auth.mp4`, 720p, reencuadrado para quitar su texto) y la calle (`IMG_8621.MOV`, 4K) | «Ubicado en el barrio **Jagüey Chiquito**, en Aguada» |
 | 7,4–9,2 s | Terreno y lomas (4K) | «cuenta con» **937 m²** (contador) |
 | 9,2–10,7 s | Árbol y lomas en cámara lenta (4K 60 fps), punch-in en el precio | «el precio» **$60,000** |
@@ -17,7 +17,7 @@ Sin logo ni menciones de marca. Sin tipografías cursivas.
 ## Archivos
 - `Terreno-Aguada_4K_9x16.mp4` (con textos) y `Terreno-Aguada_Limpia_4K_9x16.mp4` (sin textos).
 - `edit.py` (imagen: cortes, zooms, color, subtítulos, cifras, tarjeta final), `mix.py` (voz limpia, música propia con ducking, efectos), `montaje.sh` (unión y loudness).
-- Calidad: el recorrido viene en 4K real; la selfie y el dron vienen en 720p y están reescalados con Lanczos + enfoque.
+- Calidad: el recorrido viene en 4K real; el dron viene en 720p y están reescalados con Lanczos + enfoque.
 
 ## Regenerar
 `CLIPS=<carpeta con los clips de Drive> SRC=<borrador .mov, para la voz> sh montaje.sh` (python3 con numpy, Pillow y soundfile; ffmpeg).

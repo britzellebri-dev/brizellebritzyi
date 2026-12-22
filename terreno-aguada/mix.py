@@ -36,17 +36,7 @@ raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', SRC, '-ac', '1', '-ar', str
 v = np.frombuffer(raw, np.float32)
 voice = np.zeros((N, 2), np.float32)
 # «Cualquier pregunta, me dejas saber» se quitó a pedido de Bri
-# gancho: audio propio de la selfie (7AC6.mp4), «¿Estás buscando un terreno…? …te tengo este.»
-CLIPS = os.environ.get('CLIPS', os.path.join(HERE, 'src', 'clips'))
-raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(CLIPS, '7AC6.mp4'), '-ac', '1', '-ar', str(SR), '-af',
-                      'highpass=f=85,afftdn=nr=8:nf=-40,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=2.5,'
-                      'acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=2', '-f', 'f32le', '-'],
-                     capture_output=True, check=True).stdout
-sv = np.frombuffer(raw, np.float32)[int(.95 * SR):int(5.22 * SR)].copy(); fd = int(.012 * SR)
-sv[:fd] *= np.linspace(0, 1, fd); sv[-fd:] *= np.linspace(1, 0, fd)
-sv *= np.sqrt(np.mean(v[int(5.7 * SR):int(11 * SR)] ** 2)) / (np.sqrt(np.mean(sv ** 2)) + 1e-9)   # mismo nivel que el resto de la voz
-add(voice, sv, 0.0)
-for s0, s1, off in [(5.66, 11.14, -0.75), (16.10, 19.62, -5.55)]:
+for s0, s1, off in [(0.00, 4.72, 0.0), (5.66, 11.14, -0.75), (16.10, 19.62, -5.55)]:
     seg = v[int(s0 * SR):int(s1 * SR)].copy(); fd = int(.012 * SR)
     seg[:fd] *= np.linspace(0, 1, fd); seg[-fd:] *= np.linspace(1, 0, fd)
     add(voice, seg, s0 + off)
@@ -61,7 +51,7 @@ voice /= np.sqrt(np.mean(voice[np.abs(voice[:, 0]) > 1e-4] ** 2)) + 1e-9; voice 
 vp = np.abs(voice[:, 0]); k = int(.2 * SR); vp = np.convolve(vp, np.ones(k) / k, 'same'); vp = np.clip(vp / (vp.max() + 1e-9) * 4, 0, 1)
 
 # ---------------------------------------------------------------- música (96 bpm; caída en el whip, T = 4.86)
-B = 60 / 96; DROP = 4.86; END = 14.15
+B = 60 / 96; DROP = 4.25; END = 14.15   # la música entra con el punch-in en «este»
 mus = np.zeros((N, 2), np.float32); intro = np.zeros((N, 2), np.float32)
 def kick(v=1): d = .4; tt = t_(d); f = 45 + 85 * np.exp(-tt / .035); return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(d, .001, .13) * v
 def clap(v=1):
@@ -116,7 +106,7 @@ def riser(d, v=.25):
     tt = t_(d); x = ffilt(noise(d), 1500, 9000) * (tt / d) ** 2
     tone = np.sin(2 * np.pi * np.cumsum(300 + 900 * (tt / d) ** 2) / SR) * (tt / d) ** 3 * .25
     return (x + tone) * v
-add(fx, whoosh(.42, .55), DROP - .26, 1, 0)                  # whip presentadora -> dron
+add(fx, whoosh(.42, .4), 4.25 - .3, 1, 0)                    # punch-in del dron en «este»
 add(fx, sub(1.0, .55), DROP)                                 # caída de bajo
 for i in range(6): add(fx, tick(1500 + 120 * i, .06), 7.63 + i * .09, 1, .2)    # contador 937
 add(fx, tick(2400, .14), 8.49, 1, 0)                         # «m²»
