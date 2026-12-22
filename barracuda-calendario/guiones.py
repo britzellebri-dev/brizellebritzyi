@@ -1,0 +1,11 @@
+"""Guiones cortos para la voz (segundo, frase)."""
+G = {
+ "Le-debes-una-cena": [("0:00","¿A quién tú le debes una cena?"),("0:03","¿Al amigo de «tenemos que vernos»?"),("0:05","¿A quien te crió cocinándote?"),("0:09","¿A quien estuvo cuando no había nadie más?"),("0:16","Este año, el regalo no se envuelve…"),("0:20","se sirve."),("0:23","Mándale este video, y nos vemos en Barracuda.")],
+ "Solo-puedes-pedir-uno": [("0:00","Solo puedes pedir uno."),("0:02","Uno: el del atardecer."),("0:05","Dos: el de la nube."),("0:08","Tres: el de la piña."),("0:11","Cuatro: el de la espuma de vino."),("0:14","¿Cuál es el tuyo?"),("0:16","Dímelo en los comentarios.")],
+ "No-grabes-el-atardecer": [("0:00","No grabes este atardecer."),("0:03","En serio. Baja el celular."),("0:06","Pide algo frío."),("0:12","Mira a quien tienes al frente."),("0:16","Ríete. Brinda."),("0:20","Hay momentos que no se suben. Se quedan."),("0:23","Y si te lo perdiste… mañana hay otro.")],
+ "Manos": [("0:00","Esto no lo hizo una inteligencia artificial."),("0:02","Lo hicieron estas manos."),("0:06","Manos que limpian, que mueven, que sirven."),("0:11","Que le ponen cariño a lo que tú te vas a comer."),("0:15","Porque detrás de cada plato… hay alguien."),("0:24","Barracuda. Hecho por gente, para gente.")],
+ "Con-o-sin-cabeza": [("0:00","Dime la verdad: ¿tú te comes el pescado con cabeza?"),("0:03","Aquí se limpia a mano, sin prisa."),("0:07","Unos cortes, pa’ que coja sabor."),("0:10","Y ahora… shhh. Escucha."),("0:16","Crujiente hasta la cola."),("0:18","Y se come como en casa: con las manos, y con los tuyos."),("0:22","Así que dime: ¿con o sin cabeza?")],
+ "POV-Sorprendeme": [("0:00","Le dije al bartender: sorpréndeme."),("0:03","Y no me preguntó nada más."),("0:10","Limón… cereza…"),("0:12","…y te entrega un BQN."),("0:14","Con esta vista."),("0:16","Pídelo así en la barra.")],
+ "Niuyorrican-Sour": [("0:00","¿Vino tinto… en espuma?"),("0:03","Esto es bourbon con lima, clarificado."),("0:07","Bien frío…"),("0:09","…y encima, espuma de vino tinto."),("0:12","Se llama Niuyorrican Sour."),("0:14","Pídelo en la barra.")],
+ "Sonidos-de-la-barra": [("0:00","Sube el volumen."),("0:12","Este se oye mejor en persona.")],
+}

@@ -1,0 +1,452 @@
+[
+ {
+  "carpeta": "carrusel-1",
+  "prefijo": "Barracuda_C1_6Platos",
+  "tema": "6 platos que tienes que pedir",
+  "laminas": [
+   {
+    "tipo": "collage",
+    "antetitulo": "Guárdalo pa' tu próxima salida",
+    "titulo": "6 platos que tienes que pedir en Barracuda",
+    "sub": "(el #2 se roba la mesa)",
+    "size": 68,
+    "fotos": [
+     {
+      "foto": "HM1A0128",
+      "fx": 0.5,
+      "fy": 0.5,
+      "zoom": 1.15
+     },
+     {
+      "foto": "IMG_6197",
+      "fx": 0.45,
+      "fy": 0.5,
+      "zoom": 1.25
+     },
+     {
+      "foto": "IMG_5337",
+      "fx": 0.45,
+      "fy": 0.5,
+      "zoom": 1.0
+     },
+     {
+      "foto": "HM1A1099",
+      "fx": 0.55,
+      "fy": 0.5,
+      "zoom": 1.2
+     }
+    ]
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A0128",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "num": "01",
+    "titulo": "Paella de mariscos",
+    "texto_largo": "Camarones, mejillones y pimientos sobre arroz amarillo. Pa' compartir (o no)."
+   },
+   {
+    "tipo": "foto",
+    "foto": "IMG_6197",
+    "fx": 0.5,
+    "fy": 0.42,
+    "zoom": 1.0,
+    "grad": 800,
+    "num": "02",
+    "titulo": "Langosta",
+    "texto_largo": "Entera, con ensalada fresca y sus acompañantes."
+   },
+   {
+    "tipo": "foto",
+    "foto": "IMG_5337",
+    "fx": 0.4,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "num": "03",
+    "titulo": "Pescado entero frito",
+    "texto_largo": "Con tostones, limón y ensalada. Clásico de costa."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1062",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.05,
+    "num": "04",
+    "titulo": "Ceviche con chips",
+    "texto_largo": "Fresco, con cebolla roja y limón, y chips crujientes pa' acompañar."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A0032",
+    "fx": 0.5,
+    "fy": 0.62,
+    "zoom": 1.0,
+    "grad": 820,
+    "num": "05",
+    "titulo": "Tartar con mango y aguacate",
+    "texto_largo": "Fresco, colorido y montado a mano."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1099",
+    "fx": 0.6,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "num": "06",
+    "titulo": "Hamburguesa",
+    "texto_largo": "De res hecha en casa, con cebolla crujiente, mayonesa de cilantro y pan brioche."
+   },
+   {
+    "tipo": "cierre",
+    "foto": "IMG_5336",
+    "fx": 0.55,
+    "fy": 0.55,
+    "zoom": 1.1,
+    "titulo": "¿Cuál pides primero?",
+    "texto_largo": "Comenta el número y etiqueta a quien te acompaña.",
+    "acciones": [
+     "Comenta",
+     "Guarda",
+     "Comparte"
+    ]
+   }
+  ]
+ },
+ {
+  "carpeta": "carrusel-2",
+  "prefijo": "Barracuda_C2_Atardecer",
+  "tema": "Atardecer y cócteles",
+  "laminas": [
+   {
+    "tipo": "portada",
+    "foto": "IMG_6118",
+    "fx": 0.55,
+    "fy": 0.25,
+    "zoom": 1.2,
+    "grad": 700,
+    "antetitulo": "Plan de hoy",
+    "titulo": "Ven por el atardecer, quédate por los cócteles",
+    "sub": "Momentos que se quedan.",
+    "size": 68
+   },
+   {
+    "tipo": "foto",
+    "foto": "IMG_1437",
+    "fx": 0.5,
+    "fy": 0.45,
+    "zoom": 1.0,
+    "titulo": "Primero, el show",
+    "texto_largo": "El sol bajando sobre el mar, desde tu mesa."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1060",
+    "fx": 0.5,
+    "fy": 0.45,
+    "zoom": 1.0,
+    "titulo": "Después, el primer brindis",
+    "texto_largo": "Ese momento en que el cielo se pone naranja… y el trago también."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1079",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "titulo": "Cócteles de autor",
+    "texto_largo": "Hechos en la barra, con fruta y detalles de verdad."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1084",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "titulo": "Pa' todos los gustos",
+    "texto_largo": "Frescos, dulces, amargos o con espuma. Tú escoges."
+   },
+   {
+    "tipo": "carta",
+    "foto": "IMG_6124",
+    "fx": 0.5,
+    "fy": 0.55,
+    "zoom": 1.0,
+    "titulo": "La carta de cócteles",
+    "sub": "¿Cuál te llama?",
+    "items": [
+     [
+      "Niuyorrican Sour",
+      "Redemption Bourbon, lima, espuma de vino tinto"
+     ],
+     [
+      "BQN",
+      "Bravada, Aperol, acerola, jengibre y cilantro"
+     ],
+     [
+      "El Survivor",
+      "Ron Abuelo añejo blanco, ginebra, piña, lima"
+     ],
+     [
+      "María Bibiana",
+      "Ginebra, lima, albahaca especiada"
+     ],
+     [
+      "Barracuda",
+      "Mezcal, Fernet Branca, piña guayaba, aire de coco salado"
+     ],
+     [
+      "Muelle de Azúcar",
+      "Tequila, triple sec, melón, lima"
+     ],
+     [
+      "Costa Blanca",
+      "Bravada, Italicus, guanábana, lima"
+     ],
+     [
+      "Don Rafa",
+      "Redemption Bourbon, sirope de croissant, naranja"
+     ],
+     [
+      "Jardín del Atlántico",
+      "Ginebra, Luxardo Bianco, lavanda, lima"
+     ],
+     [
+      "Ojo de Agua",
+      "Vodka, pepino, menta, espuma de coco y almendra"
+     ]
+    ],
+    "pie": "Solo mayores de 18. Se requiere identificación."
+   },
+   {
+    "tipo": "foto",
+    "foto": "IMG_6125",
+    "fx": 0.5,
+    "fy": 0.55,
+    "zoom": 1.0,
+    "texto": "arriba",
+    "grad": 620,
+    "titulo": "Y cuando se va el sol, la barra se prende",
+    "texto_largo": "Quédate. La noche apenas empieza."
+   },
+   {
+    "tipo": "cierre",
+    "foto": "HM1A1058",
+    "fx": 0.5,
+    "fy": 0.6,
+    "zoom": 1.3,
+    "titulo": "¿A quién invitas al atardecer?",
+    "texto_largo": "Envíaselo y cuadren el día.",
+    "acciones": [
+     "Envía",
+     "Guarda",
+     "Etiqueta"
+    ]
+   }
+  ]
+ },
+ {
+  "carpeta": "carrusel-3",
+  "prefijo": "Barracuda_C3_DetrasDelPlato",
+  "tema": "Detrás de cámaras",
+  "laminas": [
+   {
+    "tipo": "portada",
+    "foto": "HM1A0023",
+    "fx": 0.5,
+    "fy": 0.6,
+    "zoom": 1.0,
+    "grad": 640,
+    "antetitulo": "Detrás de cámaras",
+    "titulo": "Lo que pasa antes de que llegue a tu mesa",
+    "size": 74
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1090",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "titulo": "Todo empieza en la parrilla",
+    "texto_largo": "Calor, humo y paciencia."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A1093",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "texto": "arriba",
+    "titulo": "Fuego alto en la cocina",
+    "texto_largo": "Sartén en mano, al ritmo del servicio."
+   },
+   {
+    "tipo": "foto",
+    "foto": "IMG_6231",
+    "fx": 0.5,
+    "fy": 0.45,
+    "zoom": 1.0,
+    "titulo": "El emplatado, pieza por pieza",
+    "texto_largo": "Cada plato se monta con cuidado antes de salir."
+   },
+   {
+    "tipo": "foto",
+    "foto": "IMG_6210",
+    "fx": 0.55,
+    "fy": 0.4,
+    "zoom": 1.0,
+    "titulo": "Revisado antes de salir",
+    "texto_largo": "Si no está como debe, no sale."
+   },
+   {
+    "tipo": "foto",
+    "foto": "HM1A0127",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "titulo": "Platos pa' compartir",
+    "texto_largo": "Porque aquí se come en grupo."
+   },
+   {
+    "tipo": "foto",
+    "foto": "IMG_6175",
+    "fx": 0.5,
+    "fy": 0.5,
+    "zoom": 1.0,
+    "texto": "arriba",
+    "titulo": "Y te llega así",
+    "texto_largo": "Con una sonrisa incluida."
+   },
+   {
+    "tipo": "cierre",
+    "foto": "IMG_6235",
+    "fx": 0.5,
+    "fy": 0.4,
+    "zoom": 1.5,
+    "titulo": "Tu mesa ya está lista",
+    "texto_largo": "No es solo un lugar para comer, es una experiencia que se siente.",
+    "acciones": [
+     "Guarda",
+     "Comparte"
+    ]
+   }
+  ]
+ },
+ {
+  "carpeta": "piezas",
+  "prefijo": "p",
+  "tema": "Saludos y piezas del calendario",
+  "laminas": [
+   {
+    "tipo": "saludo",
+    "archivo": "2026-12-25_Feliz-Navidad.jpg",
+    "foto": "IMG_6139",
+    "fx": 0.5,
+    "fy": 0.62,
+    "titulo": "Feliz Navidad",
+    "size": 128,
+    "grad": 780,
+    "sub": "Que hoy la mesa esté llena de comida\ny de los tuyos."
+   },
+   {
+    "tipo": "saludo",
+    "archivo": "2026-12-26_Retro-Party-80s.jpg",
+    "foto": "IMG_6125",
+    "fx": 0.4,
+    "fy": 0.3,
+    "titulo": "Hoy se baila como en los 80",
+    "size": 100,
+    "grad": 480,
+    "sub": "Retro Party 80’s · Sábado 26 de diciembre\nDesde las 8:00 PM · Entrada gratis"
+   },
+   {
+    "tipo": "saludo",
+    "archivo": "2026-12-31_Ultimo-atardecer.jpg",
+    "foto": "IMG_1437",
+    "fx": 0.5,
+    "fy": 0.55,
+    "texto": "arriba",
+    "titulo": "El último atardecer del 2026",
+    "size": 94,
+    "grad": 760,
+    "sub": "Gracias por vivir este año con nosotros."
+   },
+   {
+    "tipo": "saludo",
+    "archivo": "2027-01-01_Feliz-2027.jpg",
+    "foto": "HM1A1056",
+    "fx": 0.5,
+    "fy": 0.62,
+    "titulo": "Feliz 2027",
+    "size": 150,
+    "grad": 780,
+    "sub": "Más mesas llenas. Más risas. \nMás “uno más y nos vamos”.",
+    "zoom": 1.0
+   },
+   {
+    "tipo": "bingo",
+    "archivo": "2027-01-02_Bingo-2027.jpg",
+    "titulo": "Bingo de planes 2027",
+    "sub": "Haz screenshot y marca los que vas a cumplir.",
+    "casillas": [
+     "Ver un atardecer sin celular",
+     "Invitar a quien me crió",
+     "Probar un plato nuevo",
+     "Salir un miércoles porque sí",
+     "Esa cena que llevas meses debiendo",
+     "Una cita sin prisa",
+     "Reunir al corillo completo",
+     "Pedir algo que no sé pronunciar",
+     "Celebrar algo chiquito"
+    ]
+   },
+   {
+    "tipo": "sebuscan",
+    "archivo": "2027-01-05_Se-buscan-Reyes.jpg",
+    "reyes": [
+     [
+      "Melchor",
+      "Se come el turrón y dice que fue el camello."
+     ],
+     [
+      "Gaspar",
+      "Llega de madrugada y nadie lo oye."
+     ],
+     [
+      "Baltasar",
+      "Pregunta si quedó arroz con dulce."
+     ]
+    ],
+    "recompensa": "Una caja de zapatos llena de yerba fresca pa’ los camellos."
+   },
+   {
+    "tipo": "saludo",
+    "archivo": "2027-01-06_Feliz-Dia-de-Reyes.jpg",
+    "foto": "HM1A1053",
+    "fx": 0.5,
+    "fy": 0.3,
+    "titulo": "Feliz Día\nde Reyes",
+    "size": 112,
+    "grad": 640,
+    "sub": "Que nunca se te olvide cómo se sentía buscar la yerba."
+   },
+   {
+    "tipo": "lista",
+    "archivo": "2027-01-11_Etiqueta-a-quien.jpg",
+    "foto": "IMG_5337",
+    "fx": 0.5,
+    "fy": 0.5,
+    "titulo": "En todo corillo hay uno que…",
+    "items": [
+     "Dice “voy por ahí” y todavía se está bañando",
+     "No quiere nada y se come lo tuyo",
+     "Le toma foto a todo antes de comer",
+     "Pide postre “pa’ compartir” y no comparte",
+     "Dice “uno más y nos vamos” desde las 9"
+    ]
+   }
+  ]
+ }
+]
