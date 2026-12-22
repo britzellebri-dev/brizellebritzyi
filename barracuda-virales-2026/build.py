@@ -144,7 +144,7 @@ def make(n):
     for nm,x in(("mix",mix),("real",R)): wavfile.write(f"{TMP}/{n}_{nm}.wav",SR,(np.clip(x,-1,1)*32767).astype(np.int16))
     enc=["-c:v","libx264","-preset","fast","-crf","20","-maxrate","10M","-bufsize","20M","-pix_fmt","yuv420p","-r","30","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-c:a","aac","-b:a","192k","-movflags","+faststart","-t",f"{T:.3f}"]
     base=["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i",f"{TMP}/{n}.txt"]
-    ln="loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.75:level=false:attack=2:release=60"
+    ln="loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.6:level=false:attack=2:release=60"
     if os.environ.get("SOLO_AUDIO"):  # rehace el sonido sin volver a codificar la imagen
         for k,w,l in(("Limpia","real",ln.replace("-14","-16")),("Textos","mix",ln)):
             o=f"{D}/entregas/Barracuda_{n}_{k}_9x16.mp4"; q=f"{TMP}/{n}_{k}.mp4"
