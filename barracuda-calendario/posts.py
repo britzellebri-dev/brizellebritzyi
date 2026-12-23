@@ -1,4 +1,4 @@
-"""Contenido del calendario (24 dic 2026 – 15 ene 2027). Un post por día."""
+"""Contenido del calendario (23 dic 2026 – 15 ene 2027). Un post por día."""
 IG = "https://www.instagram.com/p/%s/"
 # clave: (cuenta, país, código, vistas, compartidos, idea que tomamos)
 REF = {
@@ -15,25 +15,30 @@ REF = {
 }
 DRIVE = "https://drive.google.com/file/d/%s/view"
 P = []
+RES = []  # piezas de reserva, sin fecha
 def add(**k): P.append(k)
 R, C, F, X = "Reel", "Carrusel", "Foto", "Diseño"
 
+add(d="2026-12-23", tipo=X, t="Agenda navideña del weekend", src="flyer:2026-12-23_Agenda-weekend", hora="12:00 PM", meta="Guardar", ref="ana",
+ cap=["¿Qué vas a hacer este weekend? Ya lo resolvimos. 🎄", "Viernes 25: cerrados, en familia ❤️\nSábado 26: Retro Party 80’s, 8:00 PM, entrada gratis 🪩\nDomingo 27: Luanne en acústico, de 6:00 a 9:00 PM 🎤"], cta="Guárdalo y mándalo al grupo del corillo. ¿Qué día te vemos?",
+ tags="#BarracudaGastrobar #QuéHacerEnPR #Aguadilla #NavidadBoricua",
+ why="Tiene los tres días en un solo sitio. Eso se guarda y se manda al chat pa’ cuadrar.", nota="Fíjala arriba en el perfil hasta el domingo 27.")
 add(d="2026-12-24", tipo=R, t="¿A quién le debes una cena?", src="reel:Le-debes-una-cena", hora="12:00 PM", meta="Compartir", ref="gaby",
  cap=["¿A quién le debes una cena? 👀", "Tú sabes quién es. Esa persona que siempre dice presente.", "Este año el regalo no se envuelve, se sirve. 🎁"], cta="Mándale este video y que se dé por entera’o. 😂 ¡Feliz Nochebuena, familia!",
  tags="#BarracudaGastrobar #Nochebuena #Aguadilla #NavidadBoricua",
  why="Todo el mundo le debe una salida a alguien. Mandar el video ya es la invitación.", nota="Falta tu voz. Si van a decir que están abiertos, confirma el horario.")
-add(d="2026-12-25", tipo=X, t="Feliz Navidad", src="pieza:2026-12-25_Feliz-Navidad", drive=["1owZttQplIhf0UPtCjeXkn8Xq0JVyxq0b"], hora="9:00 AM", meta="Comentar", ref=None,
- cap=["¡Feliz Navidad, familia! 🎄❤️", "Que hoy no falte la comida, la música ni ese tío que hace el mismo chiste to’s los años."], cta="Etiqueta a quien te alegra la Navidad.",
+add(d="2026-12-25", tipo=X, t="Feliz Navidad (cerrado)", src="flyer:2026-12-25_Cerrado-Navidad", hora="9:00 AM", meta="Comentar", ref=None,
+ cap=["¡Feliz Navidad, familia! 🎄❤️", "Hoy estamos cerrados, cada cual con los suyos. Que no falte la comida, la música ni ese tío que hace el mismo chiste to’s los años.", "Mañana nos vemos en la Retro Party 80’s, desde las 8:00 PM. 🪩"], cta="Etiqueta a quien te alegra la Navidad.",
  tags="#BarracudaGastrobar #FelizNavidad #NavidadBoricua #Aguadilla",
- why="Saludo corto con un detalle que pasa en todas las casas. Es fácil pensar en alguien y etiquetarlo.", nota="Confirma si abren hoy. El caption no dice que están abiertos.")
-add(d="2026-12-26", tipo=X, t="Retro Party 80’s", src="pieza:2026-12-26_Retro-Party-80s", drive=["1QVNuofYvV_qCkPTtn1dGm-Ro0weCrS3o"], hora="11:00 AM", meta="Compartir", ref=None,
- cap=["Hoy se saca la ropa de los 80 del clóset. 🪩", "Retro Party 80’s: Bye Bye 2026, Welcome 2027.\nDJ Baron Lopez II · Desde las 8:00 PM · Entrada gratis", "¿Qué canción no puede faltar? Te leemos. 👇"], cta="Mándaselo a quien se sabe to’s los pasos.",
+ why="Avisa que está cerrado sin sonar frío, y deja a la gente pendiente del sábado.", nota="Usa esta imagen y no la original: la tuya decía «jueves» y el 25 cae viernes. Solo se cambió esa palabra.")
+add(d="2026-12-26", tipo=X, t="Retro Party 80’s", src="flyer:2026-12-26_Retro-Party", hora="11:00 AM", meta="Compartir", ref=None,
+ cap=["Hoy se saca la ropa de los 80 del clóset. 🪩", "Retro Party 80’s: Bye Bye 2026, Welcome 2027.\nDJ Baron Lopez II y la animación de Misael Vélez.\nDesde las 8:00 PM · Entrada gratis", "Invitan Los Ochentosos del Oeste y Viva 95 FM.", "¿Qué canción no puede faltar? Te leemos. 👇"], cta="Mándaselo a quien se sabe to’s los pasos.",
  tags="#BarracudaGastrobar #RetroParty #Aguadilla #PuertoRico",
- why="La pregunta es fácil de contestar y los datos están claros pa’ mandarlo al grupo.", nota="Los datos salen del flyer que ya publicaron el 21 de diciembre. Confirma que el evento sigue igual.")
-add(d="2026-12-27", tipo=F, t="Chillo con tostones", src="foto:IMG_5337:.5:.5", drive=["1sWsXxLdSsdmjScoxCgKzayZk_uJS9oDJ"], hora="11:30 AM", meta="Comentar", ref="chef",
- cap=["POV: ya no puedes ver más pernil. 😅", "Chillo entero, tostones y limón. Hoy es domingo de cambiar de tema. 🐟"], cta="Etiqueta a quien lleva tres días comiendo lo mismo.",
- tags="#BarracudaGastrobar #ComidaBoricua #Aguadilla #Chillo",
- why="Después de Navidad todo el mundo está en sobras. El chiste llega justo a tiempo.", nota=None)
+ why="La pregunta es fácil de contestar y los datos están claros pa’ mandarlo al grupo.", nota="Este flyer ya salió en el perfil el 21 de diciembre. Si no quieres repetirlo, usa el diseño que está en la reserva, al final. Etiqueta al DJ, a Misael y a los que invitan.")
+add(d="2026-12-27", tipo=X, t="Luanne en vivo", src="flyer:2026-12-27_Luanne", hora="11:30 AM", meta="Compartir", ref="gaby",
+ cap=["POV: es domingo y no quieres que se acabe el weekend. 🎤", "Hoy tenemos a Luanne en acústico, de 6:00 a 9:00 PM. Tú trae el hambre y las ganas de cantar."], cta="Mándaselo a quien canta aunque no se sepa la letra. 😂",
+ tags="#BarracudaGastrobar #MúsicaEnVivo #Aguadilla #DomingoEnPR",
+ why="Da un plan claro con hora, y todos conocemos a alguien que canta inventándose la letra.", nota="Etiqueta a Luanne pa’ que lo comparta en su perfil. El flyer no dice si la entrada es gratis, así que el caption tampoco.")
 add(d="2026-12-28", tipo=R, t="Solo puedes pedir uno", src="reel:Solo-puedes-pedir-uno", hora="6:00 PM", meta="Comentar", ref="oyster",
  cap=["Hoy es Día de los Inocentes, pero esto va en serio: solo puedes pedir uno. 😈", "1. El del atardecer 🌅\n2. El de la nube ☁️\n3. El de la piña 🍍\n4. El de la espuma de vino 🍷"], cta="Comenta tu número y mándaselo a quien nunca se decide.",
  tags="#BarracudaGastrobar #Cocteles #Aguadilla #PuertoRico",
@@ -110,3 +115,16 @@ add(d="2027-01-15", tipo=R, t="Así suena un viernes", src="reel:Sonidos-de-la-b
  cap=["Sube el volumen. 🔊", "Así suena un viernes en la barra.", "Enero tiene como 84 días, pero el viernes llegó. 🙌"], cta="Mándaselo a quien necesita un break. Sin decir nada. Esa persona entiende.",
  tags="#BarracudaGastrobar #ViernesPR #Cocteles #Aguadilla",
  why="Los sonidos de la barra atrapan, y mandar el video es una invitación sin escribir nada.", nota="No le pongas música encima: el sonido real es la gracia. Solo mayores de 18.")
+
+RES.append(dict(d="reserva-chillo", tipo=F, t="Chillo con tostones", src="foto:IMG_5337:.5:.5", drive=["1sWsXxLdSsdmjScoxCgKzayZk_uJS9oDJ"], hora="", meta="Comentar", ref="chef",
+ cap=["POV: ya no puedes ver más pernil. 😅", "Chillo entero, tostones y limón. Hoy toca cambiar de tema. 🐟"], cta="Etiqueta a quien lleva tres días comiendo lo mismo.",
+ tags="#BarracudaGastrobar #ComidaBoricua #Aguadilla #Chillo",
+ why="Después de Navidad todo el mundo está en sobras. El chiste llega justo a tiempo.", nota="Úsala en la semana después de Navidad, si un día quieres comida."))
+RES.append(dict(d="reserva-retro", tipo=X, t="Retro Party 80’s", src="pieza:2026-12-26_Retro-Party-80s", drive=["1QVNuofYvV_qCkPTtn1dGm-Ro0weCrS3o"], hora="", meta="Compartir", ref=None,
+ cap=["Hoy se saca la ropa de los 80 del clóset. 🪩", "Retro Party 80’s: Bye Bye 2026, Welcome 2027.\nDJ Baron Lopez II · Desde las 8:00 PM · Entrada gratis", "¿Qué canción no puede faltar? Te leemos. 👇"], cta="Mándaselo a quien se sabe to’s los pasos.",
+ tags="#BarracudaGastrobar #RetroParty #Aguadilla #PuertoRico",
+ why="La pregunta es fácil de contestar y los datos están claros pa’ mandarlo al grupo.", nota="Va el 26 de diciembre, en lugar del flyer o como historia."))
+RES.append(dict(d="reserva-navidad", tipo=X, t="Feliz Navidad", src="pieza:2026-12-25_Feliz-Navidad", drive=["1owZttQplIhf0UPtCjeXkn8Xq0JVyxq0b"], hora="", meta="Comentar", ref=None,
+ cap=["¡Feliz Navidad, familia! 🎄❤️", "Que hoy no falte la comida, la música ni ese tío que hace el mismo chiste to’s los años."], cta="Etiqueta a quien te alegra la Navidad.",
+ tags="#BarracudaGastrobar #FelizNavidad #NavidadBoricua #Aguadilla",
+ why="Saludo corto con un detalle que pasa en todas las casas. Es fácil pensar en alguien y etiquetarlo.", nota="Va el 25 de diciembre como historia, después del aviso de cerrado."))

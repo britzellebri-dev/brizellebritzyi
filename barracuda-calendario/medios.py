@@ -2,7 +2,7 @@
 import glob, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
-from posts import P
+from posts import P, RES
 FOTOS, REELS = sys.argv[1:3]
 os.makedirs("web/img", exist_ok=True); os.makedirs("web/reels", exist_ok=True); os.makedirs("fotos-finales", exist_ok=True)
 POSTER = {"Sonidos-de-la-barra": .6, "Manos": 1.0, "pulpo": 1.0}
@@ -24,10 +24,10 @@ def hacer(p):
         for i, f in enumerate(sorted(glob.glob(f"fuentes/{a[0]}/*.jpg")), 1):
             im = Image.open(f); im.save(f"web/img/{sid}-{i}.jpg", quality=86)
             if i == 1: mini(im, sid)
-    elif k == "pieza":
-        im = Image.open(f"fuentes/piezas/{a[0]}.jpg"); im.save(f"web/img/{sid}.jpg", quality=88); mini(im, sid)
+    elif k in ("pieza", "flyer"):
+        im = Image.open(f"fuentes/{'piezas' if k == 'pieza' else 'flyers'}/{a[0]}.jpg"); im.save(f"web/img/{sid}.jpg", quality=88); mini(im, sid)
     else:
         im = Image.open(glob.glob(f"{FOTOS}/*{a[0]}*")[0]).convert("RGB")
         im = corte(im, 1 if len(a) > 3 else .8, float(a[1]), float(a[2])); im = im.resize((1080, round(1080 * im.height / im.width)), Image.LANCZOS)
         im.save(f"fotos-finales/{sid}_{a[0]}.jpg", quality=94); im.save(f"web/img/{sid}.jpg", quality=88); mini(im, sid)
-with ThreadPoolExecutor(3) as ex: list(ex.map(hacer, P))
+with ThreadPoolExecutor(3) as ex: list(ex.map(hacer, P + RES))
