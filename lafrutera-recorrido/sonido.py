@@ -59,3 +59,9 @@ for b in range(58):
         tc=T(.9);put(g,sum(np.sin(2*np.pi*f*r*tc) for r in(4,4.8 if f==110 else 5,6))*np.exp(-tc*4)*np.minimum(1,tc*150)/3,s,.14)
 save(f'{O}/guia_ritmo_120bpm.wav',g*.7)
 save(f'{O}/mezcla.wav',np.tanh((g*.55+fx*.8)*1.1)*.9)
+# cama para voz en off: música + efectos con hueco en la zona de la voz (1-4 kHz) y golpes contenidos
+def hueco(s,db=-4.5):
+    F=np.fft.rfft(s);f=np.fft.rfftfreq(len(s),1/SR);F*=10**(db/20*np.exp(-(np.log2((f+1)/2000)/1.1)**2));return np.fft.irfft(F,len(s))
+cama=hueco(g*.6)+hueco(fx*.5,-3);cama=np.tanh(cama*1.4)/1.4
+n=int(.5*SR);cama[-n:]*=np.linspace(1,0,n)**1.5
+save(f'{O}/cama_para_voz.wav',cama*.8/np.abs(cama).max())

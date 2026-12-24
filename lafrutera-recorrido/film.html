@@ -108,7 +108,7 @@ window.init=async f=>{foto=f;const d=await(await fetch('municipios-pr.json')).js
   G=d.map(m=>({n:m.n,path:pathOf(m.p.filter(r=>r[0][0]>-67.5))}));ISLA=new Path2D();G.forEach(m=>ISLA.addPath(m.path));
   await Promise.all([document.fonts.load('400 40px P'),document.fonts.load('600 40px P')]);
   IMG=await Promise.all(LOC.map(async(_,i)=>{const m=new Image();m.src=`fotos/${String(i+1).padStart(2,'0')}.jpg`;await m.decode();return m}))};
-window.frame=async t=>{seek(t);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.95));const u=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+window.frame=async t=>{seek(t);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.98));const u=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
 // recursos sueltos con fondo transparente
 window.png=(k)=>{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);if(k==='mapa')mapa(2.5);else{const[n,d]=LOC[k];txt(String(k+1).padStart(2,'0'),1492,112,{X:64,align:'left',col:LIME2});txt(n,1488,86,{X:236,align:'left',max:710});dato(d,236,1)}return c.toDataURL('image/png').slice(22)};
 if(location.hash==='#ver')init(true).then(()=>{const s=performance.now();(function f(n){seek(((n-s)/1000)%END);requestAnimationFrame(f)})(s)});
