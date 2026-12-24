@@ -9,4 +9,4 @@ Vídeo vertical de 30 s (1080 × 1920, 30 fps, 120 BPM) programado en canvas: ma
 - `fotos/`: 4:3, 1080 × 810. Para usar las originales, reemplaza los archivos con el mismo nombre. `recortar_fotos.py` es el recorte hecho desde el vídeo anterior.
 - `municipios-pr.json`: límites municipales del Censo de EE. UU. (paquete `us-atlas`).
 
-Falta: voz en off, música definitiva, foto original de Canóvanas (20) y logo oficial en PNG.
+Falta: voz en off, música definitiva y logo oficial en PNG.

@@ -13,6 +13,9 @@ def color(im,i):
     l=a.mean(2,keepdims=True); a=l+(a-l)*1.06          # saturación +6 %
     return Image.fromarray((np.clip(a,0,1)*255).astype('uint8'))
 for i,r in enumerate(R,1):
+    if i==20:   # foto original de Canóvanas enviada por la clienta
+        o=Image.open(f'{P}/canovanas_original.png').convert('RGB').crop((60,40,940,700)).resize((1080,810),Image.LANCZOS)
+        color(o,i).filter(ImageFilter.UnsharpMask(2,50,3)).save(f'{P}/fotos/20.jpg',quality=92); continue
     im=Image.open(f'f/{i:02d}.png').convert('RGB')
     if r is None: x0,x1,y0,y1,fx=330,690,436,602,.12
     else:
