@@ -1,0 +1,4 @@
+const {marks}=require('./marks');const {chromium}=require('playwright');
+(async()=>{let h='';for(const [bg,fg] of [['#0B0A09','#E9DCC3'],['#F4EFE6','#0B0A09']]){h+=`<div style="background:${bg};display:flex;align-items:center;gap:50px;padding:40px">`;
+for(const k in marks){const p=marks[k]();const b=p.bounds;const s=w=>`<svg width="${w}" viewBox="${b.x} ${b.y} ${b.width} ${b.height}"><path fill="${fg}" fill-rule="evenodd" d="${p.pathData}"/></svg>`;const f=b.width/b.height>1?1:.62;h+=s(330*f)+s(64*f);{const p=marks[k](true);const b=p.bounds;const s=w=>`<svg width="${w}" viewBox="${b.x} ${b.y} ${b.width} ${b.height}"><path fill="${fg}" fill-rule="evenodd" d="${p.pathData}"/></svg>`;h+=s(64*f)+s(32*f)+s(20*f)}}h+='</div>'}
+const b=await chromium.launch();const g=await b.newPage({viewport:{width:1700,height:760}});await g.setContent('<body style="margin:0">'+h);await g.screenshot({path:process.argv[2]});await b.close()})()
