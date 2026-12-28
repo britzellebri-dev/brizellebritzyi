@@ -10,3 +10,5 @@ Vídeo vertical de 30 s (1080 × 1920, 30 fps, 120 BPM) programado en canvas: ma
 - `municipios-pr.json`: límites municipales del Censo de EE. UU. (paquete `us-atlas`).
 
 Falta: voz en off, música definitiva y logo oficial en PNG.
+
+`mezcla_final.py` hace la mezcla con voz. Los efectos definitivos son de Pixabay (Pixabay Content License) y sustituyen a los sintetizados por `sonido.py`; la voz y los efectos no se guardan en el repositorio.
