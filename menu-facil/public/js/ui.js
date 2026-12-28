@@ -1,4 +1,5 @@
 // Componentes reutilizables: devuelven HTML como texto. Todo dato variable pasa por esc().
+import { PAISES, paisesDe } from './ingredientes.js';
 import { CREDITOS } from './creditos.js';
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const $ = (s, e = document) => e.querySelector(s);
@@ -25,7 +26,7 @@ export const segmento = (nom, ops, val) => `<div class="seg" role="group" aria-l
 export const pasoNum = (nom, val, a, min = 1, max = 20) => `<div class="paso" role="group" aria-label="${esc(nom)}">${icoBtnOff('menos', 'Menos', a, -1, val <= min)}<b>${val}</b>${icoBtnOff('mas', 'Más', a, 1, val >= max)}</div>`;
 const icoBtnOff = (i, t, a, v, off) => `<button type="button" class="ib" data-a="${a}" data-v="${v}" aria-label="${t}" ${off ? 'disabled' : ''}>${ico(i)}</button>`;
 export const vacio = (t, d, acc = '') => `<div class="vacio"><h2>${esc(t)}</h2><p>${esc(d)}</p>${acc}</div>`;
-export const tarjetaReceta = (r, extra = '', fav = false) => `<article class="receta"><a href="#receta-${esc(r.id)}">${foto(r)}<h3>${esc(r.n)}</h3></a><p>${r.min} min${r.tags.includes('pr') ? ' · Criolla' : ''}${r.tags.includes('sano') ? ' · Saludable' : ''}${extra}</p>${icoBtn('corazon', fav ? 'Quitar de favoritas' : 'Guardar en favoritas', 'fav', { id: r.id }, 'fav' + (fav ? ' on' : ''))}</article>`;
+export const tarjetaReceta = (r, extra = '', fav = false) => `<article class="receta"><a href="#receta-${esc(r.id)}">${foto(r)}<h3>${esc(r.n)}</h3></a><p>${r.min} min${paisesDe(r)[0] === 'otros' ? '' : ' · ' + paisesDe(r).map(p => PAISES[p]).slice(0, 2).join(' y ')}${r.tags.includes('sano') ? ' · Saludable' : ''}${extra}</p>${icoBtn('corazon', fav ? 'Quitar de favoritas' : 'Guardar en favoritas', 'fav', { id: r.id }, 'fav' + (fav ? ' on' : ''))}</article>`;
 export function credito(r) {
   const c = CREDITOS[r.foto]; if (!c) return '';
   return `<p class="nota">${c.ref || r.ia ? 'Foto de referencia: el plato puede verse distinto. ' : ''}Foto: <a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.a)}</a>, <a href="${esc(c.lu)}" target="_blank" rel="noopener">${esc(c.l)}</a>, recortada.</p>`;

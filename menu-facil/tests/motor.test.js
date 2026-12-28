@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { RECETAS } from '../public/js/recetas.js';
-import { ING, DIETAS, PAQUETES } from '../public/js/ingredientes.js';
+import { ING, DIETAS, PAQUETES, PAISES, paisesDe } from '../public/js/ingredientes.js';
 import { CREDITOS } from '../public/js/creditos.js';
 import { generar, alternativas, compras, MODOS, PREFS, num, cant, masDias } from '../public/js/gen.js';
 
@@ -62,8 +62,29 @@ test('alternativas: mismo momento, sin el plato actual', () => {
 test('variedad: 7 días sin repetir almuerzo ni cena', () => {
   for (let s = 1; s < 15; s++) { const p = generar({ ...base, dias: 7, semilla: s }).dias.flatMap(d => [d.a.r, d.c.r]); assert.equal(new Set(p).size, 14); }
 });
-test('proporción criolla según preferencia', () => {
-  const f = c => generar({ ...base, dias: 7, prefs: { ...PREFS, criolla: c } }).dias.flatMap(d => [d.a.r, d.c.r]).filter(i => RECETAS[i].tags.includes('pr')).length;
-  assert.ok(f('mucho') > f('balance') && f('balance') > f('poco'), [f('mucho'), f('balance'), f('poco')].join());
+const main = m => m.dias.flatMap(d => [d.a.r, d.c.r]);
+for (const p of Object.keys(PAISES)) test(`solo ${PAISES[p]}: todos los platos son de ese país`, () => {
+  for (const dias of [7, 30]) for (const semilla of [1, 2, 3]) {
+    const m = generar({ ...base, dias, semilla, prefs: { ...PREFS, paises: [p] } });
+    for (const id of platos(m)) assert.ok(paisesDe(RECETAS[id]).includes(p), id);
+    if (dias === 7 && p !== 'otros') assert.ok(new Set(main(m)).size >= 10, `${p} ${new Set(main(m)).size}`);
+  }
+});
+test('solo Puerto Rico se cumple en todos los modos y con poco presupuesto', () => {
+  for (const modo of Object.keys(MODOS)) for (const presup of [0, 60]) for (const id of platos(generar({ ...base, dias: 7, modo, prefs: { ...PREFS, paises: ['pr'], presup, tiempo: 30 } }))) assert.ok(paisesDe(RECETAS[id]).includes('pr'), modo + id);
+});
+test('mixto: reparte entre los países escogidos y no usa otros', () => {
+  const m = generar({ ...base, dias: 7, prefs: { ...PREFS, paises: ['pr', 'mx'] } }), n = p => main(m).filter(i => paisesDe(RECETAS[i]).includes(p)).length;
+  assert.equal(n('pr') + n('mx'), 14); assert.ok(n('pr') >= 5 && n('mx') >= 5, `${n('pr')} ${n('mx')}`);
+  const t = generar({ ...base, dias: 7, prefs: { ...PREFS, paises: [] } });
+  assert.ok(new Set(main(t).flatMap(i => paisesDe(RECETAS[i]))).size >= 6);
+});
+test('si la dieta deja muy pocos platos del país, completa y avisa', () => {
+  const m = generar({ ...base, dias: 7, prefs: { ...PREFS, paises: ['it'], dietas: ['vegano'] } });
+  assert.equal(platos(m).length, 21); assert.ok(m.avisos.some(a => a.includes('otros países')));
+});
+test('cambiar un plato ofrece primero la cocina elegida', () => {
+  const o = { ...base, prefs: { ...PREFS, paises: ['mx'] } }, m = generar({ ...o, dias: 7 });
+  for (const a of alternativas(o, m.dias, 1, 'c').slice(0, 5)) assert.ok(paisesDe(a.r).includes('mx'), a.r.id);
 });
 test('cantidades legibles', () => { assert.equal(num(1.5), '1½'); assert.equal(num(.98), '1'); assert.equal(cant(2, 'taza'), '2 tazas'); assert.equal(cant(3, 'ud'), '3'); });

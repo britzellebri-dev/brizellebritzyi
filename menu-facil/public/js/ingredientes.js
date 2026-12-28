@@ -15,6 +15,7 @@ cerdo|Masitas de cerdo|Carnes y aves|lb|1.5|6|paquete 1.5 lb|ck
 jamon|Jamón|Carnes y aves|lonja|12|4.5|paquete 12 lonjas|ck
 tocineta|Tocineta|Carnes y aves|lonja|12|6|paquete 12 lonjas|ck
 chorizo|Chorizo|Carnes y aves|oz|8|4.5|paquete 8 oz|ck
+salami|Salami dominicano|Carnes y aves|oz|16|5.5|pieza 16 oz|ck
 salchichas|Salchichas de lata|Carnes y aves|lata|2|2.5|2 latas|ck
 pavo|Pechuga de pavo en lonjas|Carnes y aves|lonja|12|5|paquete 12 lonjas|c
 corned-beef|Corned beef de lata|Carnes y aves|lata|1|5|1 lata|c
@@ -54,6 +55,7 @@ harina-maiz|Harina de maíz|Granos y pastas|taza|4|2.5|bolsa 24 oz|
 masarepa|Masarepa|Granos y pastas|taza|7|4|bolsa 2 lb|
 harina|Harina de trigo|Granos y pastas|taza|16|3.5|bolsa 5 lb|gb
 empanizador|Pan rallado|Granos y pastas|taza|3.5|2.5|pote 15 oz|g
+farina|Farina (crema de trigo)|Granos y pastas|taza|4|4|caja 28 oz|g
 granola|Granola|Granos y pastas|taza|3|4.5|bolsa 12 oz|gn
 chia|Semillas de chía|Granos y pastas|cda|32|6|bolsa 12 oz|
 pan|Pan de sándwich|Panadería|rebanada|18|3.5|1 paquete|g
@@ -80,6 +82,7 @@ brocoli|Brócoli|Vegetales|taza|4|3|bolsa 12 oz|
 espinaca|Espinaca|Vegetales|taza|6|3|bolsa 8 oz|
 pepino|Pepino|Vegetales|ud|1|1|1 unidad|
 maiz|Maíz en grano|Vegetales|lata|1|1.25|1 lata|
+maiz-pozolero|Maíz pozolero|Vegetales|lata|1|3|lata 25 oz|
 mazorca|Mazorcas de maíz|Vegetales|ud|2|2|2 unidades|
 guisantes|Guisantes y zanahorias congelados|Vegetales|taza|3|2|bolsa 12 oz|
 esparragos|Espárragos|Vegetales|lb|1|4|1 mazo|
@@ -148,6 +151,9 @@ export const PAQUETES = [
   { id: 'nevera', n: 'Nevera típica', d: 'Huevos, leche, queso, pan, vegetales y frutas', ids: ['huevos', 'leche', 'queso', 'queso-lonjas', 'jamon', 'mantequilla', 'pan', 'lechuga', 'tomate', 'zanahoria', 'pimiento', 'guineos', 'limon', 'yogur'] },
   { id: 'alacena', n: 'Alacena surtida', d: 'Pasta, latas, granos y avena', ids: ['arroz', 'pasta', 'macarrones', 'atun', 'habichuelas', 'habichuelas-negras', 'garbanzos', 'lentejas', 'avena', 'salsa-pasta', 'maiz', 'tomate-triturado', 'harina'] },
 ];
+// Cocinas que se pueden escoger. El código es la etiqueta que llevan las recetas.
+export const PAISES = { pr: 'Puerto Rico', do: 'República Dominicana', mx: 'México', co: 'Colombia', es: 'España', it: 'Italia', us: 'Estados Unidos', otros: 'Otras cocinas' };
+export const paisesDe = r => { const l = r.tags.filter(t => PAISES[t]); return l.length ? l : ['otros']; };
 export const DIETAS = [
   ['vegetariano', 'Vegetariano', 'cfm'], ['vegano', 'Vegano', 'cfmhla'], ['sin-gluten', 'Sin gluten', 'g'], ['sin-lacteos', 'Sin lácteos', 'l'],
   ['sin-cerdo', 'Sin cerdo', 'k'], ['sin-mariscos', 'Sin mariscos', 'm'], ['sin-pescado', 'Sin pescado', 'f'], ['sin-huevo', 'Sin huevo', 'h'], ['sin-nueces', 'Sin maní ni nueces', 'n'],

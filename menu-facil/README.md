@@ -1,6 +1,6 @@
 # Menú Fácil
 
-Aplicación web que organiza desayuno, almuerzo y cena para 7, 15 o 30 días con lo que hay en casa. Tiene despensa, generador de menús, calendario semanal y mensual, 90 recetas (31 puertorriqueñas), lista de compras, seis modos especiales, favoritas e historial.
+Aplicación web que organiza desayuno, almuerzo y cena para 7, 15 o 30 días con lo que hay en casa. Tiene despensa, generador de menús, calendario semanal y mensual, 131 recetas de siete países (38 puertorriqueñas), selector de cocina por país o mixta, lista de compras, seis modos especiales, favoritas e historial.
 
 ## Probarla
 
@@ -34,6 +34,10 @@ La función `/api/ia` no tiene usuarios. En Netlify acepta 10 peticiones por min
 | `public/js/estado.js` | Guardado en el dispositivo o en la cuenta de claude.ai |
 | `public/js/ui.js`, `public/js/app.js` | Componentes y pantallas |
 | `netlify/functions/ia.mjs` | Llamada a la API de Claude |
+
+## Añadir un país
+
+Agrega su código a `PAISES` en `ingredientes.js` y ponlo como etiqueta en sus recetas de `recetas.js`. Para una semana sin mucha repetición hacen falta unos 4 desayunos y 10 platos de almuerzo y cena.
 
 ## Límites
 

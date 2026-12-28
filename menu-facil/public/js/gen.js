@@ -1,5 +1,5 @@
 // Motor local de menús. Funciones puras: sin pantalla, sin red, sin almacenamiento.
-import { ING, DIETAS } from './ingredientes.js';
+import { ING, DIETAS, PAISES, paisesDe } from './ingredientes.js';
 
 export const MOM = { d: 'Desayuno', a: 'Almuerzo', c: 'Cena' };
 export const MODOS = {
@@ -11,8 +11,10 @@ export const MODOS = {
   sorpresa: { n: 'Sorpréndeme', d: 'Platos que no esperabas' },
   aprovecha: { n: 'Aprovecha lo que tengo', d: 'Comprar lo mínimo posible' },
 };
-export const PREFS = { personas: 4, presup: 0, tiempo: 60, finde: true, dietas: [], excluir: [], criolla: 'balance', momentos: ['d', 'a', 'c'] };
-const CRIOLLA = { mucho: .8, balance: .5, poco: .2 };
+export const PREFS = { personas: 4, presup: 0, tiempo: 60, finde: true, dietas: [], excluir: [], paises: ['pr'], momentos: ['d', 'a', 'c'] };
+// Cocina elegida: lista de países; vacía = todas mezcladas.
+export const enCocina = (r, prefs) => !prefs.paises.length || paisesDe(r).some(p => prefs.paises.includes(p));
+export const nombreCocina = l => !l?.length ? 'Todos los países' : l.length > 3 ? `${l.length} países` : l.map(p => PAISES[p]).join(' + ');
 
 export const isoLocal = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export const aFecha = s => { const [a, m, d] = s.split('-').map(Number); return new Date(a, m - 1, d); };
@@ -60,7 +62,10 @@ function contexto(o) {
 }
 
 function candidatas(c, mom, fecha) {
-  const base = c.todas.filter(r => r.mom.includes(mom));
+  let base = c.todas.filter(r => r.mom.includes(mom));
+  const local = base.filter(r => enCocina(r, c.prefs));
+  if (local.length >= 3) base = local;
+  else if (base.length > local.length) c.avisos.add(`Con tus restricciones hay muy pocos platos de ${MOM[mom].toLowerCase()} de la cocina que escogiste, así que completé con otros países.`);
   const dia = aFecha(fecha).getDay(), finde = dia === 0 || dia === 6;
   let max = c.prefs.tiempo && !(finde && c.prefs.finde) ? c.prefs.tiempo : 999;
   if (c.modo === 'rapido') max = Math.min(max, 25);
@@ -80,23 +85,26 @@ function puntuar(c, r, dias, n, mom, recetas) {
   let s = cobertura(r, c.disponible, c.esc) * (m === 'aprovecha' ? 9 : m === 'sorpresa' ? 2 : 4.5);
   s -= c.extra(r) / Math.max(1, c.esc) * (m === 'barato' ? .55 : m === 'aprovecha' ? .4 : .13);
   const margen = principal ? 12 : 6;
-  let pr = 0, tot = 0;
+  const quiero = c.prefs.paises.length ? c.prefs.paises : Object.keys(PAISES), van = {}; let tot = 0;
   dias.forEach((d, k) => {
     for (const x of 'dac') {
       const v = d[x]?.r && recetas[d[x].r];
       if (!v || (k === n && x === mom)) continue;
       const dist = Math.abs(k - n);
       if (v.id === r.id) s -= dist === 0 ? 100 : dist < margen ? 4 + 9 * (1 - dist / margen) : .5;
+      if (principal === (x !== 'd')) {
+        const l = paisesDe(v).filter(p => quiero.includes(p));
+        tot++; l.forEach(p => van[p] = (van[p] || 0) + 1 / l.length);
+      }
       if (principal && x !== 'd') {
-        tot++; if (v.tags.includes('pr')) pr++;
         if (v.prot === r.prot) s -= dist === 0 ? 3 : dist === 1 ? 1 : 0;
       }
     }
   });
-  if (principal) {
-    const meta = m === 'sorpresa' ? .35 : CRIOLLA[c.prefs.criolla] ?? .5, act = tot ? pr / tot : meta;
-    s += (r.tags.includes('pr') ? 1 : -1) * ((meta - .5) * 2 + (meta - act) * 6);
-  }
+  // Fuera de la cocina elegida solo entra lo imprescindible; entre varias, reparte los platos.
+  const mios = paisesDe(r).filter(p => quiero.includes(p));
+  if (!mios.length) s -= 30;
+  else if (quiero.length > 1 && tot) s += Math.max(...mios.map(p => 1 / quiero.length - (van[p] || 0) / tot)) * 8;
   if (r.min > 90) s -= 2.5;
   if (c.favs.includes(r.id)) s += m === 'sorpresa' ? -1 : 1.2;
   if (c.recientes.includes(r.id)) s -= m === 'sorpresa' ? 4 : 1.2;
