@@ -11,9 +11,9 @@ export const MODOS = {
   sorpresa: { n: 'Sorpréndeme', d: 'Platos que no esperabas' },
   aprovecha: { n: 'Aprovecha lo que tengo', d: 'Usar la mayor variedad de tu despensa' },
 };
-export const PREFS = { personas: 4, tiempo: 60, finde: true, dietas: [], excluir: [], paises: ['pr'], momentos: ['d', 'a', 'c'] };
+export const PREFS = { personas: 4, tiempo: 60, finde: true, dietas: [], excluir: [], noPlatos: [], paises: ['pr'], momentos: ['d', 'a', 'c'] };
 // Cocina elegida: lista de países; vacía = todas mezcladas.
-export const enCocina = (r, prefs) => !prefs.paises.length || paisesDe(r).some(p => prefs.paises.includes(p));
+export const enCocina = (r, prefs) => r.mia || !prefs.paises.length || paisesDe(r).some(p => prefs.paises.includes(p));
 export const nombreCocina = l => !l?.length ? 'Todos los países' : l.length > 3 ? `${l.length} países` : l.map(p => PAISES[p]).join(' + ');
 
 export const isoLocal = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -26,7 +26,7 @@ function azar(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.i
 export function existencias(despensa) {
   const s = {};
   for (const x of Object.values(despensa)) {
-    const id = x.como || x.id;
+    const id = ING[x.id] ? x.id : x.como;
     if (!ING[id]) continue;
     s[id] = (s[id] || 0) + (x.q == null ? Infinity : x.q);
   }
@@ -35,7 +35,7 @@ export function existencias(despensa) {
 
 export function permitida(r, prefs) {
   const veto = DIETAS.filter(d => prefs.dietas.includes(d.id)).map(d => d.m).join('');
-  return ![...veto].some(m => r.marcas.includes(m)) && !r.ing.some(([i]) => prefs.excluir.includes(i));
+  return !prefs.noPlatos?.includes(r.id) && ![...veto].some(m => r.marcas.includes(m)) && !r.ing.some(([i]) => prefs.excluir.includes(i));
 }
 
 /* Cómo se hace la receta con lo que queda en casa.
@@ -47,14 +47,14 @@ export function plan(r, queda, esc, prefs = PREFS) {
     for (const [j, f] of [[i, 1], ...(SUST[i] || [])]) {
       const n = q * esc * f, van = usa[j] || 0;
       if (j !== i && (vetada(j) || r.ing.some(x => x[0] === j) && !SUPUESTOS.includes(j))) continue;
-      if ((queda[j] || 0) - van >= n - 1e-6) { usa[j] = van + n; return { i, q: q * esc, j, n }; }
+      if (queda[j] > 0 && queda[j] - van >= n - 1e-6) { usa[j] = van + n; return { i, q: q * esc, j, n }; }
       if (SUPUESTOS.includes(j)) return { i, q: q * esc, j, n, sup: 1 };
     }
     if (r.omite.includes(i)) return { i, q: q * esc, sin: 1 };
     falta.push(i); return { i, q: q * esc, falta: 1 };
   });
   // Un guiso criollo necesita al menos algo que le dé sabor.
-  if (!falta.length && r.ing.some(x => x[0] === 'sofrito')) {
+  if (!r.mia && !falta.length && r.ing.some(x => x[0] === 'sofrito')) {
     const s = partes.filter(p => SABOR.includes(p.i));
     if (s.length && s.every(p => p.sin)) { falta.push(s[0].i); s[0].falta = 1; delete s[0].sin; }
   }
@@ -122,10 +122,10 @@ function puntuar(c, r, dias, n, mom, recetas) {
   });
   // Fuera de la cocina elegida solo entra lo imprescindible; entre varias, reparte los platos.
   const mios = paisesDe(r).filter(p => quiero.includes(p));
-  if (!mios.length) s -= 7;
+  if (!mios.length) s -= r.mia ? 0 : 7;
   else if (quiero.length > 1 && tot) s += Math.max(...mios.map(p => 1 / quiero.length - (van[p] || 0) / tot)) * 8;
   if (r.min > 90) s -= 2.5;
-  if (c.favs.includes(r.id)) s += m === 'sorpresa' ? -1 : 1.2;
+  if (c.favs.includes(r.id)) s += m === 'sorpresa' ? -1 : 4;
   if (c.recientes.includes(r.id)) s -= m === 'sorpresa' ? 4 : 1.2;
   if (m === 'nococinar') s += r.tags.includes('nc') ? 4 : 0;
   if (m === 'barato') s += (r.tags.includes('eco') ? 2 : 0) - r.costo * .8;

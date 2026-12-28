@@ -890,7 +890,8 @@ const CLAVE = { 'omelette': 'aguacate tomate', 'frittata': 'tomate', 'yogur-gran
 export function preparar(r) {
   const libre = (LIBRE[r.id] || '').split(' '), clave = (CLAVE[r.id] || '').split(' ');
   // En las recetas de la IA todo es necesario, salvo los condimentos.
-  r.omite = r.ing.map(([i]) => i).filter(i => !clave.includes(i) && (ING[i].b || libre.includes(i) || (!r.ia && OMISIBLES.includes(i))));
+  if (r.mia) r.omite = (r.op || []).filter(i => r.ing.some(x => x[0] === i));
+  else r.omite = r.ing.map(([i]) => i).filter(i => !clave.includes(i) && (ING[i].b || libre.includes(i) || (!r.ia && OMISIBLES.includes(i))));
   r.marcas = [...new Set(r.ing.map(([i]) => ING[i].m).join(''))].join('').replace('b', '');
   r.prot = PROTE.find(([, l]) => r.ing.some(([i]) => l.includes(i)))?.[0] || 'vegetal';
   r.costo = r.ing.reduce((s, [i, q]) => s + q / ING[i].q * ING[i].p, 0) / 4;

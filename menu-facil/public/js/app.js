@@ -1,16 +1,17 @@
-import { ING, CATS, UNIDADES, PAQUETES, DIETAS, PAISES, paisesDe } from './ingredientes.js';
-import { RECETAS } from './recetas.js';
+import { ING, CATS, UNIDADES, PAQUETES, DIETAS, PAISES, paisesDe, registrar, buscaIng } from './ingredientes.js';
+import { RECETAS, preparar } from './recetas.js';
 import { CREDITOS } from './creditos.js';
 import { generar, alternativas, imposibles, posibles, preguntas, plan, existencias, permitida, enCocina, nombreCocina, MODOS, MOM, isoLocal, aFecha, masDias, cant } from './gen.js';
 import { S, guardar, conectarNube, exportar, importar, borrarTodo, guardado } from './estado.js';
 import * as ia from './ia.js';
 import { leerReceta, leerMenu } from './ia-prompts.js';
-import { esc, $, ico, foto, boton, icoBtn, chip, segmento, pasoNum, vacio, tarjetaReceta, credito, abrirHoja, cerrarHoja, aviso, quitarAviso } from './ui.js';
+import { esc, $, ico, foto, boton, icoBtn, chip, segmento, pasoNum, vacio, tarjetaReceta, credito, FOTOS, abrirHoja, cerrarHoja, aviso, quitarAviso } from './ui.js';
 
 const V = { cat: '', buscaD: '', buscaR: '', filtro: null, veces: 24, vista: 'semana', sem: 0, dia: null, mes: null, ctx: null, porciones: null, gen: { dias: 7, modo: 'normal', inicio: null, pedido: '' }, resultado: null, undo: null, ocupado: false };
 const recetas = () => ({ ...RECETAS, ...S.misRecetas });
 const rec = id => S.misRecetas[id] || RECETAS[id];
 const hoy = () => isoLocal();
+const ctd = (q, u) => q ? cant(q, u) : 'Al gusto';
 const fecha = (s, o) => new Intl.DateTimeFormat('es', o).format(aFecha(s));
 const may = s => s[0].toUpperCase() + s.slice(1);
 const largo = s => may(fecha(s, { weekday: 'long', day: 'numeric', month: 'long' }));
@@ -24,23 +25,26 @@ const huecos = () => S.menu ? S.menu.dias.reduce((t, d) => t + (d.f < hoy() ? 0 
 const copia = o => JSON.parse(JSON.stringify(o));
 
 /* ---------- navegación ---------- */
-const RUTAS = [['inicio', 'Inicio'], ['despensa', 'Despensa'], ['menu', 'Menú'], ['recetas', 'Recetas']];
+const RUTAS = [['inicio', 'Inicio'], ['despensa', 'Despensa'], ['menu', 'Menú'], ['recetas', 'Recetas'], ['mios', 'Mis platos']];
 const ruta = () => decodeURIComponent(location.hash.slice(1)) || 'inicio';
+const enForm = () => /^(nueva$|editar-|version-)/.test(ruta());
 function marco() {
-  const r = ruta().startsWith('receta-') ? 'recetas' : ruta();
+  const r = ruta().startsWith('receta-') ? 'recetas' : enForm() ? 'mios' : ruta();
   const links = RUTAS.map(([id, n]) => `<a href="#${id}" ${r === id ? 'aria-current="page"' : ''}>${ico(id)}<span>${n}</span></a>`).join('');
   $('#barra').innerHTML = `<a class="marca" href="#inicio">Menú Fácil</a><nav aria-label="Secciones">${links}</nav><button type="button" class="btn lleno" data-a="resolver">${ico('chispa')}<span>Resuélvelo por mí</span></button><a class="ib" href="#ajustes" aria-label="Preferencias" title="Preferencias" ${r === 'ajustes' ? 'aria-current="page"' : ''}>${ico('ajustes')}</a>`;
   $('#tabs').innerHTML = links;
 }
-const VISTAS = { inicio, despensa, menu, recetas: vRecetas, generar: vGenerar, ajustes: vAjustes, historial: vHistorial, creditos: vCreditos };
+const VISTAS = { inicio, despensa, menu, recetas: vRecetas, mios: vMios, nueva: () => vForm(), generar: vGenerar, ajustes: vAjustes, historial: vHistorial, creditos: vCreditos };
 let ultima = '';
 function pinta() {
   const r = ruta(), nueva = r !== ultima;
   const foco = !nueva && document.activeElement?.closest?.('#vista') && document.activeElement;
   const clave = foco && (foco.id ? '#' + CSS.escape(foco.id) : foco.dataset.a && `[data-a="${foco.dataset.a}"]` + ['id', 'v', 'n', 'x'].filter(k => foco.dataset[k] != null).map(k => `[data-${k}="${CSS.escape(foco.dataset[k])}"]`).join(''));
   const chips = $('#vista .scroll')?.scrollLeft;
+  for (const k in FOTOS) delete FOTOS[k];
+  Object.assign(FOTOS, S.fotos);
   marco();
-  $('#vista').innerHTML = r.startsWith('receta-') ? vReceta(r.slice(7)) : (VISTAS[r] || inicio)();
+  $('#vista').innerHTML = r.startsWith('receta-') ? vReceta(r.slice(7)) : r.startsWith('editar-') ? vForm(r.slice(7)) : r.startsWith('version-') ? vForm(r.slice(8), true) : (VISTAS[r] || inicio)();
   $('#vista').dataset.v = r.startsWith('receta-') ? 'receta' : r;
   if (chips && !nueva && $('#vista .scroll')) $('#vista .scroll').scrollLeft = chips;
   if (nueva) { ultima = r; scrollTo(0, 0); if (document.activeElement !== document.body) $('#vista').focus({ preventScroll: true }); }
@@ -68,13 +72,13 @@ function inicio() {
   if (n < 0) return `<section class="portada"><div><h1>¿Qué comemos esta semana?</h1><p>Marca lo que tienes en casa. Menú Fácil organiza la semana solo con eso, sin comprar nada.</p>${boton('Resuélvelo por mí', 'resolver', { c: 'lleno grande', i: 'chispa' })}<p class="nota">${nDesp() ? saleTxt() : 'Empieza por tocar lo que tienes, aquí abajo.'}</p></div><img src="img/chillo-frito.webp" alt="Chillo frito con tostones, limón y ensalada" width="800" height="600"></section>
   ${cocinaHTML()}
   <section class="banda"><h2>¿Qué hay en tu nevera y despensa?</h2><p class="nota">${SUPUESTO}</p><div class="chips">${RAPIDOS.map(i => chip(ING[i].n, 'ing', S.despensa[i], { id: i })).join('')}</div><h3>O llénala de un toque</h3>${paquetesHTML()}<a class="btn" href="#despensa"><span>Ver todos los ingredientes</span>${ico('der')}</a></section>
-  ${modosHTML()}${favHTML()}`;
+  ${modosHTML()}${tuyoHTML()}${favHTML()}`;
   const d = S.menu.dias[n], man = S.menu.dias[n + 1];
   return `<section class="hoy"><header><h1>Hoy, ${fecha(hoy(), { weekday: 'long', day: 'numeric', month: 'long' })}</h1><a class="btn" href="#menu"><span>Ver el menú completo</span>${ico('der')}</a></header>${platos(d, n)}</section>
   ${cocinaHTML()}
   ${arregloHTML()}
   <section class="banda par"><div><h2>Tu despensa manda</h2><p>${saleTxt()}</p><a class="btn claro" href="#despensa"><span>Actualizar mi despensa</span></a></div><div><h2>¿Quieres otra semana?</h2><p>Creo un menú nuevo solo con lo que tienes. El actual queda en el historial.</p>${boton('Resuélvelo por mí', 'resolver', { c: 'claro', i: 'chispa' })}</div></section>
-  ${man ? `<section class="hoy"><h2>Mañana</h2>${platos(man, n + 1)}</section>` : ''}${modosHTML()}${favHTML()}`;
+  ${man ? `<section class="hoy"><h2>Mañana</h2>${platos(man, n + 1)}</section>` : ''}${modosHTML()}${tuyoHTML()}${favHTML()}`;
 }
 const SUPUESTO = 'Doy por hecho que tienes agua, sal y aceite. Todo lo demás, márcalo.';
 function saleTxt() {
@@ -87,6 +91,8 @@ function arregloHTML() {
   const t = [m && `${plural(m, 'plato', 'platos')} del menú ya no ${m === 1 ? 'sale' : 'salen'} con tu despensa`, h && `${plural(h, 'comida', 'comidas')} sin plato`].filter(Boolean).join(' y ');
   return `<section class="banda"><h2>${may(t)}</h2><p>Marca algo más en tu despensa, o busco otro plato con lo que hay.</p>${boton('Arreglar mi menú', 'arreglar', { c: 'lleno', i: 'chispa' })}</section>`;
 }
+const tuyoHTML = () => `<section class="banda"><h2>Añade lo tuyo</h2><p>Tus platos favoritos y tus recetas salen más en el menú, siempre que tengas los ingredientes.</p><div class="acc">${anadirHTML()}</div></section>`;
+const anadirHTML = () => `${boton('Plato que me gusta', 'gustos', { i: 'corazon' })}<a class="btn" href="#nueva">${ico('mas')}<span>Receta mía</span></a>${boton('Ingrediente', 'nuevo', { i: 'mas' })}`;
 const favHTML = () => { const f = S.favs.map(rec).filter(Boolean).slice(0, 4); return f.length ? `<section><h2>Tus favoritas</h2><div class="rejilla">${f.map(r => tarjetaReceta(r, '', true)).join('')}</div></section>` : ''; };
 const paquetesHTML = () => `<div class="paquetes">${PAQUETES.map(p => { const t = p.ids.every(i => S.despensa[i]); return `<button type="button" data-a="paquete" data-id="${p.id}" aria-pressed="${t}">${ico(t ? 'check' : 'mas')}<span><b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`; }).join('')}</div>`;
 
@@ -97,8 +103,8 @@ function fila(i) {
   return `<li class="${x ? 'on' : ''}"><button type="button" class="ing" data-a="ing" data-id="${esc(i.id)}" aria-pressed="${!!x}"><i>${x ? ico('check') : ''}</i><span>${esc(i.n)}</span></button>${x ? `<button type="button" class="cantidad" data-a="editar" data-id="${esc(i.id)}" aria-label="Editar ${esc(i.n)}: ${esc(q)}">${esc(q)}${ico('lapiz')}</button>` : ''}</li>`;
 }
 function listaDespensa() {
-  const q = quitaTildes(V.buscaD.trim()), propios = Object.values(S.despensa).filter(x => x.propio);
-  const todos = [...Object.values(ING), ...propios.map(x => ({ ...x, cat: x.cat || 'Otros' }))].filter(i => !q || quitaTildes(i.n).includes(q));
+  const q = quitaTildes(V.buscaD.trim());
+  const todos = Object.values(ING).filter(i => !q || quitaTildes(i.n).includes(q));
   const cats = V.cat === 'tengo' ? CATS : V.cat ? [V.cat] : CATS;
   const h = cats.map(c => { const l = todos.filter(i => i.cat === c && (V.cat !== 'tengo' || S.despensa[i.id])); return l.length ? `<section><h2>${esc(c)}</h2><ul class="ings">${l.map(fila).join('')}</ul></section>` : ''; }).join('');
   return h || (V.cat === 'tengo' && !q ? vacio('Tu despensa está vacía', 'Toca un ingrediente para marcarlo, o usa uno de los paquetes de arriba.') : vacio(`No encontré “${V.buscaD.trim()}”`, 'Puedes añadirlo como ingrediente tuyo.', boton('Añadir este ingrediente', 'nuevo', { i: 'mas', c: 'lleno' })));
@@ -112,15 +118,19 @@ function despensa() {
   <div id="lista-d">${listaDespensa()}</div>
   <div class="fija">${boton('Resuélvelo por mí', 'resolver', { c: 'lleno grande', i: 'chispa' })}${nDesp() ? boton('Vaciar despensa', 'vaciar', { c: 'texto' }) : ''}</div>`;
 }
+const CONTIENE = [['c', 'Carne o ave'], ['k', 'Cerdo'], ['f', 'Pescado'], ['m', 'Mariscos'], ['h', 'Huevo'], ['l', 'Lácteos'], ['g', 'Gluten'], ['n', 'Maní o nueces'], ['a', 'Miel u otro producto animal']];
+const usadoEn = id => Object.values(S.misRecetas).filter(r => r.ing.some(([i]) => i === id));
 function hojaIngrediente(id) {
-  const x = id && S.despensa[id], cat = id && ING[id], propio = !id || x?.propio;
-  const u = x?.u || cat?.u || 'ud', us = cat ? [cat.u, ...Object.keys(cat.alt)] : UNIDADES;
-  abrirHoja(id ? (x?.n || cat.n) : 'Añadir ingrediente', `<form data-f="ingrediente" data-id="${esc(id || '')}">
-  ${propio ? `<label>Nombre<input id="f-n" name="n" required maxlength="50" value="${esc(x?.n || V.buscaD.trim())}" autocomplete="off"></label><label>Categoría<select id="f-cat" name="cat">${CATS.map(c => `<option ${c === (x?.cat || 'Otros') ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>` : ''}
+  const x = id && S.despensa[id], cat = id && ING[id], mio = !id || cat?.mio, d = S.misIng[id] || {}, fijo = id && mio && usadoEn(id).length;
+  const u = cat?.u || 'ud', us = fijo ? [u] : cat && !cat.mio ? [cat.u, ...Object.keys(cat.alt)] : UNIDADES;
+  abrirHoja(id ? cat.n : 'Añadir ingrediente', `<form data-f="ingrediente" data-id="${esc(id || '')}">
+  ${mio ? `<label>Nombre<input id="f-n" name="n" required maxlength="50" value="${esc(id ? cat.n : V.buscaD.trim())}" autocomplete="off"></label><label>Categoría<select id="f-cat" name="cat">${CATS.map(c => `<option ${c === (cat?.cat || 'Otros') ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>` : ''}
   <div class="dos"><label>Cantidad (opcional)<input id="f-q" name="q" type="number" inputmode="decimal" min="0" step="any" placeholder="Suficiente" value="${x?.q ?? ''}"></label>
   <label>Unidad<select id="f-u" name="u">${us.map(k => `<option value="${k}" ${k === u ? 'selected' : ''}>${k === 'ud' ? 'unidad' : k}</option>`).join('')}</select></label></div>
-  ${propio ? `<label>En las recetas, úsalo como<select id="f-como" name="como"><option value="">Nada parecido</option>${CATS.map(c => `<optgroup label="${esc(c)}">${Object.values(ING).filter(i => i.cat === c).map(i => `<option value="${i.id}" ${x?.como === i.id ? 'selected' : ''}>${esc(i.n)}</option>`).join('')}</optgroup>`).join('')}</select></label><p class="nota">Así el menú lo aprovecha. Por ejemplo, “Pollo de ayer” puede contar como pollo. Sin equivalente, solo lo toma en cuenta la IA cuando está activa.</p>` : ''}
-  <button class="btn lleno" type="submit"><span>Guardar</span></button>${x ? boton('Quitar de mi despensa', 'quitar', { c: 'texto', i: 'basura', d: { id } }) : ''}</form>`);
+  ${mio ? `<label class="check"><input type="checkbox" name="tengo" ${!id || x ? 'checked' : ''}> Lo tengo en casa ahora</label>
+  ${fijo ? '' : `<label>En las recetas, úsalo como<select id="f-como" name="como"><option value="">Nada parecido</option>${CATS.map(c => `<optgroup label="${esc(c)}">${Object.values(ING).filter(i => i.cat === c && !i.mio).map(i => `<option value="${i.id}" ${d.como === i.id ? 'selected' : ''}>${esc(i.n)}</option>`).join('')}</optgroup>`).join('')}</select></label><p class="nota">Así el menú lo aprovecha. Por ejemplo, “Pollo de ayer” puede contar como pollo. También puedes usarlo en tus propias recetas.</p>`}
+  <details ${d.m ? 'open' : ''}><summary>¿Contiene algo de esto? Importa si hay dietas o alergias</summary><div>${CONTIENE.map(([k, n]) => `<label class="check"><input type="checkbox" name="m-${k}" ${(d.m || '').includes(k) ? 'checked' : ''}> ${n}</label>`).join('')}</div></details>` : ''}
+  <button class="btn lleno" type="submit"><span>Guardar</span></button>${x ? boton('Quitar de mi despensa', 'quitar', { c: 'texto', d: { id } }) : ''}${id && mio ? boton('Eliminar este ingrediente', 'borrar-ing', { c: 'texto', i: 'basura', d: { id } }) : ''}</form>`);
 }
 
 /* ---------- menú y calendario ---------- */
@@ -165,7 +175,7 @@ function hojaCambiar(n, x) {
 }
 
 /* ---------- recetas ---------- */
-const FILTROS = [['puedo', 'Con lo que tengo'], ['', 'Todas'], ['fav', 'Favoritas'], ...Object.entries(PAISES), ['d', 'Desayunos'], ['ac', 'Almuerzos y cenas'], ['sano', 'Saludables'], ['eco', 'Económicas'], ['30', '30 minutos o menos'], ['ia', 'Creadas con IA']];
+const FILTROS = [['puedo', 'Con lo que tengo'], ['', 'Todas'], ['mia', 'Mis recetas'], ['fav', 'Favoritas'], ...Object.entries(PAISES), ['d', 'Desayunos'], ['ac', 'Almuerzos y cenas'], ['sano', 'Saludables'], ['eco', 'Económicas'], ['30', '30 minutos o menos'], ['ia', 'Creadas con IA']];
 // Con despensa, la lista abre en lo que se puede cocinar.
 const filtroR = () => V.filtro ?? (nDesp() ? 'puedo' : '');
 function filtradas() {
@@ -176,6 +186,7 @@ function filtradas() {
   else if (f === 'ac') l = l.filter(r => r.mom.includes('a'));
   else if (f === '30') l = l.filter(r => r.min <= 30);
   else if (f === 'ia') l = l.filter(r => r.ia);
+  else if (f === 'mia') l = l.filter(r => r.mia);
   else if (f === 'puedo') l = l.filter(r => si.has(r.id));
   else if (PAISES[f]) l = l.filter(r => paisesDe(r).includes(f));
   else if (f) l = l.filter(r => r.tags.includes(f));
@@ -184,11 +195,11 @@ function filtradas() {
 }
 function listaRecetas() {
   const l = filtradas();
-  if (!l.length) return V.buscaR.trim() ? vacio('No encontré ese plato', 'Prueba otra palabra o toca “Todas”. Solo muestro recetas que cumplen tus preferencias.') : filtroR() === 'fav' ? vacio('Aún no tienes favoritas', 'Toca el corazón de cualquier receta para guardarla aquí.') : filtroR() === 'puedo' ? vacio('Marca más ingredientes', 'Con lo que hay en tu despensa todavía no completo ninguna receta.', `<a class="btn lleno" href="#despensa"><span>Ir a mi despensa</span></a>`) : filtroR() === 'ia' ? vacio('Todavía no has creado recetas con IA', ia.estado().via ? 'Pide una con el botón de arriba.' : 'La IA no está conectada en este momento.') : vacio('No encontré recetas', 'Prueba con otro nombre, un ingrediente o menos restricciones en tus preferencias.');
-  return `<p class="nota">${plural(l.length, 'receta', 'recetas')}</p><div class="rejilla">${l.slice(0, V.veces).map(r => tarjetaReceta(r, r.ia ? ' · IA' : '', S.favs.includes(r.id))).join('')}</div>${l.length > V.veces ? `<div class="pie">${boton('Ver más recetas', 'masrec')}</div>` : ''}`;
+  if (!l.length) return V.buscaR.trim() ? vacio('No encontré ese plato', 'Prueba otra palabra o toca “Todas”. Solo muestro recetas que cumplen tus preferencias.') : filtroR() === 'mia' ? vacio('Aún no tienes recetas tuyas', 'Añade las que haces en casa y entran al menú.', `<a class="btn lleno" href="#nueva"><span>Añadir mi receta</span></a>`) : filtroR() === 'fav' ? vacio('Aún no tienes favoritas', 'Toca el corazón de cualquier receta para guardarla aquí.') : filtroR() === 'puedo' ? vacio('Marca más ingredientes', 'Con lo que hay en tu despensa todavía no completo ninguna receta.', `<a class="btn lleno" href="#despensa"><span>Ir a mi despensa</span></a>`) : filtroR() === 'ia' ? vacio('Todavía no has creado recetas con IA', ia.estado().via ? 'Pide una con el botón de arriba.' : 'La IA no está conectada en este momento.') : vacio('No encontré recetas', 'Prueba con otro nombre, un ingrediente o menos restricciones en tus preferencias.');
+  return `<p class="nota">${plural(l.length, 'receta', 'recetas')}</p><div class="rejilla">${l.slice(0, V.veces).map(r => tarjetaReceta(r, r.mia ? ' · Mía' : r.ia ? ' · IA' : '', S.favs.includes(r.id))).join('')}</div>${l.length > V.veces ? `<div class="pie">${boton('Ver más recetas', 'masrec')}</div>` : ''}`;
 }
 function vRecetas() {
-  return `<header class="cab"><div><h1>Recetas</h1><p>Boricuas y de otros seis países, con cantidades y pasos.</p></div>${ia.estado().via ? boton('Crear receta con IA', 'ia-receta', { i: 'chispa' }) : ''}</header>
+  return `<header class="cab"><div><h1>Recetas</h1><p>Boricuas y de otros seis países, con cantidades y pasos.</p></div><div class="acc"><a class="btn lleno" href="#nueva">${ico('mas')}<span>Añadir mi receta</span></a>${ia.estado().via ? boton('Crear receta con IA', 'ia-receta', { i: 'chispa' }) : ''}</div></header>
   <div class="filtros"><label class="busca">${ico('buscar')}<input id="busca-r" type="search" placeholder="Buscar por plato o ingrediente" aria-label="Buscar recetas" value="${esc(V.buscaR)}" autocomplete="off"></label><div class="scroll">${FILTROS.filter(([v]) => v !== 'ia' || ia.estado().via || Object.keys(S.misRecetas).length).map(([v, t]) => chip(t, 'filtro', filtroR() === v, { v })).join('')}</div></div><div id="lista-r">${listaRecetas()}</div>`;
 }
 function vReceta(id) {
@@ -196,11 +207,58 @@ function vReceta(id) {
   const p = V.porciones ??= V.ctx ? S.menu.personas : S.prefs.personas, pl = planDe(r, p), c = V.ctx && S.menu?.dias[V.ctx.n]?.[V.ctx.x], enMenu = c?.r === id;
   const nom = i => ING[i].n.toLowerCase(), sin = pl.partes.filter(x => x.sin).map(x => nom(x.i)), falta = pl.falta.map(nom), fav = S.favs.includes(id);
   return `<article class="ficha"><div class="ficha-f">${foto(r)}<a class="ib" href="#${enMenu ? 'menu' : 'recetas'}" data-a="volver" aria-label="Volver">${ico('izq')}</a>${icoBtn('corazon', fav ? 'Quitar de favoritas' : 'Guardar en favoritas', 'fav', { id }, 'fav' + (fav ? ' on' : ''))}</div>
-  <div class="ficha-c"><h1>${esc(r.n)}</h1><p class="lead">${esc(r.desc)}</p><ul class="meta"><li>${paisesDe(r).map(p => PAISES[p]).join(', ')}</li><li>${ico('reloj')}${r.min} minutos</li><li>${ico('gente')}${plural(p, 'porción', 'porciones')}</li>${r.ia ? '<li>Creada con IA: revisa cantidades y alergias</li>' : ''}</ul>
+  <div class="ficha-c"><h1>${esc(r.n)}</h1><p class="lead">${esc(r.desc)}</p><ul class="meta"><li>${paisesDe(r).map(p => PAISES[p]).join(', ')}</li><li>${ico('reloj')}${r.min} minutos</li><li>${ico('gente')}${plural(p, 'porción', 'porciones')}</li>${r.ia ? '<li>Creada con IA: revisa cantidades y alergias</li>' : ''}${r.mia ? '<li>Receta tuya</li>' : ''}</ul>
   <div class="acc">${enMenu ? boton(c.ok ? 'Marcar como pendiente' : 'Ya lo cociné', 'cocinado', { c: c.ok ? '' : 'lleno', i: 'check' }) + (c.ok ? '' : boton('Cambiar este plato', 'cambiar', { i: 'cambio', d: V.ctx })) : pl.ok ? boton('Poner en mi menú', 'ponermenu', { c: 'lleno', i: 'menu', d: { id } }) : ''}</div>
-  <section><header><h2>Ingredientes</h2><div class="porc"><span>Porciones</span>${pasoNum('Porciones', p, 'porc')}</div></header><ul class="lista-i">${pl.partes.map(x => { const t = !x.sin && !x.falta, ct = x.j && x.j !== x.i ? cant(x.n, ING[x.j].u) : cant(x.q, ING[x.i].u); return `<li class="${t ? 'si' : ''}"><i>${t ? ico('check') : ''}</i><span>${esc(ING[x.j || x.i].n)}${x.falta ? ' <small>No lo tienes</small>' : x.sin ? ' <small>Opcional, se hace sin esto</small>' : x.j !== x.i ? ` <small>En vez de ${esc(nom(x.i))}</small>` : ''}</span><b>${esc(ct)}</b></li>`; }).join('')}</ul><p class="nota">${pl.ok ? (sin.length ? `La puedes hacer hoy sin ${esc(sin.join(', '))}. Salta ese ingrediente en los pasos.` : 'Tienes todo para esta receta.') : `Con tu despensa no sale: hace falta ${esc(falta.join(', '))}. Si lo tienes en casa, márcalo.`}</p>${pl.ok ? '' : `<div class="chips">${pl.falta.map(i => chip(ING[i].n, 'ing', false, { id: i })).join('')}</div>`}</section>
-  <section><h2>Preparación</h2><ol class="pasos">${r.pasos.map(t => `<li>${esc(t)}</li>`).join('')}</ol>${p !== 4 ? '<p class="nota">Los tiempos y las cantidades de agua de los pasos son para 4 porciones. Ajústalos a tu olla.</p>' : ''}</section>
-  ${credito(r)}${r.ia ? boton('Eliminar esta receta', 'borrar-receta', { c: 'texto', i: 'basura', d: { id } }) : ''}</div></article>`;
+  <section><header><h2>Ingredientes</h2><div class="porc"><span>Porciones</span>${pasoNum('Porciones', p, 'porc')}</div></header><ul class="lista-i">${pl.partes.map(x => { const t = !x.sin && !x.falta, ct = x.j && x.j !== x.i ? ctd(x.n, ING[x.j].u) : ctd(x.q, ING[x.i].u); return `<li class="${t ? 'si' : ''}"><i>${t ? ico('check') : ''}</i><span>${esc(ING[x.j || x.i].n)}${x.falta ? ' <small>No lo tienes</small>' : x.sin ? ' <small>Opcional, se hace sin esto</small>' : x.j !== x.i ? ` <small>En vez de ${esc(nom(x.i))}</small>` : ''}</span><b>${esc(ct)}</b></li>`; }).join('')}</ul><p class="nota">${pl.ok ? (sin.length ? `La puedes hacer hoy sin ${esc(sin.join(', '))}. Salta ese ingrediente en los pasos.` : 'Tienes todo para esta receta.') : `Con tu despensa no sale: hace falta ${esc(falta.join(', '))}. Si lo tienes en casa, márcalo.`}</p>${pl.ok ? '' : `<div class="chips">${pl.falta.map(i => chip(ING[i].n, 'ing', false, { id: i })).join('')}</div>`}</section>
+  <section><h2>Preparación</h2>${r.pasos.length ? `<ol class="pasos">${r.pasos.map(t => `<li><span>${esc(t)}</span></li>`).join('')}</ol>` : `<p class="nota">No anotaste la preparación. Puedes añadirla cuando quieras.</p>`}${r.pasos.length && p !== (r.para || 4) ? `<p class="nota">Los tiempos y las cantidades de agua de los pasos son para ${r.para || 4} porciones. Ajústalos a tu olla.</p>` : ''}</section>
+  <div class="acc">${r.mia ? `<a class="btn" href="#editar-${esc(id)}">${ico('lapiz')}<span>Editar mi receta</span></a>` : `<a class="btn" href="#version-${esc(id)}">${ico('lapiz')}<span>Hacer mi versión</span></a>${boton(S.prefs.noPlatos.includes(id) ? 'Volver a incluir este plato' : 'No me gusta, no lo pongas', 'nogusta', { c: 'texto', d: { id } })}`}${r.ia || r.mia ? boton('Eliminar esta receta', 'borrar-receta', { c: 'texto', i: 'basura', d: { id } }) : ''}</div>${credito(r)}</div></article>`;
+}
+
+/* ---------- lo mío: gustos, recetas e ingredientes propios ---------- */
+function vMios() {
+  const mias = Object.values(S.misRecetas), favs = S.favs.map(rec).filter(r => r && !r.mia), no = S.prefs.noPlatos.map(rec).filter(Boolean), ings = Object.values(ING).filter(i => i.mio);
+  const tarj = l => `<div class="rejilla">${l.map(r => tarjetaReceta(r, r.ia ? ' · IA' : '', S.favs.includes(r.id))).join('')}</div>`;
+  return `<header class="cab"><div><h1>Mis platos</h1><p>Lo que añades aquí sale más en tus menús, siempre que tengas los ingredientes.</p></div></header>
+  <section class="banda"><h2>Platos que me gustan</h2>${favs.length ? tarj(favs) : '<p>Escoge los que más comen en tu casa y los pongo más a menudo.</p>'}${boton('Añadir platos que me gustan', 'gustos', { c: 'lleno', i: 'corazon' })}</section>
+  <section class="banda"><h2>Mis recetas</h2>${mias.length ? tarj(mias) : '<p>Guarda las recetas que haces en casa. Con el nombre y los ingredientes basta.</p>'}<a class="btn lleno" href="#nueva">${ico('mas')}<span>Añadir mi receta</span></a></section>
+  <section class="banda"><h2>Mis ingredientes</h2>${ings.length ? `<div class="chips">${ings.map(i => `<button type="button" class="chip" data-a="editar" data-id="${esc(i.id)}">${esc(i.n)}${ico('lapiz')}</button>`).join('')}</div>` : '<p>Si algo que usas no está en la despensa, añádelo.</p>'}${boton('Añadir ingrediente', 'nuevo', { c: 'lleno', i: 'mas' })}</section>
+  ${no.length ? `<section class="banda"><h2>No me los pongas</h2><p>Toca uno para que vuelva a salir.</p><div class="chips">${no.map(r => `<button type="button" class="chip" data-a="nogusta" data-id="${esc(r.id)}" aria-label="Volver a incluir ${esc(r.n)}">${esc(r.n)}${ico('cerrar')}</button>`).join('')}</div></section>` : ''}`;
+}
+function listaGustos(t) {
+  const q = quitaTildes(t.trim()), si = new Set(posibles(entrada()).map(r => r.id));
+  const l = Object.values(recetas()).filter(r => permitida(r, S.prefs) && (!q || quitaTildes(r.n).includes(q))).sort((a, b) => enCocina(b, S.prefs) - enCocina(a, S.prefs) || si.has(b.id) - si.has(a.id)).slice(0, q ? 20 : 40);
+  return `${q ? `<li><button type="button" data-a="crear-plato"><span class="mas">${ico('mas')}</span><span><b>Añadir “${esc(t.trim())}” como plato mío</b><small>Pones los ingredientes y entra al menú</small></span></button></li>` : ''}${l.map(r => { const f = S.favs.includes(r.id); return `<li><button type="button" data-a="gusta" data-id="${esc(r.id)}" aria-pressed="${f}">${foto(r, 1)}<span><b>${esc(r.n)}</b><small>${r.min} min · ${si.has(r.id) ? 'Sale con tu despensa' : 'Te falta algún ingrediente'}</small></span><i class="fav-i">${ico('corazon')}</i></button></li>`; }).join('')}`;
+}
+const hojaGustos = () => abrirHoja('Platos que me gustan', `<p>Toca los que te gustan. Si no está, escribe el nombre y añádelo.</p><label class="busca">${ico('buscar')}<input id="busca-g" type="search" placeholder="Escribe un plato" aria-label="Escribe un plato" maxlength="70" autocomplete="off"></label><ul class="ops gustos" id="gustos">${listaGustos('')}</ul>${boton('Listo', 'cerrar', { c: 'lleno grande' })}`);
+
+const unidades = (i, u) => { const l = i ? [i.u, ...Object.keys(i.alt)] : UNIDADES; return l.map(k => `<option value="${k}" ${k === u ? 'selected' : ''}>${k === 'ud' ? 'unidad' : k}</option>`).join(''); };
+const filaIng = (i, q, op) => `<li class="fi"><label>Ingrediente<input name="ri" list="dl-ing" maxlength="50" autocomplete="off" value="${esc(i ? i.n : '')}"></label><label>Cantidad<input name="rq" type="number" inputmode="decimal" min="0" step="any" placeholder="Al gusto" value="${q || ''}"></label><label>Unidad<select name="ru">${unidades(i, i?.u)}</select></label><label class="check"><input name="ro" type="checkbox" ${op ? 'checked' : ''}> Se puede hacer sin esto</label>${icoBtn('basura', 'Quitar ingrediente', 'quitar-fila')}<p class="nota" role="status"></p></li>`;
+function vForm(id, version) {
+  const r = id && rec(id); if (id && (!r || !version && !r.mia)) return vacio('No encontré esa receta', 'Puede que la hayas eliminado.', `<a class="btn lleno" href="#mios"><span>Ver mis platos</span></a>`);
+  const para = r?.para || (r ? 4 : S.prefs.personas), k = para / 4, pais = r ? paisesDe(r)[0] : S.prefs.paises[0] || 'otros', nombre = r ? r.n + (version ? ' a mi manera' : '') : V.nombre || '';
+  V.nombre = ''; V.foto = r && !version ? S.fotos[id] || null : null;
+  const filas = r ? r.ing.map(([i, q]) => filaIng(ING[i], +(q * k).toFixed(3), r.omite.includes(i))).join('') : filaIng() + filaIng() + filaIng();
+  return `<header class="cab"><div><h1>${r && !version ? 'Editar mi receta' : version ? 'Mi versión' : 'Añadir mi receta'}</h1><p>Con el nombre y los ingredientes basta. Lo demás es opcional.</p></div></header>
+  <form class="receta-f" data-f="receta" data-id="${esc(r && !version ? id : '')}">
+  <label>Nombre del plato<input id="r-n" name="n" required maxlength="70" value="${esc(nombre)}" autocomplete="off"></label>
+  <fieldset><legend>¿Cuándo lo comes?</legend><div class="acc"><label class="check"><input type="checkbox" name="d" ${r?.mom.includes('d') ? 'checked' : ''}> Desayuno</label><label class="check"><input type="checkbox" name="ac" ${!r || r.mom.includes('a') ? 'checked' : ''}> Almuerzo o cena</label></div></fieldset>
+  <div class="tres"><label>Porciones<input name="para" type="number" inputmode="numeric" min="1" max="50" required value="${para}"></label><label>Minutos<input name="min" type="number" inputmode="numeric" min="1" max="600" value="${r?.min || 30}"></label><label>Cocina<select name="pais">${Object.entries(PAISES).map(([c, n]) => `<option value="${c}" ${c === pais ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
+  <fieldset><legend>Ingredientes</legend><p class="nota">Escribe cualquier cosa. Si no está en el catálogo, la añado a tus ingredientes. Sin cantidad, solo reviso que lo tengas.</p><ul id="filas">${filas}</ul>${boton('Añadir otro ingrediente', 'otra-fila', { i: 'mas' })}<datalist id="dl-ing">${Object.values(ING).map(i => `<option value="${esc(i.n)}">`).join('')}</datalist></fieldset>
+  <label>Preparación (opcional)<textarea name="pasos" rows="5" maxlength="4000" placeholder="Escribe un paso en cada línea">${esc((r?.pasos || []).join('\n'))}</textarea></label>
+  <fieldset><legend>Foto (opcional)</legend><div id="r-foto">${V.foto ? `<img src="${esc(V.foto)}" alt="Tu foto" width="240" height="180">` : ''}</div><label class="btn archivo">${ico('mas')}<span>Escoger una foto</span><input id="r-img" type="file" accept="image/*"></label><p class="nota">Tu foto se guarda solo en este dispositivo. Sin foto, uso la de un plato parecido.</p></fieldset>
+  ${r && !version ? '' : '<label class="check"><input type="checkbox" name="tengo"> Tengo todos estos ingredientes en casa</label>'}
+  <p id="r-e" class="error" role="alert"></p>
+  <div class="fija"><button class="btn lleno grande" type="submit"><span>Guardar receta</span></button><a class="btn" href="#${r && !version ? 'receta-' + esc(id) : 'mios'}"><span>Cancelar</span></a></div></form>`;
+}
+// La foto del catálogo que más se parece, por nombre e ingredientes.
+function fotoParecida(n, ids) {
+  const w = quitaTildes(n).split(/\W+/).filter(x => x.length > 3), p = r => { const t = quitaTildes(r.n), k = r.ing.map(([i]) => i).filter(i => !ING[i].b), c = k.filter(i => ids.includes(i) || ids.some(j => ING[j].como === i)).length; return w.filter(x => t.includes(x)).length * .5 + c / (k.length + ids.length - c || 1) * 2; };
+  return Object.values(RECETAS).reduce((a, b) => p(b) > p(a) ? b : a).foto;
+}
+async function leerFoto(f) {
+  const b = await createImageBitmap(f), W = 640, H = 480, e = Math.max(W / b.width, H / b.height), c = Object.assign(document.createElement('canvas'), { width: W, height: H });
+  c.getContext('2d').drawImage(b, (W - b.width * e) / 2, (H - b.height * e) / 2, b.width * e, b.height * e);
+  return c.toDataURL('image/jpeg', .72);
 }
 
 /* ---------- generar y preferencias ---------- */
@@ -323,16 +381,35 @@ const ACC = {
   resolver: () => resolver(), arreglar, 'ir-despensa': () => { cerrarHoja(); ir('despensa'); }, cerrar: cerrarHoja,
   modo: d => abrirHoja(MODOS[d.v].n, `<p>${MODOS[d.v].d}. ¿Para cuándo?</p><div class="col">${boton('Solo para hoy', 'solo-hoy', { c: 'lleno grande', d: { v: d.v } })}${boton('Para toda la semana', 'semana-modo', { c: 'grande', d: { v: d.v } })}</div>${S.menu ? '<p class="nota">“Solo para hoy” deja igual los demás días.</p>' : ''}`),
   'solo-hoy': d => soloHoy(d.v), 'semana-modo': d => crear(7, d.v), barajar: () => crear(S.menu.dias.length, S.menu.modo, S.menu.dias[0].f < hoy() ? hoy() : S.menu.dias[0].f),
-  deshacer: () => { const u = V.undo; if (!u) return; u.claves.forEach(k => S[k] = u[k]); guardar(...u.claves); V.undo = null; V.resultado = null; aviso('Listo, como estaba'); pinta(); },
+  deshacer: () => { const u = V.undo; if (!u) return; u.claves.forEach(k => S[k] = u[k]); registrar(S.misIng); guardar(...u.claves); V.undo = null; V.resultado = null; aviso('Listo, como estaba'); pinta(); },
   ing: d => {
     const x = S.despensa[d.id];
-    if (x && (x.propio || x.q != null)) { V.undo = { despensa: copia(S.despensa), claves: ['despensa'] }; delete S.despensa[d.id]; aviso(`Quité ${x.n || ING[d.id].n}`, true); }
+    if (x && x.q != null) { V.undo = { despensa: copia(S.despensa), claves: ['despensa'] }; delete S.despensa[d.id]; aviso(`Quité ${x.n || ING[d.id].n}`, true); }
     else if (x) delete S.despensa[d.id]; else S.despensa[d.id] = { id: d.id, q: null };
     guardar('despensa'); pinta();
     document.querySelectorAll(`#hoja [data-a="ing"][data-id="${CSS.escape(d.id)}"]`).forEach(b => b.setAttribute('aria-pressed', !!S.despensa[d.id]));
   },
   paquete: d => { const p = PAQUETES.find(x => x.id === d.id), t = p.ids.every(i => S.despensa[i]); V.undo = { despensa: copia(S.despensa), claves: ['despensa'] }; p.ids.forEach(i => { if (t) delete S.despensa[i]; else S.despensa[i] ||= { id: i, q: null }; }); guardar('despensa'); pinta(); aviso(t ? `Quité ${p.n}` : `Añadí ${p.n}. Desmarca lo que no tengas.`, true); },
   editar: d => hojaIngrediente(d.id), nuevo: () => hojaIngrediente(), quitar: d => { V.undo = { despensa: copia(S.despensa), claves: ['despensa'] }; delete S.despensa[d.id]; guardar('despensa'); cerrarHoja(); pinta(); aviso('Ingrediente eliminado', true); },
+  'borrar-ing': d => {
+    const l = usadoEn(d.id); if (l.length) return aviso(`Lo usa tu receta “${l[0].n}”. Quítalo de ahí primero.`);
+    V.undo = { misIng: copia(S.misIng), despensa: copia(S.despensa), prefs: copia(S.prefs), claves: ['misIng', 'despensa', 'prefs'] };
+    delete S.misIng[d.id]; delete S.despensa[d.id]; S.prefs.excluir = S.prefs.excluir.filter(x => x !== d.id); registrar(S.misIng);
+    guardar('misIng', 'despensa', 'prefs'); cerrarHoja(); pinta(); aviso('Ingrediente eliminado', true);
+  },
+  gustos: hojaGustos, 'crear-plato': () => { V.nombre = may($('#busca-g').value.trim()); cerrarHoja(); ir('nueva'); },
+  gusta: d => { S.favs = alterna(S.favs, d.id); guardar('favs'); $(`#gustos [data-id="${CSS.escape(d.id)}"]`).setAttribute('aria-pressed', S.favs.includes(d.id)); pinta(); },
+  nogusta: d => {
+    const p = S.prefs, pon = !p.noPlatos.includes(d.id), n = rec(d.id).n;
+    V.undo = { prefs: copia(p), favs: [...S.favs], menu: copia(S.menu), claves: ['prefs', 'favs', 'menu'] };
+    p.noPlatos = alterna(p.noPlatos, d.id); if (pon) S.favs = S.favs.filter(x => x !== d.id);
+    // Si estaba en el menú, pone otro en su lugar.
+    if (pon && S.menu) { let k = 0; const dias = copia(S.menu.dias); dias.forEach(x => { for (const m of 'dac') if (x[m]?.r === d.id && !x[m].ok && x.f >= hoy()) { delete x[m]; k++; } }); if (k) S.menu.dias = reparar(dias, S.menu.modo, S.menu.personas).dias; }
+    guardar('prefs', 'favs', 'menu'); V.ctx = null; if (ruta() === 'receta-' + d.id && pon) ir('recetas'); else pinta();
+    aviso(pon ? `No pongo más “${n}”` : `“${n}” vuelve a salir`, true);
+  },
+  'otra-fila': () => { $('#filas').insertAdjacentHTML('beforeend', filaIng()); $('#filas li:last-child input').focus(); },
+  'quitar-fila': (d, b) => { b.closest('li').remove(); if (!$('#filas li')) $('#filas').innerHTML = filaIng(); },
   vaciar: () => { V.undo = { despensa: copia(S.despensa), claves: ['despensa'] }; S.despensa = {}; guardar('despensa'); pinta(); aviso('Vacié tu despensa', true); },
   cat: d => { V.cat = d.v; pinta(); }, filtro: d => { V.filtro = d.v; V.veces = 24; pinta(); }, masrec: () => { V.veces += 24; pinta(); },
   vista: d => { V.vista = d.v; pinta(); }, sem: d => { V.sem = Math.max(0, V.sem + +d.v); pinta(); }, dia: d => { V.dia = d.v; pinta(); if (innerWidth < 760) $('.detalle')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); },
@@ -352,14 +429,14 @@ const ACC = {
     if (!S.menu || S.menu.dias.at(-1).f < hoy()) return abrirHoja('Primero crea un menú', `<p>Cuando tengas un menú activo podrás colocar esta receta en el día que quieras.</p>${boton('Resuélvelo por mí', 'resolver', { c: 'lleno', i: 'chispa' })}`);
     abrirHoja('Poner en mi menú', `<form data-f="ponermenu" data-id="${esc(d.id)}"><label>Día<select id="pm-n" name="n">${S.menu.dias.map((x, n) => x.f >= hoy() ? `<option value="${n}">${largo(x.f)}</option>` : '').join('')}</select></label><label>Comida<select id="pm-x" name="x">${[...r.mom].map(x => `<option value="${x}">${MOM[x]}</option>`).join('')}</select></label><button class="btn lleno" type="submit"><span>Poner “${esc(r.n)}”</span></button></form>`);
   },
-  'borrar-receta': d => { V.undo = { misRecetas: { ...S.misRecetas }, favs: [...S.favs], claves: ['misRecetas', 'favs'] }; delete S.misRecetas[d.id]; S.favs = S.favs.filter(x => x !== d.id); guardar('misRecetas', 'favs'); ir('recetas'); aviso('Receta eliminada', true); },
+  'borrar-receta': d => { V.undo = { misRecetas: { ...S.misRecetas }, favs: [...S.favs], fotos: { ...S.fotos }, claves: ['misRecetas', 'favs', 'fotos'] }; delete S.fotos[d.id]; delete S.misRecetas[d.id]; S.favs = S.favs.filter(x => x !== d.id); guardar('misRecetas', 'favs', 'fotos'); ir('mios'); aviso('Receta eliminada', true); },
   gdias: d => { V.gen.dias = +d.v; pinta(); }, gmodo: d => { V.gen.modo = d.v; pinta(); }, generar: () => crear(V.gen.dias, V.gen.modo, V.gen.inicio),
   personas: d => pref('personas', Math.min(20, Math.max(1, S.prefs.personas + +d.v))), tiempo: d => pref('tiempo', +d.v), pais: d => pref('paises', d.v ? alterna(S.prefs.paises, d.v) : []),
   dieta: d => pref('dietas', alterna(S.prefs.dietas, d.v)), incluir: d => pref('excluir', S.prefs.excluir.filter(x => x !== d.v)),
   momento: d => { const m = alterna(S.prefs.momentos, d.v); if (!m.length) return aviso('Deja al menos una comida'); pref('momentos', ['d', 'a', 'c'].filter(x => m.includes(x))); },
   copia: () => copiar(exportar(), 'Copia lista. Pégala en una nota para guardarla.'),
   restaurar: () => abrirHoja('Restaurar una copia', `<form data-f="restaurar"><label>Pega aquí tu copia<textarea id="rest" name="t" rows="6" required></textarea></label><p class="nota">Reemplaza la información actual.</p><button class="btn lleno" type="submit"><span>Restaurar</span></button></form>`),
-  borrar: () => abrirHoja('¿Borrar toda tu información?', `<p>Se eliminan tu despensa, menús, favoritas, recetas y preferencias. No se puede deshacer.</p><div class="col">${boton('Borrar todo', 'borrar-si', { c: 'peligro grande' })}${boton('Mejor no', 'cerrar', { c: 'grande' })}</div>`),
+  borrar: () => abrirHoja('¿Borrar toda tu información?', `<p>Se eliminan tu despensa, menús, favoritas, recetas, ingredientes, fotos y preferencias. No se puede deshacer.</p><div class="col">${boton('Borrar todo', 'borrar-si', { c: 'peligro grande' })}${boton('Mejor no', 'cerrar', { c: 'grande' })}</div>`),
   'borrar-si': () => { borrarTodo(); V.undo = null; V.resultado = null; cerrarHoja(); ir('inicio'); aviso('Todo borrado'); },
   reusar: d => { const m = S.historial[d.id]; estrenar(copia(m.dias).map((x, n) => { const y = { f: masDias(hoy(), n) }; for (const k of 'dac') if (x[k] && rec(x[k].r)) y[k] = { r: x[k].r }; return y; }), m.modo, []); S.menu.paises = m.paises; const g = reparar(S.menu.dias, m.modo, S.menu.personas); S.menu.dias = g.dias; V.resultado.avisos = g.avisos; guardar('menu'); pinta(); },
   'borrar-hist': d => { V.undo = { historial: copia(S.historial), claves: ['historial'] }; S.historial.splice(+d.id, 1); guardar('historial'); pinta(); aviso('Menú eliminado', true); },
@@ -367,7 +444,7 @@ const ACC = {
   'ia-menu': () => conIA(async () => {
     pinta(); const g = V.gen, base = generar({ ...entrada(), dias: g.dias, modo: g.modo, inicio: g.inicio });
     if (!base.dias.some(d => d.d || d.a || d.c)) return noSale();
-    const j = await ia.pedir({ tipo: 'menu', dias: g.dias, estilo: MODOS[g.modo].n, pedido: g.pedido, prefs: S.prefs, despensa: despTxt(), posibles: posibles({ ...entrada(), recetas: RECETAS }).map(r => r.id) });
+    const j = await ia.pedir({ tipo: 'menu', dias: g.dias, estilo: MODOS[g.modo].n, pedido: g.pedido, prefs: S.prefs, despensa: despTxt(), gustan: S.favs.map(i => rec(i)?.n).filter(Boolean), posibles: posibles({ ...entrada(), recetas: RECETAS }).map(r => r.id) });
     const { dias, cambios } = leerMenu(j, base.dias, entrada()), f = generar({ ...entrada(), previos: dias, modo: g.modo, inicio: g.inicio });
     estrenar(f.dias, g.modo, cambios ? [...f.avisos, `${plural(cambios, 'plato lo escogió', 'platos los escogió')} el motor local porque la opción de la IA no salía con tu despensa.`] : f.avisos, 'Creado con IA. ');
   }),
@@ -376,18 +453,46 @@ function pref(k, v) { S.prefs[k] = v; guardar('prefs'); pinta(); }
 
 const FORM = {
   ingrediente(f, d) {
-    const n = (d.n || '').trim(), id = f.dataset.id, q = d.q === '' ? null : Math.max(0, +d.q);
-    const igual = !id && Object.values(ING).find(i => quitaTildes(i.n) === quitaTildes(n));
-    if (id && !S.despensa[id]?.propio) S.despensa[id] = { id, q: q == null ? null : +(q * (ING[id].alt[d.u] || 1)).toFixed(3) };
-    else if (igual) S.despensa[igual.id] = { id: igual.id, q: d.u === igual.u ? q : igual.alt[d.u] && q != null ? q * igual.alt[d.u] : null };
+    const id = f.dataset.id, n = (d.n || '').trim(), q = d.q === '' ? null : Math.max(0, +d.q);
+    const pon = i => S.despensa[i.id] = { id: i.id, q: q == null ? null : +(q * (d.u === i.u ? 1 : i.alt[d.u] || 1)).toFixed(3) };
+    if (id && !ING[id].mio) pon(ING[id]);
     else {
       if (!n) return;
-      const k = id || 'mio-' + Date.now().toString(36), como = d.como || undefined;
-      // Con equivalente, solo se descuenta la cantidad si la unidad es la misma.
-      if (como && q != null && d.u !== ING[como].u) { const c = ING[como].alt[d.u]; if (!c) { aviso(`Para usarlo como ${ING[como].n.toLowerCase()}, anota la cantidad en ${ING[como].u === 'ud' ? 'unidades' : ING[como].u}, o déjala vacía.`); return; } S.despensa[k] = { id: k, n, cat: d.cat, u: ING[como].u, q: q * c, como, propio: 1 }; }
-      else S.despensa[k] = { id: k, n, cat: d.cat, u: d.u, q, como, propio: 1 };
+      const igual = buscaIng(n);
+      if (!id && igual) {
+        if (q != null && d.u !== igual.u && !igual.alt[d.u]) return aviso(`${igual.n} ya existe y se mide en ${igual.u === 'ud' ? 'unidades' : igual.u}. Anota la cantidad así o déjala vacía.`);
+        if (d.tengo) pon(igual); V.buscaD = ''; guardar('despensa'); cerrarHoja(); pinta(); return aviso(`${igual.n} ya estaba en el catálogo.${d.tengo ? ' Lo marqué.' : ''}`);
+      }
+      const k = id || 'mio-' + Date.now().toString(36), viejo = S.misIng[id] || {}, fijo = id && usadoEn(id).length, como = fijo ? viejo.como : d.como || undefined, c = ING[como];
+      if (c && q != null && d.u !== c.u && !c.alt[d.u]) return aviso(`Para usarlo como ${c.n.toLowerCase()}, anota la cantidad en ${c.u === 'ud' ? 'unidades' : c.u}, o déjala vacía.`);
+      S.misIng[k] = { id: k, n, cat: d.cat, u: fijo ? ING[id].u : c ? c.u : d.u, como, m: CONTIENE.map(([m]) => m).filter(m => d['m-' + m]).join('') || undefined };
+      registrar(S.misIng); Object.values(S.misRecetas).forEach(preparar);
+      if (d.tengo) pon(ING[k]); else delete S.despensa[k];
     }
-    V.buscaD = ''; guardar('despensa'); cerrarHoja(); pinta(); aviso(igual ? `${igual.n} ya estaba en el catálogo. Lo marqué.` : 'Guardado');
+    V.buscaD = ''; guardar('misIng', 'despensa'); cerrarHoja(); pinta(); aviso('Guardado');
+  },
+  receta(f, d) {
+    const error = t => { $('#r-e').textContent = t; $('#r-e').scrollIntoView({ block: 'center' }); }, id = f.dataset.id || 'mia-' + Date.now().toString(36);
+    const filas = [...f.querySelectorAll('.fi')].map(l => ({ n: $('[name=ri]', l).value.trim(), q: Math.max(0, +$('[name=rq]', l).value || 0), u: $('[name=ru]', l).value, op: $('[name=ro]', l).checked })).filter(x => x.n);
+    if (!d.n.trim()) return error('Escribe el nombre del plato.');
+    if (!filas.length) return error('Añade al menos un ingrediente.');
+    if (filas.every(x => x.op)) return error('Al menos un ingrediente tiene que ser necesario.');
+    if (!d.d && !d.ac) return error('Marca si es para desayuno, almuerzo o cena.');
+    const para = Math.max(1, +d.para || 4), ing = [], op = []; let nuevos = 0;
+    for (const x of filas) {
+      let i = buscaIng(x.n);
+      if (!i) { const k = 'mio-' + Date.now().toString(36) + nuevos++; S.misIng[k] = { id: k, n: may(x.n), cat: 'Otros', u: x.u }; registrar(S.misIng); i = ING[k]; }
+      const q = +(x.q * (x.u === i.u ? 1 : i.alt[x.u] || 1) * 4 / para).toFixed(4), ya = ing.find(y => y[0] === i.id);
+      if (ya) ya[1] += q; else { ing.push([i.id, q]); if (x.op) op.push(i.id); }
+    }
+    S.misRecetas[id] = preparar({ id, mia: 1, n: d.n.trim(), desc: S.misRecetas[id]?.desc || 'Receta de tu casa.', mom: (d.d ? 'd' : '') + (d.ac ? 'ac' : ''), min: Math.min(600, Math.max(1, Math.round(+d.min) || 30)), para, tags: d.pais === 'otros' ? [] : [d.pais], ing, op, pasos: d.pasos.split('\n').map(p => p.replace(/^\s*(\d+[.)]|[-•])\s*/, '').trim()).filter(Boolean).slice(0, 30), foto: fotoParecida(d.n, ing.map(x => x[0])) });
+    if (d.tengo) ing.forEach(([i]) => S.despensa[i] ||= { id: i, q: null });
+    if (!f.dataset.id) S.favs = [...S.favs, id];
+    const antes = S.fotos[id]; if (V.foto) S.fotos[id] = V.foto;
+    guardar('misIng', 'misRecetas', 'favs', 'despensa');
+    let nota = nuevos ? `Guardada, con ${plural(nuevos, 'ingrediente nuevo', 'ingredientes nuevos')}` : 'Receta guardada';
+    if (V.foto && V.foto !== antes && !guardar('fotos')) { if (antes) S.fotos[id] = antes; else delete S.fotos[id]; guardar('fotos'); nota += '. La foto no cupo en este dispositivo.'; }
+    ir('receta-' + id); aviso(nota);
   },
   ponermenu(f, d) {
     const n = +d.n, id = f.dataset.id;
@@ -397,14 +502,14 @@ const FORM = {
   restaurar(f, d) { try { importar(d.t); cerrarHoja(); ir('inicio'); aviso('Copia restaurada'); } catch { aviso('Ese texto no es una copia válida de Menú Fácil'); } },
   'ia-receta': (f, d) => conIA(async () => {
     $('#ia-b').disabled = true; $('#ia-e').textContent = 'Pensando la receta. Puede tardar hasta un minuto.';
-    const r = leerReceta(await ia.pedir({ tipo: 'receta', pedido: d.t, prefs: S.prefs, despensa: despTxt(), tengo: Object.keys(existencias(S.despensa)) }), S.prefs, S.despensa);
+    const r = leerReceta(await ia.pedir({ tipo: 'receta', pedido: d.t, prefs: S.prefs, despensa: despTxt(), gustan: S.favs.map(i => rec(i)?.n).filter(Boolean), tengo: Object.keys(existencias(S.despensa)) }), S.prefs, S.despensa);
     S.misRecetas[r.id] = r; guardar('misRecetas'); cerrarHoja(); ir('receta-' + r.id); aviso('Receta creada y guardada');
   }),
 };
 
 document.addEventListener('click', e => {
   if (e.target.id === 'hoja') return cerrarHoja();
-  const b = e.target.closest('[data-a]'); if (b && !b.disabled) ACC[b.dataset.a]?.({ ...b.dataset });
+  const b = e.target.closest('[data-a]'); if (b && !b.disabled) ACC[b.dataset.a]?.({ ...b.dataset }, b);
 });
 document.addEventListener('submit', e => { const f = e.target.closest('[data-f]'); if (!f) return; e.preventDefault(); FORM[f.dataset.f](f, Object.fromEntries(new FormData(f))); });
 document.addEventListener('input', e => {
@@ -412,16 +517,28 @@ document.addEventListener('input', e => {
   if (id === 'busca-d') { V.buscaD = v; $('#lista-d').innerHTML = listaDespensa(); }
   if (id === 'busca-r') { V.buscaR = v; V.veces = 24; $('#lista-r').innerHTML = listaRecetas(); }
   if (id === 'busca-c') { const q = quitaTildes(v.trim()); $('#ops').innerHTML = ops.filter(a => quitaTildes(a.r.n).includes(q)).slice(0, 12).map(opcion).join('') || '<li class="nota">Ese plato no sale con lo que queda en tu despensa.</li>'; }
+  if (id === 'busca-g') $('#gustos').innerHTML = listaGustos(v);
   if (id === 'pedido') V.gen.pedido = v;
+});
+// En el formulario de receta, Enter pasa al siguiente ingrediente en vez de guardar a medias.
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target.closest?.('.receta-f') || e.target.tagName !== 'INPUT') return;
+  e.preventDefault(); const l = e.target.closest('.fi'); if (!l) return;
+  if (l.nextElementSibling) $('input', l.nextElementSibling).focus(); else ACC['otra-fila']();
 });
 document.addEventListener('change', e => {
   const { id, value: v } = e.target;
   if (id === 'excluir' && v) pref('excluir', [...S.prefs.excluir, v]);
+  if (e.target.name === 'ri') {
+    const l = e.target.closest('.fi'), i = buscaIng(v), u = $('[name=ru]', l); u.innerHTML = unidades(i, u.value);
+    $('.nota', l).textContent = !v.trim() ? '' : i ? (quitaTildes(i.n) !== quitaTildes(v.trim()) ? `Uso “${i.n}” del catálogo.` : '') : 'Nuevo: lo añado a tus ingredientes. Si hay alergias en casa, edítalo luego y marca qué contiene.';
+  }
+  if (id === 'r-img' && e.target.files[0]) leerFoto(e.target.files[0]).then(x => { V.foto = x; $('#r-foto').innerHTML = `<img src="${x}" alt="Tu foto" width="240" height="180">`; }).catch(() => aviso('No pude leer esa foto. Prueba con otra.'));
   if (id === 'finde') pref('finde', e.target.checked);
   if (id === 'inicio-g') V.gen.inicio = v >= hoy() ? v : hoy();
 });
 
 pinta();
-conectarNube(nuevo => { if (nuevo || ruta() === 'ajustes') pinta(); });
+conectarNube(nuevo => { if (!enForm() && (nuevo || ruta() === 'ajustes')) pinta(); });
 ia.detectar().then(v => { if (v && ['recetas', 'generar', 'ajustes'].includes(ruta()) && !document.activeElement?.matches('input,textarea,select')) pinta(); });
 if (!window.claude && 'serviceWorker' in navigator && self === top) navigator.serviceWorker.register('sw.js').catch(() => {});

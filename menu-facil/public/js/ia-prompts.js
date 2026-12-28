@@ -16,6 +16,7 @@ Tiempo máximo entre semana: ${+p.tiempo ? +p.tiempo + ' minutos' : 'sin límite
 Restricciones obligatorias: ${dietas.join(', ') || 'ninguna'}
 Ingredientes prohibidos: ${lista(p.excluir, 40).map(i => ING[i]?.n || i).join(', ') || 'ninguno'}
 Cocina preferida: ${lista(p.paises, 8).map(x => PAISES[x]).filter(Boolean).join(', ') || 'mezcla de todos los países'}
+Platos que le gustan: ${lista(d.gustan, 30).join(', ') || 'no ha dicho'}
 Ingredientes en casa: ${lista(d.despensa, 200).join(', ') || 'ninguno marcado'}`;
 }
 

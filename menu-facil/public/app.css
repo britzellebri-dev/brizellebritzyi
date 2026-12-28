@@ -17,7 +17,7 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 #barra{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) var(--lat) 8px;background:var(--crema);border-bottom:1px solid var(--beige)}
 .marca{font:400 23px/1 var(--h);text-decoration:none;color:var(--oliva2);margin-right:auto;padding:10px 0;white-space:nowrap}
 #barra nav{display:none}#barra .btn{display:none}
-#tabs{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);background:var(--blanco);border-top:1px solid var(--beige);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+#tabs{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:var(--blanco);border-top:1px solid var(--beige);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
 #tabs a{display:grid;justify-items:center;gap:2px;padding:7px 0 6px;font-size:13px;text-decoration:none;color:var(--gris);border-radius:12px}
 #tabs a[aria-current]{color:var(--oliva2);font-weight:650;background:var(--salvia)}
 main{max-width:1240px;margin:auto;padding:24px var(--lat) 40px;display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
@@ -123,3 +123,13 @@ dialog{border:0;padding:0;background:var(--crema);color:inherit;width:100%;max-w
 .seg button{flex:0 1 auto;min-width:min-content;padding-inline:14px}
 .dia:not(.con){min-height:40px}
 @media(min-width:960px){.filtros .scroll{flex-wrap:wrap}.semana .plato .ib{width:34px;height:34px}.semana .plato .ib svg{width:16px}}
+
+.pasos li>span{overflow-wrap:anywhere}#tabs span{white-space:nowrap}@media(max-width:350px){#tabs{padding-inline:2px}#tabs a{font-size:12px}}
+.gustos li>button{grid-template-columns:76px 1fr 44px}.gustos .fav-i{display:grid;place-items:center;color:var(--oliva2)}.gustos [aria-pressed=true]{background:var(--salvia)}.gustos [aria-pressed=true] .fav-i svg{fill:var(--oliva);stroke:var(--oliva)}.gustos .mas{width:76px;height:76px;place-items:center;background:var(--beige)}
+.receta-f{display:grid;gap:26px;max-width:760px}.receta-f label:not(.check):not(.btn){display:grid;gap:6px;font-weight:600}.receta-f fieldset{justify-items:stretch}.receta-f fieldset>.btn{justify-self:start}.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+#filas{display:grid;gap:10px}.fi{display:grid;grid-template-columns:1fr 1fr 44px;gap:10px;background:var(--blanco);border-radius:var(--r);padding:14px}.fi>label:first-child{grid-column:1/-1}.fi input:not([type=checkbox]),.fi select{background:var(--crema)}.fi .check{grid-column:1/-1;grid-row:3}.fi>.ib{align-self:end;grid-column:3;grid-row:2;margin-bottom:3px}.fi .nota{grid-column:1/-1}.fi .nota:empty{display:none}
+@media(min-width:700px){.fi{grid-template-columns:2fr 1fr 1fr 44px}.fi>label:first-child{grid-column:auto}.fi .check{grid-row:2}.fi>.ib{grid-column:4;grid-row:1}}
+.archivo{position:relative;cursor:pointer}.archivo input{position:absolute;inset:0;opacity:0;cursor:pointer}.archivo:focus-within{outline:3px solid var(--oliva);outline-offset:2px}#r-foto img{border-radius:var(--r)}
+.error{color:var(--peligro);font-weight:600}.error:empty{display:none}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.hoja-b label.check,.receta-f label.check{display:flex;font-weight:400}
+form input,form select,form textarea{font-weight:400}

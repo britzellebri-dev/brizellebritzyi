@@ -161,6 +161,28 @@ export const SUST = Object.fromEntries(Object.entries({
   mantequilla: 'aceite', 'aceite-oliva': 'aceite', 'salsa-tomate': 'tomate-triturado:.3 salsa-pasta', 'salsa-pasta': 'tomate-triturado:.3 salsa-tomate:1.2', 'tomate-triturado': 'salsa-pasta:3.3 salsa-tomate:3.5 tomate:6',
   yuca: 'yautia batata', yautia: 'yuca batata', batata: 'yautia yuca', fresas: 'berries guineos:1.5', berries: 'fresas guineos:1.5', azucar: 'miel', miel: 'azucar', limon: 'vinagre', vinagre: 'limon:.5', crema: 'leche',
 }).map(([k, v]) => [k, v.split(' ').map(x => { const [i, f] = x.split(':'); return [i, +(f || 1)]; })]));
+// Suma al catálogo los ingredientes creados por la persona. Con equivalente (`como`), sustituyen a ese ingrediente
+// en las recetas y heredan sus alérgenos.
+export function registrar(mios, sumar) {
+  if (!sumar) {
+    for (const k in SUST) SUST[k] = SUST[k].filter(([i]) => !ING[i]?.mio);
+    for (const k in ING) if (ING[k].mio) delete ING[k];
+  }
+  for (const x of Object.values(mios || {})) {
+    if (!x?.id || !x.n || (ING[x.id] && !ING[x.id].mio)) continue;
+    const c = ING[x.como]?.mio ? null : ING[x.como];
+    ING[x.id] = { id: x.id, n: x.n, cat: CATS.includes(x.cat) ? x.cat : 'Otros', u: c ? c.u : x.u || 'ud', q: 1, p: 1, pk: '', m: [...new Set(((c?.m || '') + (x.m || '')).replace('b', ''))].join(''), b: false, alt: c ? c.alt : {}, como: c?.id, mio: 1 };
+    if (c && !SUST[c.id]?.some(([i]) => i === x.id)) (SUST[c.id] ||= []).unshift([x.id, 1]);
+  }
+}
+// Encuentra un ingrediente por como la gente lo escribe: "huevo", "Habichuelas", "pollo".
+const llano = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, ' ');
+const singular = s => s.split(' ').map(p => p.replace(/(?<=[aeiou])s$/, '').replace(/(?<=[lnrd])es$/, '')).join(' ');
+export function buscaIng(t) {
+  const q = singular(llano(t)); if (!q) return null;
+  const l = Object.values(ING);
+  return l.find(i => singular(llano(i.n)) === q) || l.find(i => singular(llano(i.n.replace(/\(.*?\)/, ''))) === q) || l.find(i => !i.mio && singular(i.id.replace(/-/g, ' ')) === q) || null;
+}
 // Se pueden dejar fuera y el plato sigue saliendo. Los condimentos básicos (marca b) también.
 export const OMISIBLES = 'ajo cebolla pimiento cilantro albahaca limon tomate zanahoria aguacate lechuga pepino miel caldo-pollo caldo-vegetal crema parmesano queso queso-pais setas yogur maiz mazorca calabaza repollo guisantes habichuelas-tiernas'.split(' ');
 // Un guiso sin ninguno de estos no sabe a nada.

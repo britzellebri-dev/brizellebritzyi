@@ -1,6 +1,6 @@
 # Menú Fácil
 
-Aplicación web que organiza desayuno, almuerzo y cena para 7, 15 o 30 días solo con lo que hay en casa, sin comprar nada. Tiene despensa, generador de menús, calendario semanal y mensual, 143 recetas de siete países (50 puertorriqueñas), selector de cocina por país o mixta, seis modos especiales, favoritas e historial.
+Aplicación web que organiza desayuno, almuerzo y cena para 7, 15 o 30 días solo con lo que hay en casa, sin comprar nada. Tiene despensa, generador de menús, calendario semanal y mensual, 143 recetas de siete países (50 puertorriqueñas), selector de cocina por país o mixta, seis modos especiales, favoritas e historial. Cada persona puede añadir sus recetas, ingredientes y platos que le gustan, o vetar los que no.
 
 ## Probarla
 
@@ -42,6 +42,10 @@ Un plato entra al menú solo si todos sus ingredientes principales están marcad
 ## Añadir un país
 
 Agrega su código a `PAISES` en `ingredientes.js` y ponlo como etiqueta en sus recetas de `recetas.js`. Para una semana sin mucha repetición hacen falta unos 4 desayunos y 10 platos de almuerzo y cena.
+
+## Lo que añade cada persona
+
+Los ingredientes propios se guardan en `misIng` y `registrar()` los suma al catálogo. Las recetas propias van en `misRecetas` con `mia: 1`; se rigen por la misma regla de la despensa y no dependen del país escogido. Las fotos propias (`fotos`) se reducen a 640 × 480 y se quedan en el dispositivo.
 
 ## Límites
 

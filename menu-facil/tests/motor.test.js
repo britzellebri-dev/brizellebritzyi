@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { RECETAS } from '../public/js/recetas.js';
-import { ING, DIETAS, PAQUETES, SUPUESTOS, SUST, PAISES, paisesDe } from '../public/js/ingredientes.js';
+import { RECETAS, preparar } from '../public/js/recetas.js';
+import { ING, DIETAS, PAQUETES, SUPUESTOS, SUST, PAISES, paisesDe, registrar, buscaIng } from '../public/js/ingredientes.js';
 import { CREDITOS } from '../public/js/creditos.js';
 import { generar, alternativas, plan, existencias, imposibles, posibles, preguntas, MODOS, PREFS, num, cant, masDias } from '../public/js/gen.js';
 
@@ -120,3 +120,27 @@ test('cambiar un plato ofrece primero la cocina elegida', () => {
   for (const a of alternativas(o, m.dias, 1, 'c').slice(0, 5)) assert.ok(paisesDe(a.r).includes('mx'), a.r.id);
 });
 test('cantidades legibles', () => { assert.equal(num(1.5), '1½'); assert.equal(num(.98), '1'); assert.equal(cant(2, 'taza'), '2 tazas'); assert.equal(cant(3, 'ud'), '3'); });
+
+test('reconoce ingredientes como se escriben', () => {
+  for (const [t, id] of [['huevo', 'huevos'], ['Habichuelas', 'habichuelas'], ['pollo', 'pollo'], ['LIMÓN', 'limon'], ['Plátano maduro', 'maduros'], ['tomates', 'tomate'], ['aceite', 'aceite']]) assert.equal(buscaIng(t)?.id, id, t);
+  assert.equal(buscaIng('apio'), null); assert.equal(buscaIng('  '), null);
+});
+test('ingrediente propio: sustituye a su equivalente, hereda alérgenos y se puede borrar', () => {
+  registrar({ q: { id: 'mio-q', n: 'Queso de cabra', como: 'queso', cat: 'Otros' }, a: { id: 'mio-a', n: 'Apio', u: 'ud' } });
+  const r = RECETAS.arepas, q = existencias(desp('masarepa', 'mio-q')); assert.ok(plan(r, q, 1).partes.some(x => x.j === 'mio-q'));
+  assert.ok(!plan(r, q, 1, { ...PREFS, dietas: ['sin-lacteos'] }).partes.some(x => x.j === 'mio-q'));
+  registrar({}); assert.ok(!ING['mio-q'] && !SUST.queso.some(([i]) => i === 'mio-q'));
+});
+test('receta propia: solo sale si están sus ingredientes, sin importar el país', () => {
+  registrar({ a: { id: 'mio-a', n: 'Apio', u: 'ud' } });
+  const mia = preparar({ id: 'mia-1', mia: 1, n: 'Arroz con apio', mom: 'ac', min: 20, tags: ['mx'], ing: [['arroz', 2], ['mio-a', 0], ['ajo', 1]], op: ['ajo'], pasos: [], foto: 'arroz-frito' });
+  const o = { ...base, recetas: { ...RECETAS, 'mia-1': mia }, dias: 7, favs: ['mia-1'] };
+  assert.ok(!platos(generar({ ...o, despensa: chica })).includes('mia-1'));
+  assert.ok(platos(generar({ ...o, despensa: { ...chica, ...desp('mio-a') } })).includes('mia-1'));
+  registrar({});
+});
+test('los platos que gustan salen más y los vetados nunca', () => {
+  const cuenta = favs => [1, 2, 3, 4, 5, 6].reduce((t, semilla) => t + platos(generar({ ...base, dias: 7, semilla, favs })).filter(i => ['mofongo-pollo', 'pastelon', 'carne-guisada'].includes(i)).length, 0);
+  assert.ok(cuenta(['mofongo-pollo', 'pastelon', 'carne-guisada']) > cuenta([]) + 5, `${cuenta(['mofongo-pollo', 'pastelon', 'carne-guisada'])} ${cuenta([])}`);
+  const no = ['arroz-huevo', 'mamposteao']; for (const i of platos(generar({ ...base, dias: 15, despensa: chica, prefs: { ...PREFS, noPlatos: no } }))) assert.ok(!no.includes(i));
+});
