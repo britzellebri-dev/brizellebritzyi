@@ -1,6 +1,6 @@
 # Menú Fácil
 
-Aplicación web que organiza desayuno, almuerzo y cena para 7, 15 o 30 días con lo que hay en casa. Tiene despensa, generador de menús, calendario semanal y mensual, 131 recetas de siete países (38 puertorriqueñas), selector de cocina por país o mixta, lista de compras, seis modos especiales, favoritas e historial.
+Aplicación web que organiza desayuno, almuerzo y cena para 7, 15 o 30 días solo con lo que hay en casa, sin comprar nada. Tiene despensa, generador de menús, calendario semanal y mensual, 143 recetas de siete países (50 puertorriqueñas), selector de cocina por país o mixta, seis modos especiales, favoritas e historial.
 
 ## Probarla
 
@@ -27,13 +27,17 @@ La función `/api/ia` no tiene usuarios. En Netlify acepta 10 peticiones por min
 
 | Archivo | Qué hace |
 |---|---|
-| `public/js/ingredientes.js` | Catálogo de ingredientes, precios, paquetes y dietas |
+| `public/js/ingredientes.js` | Catálogo, sustitutos, ingredientes omisibles, paquetes y dietas |
 | `public/js/recetas.js` | Recetas con cantidades para 4 y pasos |
-| `public/js/gen.js` | Generador, alternativas y lista de compras |
+| `public/js/gen.js` | Generador, alternativas y revisión contra la despensa |
 | `public/js/ia-prompts.js` | Peticiones a la IA y validación de sus respuestas |
 | `public/js/estado.js` | Guardado en el dispositivo o en la cuenta de claude.ai |
 | `public/js/ui.js`, `public/js/app.js` | Componentes y pantallas |
 | `netlify/functions/ia.mjs` | Llamada a la API de Claude |
+
+## La regla de la despensa
+
+Un plato entra al menú solo si todos sus ingredientes principales están marcados y alcanzan. La app da por hecho agua, sal y aceite (`SUPUESTOS`). Si falta algo, prueba un sustituto que esté marcado (`SUST`); si es un condimento o vegetal prescindible (`OMISIBLES`, y `LIBRE` o `CLAVE` por receta), lo omite y la receta lo indica. Una comida sin opciones queda vacía y la app pregunta por otros ingredientes que quizás ya estén en casa.
 
 ## Añadir un país
 
@@ -41,7 +45,7 @@ Agrega su código a `PAISES` en `ingredientes.js` y ponlo como etiqueta en sus r
 
 ## Límites
 
-- Los precios son estimados, no de una tienda. Se cambian en `ingredientes.js`.
+- El modo “Tengo poco dinero” ordena los platos con costos de referencia de `ingredientes.js`; la app no los muestra.
 - Los datos se guardan en el navegador de cada dispositivo. No hay cuentas; Preferencias permite copiar y restaurar todo.
 - Las fotos vienen de Flickr con licencia libre (`public/js/creditos.js` y la pantalla Créditos). Algunas son de referencia y la receta lo indica.
 - Las fuentes, Marcellus y Figtree, usan la licencia OFL incluida en `public/fonts/`.

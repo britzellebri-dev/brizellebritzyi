@@ -3,7 +3,7 @@
 import { PREFS } from './gen.js';
 import { preparar } from './recetas.js';
 import { ING } from './ingredientes.js';
-const VACIO = () => ({ despensa: {}, prefs: { ...PREFS }, favs: [], menu: null, historial: [], misRecetas: {}, marcadas: {}, extras: [] });
+const VACIO = () => ({ despensa: {}, prefs: { ...PREFS }, favs: [], menu: null, historial: [], misRecetas: {} });
 export const S = VACIO();
 const CLAVES = Object.keys(S), P = 'menufacil:', T = {};
 export let guardado = 'dispositivo';
@@ -48,7 +48,7 @@ export async function conectarNube(alCambiar) {
       const s = snap[i], x = s.exists ? s.data() : null;
       if (x && T[k] >= INICIO) { // editado aquí antes de conectar: une en vez de pisar lo de la cuenta
         const v = normal(k, JSON.parse(x.v));
-        if (['despensa', 'misRecetas', 'marcadas'].includes(k)) S[k] = { ...v, ...S[k] };
+        if (['despensa', 'misRecetas'].includes(k)) S[k] = { ...v, ...S[k] };
         if (k === 'favs') S.favs = [...new Set([...S.favs, ...v])];
         if (k === 'historial') S.historial = [...S.historial, ...v.filter(m => !S.historial.some(y => y.id === m.id))].slice(0, 12);
         guardar(k); nuevo = true;

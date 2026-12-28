@@ -29,7 +29,7 @@ export const vacio = (t, d, acc = '') => `<div class="vacio"><h2>${esc(t)}</h2><
 export const tarjetaReceta = (r, extra = '', fav = false) => `<article class="receta"><a href="#receta-${esc(r.id)}">${foto(r)}<h3>${esc(r.n)}</h3></a><p>${r.min} min${paisesDe(r)[0] === 'otros' ? '' : ' · ' + paisesDe(r).map(p => PAISES[p]).slice(0, 2).join(' y ')}${r.tags.includes('sano') ? ' · Saludable' : ''}${extra}</p>${icoBtn('corazon', fav ? 'Quitar de favoritas' : 'Guardar en favoritas', 'fav', { id: r.id }, 'fav' + (fav ? ' on' : ''))}</article>`;
 export function credito(r) {
   const c = CREDITOS[r.foto]; if (!c) return '';
-  return `<p class="nota">${c.ref || r.ia ? 'Foto de referencia: el plato puede verse distinto. ' : ''}Foto: <a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.a)}</a>, <a href="${esc(c.lu)}" target="_blank" rel="noopener">${esc(c.l)}</a>, recortada.</p>`;
+  return `<p class="nota">${c.ref || r.ia || r.foto !== r.id ? 'Foto de referencia: el plato puede verse distinto. ' : ''}Foto: <a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.a)}</a>, <a href="${esc(c.lu)}" target="_blank" rel="noopener">${esc(c.l)}</a>, recortada.</p>`;
 }
 const hoja = () => $('#hoja');
 export function abrirHoja(titulo, cuerpo, c = '') {

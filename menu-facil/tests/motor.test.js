@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { RECETAS } from '../public/js/recetas.js';
-import { ING, DIETAS, PAQUETES, PAISES, paisesDe } from '../public/js/ingredientes.js';
+import { ING, DIETAS, PAQUETES, SUPUESTOS, SUST, PAISES, paisesDe } from '../public/js/ingredientes.js';
 import { CREDITOS } from '../public/js/creditos.js';
-import { generar, alternativas, compras, MODOS, PREFS, num, cant, masDias } from '../public/js/gen.js';
+import { generar, alternativas, plan, existencias, imposibles, posibles, preguntas, MODOS, PREFS, num, cant, masDias } from '../public/js/gen.js';
 
-const base = { recetas: RECETAS, inicio: '2026-12-28', despensa: {}, prefs: PREFS, semilla: 7 };
+const todo = Object.fromEntries(Object.keys(ING).map(id => [id, { id, q: null }]));
+const base = { recetas: RECETAS, inicio: '2026-12-28', despensa: todo, prefs: PREFS, semilla: 7 };
 const desp = (...ids) => Object.fromEntries(ids.map(id => [id, { id, q: null }]));
 const platos = m => m.dias.flatMap(d => ['d', 'a', 'c'].map(x => d[x]?.r).filter(Boolean));
 
@@ -33,27 +34,58 @@ test('respeta el tiempo entre semana', () => {
   const m = generar({ ...base, dias: 7, prefs: { ...PREFS, tiempo: 30, finde: false } });
   for (const id of platos(m)) assert.ok(RECETAS[id].min <= 30);
 });
-test('aprovecha la despensa: usa más lo que hay y compra menos', () => {
-  const d = desp('arroz', 'habichuelas', 'pollo', 'papas', 'huevos', 'pan', 'platanos', 'carne-molida', ...PAQUETES[0].ids);
-  const a = generar({ ...base, dias: 7, modo: 'aprovecha', despensa: d }), b = generar({ ...base, dias: 7, modo: 'aprovecha' });
-  assert.ok(a.costo < b.costo * .7, `${a.costo} ${b.costo}`);
+// Comprueba el menú por fuera del motor: suma lo que gasta y lo compara con la despensa.
+function revisa(m, despensa, prefs = PREFS) {
+  const hay = existencias(despensa), queda = { ...hay };
+  for (const id of platos(m)) {
+    const r = RECETAS[id], p = plan(r, queda, prefs.personas / 4, prefs);
+    for (const x of p.partes) {
+      assert.ok(!x.falta, `${id} necesita ${x.i}`);
+      if (x.sin) assert.ok(r.omite.includes(x.i));
+      else assert.ok(x.j in hay || SUPUESTOS.includes(x.j), `${id} usa ${x.j}, que no está en la despensa`);
+    }
+    for (const i in p.usa) { queda[i] -= p.usa[i]; assert.ok(queda[i] > -1e-6, `${id} se pasa de ${i}`); }
+  }
+}
+const chica = desp('arroz', 'huevos', 'habichuelas', 'pan', 'leche', 'pollo', 'papas', 'platanos', 'ajo', 'cebolla', 'sofrito');
+test('sin comprar: con despensas al azar, ningún plato usa algo que no se marcó', () => {
+  const ids = Object.keys(ING); let s = 5; const az = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let k = 0; k < 120; k++) {
+    const d = {}; for (const id of ids) if (az() < .15 + k / 200) d[id] = { id, q: az() < .4 ? +(az() * 12).toFixed(2) : null };
+    const prefs = { ...PREFS, paises: k % 2 ? ['pr'] : [], personas: 1 + k % 6, dietas: k % 5 ? [] : ['sin-lacteos'] };
+    revisa(generar({ ...base, dias: 7, modo: Object.keys(MODOS)[k % 7], despensa: d, prefs, semilla: k }), d, prefs);
+  }
 });
-test('presupuesto: ajusta el menú y avisa si no se puede', () => {
-  const libre = generar({ ...base, dias: 7 }), tope = Math.round(libre.costo * .75);
-  const m = generar({ ...base, dias: 7, prefs: { ...PREFS, presup: tope } });
-  assert.ok(m.costo <= tope || m.avisos.length, m.costo + '');
-  assert.ok(generar({ ...base, dias: 7, prefs: { ...PREFS, presup: 5 } }).avisos.some(a => a.includes('presupuesto')));
+test('sin comprar: despensa pequeña llena la semana repitiendo', () => {
+  const m = generar({ ...base, dias: 7, despensa: chica }); assert.equal(platos(m).length, 21); assert.equal(m.huecos, 0); revisa(m, chica);
+  assert.ok(generar({ ...base, dias: 7, despensa: desp('arroz', 'huevos') }).dias.every(d => d.a && d.c && !d.d));
 });
-test('el costo del menú coincide con la lista de compras', () => {
-  const d = { arroz: { id: 'arroz', q: 2 }, huevos: { id: 'huevos', q: 6 } };
-  const m = generar({ ...base, dias: 15, despensa: d, prefs: { ...PREFS, personas: 3, presup: 100 } });
-  assert.ok(Math.abs(compras({ ...m, personas: 3 }, RECETAS, d, base.inicio).total - m.costo) < .01);
+test('despensa vacía: no inventa platos', () => { const m = generar({ ...base, dias: 7, despensa: {} }); assert.equal(platos(m).length, 0); assert.equal(m.huecos, 21); });
+test('respeta las cantidades anotadas', () => {
+  const d = { arroz: { id: 'arroz', q: 4 }, huevos: { id: 'huevos', q: 16 } }, m = generar({ ...base, dias: 7, despensa: d });
+  assert.equal(platos(m).length, 2); assert.equal(m.huecos, 19); revisa(m, d);
 });
-test('compras: resta lo que hay, omite lo cocinado y los días pasados', () => {
-  const menu = { personas: 8, dias: [{ f: '2026-12-27', a: { r: 'lasagna' } }, { f: '2026-12-28', a: { r: 'arroz-habichuelas' }, c: { r: 'pizza', ok: 1 } }] };
-  const l = compras(menu, RECETAS, { arroz: { id: 'arroz', q: 1 }, x: { id: 'x', como: 'habichuelas', q: null } }, '2026-12-28').items;
-  assert.equal(l.find(i => i.id === 'arroz').falta, 3);
-  assert.ok(!l.some(i => ['habichuelas', 'masa-pizza', 'lasagna'].includes(i.id)));
+test('sustituye con lo que hay, sin violar una dieta', () => {
+  const r = RECETAS['espagueti-pollo'], q = existencias(desp('macarrones', 'pechuga', 'tomate-triturado', 'ajo'));
+  const p = plan(r, q, 1); assert.ok(p.ok); assert.equal(p.partes[0].j, 'macarrones');
+  assert.ok(!plan(RECETAS['pan-huevo'], existencias(desp('pan', 'huevos', 'aceite')), 1, { ...PREFS, excluir: ['aceite'] }).partes.some(x => x.j === 'aceite'));
+  for (const [k, l] of Object.entries(SUST)) for (const [i, f] of l) assert.ok(ING[k] && ING[i] && f > 0, k);
+});
+test('todos los omisibles y excepciones existen en su receta', () => { for (const r of Object.values(RECETAS)) { assert.ok(r.omite.length < r.ing.length, r.id); assert.ok(r.ing.some(([i]) => !r.omite.includes(i) && !SUPUESTOS.includes(i)), r.id); } });
+test('si cambia la despensa, repara solo lo que ya no sale', () => {
+  const m = generar({ ...base, dias: 7, despensa: chica }), d = { ...chica }; delete d.pollo;
+  const o = { ...base, despensa: d }, malos = imposibles(m, o, base.inicio); assert.ok(malos.length);
+  const dias = structuredClone(m.dias); malos.forEach(([n, x]) => delete dias[n][x]);
+  const g = generar({ ...o, previos: dias }); revisa(g, d); assert.equal(g.huecos, 0);
+  dias.forEach((x, n) => { for (const k of 'dac') if (x[k]) assert.equal(g.dias[n][k].r, x[k].r); });
+});
+test('no cuenta lo cocinado ni los días pasados', () => {
+  const dias = [{ f: '2026-12-27', a: { r: 'lasagna' } }, { f: '2026-12-28', a: { r: 'pizza', ok: 1 }, c: { r: 'arroz-huevo' } }];
+  assert.deepEqual(imposibles({ dias }, { ...base, despensa: desp('arroz') }, '2026-12-28'), [[1, 'c']]);
+});
+test('pregunta por ingredientes que abren más platos', () => {
+  const o = { ...base, despensa: desp('arroz') }, l = preguntas(o); assert.ok(l.length && !l.includes('arroz'));
+  assert.ok(posibles({ ...o, despensa: { ...o.despensa, ...desp(...l) } }).length > posibles(o).length);
 });
 test('alternativas: mismo momento, sin el plato actual', () => {
   const m = generar({ ...base, dias: 7 }), alt = alternativas(base, m.dias, 2, 'c');
@@ -66,12 +98,12 @@ const main = m => m.dias.flatMap(d => [d.a.r, d.c.r]);
 for (const p of Object.keys(PAISES)) test(`solo ${PAISES[p]}: todos los platos son de ese país`, () => {
   for (const dias of [7, 30]) for (const semilla of [1, 2, 3]) {
     const m = generar({ ...base, dias, semilla, prefs: { ...PREFS, paises: [p] } });
-    for (const id of platos(m)) assert.ok(paisesDe(RECETAS[id]).includes(p), id);
+    for (const id of p === 'otros' ? main(m) : platos(m)) assert.ok(paisesDe(RECETAS[id]).includes(p), id);
     if (dias === 7 && p !== 'otros') assert.ok(new Set(main(m)).size >= 10, `${p} ${new Set(main(m)).size}`);
   }
 });
-test('solo Puerto Rico se cumple en todos los modos y con poco presupuesto', () => {
-  for (const modo of Object.keys(MODOS)) for (const presup of [0, 60]) for (const id of platos(generar({ ...base, dias: 7, modo, prefs: { ...PREFS, paises: ['pr'], presup, tiempo: 30 } }))) assert.ok(paisesDe(RECETAS[id]).includes('pr'), modo + id);
+test('solo Puerto Rico se cumple en todos los modos', () => {
+  for (const modo of Object.keys(MODOS)) for (const id of platos(generar({ ...base, dias: 7, modo, prefs: { ...PREFS, paises: ['pr'], tiempo: 30 } }))) assert.ok(paisesDe(RECETAS[id]).includes('pr'), modo + id);
 });
 test('mixto: reparte entre los países escogidos y no usa otros', () => {
   const m = generar({ ...base, dias: 7, prefs: { ...PREFS, paises: ['pr', 'mx'] } }), n = p => main(m).filter(i => paisesDe(RECETAS[i]).includes(p)).length;

@@ -2,7 +2,7 @@
 // # id | nombre | momentos (d desayuno, a almuerzo, c cena) | minutos | etiquetas | descripción
 // Etiquetas: país (pr, do, mx, co, es, it, us; sin país = otras cocinas), sano, eco económica, nc casi sin cocinar
 // > ingrediente cantidad, ...   - paso
-import { ING } from './ingredientes.js';
+import { ING, OMISIBLES } from './ingredientes.js';
 const TEXTO = `
 # avena | Avena cremosa con fresas | d | 10 | sano eco do pr us | Cremosa, tibia y lista antes de que cuele el café.
 > avena 2, leche 4, fresas 1.5, canela 1, miel 2, sal 0.25
@@ -25,7 +25,7 @@ const TEXTO = `
 - Derrite la mantequilla a fuego medio-bajo y dora el jamón 2 minutos.
 - Añade los huevos y mueve despacio hasta que cuajen, unos 4 minutos.
 - Incorpora el queso, apaga y sirve sobre el pan tostado.
-# tostadas-francesas | Tostadas francesas con fresas | d | 20 | us | Doradas por fuera, suaves por dentro.
+# tostadas-francesas | Tostadas francesas | d | 20 | us | Doradas por fuera, suaves por dentro.
 > pan 8, huevos 3, leche 0.75, canela 1, vainilla 1, mantequilla 2, fresas 1.5, miel 3
 - Bate los huevos con la leche, la canela y la vainilla.
 - Remoja cada rebanada de pan unos segundos por lado.
@@ -124,7 +124,7 @@ const TEXTO = `
 - Añade la cebolla, el pimiento y el jamón picados, y el adobo. Dora 6 minutos.
 - Fríe los huevos aparte.
 - Sirve las papas con el huevo encima.
-# shakshuka | Shakshuka con espinaca | dc | 25 | sano eco | Huevos escalfados en salsa de tomate con especias.
+# shakshuka | Shakshuka | dc | 25 | sano eco | Huevos escalfados en salsa de tomate con especias.
 > tomate-triturado 1, huevos 6, espinaca 2, cebolla 1, pimiento 1, ajo 3, comino 1, aceite-oliva 2, sal 0.5
 - Sofríe la cebolla, el pimiento y el ajo en el aceite 5 minutos.
 - Añade el comino, el tomate y la sal. Cocina 8 minutos.
@@ -814,11 +814,83 @@ const TEXTO = `
 - Añade la salsa mexicana y el ketchup. Cocina 6 minutos. Si te gusta picante, usa salsa picante.
 - Echa los camarones y cocina 4 minutos, hasta que estén rosados y firmes.
 - Termina con limón y sirve.
+# arroz-huevo | Arroz blanco con huevo frito | ac | 25 | pr do eco | El que siempre resuelve. | bandeja-criolla
+> arroz 2, huevos 8, ajo 2, aceite 4, ketchup 2, sal 1.5
+- Sofríe el ajo, si tienes, en 2 cucharadas de aceite.
+- Añade el arroz, 3 tazas de agua y la sal. Hierve hasta que seque, tapa y cocina a fuego bajo 20 minutos.
+- Fríe los huevos en el resto del aceite y sírvelos sobre el arroz.
+# arroz-atun | Arroz con atún | ac | 35 | pr eco | De la alacena a la mesa. | arroz-frito
+> arroz 2, atun 3, sofrito 3, salsa-tomate 0.5, maiz 1, cebolla 0.5, sazon 1, aceite 2, sal 1
+- Sofríe el sofrito o la cebolla en el aceite 3 minutos con la salsa y el sazón.
+- Añade el arroz, 3 tazas de agua y la sal. Hierve hasta que seque.
+- Echa el atún escurrido y el maíz, mezcla, tapa y cocina a fuego bajo 20 minutos.
+# espagueti-atun | Espagueti con atún | ac | 25 | pr eco | Rápido, rendidor y con sabor a casa. | espagueti-do
+> pasta 1, atun 3, salsa-pasta 2, sofrito 2, ajo 2, cebolla 0.5, queso 0.5, aceite 2, sal 1
+- Hierve la pasta en agua con sal y guarda media taza del agua.
+- Sofríe el ajo, la cebolla y el sofrito en el aceite 3 minutos.
+- Añade la salsa, el atún escurrido y el agua de la pasta. Cocina 6 minutos.
+- Mezcla con la pasta y termina con queso.
+# espagueti-pollo | Espagueti con pollo | ac | 40 | pr eco | El de los cumpleaños y los domingos. | pollo-parmesana
+> pasta 1, pollo 1.5, salsa-pasta 2, sofrito 3, adobo 1, ajo 3, pimiento 0.5, queso 0.5, aceite 2, sal 1
+- Corta el pollo en trozos, sazónalo y dóralo en el aceite 8 minutos.
+- Añade el sofrito, el ajo y el pimiento, 3 minutos.
+- Echa la salsa y media taza de agua. Tapa y cocina 15 minutos, hasta que el pollo llegue a 165 °F.
+- Hierve la pasta, mézclala con la salsa y termina con queso.
+# arroz-carne-molida | Carne molida guisada con arroz | ac | 35 | pr eco | Con lo básico y mucho sazón. | carne-molida-papas
+> carne-molida 1, arroz 2, sofrito 3, salsa-tomate 1, cebolla 0.5, aceitunas 2, adobo 1, sazon 1, aceite 2, sal 1
+- Pon a hacer el arroz con 3 tazas de agua, la mitad de la sal y 1 cucharada de aceite.
+- Dora la carne en el resto del aceite 6 minutos y escurre la grasa.
+- Añade el sofrito, la cebolla, la salsa, las aceitunas y los sazones con media taza de agua.
+- Guisa 15 minutos, hasta 160 °F, y sirve con el arroz.
+# pollo-arroz | Pollo guisado con arroz blanco | ac | 45 | pr do eco | Salsa suficiente para mojar el arroz. | pollo-guisado
+> pollo 2, arroz 2, sofrito 3, salsa-tomate 1, cebolla 0.5, ajo 2, adobo 1, sazon 1, aceite 3, sal 1.5
+- Sazona el pollo y dóralo en 2 cucharadas de aceite, 8 minutos.
+- Añade el sofrito, la cebolla, el ajo, la salsa, el sazón y 1 taza de agua.
+- Tapa y guisa 30 minutos, hasta que el pollo llegue a 165 °F.
+- Mientras, haz el arroz con 3 tazas de agua y sal.
+# tostones-huevo | Tostones con huevo frito | dac | 20 | pr do eco | Crujientes por fuera, con yema encima. | mangu
+> platanos 3, huevos 8, ajo 1, queso-pais 4, aceite 6, sal 1
+- Pela los plátanos, córtalos en trozos y fríelos 3 minutos por lado.
+- Májalos y fríelos otra vez hasta que doren. Échales sal y ajo.
+- Fríe los huevos y sírvelos con los tostones y el queso.
+# vianda-huevo | Viandas con huevo hervido | dac | 35 | pr do eco sano | Sencillo, con mojito de ajo. | serenata
+> yuca 2, huevos 8, cebolla 1, ajo 2, aguacate 1, aceite-oliva 4, sal 1.5
+- Pela la vianda y hiérvela en agua con sal 25 minutos, hasta que esté blanda.
+- Hierve los huevos 10 minutos y pélalos.
+- Calienta el aceite con el ajo y la cebolla 3 minutos.
+- Sirve todo bañado con el aceite.
+# pan-huevo | Pan tostado con huevo | d | 10 | pr us eco | Listo antes de que cuele el café. | revoltillo
+> pan 8, huevos 6, mantequilla 2, queso 0.5, sal 0.5
+- Tuesta el pan con la mantequilla.
+- Bate los huevos con la sal y cuájalos en la sartén 4 minutos con el queso.
+- Sirve el huevo sobre el pan.
+# pan-queso | Sándwich de queso a la plancha | d | 8 | pr us eco | Tostado y derretido. | mallorca
+> pan 8, queso-lonjas 8, mantequilla 2
+- Unta la mantequilla por fuera del pan.
+- Rellena con el queso.
+- Tuesta en la sartén a fuego medio 3 minutos por lado, hasta que derrita.
+# avena-canela | Avena caliente con canela | d | 10 | pr do us eco sano | Lo básico, bien hecho. | avena
+> avena 2, leche 4, azucar 3, canela 1, sal 0.25
+- Hierve la leche con la canela y la sal. Si no tienes leche suficiente, completa con agua.
+- Añade la avena y cocina 5 minutos moviendo.
+- Endulza a gusto y sirve.
+# batida-guineo | Batida de guineo | d | 5 | pr us eco nc | Dos ingredientes y la licuadora. | batida-frutas
+> guineos 4, leche 3, vainilla 1, canela 0.5
+- Pela los guineos y ponlos en la licuadora.
+- Añade la leche, la vainilla y la canela.
+- Licúa un minuto con hielo, si te gusta fría.
 `;
 const PROTE = [['pollo', ['pollo', 'pechuga', 'pollo-asado']], ['res', ['carne-molida', 'bistec', 'carne-guisar', 'corned-beef']], ['cerdo', ['chuletas', 'pernil', 'cerdo', 'salchichas', 'chorizo', 'salami']],
   ['mar', ['pescado', 'chillo', 'salmon', 'bacalao', 'camarones', 'atun']], ['pavo', ['pavo-molido', 'pavo']], ['granos', ['habichuelas', 'habichuelas-negras', 'garbanzos', 'lentejas', 'gandules', 'tofu']], ['huevo', ['huevos']]];
 
+// Por receta: qué más se puede dejar fuera (LIBRE) y qué condimento o vegetal sí hace falta (CLAVE).
+const LIBRE = { 'avena-berries': 'canela', 'batida-tropical': 'china guineos', 'batida-frutas': 'avena', 'revoltillo': 'leche', 'tostadas-francesas': 'fresas', 'mallorca': 'huevos', 'frittata': 'leche', 'huevos-rancheros': 'habichuelas-negras', 'burrito-desayuno': 'papas', 'bowl-frutas': 'manzana', 'shakshuka': 'espinaca', 'arroz-habichuelas': 'papas', 'mamposteao': 'tocineta', 'pescado-viandas': 'batata platanos', 'sancocho': 'yautia', 'carne-guisada': 'pan-criollo', 'serenata': 'huevos', 'sopa-pollo-fideos': 'papas', 'garbanzos-guisados': 'papas pan-criollo', 'pernil-papas': 'huevos', 'salmon-esparragos': 'papas', 'ensalada-cesar': 'pan', 'salteado-pollo': 'espinaca', 'lentejas': 'papas tomate-triturado', 'hamburguesas': 'papas queso-lonjas', 'sopa-vegetales': 'calabacin macarrones habichuelas', 'crema-calabaza': 'pan-criollo', 'sandwich-club': 'queso-lonjas', 'albondigas': 'huevos arroz', 'tofu-salteado': 'habichuelas-tiernas', 'ensalada-griega': 'pan-criollo', 'frijoles-co': 'tocineta platanos', 'arroz-coco': 'platanos', 'lentejas-co': 'papas', 'sudado': 'yuca', 'gazpacho': 'pan', 'bacalao-tomate': 'pan-criollo', 'purgatorio': 'pan-criollo', 'pollo-parmesana': 'pasta', 'bistec-mexicana': 'habichuelas-negras', 'sopa-tortilla': 'tomate-triturado', 'enchiladas': 'tomate-triturado', 'tinga': 'tomate-triturado', 'pozole': 'tomate-triturado', 'camarones-diabla': 'habichuelas-negras', 'ricotta-miel': 'fresas' };
+const CLAVE = { 'omelette': 'aguacate tomate', 'frittata': 'tomate', 'yogur-granola': 'yogur', 'bowl-frutas': 'yogur', 'muffins-guineo': 'harina polvo-hornear', 'crema-maiz': 'azucar', 'farina': 'azucar canela', 'mangu': 'cebolla queso-pais', 'arepas': 'queso', 'tostada-aguacate': 'aguacate', 'quesadilla-huevo': 'queso', 'quesadillas-pollo': 'queso', 'crema-calabaza': 'calabaza', 'pimientos-rellenos': 'pimiento', 'alfredo-brocoli': 'crema parmesano', 'macarrones-queso': 'queso', 'ensalada-cesar': 'lechuga', 'ensalada-griega': 'lechuga', 'ensalada-atun': 'lechuga', 'wrap-pollo': 'lechuga', 'caprese': 'tomate', 'bowl-quinoa': 'aguacate', 'pan-tomate': 'tomate', 'gazpacho': 'tomate', 'bruschetta-huevo': 'tomate', 'risotto': 'setas parmesano', 'carbonara': 'parmesano', 'pavo-lechuga': 'lechuga', 'curry-garbanzos': 'curry', 'salteado-pollo': 'soya', 'tofu-salteado': 'soya', 'arroz-frito': 'soya', 'pollo-ajillo': 'ajo', 'camarones-ajillo': 'ajo', 'mofongo-pollo': 'ajo', 'mofongo-camarones': 'ajo', 'pollo-limon': 'limon', 'bistec-encebollado': 'cebolla', 'papas-chorreadas': 'queso tomate', 'pericos': 'tomate cebolla', 'bistec-mexicana': 'tomate', 'torrijas': 'azucar canela', 'ensaladilla': 'mayonesa guisantes', 'espagueti-do': 'salsa-tomate', 'pasta-marinara': 'tomate albahaca', 'pan-queso-huevo': 'queso-pais', 'ricotta-miel': 'miel', 'chilaquiles': 'queso', 'paella': 'pimiento', 'chili': 'queso', 'pizza': 'aceitunas', 'avena-canela': 'canela' };
+
 export function preparar(r) {
+  const libre = (LIBRE[r.id] || '').split(' '), clave = (CLAVE[r.id] || '').split(' ');
+  // En las recetas de la IA todo es necesario, salvo los condimentos.
+  r.omite = r.ing.map(([i]) => i).filter(i => !clave.includes(i) && (ING[i].b || libre.includes(i) || (!r.ia && OMISIBLES.includes(i))));
   r.marcas = [...new Set(r.ing.map(([i]) => ING[i].m).join(''))].join('').replace('b', '');
   r.prot = PROTE.find(([, l]) => r.ing.some(([i]) => l.includes(i)))?.[0] || 'vegetal';
   r.costo = r.ing.reduce((s, [i, q]) => s + q / ING[i].q * ING[i].p, 0) / 4;
@@ -827,8 +899,8 @@ export function preparar(r) {
 export const RECETAS = {};
 for (const b of TEXTO.trim().split(/^# /m).filter(Boolean)) {
   const [cab, ing, ...pasos] = b.trim().split('\n');
-  const [id, n, mom, min, tags, desc] = cab.split('|').map(s => s.trim());
-  RECETAS[id] = preparar({ id, n, mom, min: +min, tags: tags.split(' ').filter(Boolean), desc, foto: id,
+  const [id, n, mom, min, tags, desc, foto = id] = cab.split('|').map(s => s.trim());
+  RECETAS[id] = preparar({ id, n, mom, min: +min, tags: tags.split(' ').filter(Boolean), desc, foto,
     ing: ing.slice(2).split(', ').map(x => { const i = x.lastIndexOf(' '); const k = x.slice(0, i); if (!ING[k]) throw Error(`${id}: ingrediente ${k}`); return [k, +x.slice(i + 1)]; }),
     pasos: pasos.map(p => p.slice(2)) });
 }

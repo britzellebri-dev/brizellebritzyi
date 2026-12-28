@@ -151,6 +151,20 @@ export const PAQUETES = [
   { id: 'nevera', n: 'Nevera típica', d: 'Huevos, leche, queso, pan, vegetales y frutas', ids: ['huevos', 'leche', 'queso', 'queso-lonjas', 'jamon', 'mantequilla', 'pan', 'lechuga', 'tomate', 'zanahoria', 'pimiento', 'guineos', 'limon', 'yogur'] },
   { id: 'alacena', n: 'Alacena surtida', d: 'Pasta, latas, granos y avena', ids: ['arroz', 'pasta', 'macarrones', 'atun', 'habichuelas', 'habichuelas-negras', 'garbanzos', 'lentejas', 'avena', 'salsa-pasta', 'maiz', 'tomate-triturado', 'harina'] },
 ];
+// Lo único que la app da por hecho que hay en cualquier cocina (además de agua).
+export const SUPUESTOS = ['sal', 'aceite'];
+// Si falta uno, se usa otro de la despensa. [ingrediente, factor para convertir la cantidad]
+export const SUST = Object.fromEntries(Object.entries({
+  pollo: 'pechuga', pechuga: 'pollo', 'carne-molida': 'pavo-molido', 'pavo-molido': 'carne-molida', pavo: 'jamon',
+  pasta: 'macarrones', macarrones: 'pasta', pan: 'pan-criollo:.08', 'pan-criollo': 'pan:12', leche: 'leche-vegetal', 'leche-vegetal': 'leche',
+  queso: 'mozzarella queso-lonjas:4', mozzarella: 'queso queso-lonjas:4', 'queso-lonjas': 'queso:.25 mozzarella:.25', parmesano: 'queso', 'queso-pais': 'queso-lonjas mozzarella:.25',
+  mantequilla: 'aceite', 'aceite-oliva': 'aceite', 'salsa-tomate': 'tomate-triturado:.3 salsa-pasta', 'salsa-pasta': 'tomate-triturado:.3 salsa-tomate:1.2', 'tomate-triturado': 'salsa-pasta:3.3 salsa-tomate:3.5 tomate:6',
+  yuca: 'yautia batata', yautia: 'yuca batata', batata: 'yautia yuca', fresas: 'berries guineos:1.5', berries: 'fresas guineos:1.5', azucar: 'miel', miel: 'azucar', limon: 'vinagre', vinagre: 'limon:.5', crema: 'leche',
+}).map(([k, v]) => [k, v.split(' ').map(x => { const [i, f] = x.split(':'); return [i, +(f || 1)]; })]));
+// Se pueden dejar fuera y el plato sigue saliendo. Los condimentos básicos (marca b) también.
+export const OMISIBLES = 'ajo cebolla pimiento cilantro albahaca limon tomate zanahoria aguacate lechuga pepino miel caldo-pollo caldo-vegetal crema parmesano queso queso-pais setas yogur maiz mazorca calabaza repollo guisantes habichuelas-tiernas'.split(' ');
+// Un guiso sin ninguno de estos no sabe a nada.
+export const SABOR = ['sofrito', 'ajo', 'cebolla', 'salsa-tomate', 'tomate', 'tomate-triturado', 'salsa-pasta', 'salsa-mexicana', 'adobo', 'sazon', 'limon', 'curry', 'soya'];
 // Cocinas que se pueden escoger. El código es la etiqueta que llevan las recetas.
 export const PAISES = { pr: 'Puerto Rico', do: 'República Dominicana', mx: 'México', co: 'Colombia', es: 'España', it: 'Italia', us: 'Estados Unidos', otros: 'Otras cocinas' };
 export const paisesDe = r => { const l = r.tags.filter(t => PAISES[t]); return l.length ? l : ['otros']; };

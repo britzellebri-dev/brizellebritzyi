@@ -1,17 +1,17 @@
 // Motor local de menús. Funciones puras: sin pantalla, sin red, sin almacenamiento.
-import { ING, DIETAS, PAISES, paisesDe } from './ingredientes.js';
+import { ING, DIETAS, PAISES, SUST, SUPUESTOS, SABOR, paisesDe } from './ingredientes.js';
 
 export const MOM = { d: 'Desayuno', a: 'Almuerzo', c: 'Cena' };
 export const MODOS = {
-  normal: { n: 'Equilibrado', d: 'Variado, con tus ingredientes y preferencias' },
+  normal: { n: 'Equilibrado', d: 'Variado, a tu gusto' },
   nococinar: { n: 'No quiero cocinar', d: 'Ensamblar o máximo 20 minutos' },
   barato: { n: 'Tengo poco dinero', d: 'Lo más económico y rendidor' },
   sano: { n: 'Quiero comer saludable', d: 'Vegetales, fibra y proteína magra' },
   rapido: { n: 'Tengo poco tiempo', d: 'Platos de 25 minutos o menos' },
   sorpresa: { n: 'Sorpréndeme', d: 'Platos que no esperabas' },
-  aprovecha: { n: 'Aprovecha lo que tengo', d: 'Comprar lo mínimo posible' },
+  aprovecha: { n: 'Aprovecha lo que tengo', d: 'Usar la mayor variedad de tu despensa' },
 };
-export const PREFS = { personas: 4, presup: 0, tiempo: 60, finde: true, dietas: [], excluir: [], paises: ['pr'], momentos: ['d', 'a', 'c'] };
+export const PREFS = { personas: 4, tiempo: 60, finde: true, dietas: [], excluir: [], paises: ['pr'], momentos: ['d', 'a', 'c'] };
 // Cocina elegida: lista de países; vacía = todas mezcladas.
 export const enCocina = (r, prefs) => !prefs.paises.length || paisesDe(r).some(p => prefs.paises.includes(p));
 export const nombreCocina = l => !l?.length ? 'Todos los países' : l.length > 3 ? `${l.length} países` : l.map(p => PAISES[p]).join(' + ');
@@ -38,40 +38,58 @@ export function permitida(r, prefs) {
   return ![...veto].some(m => r.marcas.includes(m)) && !r.ing.some(([i]) => prefs.excluir.includes(i));
 }
 
-const costoFalta = (id, falta) => falta > 1e-6 ? Math.ceil(falta / ING[id].q - 1e-6) * ING[id].p : 0;
-const costoIng = (id, need, stock) => costoFalta(id, need - (stock[id] || 0));
-
-export function cobertura(r, disponible, esc) {
-  let w = 0, ok = 0;
-  for (const [i, q] of r.ing) {
-    if (ING[i].b) continue;
-    const p = .6 + Math.min(3, q / ING[i].q * ING[i].p) * .5; w += p;
-    ok += p * Math.min(1, disponible(i) / (q * esc));
+/* Cómo se hace la receta con lo que queda en casa.
+   usa: { ingrediente: cantidad }, partes: qué pasa con cada ingrediente, falta: lo imprescindible que no hay. */
+export function plan(r, queda, esc, prefs = PREFS) {
+  const usa = {}, falta = [];
+  const vetada = i => prefs.excluir.includes(i) || DIETAS.some(d => prefs.dietas.includes(d.id) && [...d.m].some(m => ING[i].m.includes(m)));
+  const partes = r.ing.map(([i, q]) => {
+    for (const [j, f] of [[i, 1], ...(SUST[i] || [])]) {
+      const n = q * esc * f, van = usa[j] || 0;
+      if (j !== i && (vetada(j) || r.ing.some(x => x[0] === j) && !SUPUESTOS.includes(j))) continue;
+      if ((queda[j] || 0) - van >= n - 1e-6) { usa[j] = van + n; return { i, q: q * esc, j, n }; }
+      if (SUPUESTOS.includes(j)) return { i, q: q * esc, j, n, sup: 1 };
+    }
+    if (r.omite.includes(i)) return { i, q: q * esc, sin: 1 };
+    falta.push(i); return { i, q: q * esc, falta: 1 };
+  });
+  // Un guiso criollo necesita al menos algo que le dé sabor.
+  if (!falta.length && r.ing.some(x => x[0] === 'sofrito')) {
+    const s = partes.filter(p => SABOR.includes(p.i));
+    if (s.length && s.every(p => p.sin)) { falta.push(s[0].i); s[0].falta = 1; delete s[0].sin; }
   }
-  return w ? ok / w : 1;
+  return { usa, partes, falta, ok: !falta.length };
+}
+const gasta = (queda, p) => { for (const i in p.usa) queda[i] = Math.max(0, queda[i] - p.usa[i]); };
+
+export function cobertura(p) {
+  const l = p.partes.filter(x => !SUPUESTOS.includes(x.i));
+  return l.length ? l.reduce((t, x) => t + (x.sin || x.falta ? 0 : x.j === x.i ? 1 : .8), 0) / l.length : 1;
 }
 
 function contexto(o) {
   const prefs = { ...PREFS, ...o.prefs }, modo = o.modo || 'normal', esc = prefs.personas / 4;
-  const stock = existencias(o.despensa || {}), need = {};
+  const queda = existencias(o.despensa || {}), memo = new Map();
   const rnd = azar(o.semilla ?? 1), todas = Object.values(o.recetas).filter(r => permitida(r, prefs));
-  const disponible = i => { const s = stock[i] || 0, n = need[i] || 0; if (s >= n) return s - n; return Math.ceil((n - s) / ING[i].q - 1e-6) * ING[i].q - (n - s); };
-  const suma = (r, sg) => { for (const [i, q] of r.ing) need[i] = Math.max(0, (need[i] || 0) + sg * q * esc); };
-  const extra = r => r.ing.reduce((t, [i, q]) => t + costoIng(i, (need[i] || 0) + q * esc, stock) - costoIng(i, need[i] || 0, stock), 0);
-  return { prefs, modo, esc, stock, need, rnd, todas, disponible, suma, extra, avisos: new Set(), favs: o.favs || [], recientes: o.recientes || [] };
+  const c = { prefs, modo, esc, queda, rnd, todas, usados: new Set(), avisos: new Set(), favs: o.favs || [], recientes: o.recientes || [] };
+  c.plan = r => { let p = memo.get(r.id); if (!p) memo.set(r.id, p = plan(r, queda, esc, prefs)); return p; };
+  c.gasta = r => { const p = plan(r, queda, esc, prefs); gasta(queda, p); Object.keys(p.usa).forEach(i => c.usados.add(i)); memo.clear(); };
+  return c;
 }
+// Descuenta los platos ya puestos que faltan por cocinar.
+const reserva = (c, dias, recetas, hoy, salvo) => dias.forEach((d, k) => { for (const x of 'dac') if (d[x] && !d[x].ok && d.f >= hoy && !salvo?.(k, x) && recetas[d[x].r]) c.gasta(recetas[d[x].r]); });
 
 function candidatas(c, mom, fecha) {
-  let base = c.todas.filter(r => r.mom.includes(mom));
+  let base = c.todas.filter(r => r.mom.includes(mom) && c.plan(r).ok);
   const local = base.filter(r => enCocina(r, c.prefs));
   if (local.length >= 3) base = local;
-  else if (base.length > local.length) c.avisos.add(`Con tus restricciones hay muy pocos platos de ${MOM[mom].toLowerCase()} de la cocina que escogiste, así que completé con otros países.`);
+  else if (base.length > local.length) c.avisos.add('Con lo que tienes salen pocos platos de la cocina que escogiste, así que completé con otros países.');
   const dia = aFecha(fecha).getDay(), finde = dia === 0 || dia === 6;
   let max = c.prefs.tiempo && !(finde && c.prefs.finde) ? c.prefs.tiempo : 999;
   if (c.modo === 'rapido') max = Math.min(max, 25);
   if (c.modo === 'nococinar') max = Math.min(max, 20);
   let p = base.filter(r => r.min <= max);
-  if (c.modo === 'sano') { const s = p.filter(r => r.tags.includes('sano')); if (s.length >= 3) p = s; else if (base.length) c.avisos.add('Con tus restricciones hay pocos platos saludables, así que completé con otros.'); }
+  if (c.modo === 'sano') { const s = p.filter(r => r.tags.includes('sano')); if (s.length >= 3) p = s; else if (base.length) c.avisos.add('Con lo que tienes hay pocos platos saludables, así que completé con otros.'); }
   if (p.length < 3 && base.length > p.length) {
     c.avisos.add('Hay muy pocos platos dentro de tu límite de tiempo, así que incluí algunos un poco más largos.');
     p = [...base].sort((a, b) => a.min - b.min).slice(0, Math.max(6, p.length));
@@ -82,8 +100,9 @@ function candidatas(c, mom, fecha) {
 // dias: [{f, d, a, c}] con {r: id}. Puntúa la receta r para el día n y momento mom.
 function puntuar(c, r, dias, n, mom, recetas) {
   const m = c.modo, principal = mom !== 'd';
-  let s = cobertura(r, c.disponible, c.esc) * (m === 'aprovecha' ? 9 : m === 'sorpresa' ? 2 : 4.5);
-  s -= c.extra(r) / Math.max(1, c.esc) * (m === 'barato' ? .55 : m === 'aprovecha' ? .4 : .13);
+  const p = c.plan(r);
+  let s = cobertura(p) * (m === 'sorpresa' ? 2 : 4.5);
+  if (m === 'aprovecha') s += Object.keys(p.usa).filter(i => !ING[i].b && !c.usados.has(i)).length * 2.5;
   const margen = principal ? 12 : 6;
   const quiero = c.prefs.paises.length ? c.prefs.paises : Object.keys(PAISES), van = {}; let tot = 0;
   dias.forEach((d, k) => {
@@ -103,7 +122,7 @@ function puntuar(c, r, dias, n, mom, recetas) {
   });
   // Fuera de la cocina elegida solo entra lo imprescindible; entre varias, reparte los platos.
   const mios = paisesDe(r).filter(p => quiero.includes(p));
-  if (!mios.length) s -= 30;
+  if (!mios.length) s -= 7;
   else if (quiero.length > 1 && tot) s += Math.max(...mios.map(p => 1 / quiero.length - (van[p] || 0) / tot)) * 8;
   if (r.min > 90) s -= 2.5;
   if (c.favs.includes(r.id)) s += m === 'sorpresa' ? -1 : 1.2;
@@ -114,81 +133,53 @@ function puntuar(c, r, dias, n, mom, recetas) {
   return s;
 }
 
+// Menú solo con lo que hay en la despensa. `previos` son días ya hechos: se respetan sus platos y se llenan los huecos.
 export function generar(o) {
-  const c = contexto(o), dias = [];
-  for (let n = 0; n < o.dias; n++) {
-    const dia = { f: masDias(o.inicio, n) }; dias.push(dia);
+  const c = contexto(o), dias = o.previos ? o.previos.map(d => ({ ...d })) : Array.from({ length: o.dias }, (_, n) => ({ f: masDias(o.inicio, n) }));
+  if (o.previos) reserva(c, dias, o.recetas, o.inicio);
+  let huecos = 0;
+  dias.forEach((dia, n) => {
+    if (dia.f < o.inicio) return;
     for (const mom of 'dac') {
-      if (!c.prefs.momentos.includes(mom)) continue;
+      if (dia[mom] || !c.prefs.momentos.includes(mom)) continue;
       const cand = candidatas(c, mom, dia.f);
-      if (!cand.length) { c.avisos.add(`No tengo recetas de ${MOM[mom].toLowerCase()} que cumplan todas tus restricciones.`); continue; }
+      if (!cand.length) { huecos++; continue; }
       const j = c.modo === 'sorpresa' ? 5 : 1.6;
       let mejor, ms = -1e9;
       for (const r of cand) { const s = puntuar(c, r, dias, n, mom, o.recetas) + c.rnd() * j; if (s > ms) { ms = s; mejor = r; } }
-      dia[mom] = { r: mejor.id }; c.suma(mejor, 1);
+      dia[mom] = { r: mejor.id }; c.gasta(mejor);
     }
-  }
-  const limite = c.prefs.presup ? c.prefs.presup * o.dias / 7 : 0;
-  let costo = total(c);
-  if (limite && costo > limite) costo = abaratar(c, dias, o.recetas, limite, costo);
-  if (limite && costo > limite + .01) c.avisos.add(`Lo más bajo que logré es unos $${Math.round(costo)} en compras, por encima de tu presupuesto de $${Math.round(limite)}. Marca más ingredientes o prueba “Tengo poco dinero”.`);
-  return { dias, costo, avisos: [...c.avisos] };
-}
-const total = c => Object.keys(c.need).reduce((t, i) => t + costoIng(i, c.need[i], c.stock), 0);
-
-// Cambia platos caros por otros más económicos hasta entrar en el presupuesto.
-function abaratar(c, dias, recetas, limite, costo) {
-  for (let it = 0; it < 80 && costo > limite; it++) {
-    let mejor = null, mv = -.05;
-    dias.forEach((d, n) => {
-      for (const mom of 'dac') {
-        if (!d[mom]) continue;
-        const viejo = recetas[d[mom].r], ec = c.extra(viejo);
-        c.suma(viejo, -1); const base = c.extra(viejo);
-        for (const r of candidatas(c, mom, d.f)) {
-          if (r === viejo) continue;
-          let rep = 0;
-          dias.forEach((x, k) => { for (const y of 'dac') if (x[y]?.r === r.id) rep += k === n ? 99 : Math.abs(k - n) <= 3 ? 3 : .6; });
-          const v = c.extra(r) - base + rep;
-          if (v < mv) { mv = v; mejor = [d, mom, viejo, r]; }
-        }
-        c.suma(viejo, 1);
-      }
-    });
-    if (!mejor) break;
-    const [d, mom, v, r] = mejor;
-    c.suma(v, -1); c.suma(r, 1); d[mom] = { r: r.id }; costo = total(c);
-  }
-  return costo;
+  });
+  if (huecos) c.avisos.add(`${huecos === 1 ? 'Una comida quedó' : `${huecos} comidas quedaron`} sin plato porque tu despensa no alcanza.`);
+  const fuertes = dias.flatMap(d => [d.a?.r, d.c?.r]).filter(Boolean);
+  if (fuertes.length > 5 && new Set(fuertes).size <= fuertes.length / 2) c.avisos.add('Repetí platos porque con lo que marcaste salen pocos distintos. Mientras más marques, más variado sale.');
+  return { dias, huecos, avisos: [...c.avisos] };
 }
 
-// Opciones para cambiar un solo plato, de mejor a peor.
-export function alternativas(o, dias, n, mom) {
+// Platos pendientes que ya no se pueden hacer con la despensa: [[día, momento], ...]
+export function imposibles(menu, o, hoy) {
+  const c = contexto(o), malos = [];
+  menu.dias.forEach((d, n) => { for (const x of 'dac') { const r = d[x] && !d[x].ok && d.f >= hoy && o.recetas[d[x].r]; if (r) c.plan(r).ok ? c.gasta(r) : malos.push([n, x]); } });
+  return malos;
+}
+
+// Opciones para cambiar un solo plato, de mejor a peor. Solo las que se pueden hacer con lo que queda.
+export function alternativas(o, dias, n, mom, hoy = '') {
   const c = contexto(o), actual = dias[n][mom]?.r;
-  dias.forEach((d, k) => { for (const x of 'dac') if (d[x] && !d[x].ok && !(k === n && x === mom) && o.recetas[d[x].r]) c.suma(o.recetas[d[x].r], 1); });
-  return c.todas.filter(r => r.mom.includes(mom) && r.id !== actual)
-    .map(r => ({ r, s: puntuar(c, r, dias, n, mom, o.recetas) + c.rnd() * .5, cob: cobertura(r, c.disponible, c.esc) }))
+  reserva(c, dias, o.recetas, hoy, (k, x) => k === n && x === mom);
+  return c.todas.filter(r => r.mom.includes(mom) && r.id !== actual && c.plan(r).ok)
+    .map(r => ({ r, s: puntuar(c, r, dias, n, mom, o.recetas) + c.rnd() * .5 - (enCocina(r, c.prefs) ? 0 : 30), sin: c.plan(r).partes.filter(p => p.sin).map(p => p.i) }))
     .sort((a, b) => b.s - a.s);
 }
 
-// Lista de compras: lo que falta para las comidas pendientes desde `hoy`.
-export function compras(menu, recetas, despensa, hoy) {
-  const stock = existencias(despensa), need = {}, usos = {};
-  for (const d of menu.dias) {
-    if (d.f < hoy) continue;
-    for (const x of 'dac') {
-      const r = d[x] && !d[x].ok && recetas[d[x].r]; if (!r) continue;
-      for (const [i, q] of r.ing) { need[i] = (need[i] || 0) + q * menu.personas / 4; (usos[i] ||= new Set()).add(r.n); }
-    }
-  }
-  const items = [];
-  for (const i in need) {
-    const falta = need[i] - (stock[i] || 0);
-    if (falta <= 1e-6) continue;
-    const paq = Math.ceil(falta / ING[i].q - 1e-6);
-    items.push({ id: i, need: need[i], tengo: stock[i] || 0, falta, paq, precio: paq * ING[i].p, usos: [...usos[i]] });
-  }
-  return { items, total: items.reduce((t, x) => t + x.precio, 0), cubiertos: Object.keys(need).length - items.length };
+// Qué recetas salen ahora mismo con la despensa.
+export const posibles = o => { const c = contexto(o); return c.todas.filter(r => c.plan(r).ok); };
+
+// Ingredientes sin marcar que abrirían más platos. Sirve para preguntar "¿también tienes...?".
+export function preguntas(o, max = 8) {
+  const c = contexto(o), pts = {};
+  for (const r of c.todas) { const f = c.plan(r).falta; for (const i of f) if (!(i in c.queda)) pts[i] = (pts[i] || 0) + (enCocina(r, c.prefs) ? 1 : .3) / f.length ** 2; }
+  return Object.keys(pts).sort((a, b) => pts[b] - pts[a]).slice(0, max);
 }
 
 const FR = { .25: '¼', .33: '⅓', .5: '½', .67: '⅔', .75: '¾' };
