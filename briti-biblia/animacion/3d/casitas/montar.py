@@ -3,7 +3,7 @@ import sys, os, json, subprocess, tempfile, numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
 from PIL import Image, ImageDraw, ImageFont
-A=os.path.dirname(os.path.abspath(__file__));T=tempfile.mkdtemp();vid,sal=sys.argv[1:3];J=json.load(open(f'{A}/tiempos.json'));L=J['L'];E={l['id']:l for l in L};D=J['dur']
+A=os.path.dirname(os.path.abspath(__file__));T=tempfile.mkdtemp();vid,sal=sys.argv[1:3];AN=int(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width','-of','csv=p=0',vid],capture_output=True,text=True).stdout)>1080;J=json.load(open(f'{A}/tiempos.json'));L=J['L'];E={l['id']:l for l in L};D=J['dur']
 R,v=wavfile.read(f'{A}/voz.wav');v=v/32768;N=len(v);mu=np.zeros(N+R*3);fx=np.zeros(N+R*3);rng=np.random.default_rng(4)
 def nota(b,t,f,vol,d,arm=(1,.35,.12),dec=5):
     n=int(d*R);x=np.arange(n)/R;y=sum(a*np.sin(2*np.pi*f*k*x) for k,a in enumerate(arm,1))*np.exp(-dec*x/d)*np.minimum(x*200,1);i=int(t*R)
@@ -49,11 +49,11 @@ for l in L:
 F=lambda n:ImageFont.truetype(f'{A}/../../fuentes/Baloo2-ExtraBold.ttf',n)
 clave=('estrellita','casita','Uno','Dos','Tres','Vientito','destellitos','Briti','amigo','Sopla','cayó');ent=['-i',vid];g='[0:v]null[v0];'
 for i,(a,b,s,c) in enumerate(P):
-    im=Image.new('RGBA',(1080,340));dr=ImageDraw.Draw(im);f=F(215 if c=='g' else 116)
+    im=Image.new('RGBA',(1080,340));dr=ImageDraw.Draw(im);f=F((190 if AN else 215) if c=='g' else 100 if AN else 116)
     while dr.textlength(s,font=f)>960: f=F(f.size-4)
     dr.text((540,170),s,font=f,anchor='mm',fill=(120,214,255) if c in 'gv' else (255,214,40) if any(k in s for k in clave) else 'white',stroke_width=20 if c=='g' else 15,stroke_fill=(74,12,130))
-    im.save(f'{T}/{i}.png');ent+=['-i',f'{T}/{i}.png'];y=f"105+10*sin(t*30)" if c=='g' else f"1415+40*exp(-14*max(t-{a:.3f},0))";X=f"14*sin(t*41)" if c=='g' else '0'
+    im.save(f'{T}/{i}.png');ent+=['-i',f'{T}/{i}.png'];y=f"{-10 if AN else 105}+10*sin(t*30)" if c=='g' else f"{812 if AN else 1415}+40*exp(-14*max(t-{a:.3f},0))";X=f"(W-w)/2-{330 if AN else 0}+14*sin(t*41)" if c=='g' else '(W-w)/2'
     g+=f"[v{i}][{i+1}:v]overlay='{X}':'{y}':enable='between(t,{a:.3f},{b-.001:.3f})'[v{i+1}];"
 n=len(P);l=Image.open(f'{A}/../../../laminas/logo-briti.png').convert('RGBA');l.resize((520,int(520*l.height/l.width)),Image.LANCZOS).save(f'{T}/l.png');a=E['soy']['a']+.45
-g+=f"[v{n}][{n+1}:v]overlay=(W-w)/2:'1390+90*exp(-6*max(t-{a},0))*cos(13*(t-{a}))':enable='gte(t,{a})'[v];"
+g+=f"[v{n}][{n+1}:v]overlay=(W-w)/2+{400 if AN else 0}:'{560 if AN else 1390}+90*exp(-6*max(t-{a},0))*cos(13*(t-{a}))':enable='gte(t,{a})'[v];"
 subprocess.run(['ffmpeg','-v','error','-y',*ent,'-i',f'{T}/l.png','-i',f'{T}/a.wav','-filter_complex',g+f'[{n+2}:a]loudnorm=I=-15:TP=-1.5,aresample=48000:async=1:first_pts=0[a]','-map','[v]','-map','[a]','-c:v','libx264','-preset','fast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',sal],check=True);print(sal,D)

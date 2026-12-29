@@ -15,3 +15,8 @@ Reemplazar `voces/<id>.wav` (mono, 48 kHz) y correr, desde la carpeta `3d`:
     node render.cjs casitas/historia.html RUTA/node_modules/three imagen.mp4 DURACIÓN 720 1280 24
     ffmpeg -i imagen.mp4 -vf scale=1080:1920:flags=lanczos imagen_1080.mp4
     python3 casitas/montar.py imagen_1080.mp4 casitas/briti_las-tres-casitas.mp4
+
+## Dos formatos
+
+- Vertical 9:16 (Reels, Shorts, TikTok): `render.cjs … 720 1280 24`, salida `briti_las-tres-casitas.mp4`.
+- Horizontal 16:9 (YouTube): `render.cjs … 1600 900 24` y escalar a 1920×1080, salida `briti_las-tres-casitas_youtube.mp4`. La cámara, los textos y el logo se acomodan solos.
