@@ -52,8 +52,8 @@ for i,(a,b,s,c) in enumerate(P):
     im=Image.new('RGBA',(1080,340));dr=ImageDraw.Draw(im);f=F(215 if c=='g' else 116)
     while dr.textlength(s,font=f)>960: f=F(f.size-4)
     dr.text((540,170),s,font=f,anchor='mm',fill=(120,214,255) if c in 'gv' else (255,214,40) if any(k in s for k in clave) else 'white',stroke_width=20 if c=='g' else 15,stroke_fill=(74,12,130))
-    im.save(f'{T}/{i}.png');ent+=['-i',f'{T}/{i}.png'];y=f"300+10*sin(t*30)" if c=='g' else f"1415+40*exp(-14*max(t-{a:.3f},0))";X=f"14*sin(t*41)" if c=='g' else '0'
+    im.save(f'{T}/{i}.png');ent+=['-i',f'{T}/{i}.png'];y=f"105+10*sin(t*30)" if c=='g' else f"1415+40*exp(-14*max(t-{a:.3f},0))";X=f"14*sin(t*41)" if c=='g' else '0'
     g+=f"[v{i}][{i+1}:v]overlay='{X}':'{y}':enable='between(t,{a:.3f},{b-.001:.3f})'[v{i+1}];"
 n=len(P);l=Image.open(f'{A}/../../../laminas/logo-briti.png').convert('RGBA');l.resize((520,int(520*l.height/l.width)),Image.LANCZOS).save(f'{T}/l.png');a=E['soy']['a']+.45
 g+=f"[v{n}][{n+1}:v]overlay=(W-w)/2:'1390+90*exp(-6*max(t-{a},0))*cos(13*(t-{a}))':enable='gte(t,{a})'[v];"
-subprocess.run(['ffmpeg','-v','error','-y',*ent,'-i',f'{T}/l.png','-i',f'{T}/a.wav','-filter_complex',g+f'[{n+2}:a]loudnorm=I=-15:TP=-1.5,aresample=48000:async=1:first_pts=0[a]','-map','[v]','-map','[a]','-c:v','libx264','-preset','fast','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',sal],check=True);print(sal,D)
+subprocess.run(['ffmpeg','-v','error','-y',*ent,'-i',f'{T}/l.png','-i',f'{T}/a.wav','-filter_complex',g+f'[{n+2}:a]loudnorm=I=-15:TP=-1.5,aresample=48000:async=1:first_pts=0[a]','-map','[v]','-map','[a]','-c:v','libx264','-preset','fast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',sal],check=True);print(sal,D)
