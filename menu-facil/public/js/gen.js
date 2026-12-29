@@ -1,5 +1,6 @@
 // Motor local de menús. Funciones puras: sin pantalla, sin red, sin almacenamiento.
 import { ING, DIETAS, PAISES, SUST, SUPUESTOS, SABOR, paisesDe } from './ingredientes.js';
+import { COMP, LEGUMBRES, CLASICOS, lleva, paisesComp } from './complementos.js';
 
 export const MOM = { d: 'Desayuno', a: 'Almuerzo', c: 'Cena' };
 export const MODOS = {
@@ -71,13 +72,79 @@ function contexto(o) {
   const prefs = { ...PREFS, ...o.prefs }, modo = o.modo || 'normal', esc = prefs.personas / 4;
   const queda = existencias(o.despensa || {}), memo = new Map();
   const rnd = azar(o.semilla ?? 1), todas = Object.values(o.recetas).filter(r => permitida(r, prefs));
-  const c = { prefs, modo, esc, queda, rnd, todas, usados: new Set(), avisos: new Set(), favs: o.favs || [], recientes: o.recientes || [] };
+  const c = { prefs, modo, esc, queda, rnd, todas, lados: Object.values(COMP).filter(r => permitida(r, prefs)), hay: {}, usados: new Set(), avisos: new Set(), favs: o.favs || [], recientes: o.recientes || [] };
   c.plan = r => { let p = memo.get(r.id); if (!p) memo.set(r.id, p = plan(r, queda, esc, prefs)); return p; };
-  c.gasta = r => { const p = plan(r, queda, esc, prefs); gasta(queda, p); Object.keys(p.usa).forEach(i => c.usados.add(i)); memo.clear(); };
+  c.gasta = r => { const p = plan(r, queda, esc, prefs); gasta(queda, p); Object.keys(p.usa).forEach(i => c.usados.add(i)); memo.clear(); c.hay = {}; };
+  c.sale = p => c.hay[p] ??= c.lados.some(r => r.t.includes(p) && ladoSale(c, r));
   return c;
 }
 // Descuenta los platos ya puestos que faltan por cocinar.
-const reserva = (c, dias, recetas, hoy, salvo) => dias.forEach((d, k) => { for (const x of 'dac') if (d[x] && !d[x].ok && d.f >= hoy && !salvo?.(k, x) && recetas[d[x].r]) c.gasta(recetas[d[x].r]); });
+const reserva = (c, dias, recetas, hoy, salvo, conLados) => dias.forEach((d, k) => { for (const x of 'dac') if (d[x] && !d[x].ok && d.f >= hoy && !salvo?.(k, x) && recetas[d[x].r]) { c.gasta(recetas[d[x].r]); if (conLados) Object.values(d[x].con || {}).forEach(i => COMP[i] && c.gasta(COMP[i])); } });
+
+/* ---------- el plato completo: proteína + acompañante + vegetal o vianda ---------- */
+const sinCarne = prefs => prefs.dietas.some(d => d === 'vegetariano' || d === 'vegano');
+// Partes que le faltan a un plato por sí solo. Sin carne, los granos cuentan como proteína.
+export function faltanA(r, prefs = PREFS) {
+  const l = lleva(r) + (sinCarne(prefs) && r.ing.some(([i]) => LEGUMBRES.includes(i)) ? 'p' : '');
+  return [...'pav'].filter(p => !l.includes(p));
+}
+// Un complemento se hace con lo que dice su nombre: "Batata hervida" no sale con yuca.
+const PARECIDOS = ['pan-criollo', 'pollo', 'carne-molida'];
+const ladoSale = (c, l) => { const p = c.plan(l); return p.ok && p.partes.every(x => x.j === x.i || !l.base.includes(x.i) || PARECIDOS.includes(x.i) || ING[x.j].mio); };
+// Complementos que salen para esa parte del plato, de mejor a peor.
+function lados(c, dias, n, x, parte, recetas) {
+  const r = recetas[dias[n][x].r], con = dias[n][x].con || {}, otros = Object.entries(con).filter(([p]) => p !== parte).map(([, i]) => COMP[i]).filter(Boolean);
+  const ya = new Set([...r.ing.map(([i]) => i).filter(i => !r.omite.includes(i)), ...otros.flatMap(o => o.base)]);
+  const dia = aFecha(dias[n].f).getDay(), max = c.modo === 'nococinar' ? 20 : c.modo === 'rapido' ? 25 : c.prefs.tiempo && !((dia === 0 || dia === 6) && c.prefs.finde) ? c.prefs.tiempo : 999;
+  const pais = paisesDe(r), clas = (CLASICOS[r.id] || '').split(' ');
+  return c.lados.filter(l => l.t.includes(parte) && !otros.includes(l) && !l.base.some(i => ya.has(i)) && ladoSale(c, l)).map(l => {
+    const pl = c.plan(l), suyos = paisesComp(l);
+    let s = cobertura(pl) * 2 + c.rnd() * 1.5 + (clas.includes(l.id) ? 2.5 : 0) + (suyos.some(p => pais.includes(p)) ? 2 : 0) + (suyos.some(p => c.prefs.paises.includes(p)) ? 1 : 0);
+    if (l.min > max) s -= 6 + (l.min - max) / 20;
+    if (l.min > 90) s -= 3;
+    if (parte === 'p' && l.t !== 'p' && !sinCarne(c.prefs)) s -= 8; // granos como proteína, solo si no hay otra
+    if (c.modo === 'sano' && l.tags.includes('sano')) s += 3;
+    if (c.modo === 'barato') s += (l.tags.includes('eco') ? 1.5 : 0) - l.costo;
+    if (c.modo === 'nococinar' && l.tags.includes('nc')) s += 3;
+    if (c.modo === 'aprovecha') s += Object.keys(pl.usa).filter(i => !ING[i].b && !c.usados.has(i)).length * 2;
+    dias.forEach((d, k) => { for (const y of 'ac') {
+      if (k === n && y === x || !d[y]) continue;
+      const dist = Math.abs(k - n), m = recetas[d[y].r];
+      if (Object.values(d[y].con || {}).includes(l.id)) s -= dist ? 3 / dist : 6;
+      if (dist < 2 && m?.ing.some(([i]) => l.base.includes(i) && i !== 'arroz')) s -= dist ? 1 : 2.5;
+    } });
+    return { r: l, s };
+  }).sort((a, b) => b.s - a.s);
+}
+// Recorre los almuerzos y cenas pendientes. Respeta los complementos que aún salen; con `llenar`, pone los que faltan.
+// Devuelve lo que quedó sin completar: [{n, x, partes}].
+function repasa(c, dias, recetas, hoy, llenar) {
+  const pend = [], falta = [];
+  dias.forEach((d, n) => { for (const x of 'ac') if (d[x] && !d[x].ok && d.f >= hoy && recetas[d[x].r]) pend.push([n, x, d[x], faltanA(recetas[d[x].r], c.prefs)]); });
+  const mal = pend.map(([, , cel, partes]) => partes.filter(p => {
+    const l = COMP[cel.con?.[p]];
+    if (l && c.lados.includes(l) && ladoSale(c, l)) { c.gasta(l); return false; }
+    return true;
+  }));
+  pend.forEach(([n, x, cel, partes], k) => {
+    if (llenar) {
+      cel.con = Object.fromEntries(Object.entries(cel.con || {}).filter(([p]) => partes.includes(p) && !mal[k].includes(p)));
+      mal[k] = mal[k].filter(p => { const l = lados(c, dias, n, x, p, recetas)[0]; if (!l) return true; cel.con[p] = l.r.id; c.gasta(l.r); return false; });
+    }
+    if (mal[k].length) falta.push({ n, x, partes: mal[k] });
+  });
+  return falta;
+}
+const conMenu = (o, dias, hoy) => { const c = contexto(o); reserva(c, dias, o.recetas, hoy); return c; };
+export const completar = (o, dias, hoy) => repasa(conMenu(o, dias, hoy), dias, o.recetas, hoy, true);
+export const incompletos = (o, dias, hoy) => repasa(conMenu(o, dias, hoy), dias, o.recetas, hoy, false);
+// Opciones para cambiar un complemento.
+export function otrosLados(o, dias, n, x, parte, hoy) {
+  const c = contexto(o), d = dias.map(y => ({ ...y })), id = d[n][x].con?.[parte];
+  d[n][x] = { ...d[n][x], con: { ...d[n][x].con } }; delete d[n][x].con[parte];
+  reserva(c, d, o.recetas, hoy, null, true);
+  return lados(c, d, n, x, parte, o.recetas).filter(l => l.r.id !== id);
+}
 
 function candidatas(c, mom, fecha) {
   let base = c.todas.filter(r => r.mom.includes(mom) && c.plan(r).ok);
@@ -124,6 +191,7 @@ function puntuar(c, r, dias, n, mom, recetas) {
   const mios = paisesDe(r).filter(p => quiero.includes(p));
   if (!mios.length) s -= r.mia ? 0 : 7;
   else if (quiero.length > 1 && tot) s += Math.max(...mios.map(p => 1 / quiero.length - (van[p] || 0) / tot)) * 8;
+  if (principal) for (const q of faltanA(r, c.prefs)) if (!c.sale(q)) s -= 5; // mejor un plato que se pueda completar
   if (r.min > 90) s -= 2.5;
   if (c.favs.includes(r.id)) s += m === 'sorpresa' ? -1 : 4;
   if (c.recientes.includes(r.id)) s -= m === 'sorpresa' ? 4 : 1.2;
@@ -150,11 +218,15 @@ export function generar(o) {
       dia[mom] = { r: mejor.id }; c.gasta(mejor);
     }
   });
+  repasa(c, dias, o.recetas, o.inicio, true);
   if (huecos) c.avisos.add(`${huecos === 1 ? 'Una comida quedó' : `${huecos} comidas quedaron`} sin plato porque tu cocina no alcanza.`);
   const fuertes = dias.flatMap(d => [d.a?.r, d.c?.r]).filter(Boolean);
   if (fuertes.length > 5 && new Set(fuertes).size <= fuertes.length / 2) c.avisos.add('Repetí platos porque con lo que marcaste salen pocos distintos. Mientras más marques, más variado sale.');
   return { dias, huecos, avisos: [...c.avisos] };
 }
+
+export const CORTO = { p: 'proteína', a: 'acompañante', v: 'vegetal' };
+export const partesTxt = falta => [...'pav'].filter(p => falta.some(f => f.partes.includes(p))).map(p => CORTO[p]).join(', ').replace(/, ([^,]*)$/, ' o $1');
 
 // Platos pendientes que ya no se pueden hacer con la despensa: [[día, momento], ...]
 export function imposibles(menu, o, hoy) {
@@ -166,7 +238,7 @@ export function imposibles(menu, o, hoy) {
 // Opciones para cambiar un solo plato, de mejor a peor. Solo las que se pueden hacer con lo que queda.
 export function alternativas(o, dias, n, mom, hoy = '') {
   const c = contexto(o), actual = dias[n][mom]?.r;
-  reserva(c, dias, o.recetas, hoy, (k, x) => k === n && x === mom);
+  reserva(c, dias, o.recetas, hoy, (k, x) => k === n && x === mom, true);
   return c.todas.filter(r => r.mom.includes(mom) && r.id !== actual && c.plan(r).ok)
     .map(r => ({ r, s: puntuar(c, r, dias, n, mom, o.recetas) + c.rnd() * .5 - (enCocina(r, c.prefs) ? 0 : 30), sin: c.plan(r).partes.filter(p => p.sin).map(p => p.i) }))
     .sort((a, b) => b.s - a.s);

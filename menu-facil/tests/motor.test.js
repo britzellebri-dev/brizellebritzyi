@@ -144,3 +144,34 @@ test('los platos que gustan salen más y los vetados nunca', () => {
   assert.ok(cuenta(['mofongo-pollo', 'pastelon', 'carne-guisada']) > cuenta([]) + 5, `${cuenta(['mofongo-pollo', 'pastelon', 'carne-guisada'])} ${cuenta([])}`);
   const no = ['arroz-huevo', 'mamposteao']; for (const i of platos(generar({ ...base, dias: 15, despensa: chica, prefs: { ...PREFS, noPlatos: no } }))) assert.ok(!no.includes(i));
 });
+
+import { COMP, lleva } from '../public/js/complementos.js';
+import { completar, incompletos, otrosLados, faltanA } from '../public/js/gen.js';
+test('todos los almuerzos dicen qué partes traen', () => { for (const r of Object.values(RECETAS)) if (r.mom.includes('a')) assert.match(lleva(r), /^[pav]+$/, r.id); });
+test('cada almuerzo y cena sale con proteína, acompañante y vegetal o vianda', () => {
+  for (const modo of Object.keys(MODOS)) for (const paises of [['pr'], [], ['mx']]) {
+    const o = { ...base, modo, dias: 15, semilla: 3, prefs: { ...PREFS, paises } }, g = generar(o);
+    for (const d of g.dias) for (const x of 'ac') { const r = RECETAS[d[x].r]; assert.deepEqual(Object.keys(d[x].con).sort(), faltanA(r).sort(), `${modo} ${r.id}`); for (const [p, i] of Object.entries(d[x].con)) assert.ok(COMP[i].t.includes(p)); }
+    for (const d of g.dias) if (d.d) assert.equal(d.d.con, undefined);
+    assert.equal(incompletos(o, g.dias, base.inicio).length, 0);
+  }
+});
+test('mamposteao se completa con proteína y vianda', () => {
+  const dias = [{ f: base.inicio, a: { r: 'mamposteao' } }], o = { ...base, despensa: desp('arroz', 'habichuelas', 'sofrito', 'chuletas', 'platanos') };
+  assert.equal(completar(o, dias, base.inicio).length, 0); assert.deepEqual(dias[0].a.con, { p: 'c-chuletas', v: 'c-tostones' });
+});
+test('los complementos respetan cantidades, dietas y lo que hay', () => {
+  const d2 = { ...desp('arroz', 'habichuelas', 'sofrito', 'chuletas', 'platanos') }; d2.chuletas.q = 1.5;
+  const dias = [0, 1].map(n => ({ f: masDias(base.inicio, n), a: { r: 'mamposteao' } })), f = completar({ ...base, despensa: d2 }, dias, base.inicio);
+  assert.deepEqual(f, [{ n: 1, x: 'a', partes: ['p'] }]); assert.equal(dias[1].a.con.p, undefined);
+  const prefs = { ...PREFS, paises: [], dietas: ['vegano'] }, g = generar({ ...base, dias: 7, prefs });
+  for (const d of g.dias) for (const x of 'ac') for (const i of Object.values(d[x]?.con || {})) assert.ok(![...'cfmhla'].some(m => COMP[i].marcas.includes(m)), i);
+});
+test('cambiar un complemento ofrece solo los de esa parte que salen', () => {
+  const o = { ...base, dias: 3 }, g = generar({ ...o, previos: [{ f: base.inicio, a: { r: 'mamposteao' } }] }), l = otrosLados(o, g.dias, 0, 'a', 'v', base.inicio);
+  assert.ok(l.length > 3 && l.every(x => x.r.t.includes('v') && x.r.id !== g.dias[0].a.con.v));
+});
+test('un complemento no se hace con otro ingrediente que no sea el de su nombre', () => {
+  const dias = [{ f: base.inicio, a: { r: 'mamposteao' } }]; completar({ ...base, despensa: desp('arroz', 'habichuelas', 'sofrito', 'yuca', 'queso-lonjas') }, dias, base.inicio);
+  assert.deepEqual(dias[0].a.con, { v: 'c-yuca-hervida' });
+});

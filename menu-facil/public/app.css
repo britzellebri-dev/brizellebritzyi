@@ -2,7 +2,7 @@
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{color-scheme:light;--fondo:#0c3802;--papel:#fbf7ec;--blanco:#fff;--boton:#317201;--lima:#8dc04b;--oscuro:#0d3b02;--beige:#ece6d2;--beige2:#d5cfb6;--salvia:#e0ebca;--tinta:#fcfbf2;--gris:#d3dfc4;--linea:#ffffff30;--toque:#ffffff1f;--peligro:#a3341f;--r:14px;--lat:max(20px,env(safe-area-inset-left));--h:Figtree,system-ui,sans-serif}
 /* Superficies claras sobre el fondo verde: cambian el color del texto y de las líneas de todo lo que llevan dentro. */
-#tabs,dialog,.paquetes button,.modos button,.vacio,.detalle,.con,.busca,.ings li,.lista-i,.estilos button,.hist article,.ops li,.chip,.seg,.nada,.fi,.plato .ib,.fav,.ficha-f>a,.claro,.paso .ib,input,select,textarea,.par>div:first-child{--tinta:#0d3b02;--gris:#48603c;--linea:#e2dcc6;--toque:#e0ebca;color:var(--tinta)}
+#tabs,dialog,.paquetes button,.modos button,.vacio,.detalle,.con,.busca,.ings li,.lista-i,.estilos button,.hist article,.ops li,.chip,.seg,.nada,.fi,.partes,.plato .ib,.fav,.ficha-f>a,.claro,.paso .ib,input,select,textarea,.par>div:first-child{--tinta:#0d3b02;--gris:#48603c;--linea:#e2dcc6;--toque:#e0ebca;color:var(--tinta)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding:84px 0 120px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -140,3 +140,6 @@ dialog input:not([type=checkbox]),dialog select,dialog textarea,dialog .vacio,di
 @media(max-width:350px){.marca{font-size:21px}}
 button{color:inherit}input,select,textarea{color:var(--tinta)}input::placeholder,textarea::placeholder{color:var(--gris);opacity:1}
 @media(max-width:899px){.fija{box-shadow:0 20px 0 var(--fondo)}}
+.plato .con-l{color:inherit;opacity:.92}
+.partes{list-style:none;margin:0;padding:2px 16px;background:var(--papel);border-radius:var(--r)}.partes li{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 0}.partes li+li{border-top:1px solid var(--linea)}.partes span{flex:1;display:grid;gap:2px}.partes small{font-size:14px;color:var(--gris)}
+.ops.lados li>button{grid-template-columns:1fr;padding:12px 16px;min-height:60px}.lado h2{margin-bottom:0}

@@ -1,5 +1,5 @@
 // Permite abrir la app sin conexión. El código se busca primero en la red; las fotos y fuentes, en la copia local.
-const C = 'menu-facil-v6', BASE = ['./', 'app.css', 'manifest.json', 'logo.webp', 'fonts/marcellus.woff2', 'fonts/figtree.woff2', ...['app', 'ui', 'estado', 'gen', 'recetas', 'ingredientes', 'creditos', 'ia', 'ia-prompts'].map(n => `js/${n}.js`)];
+const C = 'menu-facil-v7', BASE = ['./', 'app.css', 'manifest.json', 'logo.webp', 'fonts/marcellus.woff2', 'fonts/figtree.woff2', ...['app', 'ui', 'estado', 'gen', 'complementos', 'recetas', 'ingredientes', 'creditos', 'ia', 'ia-prompts'].map(n => `js/${n}.js`)];
 addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(BASE)).then(() => skipWaiting())));
 addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('menu-facil-') && x !== C).map(x => caches.delete(x)))).then(() => clients.claim())));
 addEventListener('fetch', e => {

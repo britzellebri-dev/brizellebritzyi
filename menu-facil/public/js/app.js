@@ -1,7 +1,8 @@
 import { ING, CATS, UNIDADES, PAQUETES, DIETAS, PAISES, paisesDe, registrar, buscaIng } from './ingredientes.js';
 import { RECETAS, preparar } from './recetas.js';
+import { COMP, PARTES } from './complementos.js';
 import { CREDITOS } from './creditos.js';
-import { generar, alternativas, imposibles, posibles, preguntas, plan, existencias, permitida, enCocina, nombreCocina, MODOS, MOM, isoLocal, aFecha, masDias, cant } from './gen.js';
+import { generar, alternativas, imposibles, completar, incompletos, otrosLados, partesTxt, CORTO, faltanA, posibles, preguntas, plan, existencias, permitida, enCocina, nombreCocina, MODOS, MOM, isoLocal, aFecha, masDias, cant } from './gen.js';
 import { S, guardar, conectarNube, exportar, importar, borrarTodo, guardado } from './estado.js';
 import * as ia from './ia.js';
 import { leerReceta, leerMenu } from './ia-prompts.js';
@@ -22,6 +23,12 @@ const entrada = () => ({ recetas: recetas(), despensa: S.despensa, prefs: S.pref
 // Platos por hacer que ya no salen con la despensa, y comidas sin plato.
 const malos = () => S.menu ? imposibles(S.menu, { ...entrada(), prefs: { ...S.prefs, personas: S.menu.personas } }, hoy()) : [];
 const huecos = () => S.menu ? S.menu.dias.reduce((t, d) => t + (d.f < hoy() ? 0 : S.prefs.momentos.filter(x => !d[x]).length), 0) : 0;
+const conMenu = () => ({ ...entrada(), modo: S.menu.modo, prefs: { ...S.prefs, personas: S.menu.personas } });
+const sinCompletar = () => S.menu ? incompletos(conMenu(), S.menu.dias, hoy()) : [];
+// Los menús de antes no traían complementos: se los pone una sola vez.
+function ponerLados() {
+  if (S.menu?.dias.some(d => d.f >= hoy() && [d.a, d.c].some(c => c && !c.ok && !c.con && rec(c.r)))) { completar(conMenu(), S.menu.dias, hoy()); guardar('menu'); }
+}
 const copia = o => JSON.parse(JSON.stringify(o));
 
 /* ---------- navegación ---------- */
@@ -57,7 +64,13 @@ const ir = r => { if (ruta() === r) pinta(); else location.hash = r; };
 function plato(d, n, x) {
   const c = d[x]; if (!c) return `<div class="plato nada"><small>${MOM[x]}</small><span>Sin plato</span>${d.f >= hoy() ? icoBtn('mas', `Escoger ${MOM[x].toLowerCase()}`, 'cambiar', { n, x }) : ''}</div>`;
   const r = rec(c.r); if (!r) return `<div class="plato nada"><small>${MOM[x]}</small><span>Receta eliminada</span>${icoBtn('cambio', 'Escoger otro plato', 'cambiar', { n, x })}</div>`;
-  return `<div class="plato ${c.ok ? 'hecho' : ''}"><a href="#receta-${esc(r.id)}" data-a="verplato" data-n="${n}" data-x="${x}">${foto(r)}<small>${MOM[x]}${c.ok ? ' · Cocinado' : ''}</small><span>${esc(r.n)}</span></a>${c.ok ? '' : icoBtn('cambio', `Cambiar ${MOM[x].toLowerCase()}: ${r.n}`, 'cambiar', { n, x })}</div>`;
+  return `<div class="plato ${c.ok ? 'hecho' : ''}"><a href="#receta-${esc(r.id)}" data-a="verplato" data-n="${n}" data-x="${x}">${foto(r)}<small>${MOM[x]}${c.ok ? ' · Cocinado' : ''}</small><span>${esc(r.n)}</span>${ladosTxt(c, r, x)}</a>${c.ok ? '' : icoBtn('cambio', `Cambiar ${MOM[x].toLowerCase()}: ${r.n}`, 'cambiar', { n, x })}</div>`;
+}
+const enOrden = c => ['p', 'a', 'v'].filter(p => COMP[c?.con?.[p]]).map(p => [p, COMP[c.con[p]]]);
+function ladosTxt(c, r, x) {
+  if (x === 'd' || !c.con) return '';
+  const l = enOrden(c).map(([, k]) => k.n.toLowerCase()), f = c.ok ? [] : faltanA(r, S.prefs).filter(p => !COMP[c.con[p]]);
+  return `${l.length ? `<small class="con-l">con ${esc(l.join(' y '))}</small>` : ''}${f.length ? `<small>Falta ${f.map(p => CORTO[p]).join(' y ')}</small>` : ''}`;
 }
 const platos = (d, n) => `<div class="platos">${['d', 'a', 'c'].filter(x => d[x] || S.prefs.momentos.includes(x)).map(x => plato(d, n, x)).join('')}</div>`;
 
@@ -87,10 +100,14 @@ function saleTxt() {
 }
 const preguntasHTML = (t = '¿También tienes algo de esto?') => { const l = preguntas(entrada()); return l.length ? `<section class="banda"><h2>${t}</h2><p class="nota">Marca solo lo que ya está en tu casa. Con eso salen más platos.</p><div class="chips">${l.map(i => chip(ING[i].n, 'ing', false, { id: i })).join('')}</div></section>` : ''; };
 function arregloHTML() {
-  const m = malos().length, h = huecos(); if (!m && !h) return '';
-  const t = [m && `${plural(m, 'plato', 'platos')} del menú ya no ${m === 1 ? 'sale' : 'salen'} con tu cocina`, h && `${plural(h, 'comida', 'comidas')} sin plato`].filter(Boolean).join(' y ');
-  return `<section class="banda"><h2>${may(t)}</h2><p>Marca algo más en tu cocina, o busco otro plato con lo que hay.</p>${boton('Arreglar mi menú', 'arreglar', { c: 'lleno', i: 'chispa' })}</section>`;
+  const m = malos().length, h = huecos(), inc = sinCompletar(), k = inc.length; if (!m && !h && !k) return '';
+  const ideas = SUGERIR(inc);
+  const t = [m && `${plural(m, 'plato', 'platos')} del menú ya no ${m === 1 ? 'sale' : 'salen'} con tu cocina`, h && `${plural(h, 'comida', 'comidas')} sin plato`, k && `${plural(k, 'plato', 'platos')} sin ${partesTxt(inc)}`].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' y $1');
+  return `<section class="banda"><h2>${may(t)}</h2><p>${m || h ? 'Marca algo más en tu cocina, o busco otro plato con lo que hay.' : 'Marca lo que tengas de esto y completo tus platos.'}</p>${ideas.length ? `<div class="chips">${ideas.map(i => chip(ING[i].n, 'ing', false, { id: i })).join('')}</div>` : ''}${boton('Arreglar mi menú', 'arreglar', { c: 'lleno', i: 'chispa' })}</section>`;
 }
+// Ingredientes sin marcar que más fácil completan un plato.
+const IDEAS = { p: ['huevos', 'chuletas', 'pollo', 'bistec', 'pescado', 'atun'], a: ['arroz', 'habichuelas', 'pasta', 'pan-criollo'], v: ['platanos', 'maduros', 'lechuga', 'papas', 'yuca', 'brocoli', 'aguacate'] };
+const SUGERIR = inc => [...'pav'].filter(p => inc.some(f => f.partes.includes(p))).flatMap(p => IDEAS[p]).filter(i => !S.despensa[i] && permitida({ id: i, ing: [[i, 1]], marcas: ING[i].m }, S.prefs));
 const tuyoHTML = () => `<section class="banda"><h2>Añade lo tuyo</h2><p>Tus platos favoritos y tus recetas salen más en el menú, siempre que tengas los ingredientes.</p><div class="acc">${anadirHTML()}</div></section>`;
 const anadirHTML = () => `${boton('Plato que me gusta', 'gustos', { i: 'corazon' })}<a class="btn" href="#nueva">${ico('mas')}<span>Receta mía</span></a>${boton('Ingrediente', 'nuevo', { i: 'mas' })}`;
 const favHTML = () => { const f = S.favs.map(rec).filter(Boolean).slice(0, 4); return f.length ? `<section><h2>Tus favoritas</h2><div class="rejilla">${f.map(r => tarjetaReceta(r, '', true)).join('')}</div></section>` : ''; };
@@ -202,6 +219,20 @@ function vRecetas() {
   return `<header class="cab"><div><h1>Recetas</h1><p>Boricuas y de otros seis países, con cantidades y pasos.</p></div><div class="acc"><a class="btn lleno" href="#nueva">${ico('mas')}<span>Añadir mi receta</span></a>${ia.estado().via ? boton('Crear receta con IA', 'ia-receta', { i: 'chispa' }) : ''}</div></header>
   <div class="filtros"><label class="busca">${ico('buscar')}<input id="busca-r" type="search" placeholder="Buscar por plato o ingrediente" aria-label="Buscar recetas" value="${esc(V.buscaR)}" autocomplete="off"></label><div class="scroll">${FILTROS.filter(([v]) => v !== 'ia' || ia.estado().via || Object.keys(S.misRecetas).length).map(([v, t]) => chip(t, 'filtro', filtroR() === v, { v })).join('')}</div></div><div id="lista-r">${listaRecetas()}</div>`;
 }
+// Las tres partes del plato que está en el menú, y cada complemento con su receta.
+function completoHTML(c, r) {
+  if (V.ctx.x === 'd' || !c.con) return '';
+  const falta = faltanA(r, S.prefs), suyas = [...'pav'].filter(p => !falta.includes(p));
+  return `<section><h2>Tu plato completo</h2><ul class="partes"><li><span><small>${suyas.map(p => PARTES[p]).join(' y ') || 'Plato'}</small><b>${esc(r.n)}</b></span></li>${falta.map(p => { const l = COMP[c.con[p]]; return `<li><span><small>${PARTES[p]}</small><b>${l ? esc(l.n) : 'No encontré con qué'}</b></span>${c.ok ? '' : icoBtn(l ? 'cambio' : 'mas', `Cambiar ${PARTES[p].toLowerCase()}${l ? ': ' + l.n : ''}`, 'lado', { p })}</li>`; }).join('')}</ul></section>`;
+}
+function ladoHTML(k, l, personas) {
+  const pl = planDe(l, personas);
+  return `<section class="lado"><h2>${esc(l.n)}</h2><p class="nota">${PARTES[k]} · ${l.min} minutos</p><ul class="lista-i">${pl.partes.filter(x => !x.sin).map(x => `<li class="${x.falta ? '' : 'si'}"><i>${x.falta ? '' : ico('check')}</i><span>${esc(ING[x.j || x.i].n)}${x.falta ? ' <small>No lo tienes</small>' : ''}</span><b>${esc(x.j && x.j !== x.i ? ctd(x.n, ING[x.j].u) : ctd(x.q, ING[x.i].u))}</b></li>`).join('')}</ul><ol class="pasos">${l.pasos.map(t => `<li><span>${esc(t)}</span></li>`).join('')}</ol></section>`;
+}
+function hojaLado(p) {
+  const { n, x } = V.ctx, id = S.menu.dias[n][x].con?.[p], l = otrosLados(conMenu(), S.menu.dias, n, x, p, hoy());
+  abrirHoja(`Cambiar ${PARTES[p].toLowerCase()}`, l.length ? `<p>${id ? `Ahora: ${esc(COMP[id].n)}. ` : ''}Todo esto sale con lo que tienes.</p><ul class="ops lados">${l.map(o => `<li><button type="button" data-a="poner-lado" data-p="${p}" data-id="${o.r.id}"><span><b>${esc(o.r.n)}</b><small>${o.r.min} min</small></span></button></li>`).join('')}</ul>` : vacio('No sale otra opción', 'Marca algo más en tu cocina y prueba otra vez.', boton('Ir a mi cocina', 'ir-despensa')));
+}
 function vReceta(id) {
   const r = rec(id); if (!r) return vacio('No encontré esa receta', 'Puede que la hayas eliminado.', `<a class="btn lleno" href="#recetas"><span>Ver recetas</span></a>`);
   const p = V.porciones ??= V.ctx ? S.menu.personas : S.prefs.personas, pl = planDe(r, p), c = V.ctx && S.menu?.dias[V.ctx.n]?.[V.ctx.x], enMenu = c?.r === id;
@@ -209,8 +240,10 @@ function vReceta(id) {
   return `<article class="ficha"><div class="ficha-f">${foto(r)}<a class="ib" href="#${enMenu ? 'menu' : 'recetas'}" data-a="volver" aria-label="Volver">${ico('izq')}</a>${icoBtn('corazon', fav ? 'Quitar de favoritas' : 'Guardar en favoritas', 'fav', { id }, 'fav' + (fav ? ' on' : ''))}</div>
   <div class="ficha-c"><h1>${esc(r.n)}</h1><p class="lead">${esc(r.desc)}</p><ul class="meta"><li>${paisesDe(r).map(p => PAISES[p]).join(', ')}</li><li>${ico('reloj')}${r.min} minutos</li><li>${ico('gente')}${plural(p, 'porción', 'porciones')}</li>${r.ia ? '<li>Creada con IA: revisa cantidades y alergias</li>' : ''}${r.mia ? '<li>Receta tuya</li>' : ''}</ul>
   <div class="acc">${enMenu ? boton(c.ok ? 'Marcar como pendiente' : 'Ya lo cociné', 'cocinado', { c: c.ok ? '' : 'lleno', i: 'check' }) + (c.ok ? '' : boton('Cambiar este plato', 'cambiar', { i: 'cambio', d: V.ctx })) : pl.ok ? boton('Poner en mi menú', 'ponermenu', { c: 'lleno', i: 'menu', d: { id } }) : ''}</div>
+  ${enMenu ? completoHTML(c, r) : ''}
   <section><header><h2>Ingredientes</h2><div class="porc"><span>Porciones</span>${pasoNum('Porciones', p, 'porc')}</div></header><ul class="lista-i">${pl.partes.map(x => { const t = !x.sin && !x.falta, ct = x.j && x.j !== x.i ? ctd(x.n, ING[x.j].u) : ctd(x.q, ING[x.i].u); return `<li class="${t ? 'si' : ''}"><i>${t ? ico('check') : ''}</i><span>${esc(ING[x.j || x.i].n)}${x.falta ? ' <small>No lo tienes</small>' : x.sin ? ' <small>Opcional, se hace sin esto</small>' : x.j !== x.i ? ` <small>En vez de ${esc(nom(x.i))}</small>` : ''}</span><b>${esc(ct)}</b></li>`; }).join('')}</ul><p class="nota">${pl.ok ? (sin.length ? `La puedes hacer hoy sin ${esc(sin.join(', '))}. Salta ese ingrediente en los pasos.` : 'Tienes todo para esta receta.') : `Con tu cocina no sale: hace falta ${esc(falta.join(', '))}. Si lo tienes en casa, márcalo.`}</p>${pl.ok ? '' : `<div class="chips">${pl.falta.map(i => chip(ING[i].n, 'ing', false, { id: i })).join('')}</div>`}</section>
   <section><h2>Preparación</h2>${r.pasos.length ? `<ol class="pasos">${r.pasos.map(t => `<li><span>${esc(t)}</span></li>`).join('')}</ol>` : `<p class="nota">No anotaste la preparación. Puedes añadirla cuando quieras.</p>`}${r.pasos.length && p !== (r.para || 4) ? `<p class="nota">Los tiempos y las cantidades de agua de los pasos son para ${r.para || 4} porciones. Ajústalos a tu olla.</p>` : ''}</section>
+  ${enMenu ? enOrden(c).map(([k, l]) => ladoHTML(k, l, p)).join('') : ''}
   <div class="acc">${r.mia ? `<a class="btn" href="#editar-${esc(id)}">${ico('lapiz')}<span>Editar mi receta</span></a>` : `<a class="btn" href="#version-${esc(id)}">${ico('lapiz')}<span>Hacer mi versión</span></a>${boton(S.prefs.noPlatos.includes(id) ? 'Volver a incluir este plato' : 'No me gusta, no lo pongas', 'nogusta', { c: 'texto', d: { id } })}`}${r.ia || r.mia ? boton('Eliminar esta receta', 'borrar-receta', { c: 'texto', i: 'basura', d: { id } }) : ''}</div>${credito(r)}</div></article>`;
 }
 
@@ -324,7 +357,7 @@ function reparar(dias, modo, personas, base = {}) {
 function arreglar() {
   V.undo = { menu: copia(S.menu), claves: ['menu'] };
   const g = reparar(S.menu.dias, S.menu.modo, S.menu.personas); S.menu.dias = g.dias;
-  guardar('menu'); V.resultado = null; pinta(); aviso(g.huecos ? g.avisos.at(-1) : 'Tu menú ya sale con lo que tienes', true);
+  guardar('menu'); V.resultado = null; pinta(); const f = sinCompletar(); aviso(g.huecos ? 'Todavía hay comidas sin plato. Marca algo más en tu cocina.' : f.length ? `Todavía falta ${partesTxt(f)} en ${plural(f.length, 'plato', 'platos')}. Marca algo más en tu cocina.` : 'Tu menú ya sale completo con lo que tienes', true);
 }
 function crear(dias, modo, inicio = hoy()) {
   if (!S.prefs.momentos.length) { S.prefs.momentos = ['d', 'a', 'c']; guardar('prefs'); }
@@ -355,11 +388,11 @@ function cocinado() {
     delete c.ok; delete c.uso; aviso('Lo devolví a pendientes');
   } else {
     c.ok = 1; c.uso = {};
-    for (const [i, q] of Object.entries(planDe(r, S.menu.personas).usa)) {
+    for (const parte of [r, ...enOrden(c).map(([, l]) => l)]) for (const [i, q] of Object.entries(planDe(parte, S.menu.personas).usa)) {
       let resta = q;
       for (const [id, x] of Object.entries(S.despensa)) {
         if ((x.como || x.id) !== i || x.q == null || resta <= 0) continue;
-        const u = Math.min(x.q, resta); x.q = +(x.q - u).toFixed(3); resta -= u; c.uso[id] = +u.toFixed(3);
+        const u = Math.min(x.q, resta); x.q = +(x.q - u).toFixed(3); resta -= u; c.uso[id] = +((c.uso[id] || 0) + u).toFixed(3);
       }
     }
     aviso(Object.keys(c.uso).length ? 'Buen provecho. Descontamos lo usado de tu cocina.' : 'Buen provecho.');
@@ -415,10 +448,16 @@ const ACC = {
   vista: d => { V.vista = d.v; pinta(); }, sem: d => { V.sem = Math.max(0, V.sem + +d.v); pinta(); }, dia: d => { V.dia = d.v; pinta(); if (innerWidth < 760) $('.detalle')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); },
   mes: d => { const b = aFecha((V.mes || (S.menu.dias.some(x => x.f === hoy()) ? hoy() : S.menu.dias[0].f).slice(0, 7)) + '-01'); b.setMonth(b.getMonth() + +d.v); V.mes = isoLocal(b).slice(0, 7); pinta(); },
   'cerrar-res': () => { V.resultado = null; pinta(); },
+  lado: d => hojaLado(d.p),
+  'poner-lado': d => {
+    V.undo = { menu: copia(S.menu), claves: ['menu'] };
+    const c = S.menu.dias[V.ctx.n][V.ctx.x]; c.con = { ...c.con, [d.p]: d.id };
+    guardar('menu'); cerrarHoja(); pinta(); aviso(`${PARTES[d.p]}: ${COMP[d.id].n}`, true);
+  },
   verplato: d => { V.ctx = { n: +d.n, x: d.x }; }, cambiar: d => hojaCambiar(+d.n, d.x),
   poner: d => {
     const { n, x } = V.cambio; V.undo = { menu: copia(S.menu), claves: ['menu'] };
-    S.menu.dias[n][x] = { r: d.id }; guardar('menu'); cerrarHoja(); V.resultado = null; aviso(`${MOM[x]}: ${rec(d.id).n}`, true);
+    S.menu.dias[n][x] = { r: d.id }; completar(conMenu(), S.menu.dias, hoy()); guardar('menu'); cerrarHoja(); V.resultado = null; aviso(`${MOM[x]}: ${rec(d.id).n}`, true);
     if (ruta().startsWith('receta-')) { V.ctx = null; ir('menu'); } else pinta();
   },
   fav: d => { S.favs = alterna(S.favs, d.id); guardar('favs'); pinta(); },
@@ -538,7 +577,7 @@ document.addEventListener('change', e => {
   if (id === 'inicio-g') V.gen.inicio = v >= hoy() ? v : hoy();
 });
 
-pinta();
-conectarNube(nuevo => { if (!enForm() && (nuevo || ruta() === 'ajustes')) pinta(); });
+ponerLados(); pinta();
+conectarNube(nuevo => { ponerLados(); if (!enForm() && (nuevo || ruta() === 'ajustes')) pinta(); });
 ia.detectar().then(v => { if (v && ['recetas', 'generar', 'ajustes'].includes(ruta()) && !document.activeElement?.matches('input,textarea,select')) pinta(); });
 if (!window.claude && 'serviceWorker' in navigator && self === top) navigator.serviceWorker.register('sw.js').catch(() => {});

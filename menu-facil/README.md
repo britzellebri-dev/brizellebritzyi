@@ -47,6 +47,10 @@ Agrega su código a `PAISES` en `ingredientes.js` y ponlo como etiqueta en sus r
 
 Los ingredientes propios se guardan en `misIng` y `registrar()` los suma al catálogo. Las recetas propias van en `misRecetas` con `mia: 1`; se rigen por la misma regla de la despensa y no dependen del país escogido. Las fotos propias (`fotos`) se reducen a 640 × 480 y se quedan en el dispositivo.
 
+## Plato completo
+
+Cada almuerzo y cena lleva proteína, acompañante y vegetal o vianda. `complementos.js` dice qué partes trae cada plato (`lleva`) y tiene las recetas que completan las demás. `completar()` en `gen.js` las escoge solo con lo que hay en casa, después de repartir los platos principales; van en `con` dentro de cada comida del menú. El desayuno no lleva complementos.
+
 ## Marca
 
 El nombre visible está en `index.html`, `manifest.json` y `app.js`; el logo, en `logo.webp` y los `icono-*.png`. La carpeta, las claves guardadas y el formato de las copias conservan el nombre interno `menu-facil` para no perder los datos de nadie.
