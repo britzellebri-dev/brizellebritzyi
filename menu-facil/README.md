@@ -1,6 +1,6 @@
-# Menú Fácil
+# Qué Kcocino
 
-Aplicación web que organiza desayuno, almuerzo y cena para 7, 15 o 30 días solo con lo que hay en casa, sin comprar nada. Tiene despensa, generador de menús, calendario semanal y mensual, 143 recetas de siete países (50 puertorriqueñas), selector de cocina por país o mixta, seis modos especiales, favoritas e historial. Cada persona puede añadir sus recetas, ingredientes y platos que le gustan, o vetar los que no.
+Aplicación web que organiza desayuno, almuerzo y cena para 7, 15 o 30 días solo con lo que hay en casa, sin comprar nada. Tiene la sección Mi cocina (la despensa), generador de menús, calendario semanal y mensual, 143 recetas de siete países (50 puertorriqueñas), selector de cocina por país o mixta, seis modos especiales, favoritas e historial. Cada persona puede añadir sus recetas, ingredientes y platos que le gustan, o vetar los que no.
 
 ## Probarla
 
@@ -46,6 +46,10 @@ Agrega su código a `PAISES` en `ingredientes.js` y ponlo como etiqueta en sus r
 ## Lo que añade cada persona
 
 Los ingredientes propios se guardan en `misIng` y `registrar()` los suma al catálogo. Las recetas propias van en `misRecetas` con `mia: 1`; se rigen por la misma regla de la despensa y no dependen del país escogido. Las fotos propias (`fotos`) se reducen a 640 × 480 y se quedan en el dispositivo.
+
+## Marca
+
+El nombre visible está en `index.html`, `manifest.json` y `app.js`; el logo, en `logo.webp` y los `icono-*.png`. La carpeta, las claves guardadas y el formato de las copias conservan el nombre interno `menu-facil` para no perder los datos de nadie.
 
 ## Límites
 

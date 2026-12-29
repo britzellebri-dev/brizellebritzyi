@@ -9,7 +9,7 @@ export const MODOS = {
   sano: { n: 'Quiero comer saludable', d: 'Vegetales, fibra y proteína magra' },
   rapido: { n: 'Tengo poco tiempo', d: 'Platos de 25 minutos o menos' },
   sorpresa: { n: 'Sorpréndeme', d: 'Platos que no esperabas' },
-  aprovecha: { n: 'Aprovecha lo que tengo', d: 'Usar la mayor variedad de tu despensa' },
+  aprovecha: { n: 'Aprovecha lo que tengo', d: 'Usar la mayor variedad de tu cocina' },
 };
 export const PREFS = { personas: 4, tiempo: 60, finde: true, dietas: [], excluir: [], noPlatos: [], paises: ['pr'], momentos: ['d', 'a', 'c'] };
 // Cocina elegida: lista de países; vacía = todas mezcladas.
@@ -83,7 +83,7 @@ function candidatas(c, mom, fecha) {
   let base = c.todas.filter(r => r.mom.includes(mom) && c.plan(r).ok);
   const local = base.filter(r => enCocina(r, c.prefs));
   if (local.length >= 3) base = local;
-  else if (base.length > local.length) c.avisos.add('Con lo que tienes salen pocos platos de la cocina que escogiste, así que completé con otros países.');
+  else if (base.length > local.length) c.avisos.add('Con lo que tienes salen pocos platos del país que escogiste, así que completé con otros países.');
   const dia = aFecha(fecha).getDay(), finde = dia === 0 || dia === 6;
   let max = c.prefs.tiempo && !(finde && c.prefs.finde) ? c.prefs.tiempo : 999;
   if (c.modo === 'rapido') max = Math.min(max, 25);
@@ -150,7 +150,7 @@ export function generar(o) {
       dia[mom] = { r: mejor.id }; c.gasta(mejor);
     }
   });
-  if (huecos) c.avisos.add(`${huecos === 1 ? 'Una comida quedó' : `${huecos} comidas quedaron`} sin plato porque tu despensa no alcanza.`);
+  if (huecos) c.avisos.add(`${huecos === 1 ? 'Una comida quedó' : `${huecos} comidas quedaron`} sin plato porque tu cocina no alcanza.`);
   const fuertes = dias.flatMap(d => [d.a?.r, d.c?.r]).filter(Boolean);
   if (fuertes.length > 5 && new Set(fuertes).size <= fuertes.length / 2) c.avisos.add('Repetí platos porque con lo que marcaste salen pocos distintos. Mientras más marques, más variado sale.');
   return { dias, huecos, avisos: [...c.avisos] };

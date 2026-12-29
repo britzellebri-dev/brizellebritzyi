@@ -20,4 +20,4 @@ createServer(async (q, s) => {
     const b = await readFile(f);
     s.writeHead(200, { 'content-type': TIPOS[extname(f)] || 'application/octet-stream', 'cache-control': 'no-cache' }); s.end(b);
   } catch { s.writeHead(404); s.end('No encontrado'); }
-}).listen(PUERTO, () => console.log(`Menú Fácil en http://localhost:${PUERTO}`));
+}).listen(PUERTO, () => console.log(`Qué Kcocino en http://localhost:${PUERTO}`));
