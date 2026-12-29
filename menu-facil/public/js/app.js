@@ -31,7 +31,7 @@ const enForm = () => /^(nueva$|editar-|version-)/.test(ruta());
 function marco() {
   const r = ruta().startsWith('receta-') ? 'recetas' : enForm() ? 'mios' : ruta();
   const links = RUTAS.map(([id, n]) => `<a href="#${id}" ${r === id ? 'aria-current="page"' : ''}>${ico(id)}<span>${n}</span></a>`).join('');
-  $('#barra').innerHTML = `<a class="marca" href="#inicio"><img src="logo.webp" alt="" width="152" height="192"><span>Qué Kcocino</span></a><nav aria-label="Secciones">${links}</nav><button type="button" class="btn lleno" data-a="resolver">${ico('chispa')}<span>Resuélvelo por mí</span></button><a class="ib" href="#ajustes" aria-label="Preferencias" title="Preferencias" ${r === 'ajustes' ? 'aria-current="page"' : ''}>${ico('ajustes')}</a>`;
+  $('#barra').innerHTML = `<a class="marca" href="#inicio"><img src="logo.webp" alt="" width="152" height="192"><span>Kcocino</span></a><nav aria-label="Secciones">${links}</nav><button type="button" class="btn lleno" data-a="resolver">${ico('chispa')}<span>Resuélvelo por mí</span></button><a class="ib" href="#ajustes" aria-label="Preferencias" title="Preferencias" ${r === 'ajustes' ? 'aria-current="page"' : ''}>${ico('ajustes')}</a>`;
   $('#tabs').innerHTML = links;
 }
 const VISTAS = { inicio, despensa, menu, recetas: vRecetas, mios: vMios, nueva: () => vForm(), generar: vGenerar, ajustes: vAjustes, historial: vHistorial, creditos: vCreditos };
@@ -69,7 +69,7 @@ function modosHTML() {
 }
 function inicio() {
   const n = S.menu?.dias.findIndex(d => d.f === hoy()) ?? -1;
-  if (n < 0) return `<section class="portada"><div><img class="marca-g" src="logo.webp" alt="" width="152" height="192"><h1>¿Qué comemos esta semana?</h1><p>Marca lo que tienes en casa. Qué Kcocino organiza la semana solo con eso, sin comprar nada.</p>${boton('Resuélvelo por mí', 'resolver', { c: 'lleno grande', i: 'chispa' })}<p class="nota">${nDesp() ? saleTxt() : 'Empieza por tocar lo que tienes, aquí abajo.'}</p></div><img src="img/chillo-frito.webp" alt="Chillo frito con tostones, limón y ensalada" width="800" height="600"></section>
+  if (n < 0) return `<section class="portada"><div><img class="marca-g" src="logo.webp" alt="" width="152" height="192"><h1>¿Qué comemos esta semana?</h1><p>Marca lo que tienes en casa. Kcocino organiza la semana solo con eso, sin comprar nada.</p>${boton('Resuélvelo por mí', 'resolver', { c: 'lleno grande', i: 'chispa' })}<p class="nota">${nDesp() ? saleTxt() : 'Empieza por tocar lo que tienes, aquí abajo.'}</p></div><img src="img/chillo-frito.webp" alt="Chillo frito con tostones, limón y ensalada" width="800" height="600"></section>
   ${cocinaHTML()}
   <section class="banda"><h2>¿Qué tienes en tu cocina?</h2><p class="nota">${SUPUESTO}</p><div class="chips">${RAPIDOS.map(i => chip(ING[i].n, 'ing', S.despensa[i], { id: i })).join('')}</div><h3>O llénala de un toque</h3>${paquetesHTML()}<a class="btn" href="#despensa"><span>Ver todos los ingredientes</span>${ico('der')}</a></section>
   ${modosHTML()}${tuyoHTML()}${favHTML()}`;
@@ -499,7 +499,7 @@ const FORM = {
     if (S.menu.dias[n][d.x]?.r !== id && !alternativas({ ...entrada(), prefs: { ...S.prefs, personas: S.menu.personas } }, S.menu.dias, n, d.x, hoy()).some(a => a.r.id === id)) { cerrarHoja(); return aviso('Otros platos del menú ya usan esos ingredientes. Cambia uno primero o sube la cantidad.'); }
     V.cambio = { n, x: d.x }; ACC.poner({ id });
   },
-  restaurar(f, d) { try { importar(d.t); cerrarHoja(); ir('inicio'); aviso('Copia restaurada'); } catch { aviso('Ese texto no es una copia válida de Qué Kcocino'); } },
+  restaurar(f, d) { try { importar(d.t); cerrarHoja(); ir('inicio'); aviso('Copia restaurada'); } catch { aviso('Ese texto no es una copia válida de Kcocino'); } },
   'ia-receta': (f, d) => conIA(async () => {
     $('#ia-b').disabled = true; $('#ia-e').textContent = 'Pensando la receta. Puede tardar hasta un minuto.';
     const r = leerReceta(await ia.pedir({ tipo: 'receta', pedido: d.t, prefs: S.prefs, despensa: despTxt(), gustan: S.favs.map(i => rec(i)?.n).filter(Boolean), tengo: Object.keys(existencias(S.despensa)) }), S.prefs, S.despensa);
