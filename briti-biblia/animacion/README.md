@@ -21,13 +21,8 @@ Requiere ffmpeg y `pip install opencv-python-headless scipy pillow numpy`. Tipog
 
 # Briti y la estrella traviesa
 
-`briti_estrella_sin-voz.mp4`: video vertical de 17 s para captar la atención, sin saludo. Una estrella se posa en la nariz de Briti, la persigue, la atrapa y descubre su luz.
+`briti_estrella_con-voz.mp4`: video vertical de 17 s para captar la atención. Una estrella se posa en la nariz de Briti, la persigue, la atrapa y descubre su luz.
 
 - `estrella_original.mp4`: animación generada con IA en Canva (480×854, 15 s) a partir de las láminas oficiales.
-- `montar_estrella.py`: la amplía a 1080×1920 y añade textos, logo y volumen. Con voz: `python3 montar_estrella.py voz.wav`.
-
-| Segundo | Frase para grabar |
-|---|---|
-| 0,2 | ¿Qué hay en mi nariz? |
-| 3,2 | ¡Ven aquí, estrellita! |
-| 10,3 | ¡Te atrapé! |
+- `voz/briti_presentacion.wav`: voz de Briti, separada de la música del video que entregó la autora.
+- `montar_estrella.py`: amplía a 1080×1920, coloca cada frase y añade textos, logo y volumen. Los tiempos están en `FRASES`.
