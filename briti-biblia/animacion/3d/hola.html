@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf8><style>body{margin:0}</style><script type=importmap>{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type=module>
+import {crearBriti,crearBosque,escena} from './briti.js';
+const q=new URLSearchParams(location.search),{r,sc,cam}=escena(+q.get('w'),+q.get('h')),b=crearBriti(),fondo=crearBosque(sc);sc.add(b.B);
+const S=(a,c,t)=>{t=Math.min(1,Math.max(0,(t-a)/(c-a)));return t*t*(3-2*t)},mix=(a,b,k)=>a+(b-a)*k,sin=Math.sin,PI=Math.PI;
+const boca=await (await fetch('/boca.json')).json(); // volumen de la voz, 30 por segundo
+window.dibujar=t=>{
+ const ent=S(0,.45,t),gol=t<.8?Math.exp(-6*Math.max(t-.45,0))*sin((t-.45)*22)*(t>.45):0; // entra de un salto
+ const wav=S(.55,.85,t)*(1-S(2.5,2.9,t)),yo=S(2.9,3.2,t)*(1-S(4.3,4.6,t)),fin=S(4.6,4.95,t),salto=t>6.35?Math.abs(sin((t-6.35)*PI/.55)):0;
+ const beat=sin(t*2*PI*1.8);
+ b.B.position.set(mix(-3.2,0,ent),sin(ent*PI)*1.1+salto*.55,0);b.B.rotation.y=mix(1.1,0,S(.2,.6,t))+.08*sin(t*1.7);
+ const ap=1-.12*gol-.02*beat-(salto>0&&salto<.2?.07:0);b.B.scale.set(2-ap,ap,2-ap).multiplyScalar(1);
+ b.cab.rotation.set(.04*sin(t*3.6)-.05*fin,.12*sin(t*1.9)*(1-yo),.1*sin(t*2.2)+.1*wav*sin(t*9)*.5-.12*yo);
+ b.ant.forEach(({g,e},i)=>{g.rotation.z=.16*sin(t*7+i)+.25*gol;g.rotation.x=.12*sin(t*6+i*2);e.rotation.y=.5*sin(t*2.6+i)});
+ b.alas.forEach((a,i)=>a.rotation.y=(i?1:-1)*(-.15+.3*sin(t*13)));b.cola.rotation.z=.2*sin(t*5);b.cola.rotation.y=.25*sin(t*4);b.col.forEach((c,i)=>c.rotation.z=(i?1:-1)*(.1*sin(t*7.2)-.3*salto));b.flq.rotation.x=.05*sin(t*7);b.bol.rotation.z=.08*sin(t*5);
+ // brazo 1 (derecha de la pantalla) saluda; en «Soy Briti» se señala; al final abre los dos
+ const [i,d]=b.br;
+ d.h.rotation.set(-1.1*yo,-.75*wav-.6*Math.min(salto,1),.3+wav*1.25+fin*.95+salto*.9);d.c.rotation.set(-.1*(1-yo),.55*yo,wav*(.85+.42*sin(t*13))-yo*1.75+fin*.7);
+ i.h.rotation.set(0,.6*Math.min(salto,1),-.3-.12*sin(t*3.6)-fin*.95-salto*.9);i.c.rotation.set(-.15,0,-fin*.7);
+ b.pie.forEach((p,k)=>{p.rotation.x=(1-ent)*sin(t*26+k*PI)*.7-salto*.3;p.rotation.z=(k?1:-1)*.12*salto});
+ const v=boca[Math.min(boca.length-1,Math.max(0,Math.round(t*30)))]||0,par=[1.45,2.75,4.5,5.95].some(p=>Math.abs(t-p)<.07);
+ b.cara({ojo:par?0:1.0,boca:Math.max(v,salto>0||t<.4?.75:0),ancho:1-.18*Math.sin(t*11)*v,mx:.25*sin(t*1.4)*(1-yo),my:0,ceja:.4+.6*fin+.5*sin(t*4)*.4,feliz:t>6.4||(t>2.35&&t<2.65)?1:0});
+ fondo(t);
+ // cámara: plano general, acercamiento a «Soy Briti», plano medio
+ const z1=S(2.88,2.98,t)*(1-S(4.52,4.62,t)),tr=S(0,2.8,t);
+ cam.position.set(mix(0,.35,z1),mix(2.35,2.75,z1),mix(mix(12.4,11.4,tr),8.3-.15*(t-3),z1));cam.lookAt(0,mix(2.2,2.62,z1),0);r.render(sc,cam)};
+window.listo=1;
+</script>
