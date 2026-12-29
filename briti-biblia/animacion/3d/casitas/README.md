@@ -1,13 +1,13 @@
 # Briti y las tres casitas
 
-Cuento original de 45 s con la estructura de tres intentos de «Los tres cerditos» (cuento tradicional). La Estrellita no tiene casa; Vientito tumba la de hojas y la de palitos, pero no la de piedras. Vientito soplaba porque tenía frío, y Briti lo invita a pasar. **Mensaje:** donde hay amigos, hay casita.
+Cuento original de 47 s con la estructura de tres intentos de «Los tres cerditos» (cuento tradicional). La Estrellita no tiene casa; Vientito tumba la de hojas y la de palitos, pero no la de piedras. Vientito soplaba porque tenía frío, y Briti lo invita a pasar. **Mensaje:** donde hay amigos, hay casita.
 
 - `guion.py`: frases, voces y tiempos. Genera `voz.wav` y `tiempos.json`.
 - `historia.html`: casitas, Estrellita, Vientito, actuación y cámara.
 - `montar.py`: música y efectos originales, subtítulos y logo.
-- `voces/`: una grabación por frase. `hola` y `soy` son la voz de Briti; las demás son **voz guía provisional** (Piper, voz `es_MX-claude-high`, Apache 2.0).
+- `voces/`: una grabación por frase, todas con la misma voz. `hola` y `soy` salen del audio original de Briti; las demás se generaron a partir de ese audio con Chatterbox Multilingual (código abierto, licencia MIT). Vientito usa la misma voz, un poco más grave.
 
-## Cambiar la voz guía
+## Cambiar una frase
 
 Reemplazar `voces/<id>.wav` (mono, 48 kHz) y correr, desde la carpeta `3d`:
 
