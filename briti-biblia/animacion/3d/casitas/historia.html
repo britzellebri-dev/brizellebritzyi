@@ -1,0 +1,89 @@
+<!doctype html><meta charset=utf8><style>body{margin:0}</style><script type=importmap>{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type=module>
+import {crearBriti,crearBosque,escena,T,C,mat,gl,V,M,bola,G,tubo,estrellaG,RoundedBoxGeometry} from '/briti.js';
+const q=new URLSearchParams(location.search),{r,sc,cam}=escena(+q.get('w'),+q.get('h')),b=crearBriti(),fondo=crearBosque(sc);sc.add(b.B);
+const {dur,L,boca}=await (await fetch('/casitas/tiempos.json')).json(),E=Object.fromEntries(L.map(l=>[l.id,l]));
+const cl=x=>Math.min(1,Math.max(0,x)),S=(a,c,t)=>{t=cl((t-a)/(c-a));return t*t*(3-2*t)},mix=(a,b,k)=>a+(b-a)*k,sin=Math.sin,cos=Math.cos,PI=Math.PI;
+const pop=(a,t)=>t<a?0:1-Math.exp(-7*(t-a))*cos((t-a)*17); // aparece con rebote
+const du=(a,c,t,f=.15)=>S(a-f,a,t)*(1-S(c,c+f,t)); // encendido entre a y c
+const negro=gl(0x1b0a30),lin=(p,w,x,y,z,rot,arc=PI*.8)=>{const o=M(new T.TorusGeometry(w,w*.16,10,24,arc),negro,p,x,y,z);o.rotation.z=rot;return o};
+// ---- Estrellita
+const est=G(sc),eg=G(est);M(estrellaG(.36,.16,.62),gl(C.ama,{emissive:0xffb800,emissiveIntensity:.35}),eg);
+const eo=[-1,1].map(s=>{const o=bola(eg,negro,s*.1,.03,.15,.04,.058,.03);bola(o,gl(0xffffff,{emissive:0xffffff,emissiveIntensity:.5}),-.25,.35,.75,.36);return o});[-1,1].forEach(s=>bola(eg,gl(0xff8fb0),s*.17,-.06,.13,.035,.025,.02));
+const ef=lin(eg,.05,0,-.045,.155,PI*1.1),et=lin(eg,.05,0,-.1,.155,PI*.1);
+// ---- Vientito
+const vi=G(sc),vg=G(vi),vm=mat(0xa9dcff,{sheen:.6}),vc=G(vg);[[0,0,0,.72],[-.62,-.1,-.05,.5],[.62,-.1,-.05,.5],[-.32,.42,-.05,.48],[.34,.38,-.05,.46],[0,-.3,.05,.55]].forEach(([x,y,z,s])=>bola(vc,vm,x,y,z,s));
+const vcola=G(vg,.55,-.35,-.25);tubo([V(0,0,0),V(.6,-.15,0),V(.95,.15,0),V(.72,.42,0),V(.52,.2,0)],[.3,.24,.17,.1,.02],vm,vcola);
+const vo=[-1,1].map(s=>{const g=G(vg,s*.27,.12,.68);bola(g,gl(0xffffff),0,0,0,.15,.19,.07);bola(g,negro,-s*.02,-.01,.055,.085,.115,.04);bola(g,gl(0xffffff,{emissive:0xffffff,emissiveIntensity:.5}),-.05,.05,.09,.032);return g});
+const vch=[-1,1].map(s=>bola(vg,gl(0xff9cc0),s*.46,-.13,.55,.13,.09,.06)),vcej=[-1,1].map(s=>{const o=M(new T.CapsuleGeometry(.032,.15,6,12),negro,vg,s*.28,.4,.62);return o});
+const vb=G(vg,0,-.16,.7),vbo=bola(vb,gl(0x7a1532),0,0,0,.1,.1,.03),vsr=lin(vg,.1,0,-.13,.72,PI*1.1),vtr=lin(vg,.1,0,-.24,.72,PI*.1);
+const vl=[-1,1].map(s=>bola(vg,gl(0x5cc4ff,{transparent:true,opacity:.9}),s*.3,-.1,.74,.05,.075,.04));
+const buf=G(vg,0,-.62,.12);const bt=M(new T.TorusGeometry(.42,.13,16,40),mat(0xff4fae),buf);bt.rotation.x=PI/2;bt.scale.y=.8;M(new RoundedBoxGeometry(.24,.5,.12,4,.05),mat(0xffd60a),buf,.22,-.28,.36).rotation.z=.15;
+// ráfagas de viento
+const wm=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.75}),raf=Array.from({length:9},(_,i)=>{const g=G(sc);tubo([V(0,0,0),V(-.5,.12*(i%2?1:-1),0),V(-1.05,0,0),V(-1.5,.14,0),V(-1.42,.34,0),V(-1.26,.24,0)],[.012,.04,.045,.035,.028,.01],wm,g).castShadow=false;return g});
+// ---- Casitas: cada pieza sabe dónde va, cuándo aparece y hacia dónde vuela
+const HX=1.2,HZ=.55;
+function casita(hacer){const g=G(sc,HX,0,HZ),P=[];const add=(o,orden)=>{const n=P.length;P.push({o,p:o.position.clone(),r:o.rotation.clone(),s:o.scale.clone(),k:orden,v:V(-1.2-2.6*((n*.618)%1),2.2+3*((n*.37)%1),-1.5+3.4*((n*.53)%1)),w:V(5*((n*.71)%1)-2,6*((n*.29)%1)-3,8*((n*.47)%1)-4)})};hacer(g,add);
+ const m=Math.max(...P.map(p=>p.k));return{g,poner(a,tv,t,tiembla=0){g.visible=t>a-.05&&(tv==null||t<tv+2.2);if(!g.visible)return;g.rotation.z=tiembla*.035*sin(t*38);g.scale.set(1+tiembla*.03*sin(t*31),1-tiembla*.03*sin(t*31),1);
+  P.forEach(({o,p,r,s,k,v,w},n)=>{const c=Math.max(pop(a+k/m*.95,t),.0001),d=tv==null?0:Math.max(0,t-tv-.02*(n%9));o.position.set(p.x+v.x*d,Math.max(p.y+v.y*d-3.4*d*d,-.4+Math.min(p.y,.45)*(d>0)+(d>0?0:p.y+.4)),p.z+v.z*d);o.rotation.set(r.x+w.x*d,r.y+w.y*d,r.z+w.z*d);o.scale.copy(s).multiplyScalar(c)})}}}
+const puerta=(g,add,m,z,h=.42)=>{const p=G(g,0,h,z);bola(p,m,0,0,-.03,.36,.47,.06);bola(p,gl(0x54307a),0,-.02,.0,.28,.39,.06);add(p,.1)};
+const hoja=[0x58c04a,0x8fd84f,0xffb52e,0xff8a4a],paja=c=>new T.MeshStandardMaterial({color:c,roughness:.75});
+const c1=casita((g,add)=>{const a=bola(g,paja(0x4ea843),0,.55,0,.68,.72,.6);add(a,0);puerta(g,add,gl(0xffd36b),.62);for(let f=0;f<5;f++){const n=13-f*2,R=.76-f*.13;for(let i=0;i<n;i++){const an=i/n*6.283+f*.3;if(cos(an)>.72&&f<2)continue;const o=bola(g,paja(hoja[(i+f)%4]),sin(an)*R,.2+f*.29,cos(an)*R*.95,.23,.29,.045);o.rotation.set(-.5+f*.05,an,.3*sin(i*3),'YXZ');add(o,1+f)}}const t=tubo([V(0,1.35,0),V(.05,1.55,0),V(.18,1.68,0)],[.05,.04,.03],paja(0x7a4a20),g);add(t,6)});
+const c2=casita((g,add)=>{const p=[0xc98a4b,0xdba25f,0xb5743a];const a=M(new T.CylinderGeometry(.6,.62,1.0,24),paja(0x8a5426),g,0,.5,0);add(a,0);puerta(g,add,gl(0xff7ab8),.72,.45);for(let i=0;i<22;i++){const an=i/22*6.283;if(cos(an)>.86)continue;const o=M(new T.CapsuleGeometry(.09,1.0-.08*(i%3),6,12),paja(p[i%3]),g,sin(an)*.7,.55,cos(an)*.66);o.rotation.z=.05*sin(i*4);add(o,1+i%3)}
+ for(let i=0;i<20;i++){const an=i/20*6.283,o=M(new T.CapsuleGeometry(.075,1.0,6,12),paja(p[(i+1)%3]),g,sin(an)*.46,1.42,cos(an)*.46);o.rotation.set(-.78,an,0,'YXZ');add(o,4+i%3)}add(M(estrellaG(.13,.06),gl(C.ama),g,0,1.95,.02),8)});
+let luz;const c3=casita((g,add)=>{const p=[0xb9a7e8,0xd8c8ff,0x9fd6e0,0xffc4dd];const a=M(new T.CylinderGeometry(.74,.8,1.3,28),paja(0x8676b8),g,0,.62,0);add(a,0);puerta(g,add,gl(0xffd60a),.88,.5);
+ for(let f=0;f<5;f++)for(let i=0;i<15;i++){const an=(i+f%2*.5)/15*6.283;if(cos(an)>.88&&f<3.5)continue;const R=.86-f*.02,o=M(new RoundedBoxGeometry(.35,.26,.2,4,.085),paja(p[(i*7+f*3)%4]),g,sin(an)*R,.14+f*.275,cos(an)*R);o.rotation.y=an;add(o,1+f)}
+ const t=M(new T.ConeGeometry(1.04,.95,40),paja(0xe8307f),g,0,1.92,0);add(t,7);const u=M(new T.TorusGeometry(.99,.08,12,40),paja(0xff7ab8),g,0,1.46,0);u.rotation.x=PI/2;add(u,7);
+ const ch=M(new RoundedBoxGeometry(.26,.6,.26,4,.05),paja(0xd8c8ff),g,.55,2.1,-.1);add(ch,7.5);
+ luz=[-1,1].map(s=>{const m=gl(0xfff0a0,{emissive:0xffc93a,emissiveIntensity:0}),w=G(g,s*.6,.98,.72);w.rotation.y=s*.68;bola(w,gl(0xffd60a),0,0,-.01,.19,.19,.05);bola(w,m,0,0,.03,.14,.14,.04);add(w,6);return m});add(M(estrellaG(.2,.08),gl(C.ama),g,0,2.5,0),8)});
+const cor=Array.from({length:10},(_,i)=>{const s=new T.Shape();s.moveTo(0,-.12);s.bezierCurveTo(-.22,.02,-.12,.2,0,.09);s.bezierCurveTo(.12,.2,.22,.02,0,-.12);return M(new T.ExtrudeGeometry(s,{depth:.04,bevelSize:.02,bevelThickness:.02,bevelSegments:3}),gl(i%2?0xff4fae:0xff7a9a),sc)});
+
+const t1=E.fu1.a+.35,t2=E.fu2.a+.35,F=[E.fu1,E.fu2,E.fu3],entra=E.f1.b-.55,fiesta=E.f2.a-.1,fin=E.soy.a-.25;
+// planos: desde, posición y punto al que mira la cámara, acercamiento por segundo
+const PL=[[0,[.1,2.3,11.6],[.15,2.0,0],.2],[E.a1.a-.12,[.55,2.35,7.6],[.42,2.0,0],.25],[E.a2.a-.1,[.1,2.3,11.8],[.1,2.05,0],.2],[E.b1.a-.15,[.1,2.5,15.6],[.05,2.35,0],.25],
+ [E.b2.a-.12,[.8,3.6,9.4],[.75,3.85,0],.3],[E.fu1.a-.03,[.1,2.6,16],[.05,2.5,0],.1],[E.b4.a-.1,[-.9,2.5,8.6],[-.85,2.15,0],.25],[E.c1.a-.15,[.15,2.5,15.4],[.05,2.35,0],.3],[E.c2.a-.1,[.8,3.7,8.8],[.75,3.85,0],.4],
+ [E.fu2.a-.03,[.1,2.6,16],[.05,2.5,0],.1],[E.c3.a-.1,[-.9,2.5,8.4],[-.85,2.2,0],.25],[E.d1.a-.15,[.15,2.4,15.6],[.05,2.4,0],.3],[E.d2.a-.12,[-1,2.5,7.8],[-.95,2.25,0],.3],[E.fu3.a-.03,[.1,2.6,16],[.05,2.5,0],.35],
+ [E.d3.a-.1,[.1,2.3,15],[.05,2.1,0],.3],[E.e1.a-.15,[.1,2.6,16],[.05,2.55,0],.2],[E.e2.a-.1,[.8,3.6,8.0],[.75,3.8,0],.25],[E.f1.a-.15,[.1,2.5,15.8],[.05,2.4,0],.25],[E.f2.a-.15,[.05,2.3,15],[.05,2.15,0],.3],[fin,[0,2.6,9.6],[0,2.55,0],.3]];
+window.dibujar=t=>{
+ const f30=Math.max(0,Math.round(t*30)),B=boca.B[f30]||0,W=boca.V[f30]||0,sop=F.map(f=>du(f.a+.3,f.b-.1,t,.2)),viento=Math.max(...sop),toma=Math.max(...F.map(f=>S(f.a-.5,f.a+.1,t)*(1-S(f.a+.15,f.a+.32,t))));
+ const lado=t>=E.b1.a-.15&&t<fin?1:0,medio=t>=E.e1.a?1:0,beat=t*2*PI*108/120;
+ // ---- casitas
+ c1.poner(E.b1.a+.25,t1,t,du(E.fu1.a+.1,t1,t));c2.poner(E.c1.a+.25,t2,t,du(E.fu2.a+.1,t2,t));c3.poner(E.d1.a+.25,null,t,sop[2]);if(t>=fin)c3.g.visible=true;
+ const hogar=S(entra+.5,entra+.9,t);luz.forEach(m=>m.emissiveIntensity=1.3*hogar);
+ // ---- Briti
+ const triste=t>=E.a1.a-.1&&t<E.a1.b?1:0,susto=du(E.b4.a-.05,E.b4.b,t,.1)+du(E.c3.a-.05,E.c3.b,t,.1),senal=du(E.b1.a+.1,E.b1.b,t,.25)+du(E.c1.a+.1,E.c1.b,t,.25)+du(E.d1.a+.1,E.d1.b,t,.25),invita=du(E.d2.a,E.d2.b,t,.25),ahora=du(E.a2.a,E.a2.b,t,.2),pide=du(E.f1.a,E.f1.b+.3,t,.25)+.7*du(E.e1.a,E.e1.b,t,.25);
+ const feliz=du(E.d3.a,E.d3.b+.25,t,.08),baile=du(fiesta,fin-.02,t,.15),final=t>=fin?1:0,sop3=sop[2];
+ const st=feliz*Math.abs(sin((t-E.d3.a)*PI/.42))*.6+baile*Math.abs(sin(beat/2))*.22+ahora*Math.abs(sin((t-E.a2.a)*PI/.5))*.3;
+ const hola=t<E.hola.b?S(.2,.5,t)*(1-S(E.hola.b-.25,E.hola.b,t)):0,yo=final;
+ b.B.visible=true;b.B.scale.setScalar(.84);const x0=lado?-1.12:(final?0:-.35);b.B.position.set(x0-viento*(lado?.12:0),st,final?1.6:(lado?.2:0));
+ b.B.rotation.set(0,(lado?.32*(1-invita)*(1-susto):(triste?.45:.1))+.06*sin(t*1.7)-(t>=E.fu1.a&&lado?viento*.25:0)+baile*(.25*sin(beat/2)-.25),viento*.16*(1-sop3*.4)+baile*.09*sin(beat));
+ const ap=1-.02*sin(t*11)-(st>0&&st<.06?.05:0);b.B.scale.set(.84*(2-ap),.84*ap,.84*(2-ap));
+ b.cab.rotation.set(.22*triste-.12*(t>=E.e1.a&&t<E.f1.b?1:0)-.06*susto,.12*sin(t*1.9)+(lado&&t>=E.e1.a&&t<E.f1.b?.2:0),.07*sin(t*2.2)+.12*baile*sin(beat)-.1*triste+.06*susto*sin(t*20));
+ b.ant.forEach(({g,e},i)=>{g.rotation.z=.12*sin(t*6+i)+.55*viento+.08*viento*sin(t*30+i);g.rotation.x=.12*sin(t*5+i*2)+.3*triste;e.rotation.y=.5*sin(t*2.6+i)});
+ b.alas.forEach((a,i)=>a.rotation.y=(i?1:-1)*(-.15+.3*sin(t*12)));b.cola.rotation.z=.2*sin(t*5)+.3*viento;b.col.forEach((c,i)=>{c.rotation.z=(i?1:-1)*.1*sin(t*7)-.3*st;c.rotation.y=.5*viento*sin(t*24+i)});b.flq.rotation.z=.25*viento+.05*sin(t*6);b.bol.rotation.z=.08*sin(t*5)+.3*viento;
+ const [i,d]=b.br,cubre=viento*(1-sop3)*(lado?1:0);
+ const dz=.3+hola*1.25+senal*1.15+ahora*1.0+invita*.9+pide*1.0+feliz*1.9+baile*(1.2+.5*sin(beat))+susto*.7+cubre*1.2;
+ d.h.rotation.set(-1.1*yo-.3*sop3,-.75*hola-.5*senal-.6*feliz-.4*pide-.5*invita-.5*susto-.9*cubre,dz);d.c.rotation.set(-.1,.55*yo,hola*(.85+.42*sin(t*13))+ahora*.8-yo*1.75+feliz*.6+baile*.7+susto*1.5+invita*.8+.15*pide+cubre*.7);
+ i.h.rotation.set(-.3*sop3,.6*feliz+.5*susto+.5*invita+.5*baile+.9*cubre,-.3-.08*sin(t*3.6)-ahora*1.0-invita*.9-feliz*1.9-baile*(1.2-.5*sin(beat))-susto*.7-cubre*1.2);i.c.rotation.set(-.15,0,-ahora*.8-feliz*.6-baile*.7-susto*1.5-invita*.8-cubre*.7);
+ b.pie.forEach((p,k)=>{p.rotation.x=-.35*st;p.rotation.z=(k?1:-1)*.1*st+baile*.12*sin(beat)});
+ const soplaB=sop3>.4,par=((t*.41+.5)%1)<.035;
+ b.cara({ojo:cubre>.5?0:par?0:1-.12*triste,boca:soplaB?.45:Math.max(B,feliz*.8,baile*.6,susto*.55),ancho:soplaB?.32:susto>.4?.6:1-.18*sin(t*11)*B,mx:triste?.9:lado&&!invita&&!final&&!baile?.75:.2*sin(t*1.4),my:triste?.5:(t>=E.b2.a-.1&&t<E.fu1.b)||(t>=E.c2.a&&t<E.fu2.b)||(t>=E.e1.a&&t<E.f1.b)?-.7:0,ceja:.4+.7*susto+.4*senal+.5*triste,feliz:feliz>.3||(baile>.3&&sin(beat/4)>.2)?1:0});
+ // ---- Estrellita: vive en la casa hasta que el viento la saca
+ let e=[.95,1.05+.09*sin(t*5),.75],giro=0,s=1,tri=t<E.a2.a?1:0;const casa=[HX,.62+.05*sin(t*6),HZ+(t>E.d1.a-.2?1.16:.98)],vuelo=(a,t)=>{const u=cl((t-a)/1.5);return[mix(casa[0],.25,u)-1.2*sin(u*PI),casa[1]+3.1*sin(u*PI*.95)+.3*u,casa[2]+.5*u]};
+ if(t>=E.b1.a-.15){const en=a=>S(a+1.15,a+1.6,t),P=[.3,1.0+.09*sin(t*5),1.2];e=P;
+  [[E.b1.a,t1],[E.c1.a,t2],[E.d1.a,1e9]].forEach(([a,v],n)=>{if(t<a-.15)return;const k=en(a);if(k>.6)tri=0;e=[mix(P[0],casa[0],k),mix(P[1],casa[1],k)+.7*sin(k*PI),mix(P[2],casa[2],k)];if(t>v){e=vuelo(v,t);giro=(1-cl((t-v)/1.5))*14*(t-v+.3);tri=1;if(t>v+1.5)e=P}})}
+ if(t>=E.d3.a)e[1]+=.18*Math.abs(sin(t*8))*feliz;if(baile||t>=fiesta){e=[.45+.1*sin(beat),.75+.25*Math.abs(sin(beat/2)),1.7]}if(final)e=[.8,3.72+.1*sin(t*5),1.7],s=.9;
+ est.position.set(...e);eg.rotation.set(0,.35*sin(t*2.3),giro+.15*sin(t*4)+viento*.2);est.scale.setScalar(s);ef.visible=!tri;et.visible=!!tri;eo.forEach(o=>o.scale.y=((t*.37+.3)%1)<.035?.008:.058);
+ // ---- Vientito
+ const llega=[S(E.b2.a-.25,E.b2.a+.45,t)*(1-S(E.fu1.b,E.fu1.b+.5,t)),S(E.c2.a-.3,E.c2.a+.3,t)*(1-S(E.fu2.b,E.fu2.b+.5,t)),S(E.d2.b-.35,E.d2.b+.1,t)].reduce((a,b)=>Math.max(a,b)),u=S(entra,entra+.75,t),cal=t>=fiesta?1:0;vi.visible=(llega>.01)&&!(u>=1&&!cal)&&!final;
+ let v=[mix(4.6,.85,llega),4.15+.12*sin(t*2.6),.3],vs=.86*(1+.12*toma-.05*viento);const llora=t>=E.e1.a-.1&&t<E.f1.a+.5?1:0;
+ if(u>0&&!cal){v=[mix(.85,HX,u),mix(4.15,.75,u)+.5*sin(u*PI),mix(.3,HZ+1.5,Math.min(1,u*3.2))];vs*=1-.85*S(.45,1,u)}if(cal){v=[HX+.12+.1*sin(beat),3.62+.1*Math.abs(sin(beat/2)),.35];vs=.74*Math.max(pop(fiesta,t),.01)}
+ vi.position.set(...v);vi.scale.setScalar(Math.max(vs,.001));vg.rotation.set(viento*.18*(1-llora),-.3*(1-cal)*(1-llora),.05*sin(t*3)+viento*.12+(llora?.035*sin(t*42):0)+cal*.12*sin(beat));vc.scale.set(1+.1*toma,1+.1*toma,1+.1*toma);vcola.rotation.z=.25*sin(t*6)+viento*.2;
+ const sopla=viento>.25,oo=sopla?1:0;vb.visible=sopla||W>.1||cal;vbo.scale.set(sopla?.13:cal?.13:.09,sopla?.13+.02*sin(t*40):cal?.09:.03+.1*W,.03);vsr.visible=!vb.visible&&!llora;vtr.visible=!vb.visible&&!!llora;vch.forEach(o=>o.scale.set(.13+.07*Math.max(toma,oo),.09+.07*Math.max(toma,oo),.06+.08*Math.max(toma,oo)));
+ vcej.forEach((o,k)=>{const z=k?1:-1;o.rotation.z=PI/2+z*(llora?-.45:.12);o.position.y=.4+(cal?.05:0)});vo.forEach(o=>o.scale.y=((t*.33+.6)%1)<.04?.12:1);vl.forEach((o,k)=>{const c=(t*.9+k*.5)%1;o.visible=llora>0;o.position.y=-.02-.45*c;o.scale.setScalar(.075*(1-.5*c));o.scale.y=.1*(1-.5*c)});buf.visible=!!cal;
+ raf.forEach((g,n)=>{const c=(t*1.35+n*.271)%1;g.visible=viento>.05&&c<.93;g.position.set(mix(2.5,-2.6,c)+.5,4.0-3.4*c*(.6+.4*((n*.37)%1))+.55*sin(n*2.1),1.3+.35*(n%3));g.rotation.z=.55;g.scale.setScalar((.55+.3*((n*.43)%1))*viento)});
+ cor.forEach((o,n)=>{const c=(t*.42+n*.137)%1;o.visible=!!cal&&!final;o.position.set(HX+(sin(n*2.4)*1.1),2.4+c*2.6,.9);o.scale.setScalar(1.3*sin(c*PI)+.001);o.rotation.z=.3*sin(t*3+n)});
+ fondo(t+viento*.3*sin(t*9));
+ let p=PL[0],n=0;PL.forEach((k,m)=>{if(t>=k[0]){p=k;n=m}});const z=p[3]*(t-p[0]),tb=sop3*.05+viento*.02;cam.position.set(p[1][0]+tb*sin(t*37),p[1][1]+tb*cos(t*43),p[1][2]-z);cam.lookAt(...p[2]);r.render(sc,cam)};
+window.listo=1;
+</script>

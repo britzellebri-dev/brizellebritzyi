@@ -99,3 +99,4 @@ export function escena(w,h){
  const cam=new T.PerspectiveCamera(30,w/h,.1,80);sc.add(new T.HemisphereLight(0xe8e4ff,0xffc9a0,.9));
  const sol=new T.DirectionalLight(0xfff0d8,2.5);sol.position.set(-4,8,7);sol.castShadow=true;sol.shadow.mapSize.set(1536,1536);Object.assign(sol.shadow.camera,{left:-6,right:6,top:7,bottom:-3});sol.shadow.radius=5;sol.shadow.bias=-.0006;sol.shadow.normalBias=.03;sc.add(sol);
  const con=new T.DirectionalLight(0xff8fe0,1.6);con.position.set(4,5,-6);sc.add(con);return{r,sc,cam}}
+export {T,C,mat,gl,V,M,bola,G,tubo,estrellaG,RoundedBoxGeometry};
