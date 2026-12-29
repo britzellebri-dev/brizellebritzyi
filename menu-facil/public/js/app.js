@@ -85,13 +85,21 @@ function inicio() {
   if (n < 0) return `<section class="portada"><div><img class="marca-g" src="logo.webp" alt="" width="152" height="192"><h1>¿Qué comemos esta semana?</h1><p>Marca lo que tienes en casa. Kcocino organiza la semana solo con eso, sin comprar nada.</p>${boton('Resuélvelo por mí', 'resolver', { c: 'lleno grande', i: 'chispa' })}<p class="nota">${nDesp() ? saleTxt() : 'Empieza por tocar lo que tienes, aquí abajo.'}</p></div><img src="img/chillo-frito.webp" alt="Chillo frito con tostones, limón y ensalada" width="800" height="600"></section>
   ${cocinaHTML()}
   <section class="banda"><h2>¿Qué tienes en tu cocina?</h2><p class="nota">${SUPUESTO}</p><div class="chips">${RAPIDOS.map(i => chip(ING[i].n, 'ing', S.despensa[i], { id: i })).join('')}</div><h3>O llénala de un toque</h3>${paquetesHTML()}<a class="btn" href="#despensa"><span>Ver todos los ingredientes</span>${ico('der')}</a></section>
-  ${modosHTML()}${tuyoHTML()}${favHTML()}`;
+  ${modosHTML()}${tuyoHTML()}${favHTML()}${instalarHTML()}`;
   const d = S.menu.dias[n], man = S.menu.dias[n + 1];
   return `<section class="hoy"><header><h1>Hoy, ${fecha(hoy(), { weekday: 'long', day: 'numeric', month: 'long' })}</h1><a class="btn" href="#menu"><span>Ver el menú completo</span>${ico('der')}</a></header>${platos(d, n)}</section>
   ${cocinaHTML()}
   ${arregloHTML()}
   <section class="banda par"><div><h2>Tu cocina manda</h2><p>${saleTxt()}</p><a class="btn claro" href="#despensa"><span>Actualizar mi cocina</span></a></div><div><h2>¿Quieres otra semana?</h2><p>Creo un menú nuevo solo con lo que tienes. El actual queda en el historial.</p>${boton('Resuélvelo por mí', 'resolver', { c: 'claro', i: 'chispa' })}</div></section>
-  ${man ? `<section class="hoy"><h2>Mañana</h2>${platos(man, n + 1)}</section>` : ''}${modosHTML()}${tuyoHTML()}${favHTML()}`;
+  ${man ? `<section class="hoy"><h2>Mañana</h2>${platos(man, n + 1)}</section>` : ''}${modosHTML()}${tuyoHTML()}${favHTML()}${instalarHTML()}`;
+}
+// Instalar en el teléfono o la computadora. Dentro de claude.ai no aplica: allí la página no tiene dirección propia.
+const instalable = () => !window.claude && self === top && !matchMedia('(display-mode: standalone)').matches && !navigator.standalone;
+const instalarHTML = () => instalable() ? `<section class="banda"><h2>Lleva Kcocino en tu teléfono</h2><p>Se abre con su icono, en pantalla completa y sin internet.</p>${boton('Instalar Kcocino', 'instalar', { c: 'lleno', i: 'mas' })}</section>` : '';
+function hojaInstalar() {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  const l = ios ? ['Abre esta página en Safari.', 'Toca el botón de compartir: el cuadrado con una flecha hacia arriba.', 'Baja y toca “Añadir a pantalla de inicio”.', 'Toca “Añadir”. Desde ahora ábrela desde su icono.'] : ['Abre el menú del navegador, arriba a la derecha.', 'Toca “Instalar aplicación” o “Añadir a pantalla de inicio”.', 'Confirma. Desde ahora ábrela desde su icono.'];
+  abrirHoja('Instalar Kcocino', `<ol class="pasos">${l.map(t => `<li><span>${t}</span></li>`).join('')}</ol>${ios && nDesp() ? `<p>En iPhone, la app instalada empieza vacía. Haz una copia aquí y restáurala allá en Preferencias.</p>${boton('Hacer una copia', 'copia')}` : ''}${boton('Listo', 'cerrar', { c: 'lleno grande' })}`);
 }
 const SUPUESTO = 'Doy por hecho que tienes agua, sal y aceite. Todo lo demás, márcalo.';
 function saleTxt() {
@@ -320,6 +328,7 @@ function vAjustes() {
   const via = ia.estado().via;
   return `<header class="cab"><div><h1>Preferencias</h1><p>Se guardan solas y se aplican a cada menú nuevo.</p></div></header><div class="form">${prefsHTML()}</div>
   <section class="info"><h2>Inteligencia artificial</h2><p>${via === 'claude' ? 'Conectada con Claude. Puedes crear recetas y menús personalizados; la primera vez te pide permiso.' : via === 'servidor' ? 'Conectada con la API de Claude configurada en tu servidor.' : 'No hay una API de IA conectada. Los menús se crean con el motor local, que funciona completo y sin costo.'}</p></section>
+  ${instalarHTML()}
   <section class="info"><h2>Tu información</h2><p>${guardado === 'cuenta' ? 'Se guarda en este dispositivo y en tu espacio privado de claude.ai.' : guardado === 'memoria' ? 'Este navegador no permite guardar datos. Haz una copia antes de cerrar.' : 'Se guarda en este dispositivo y en este navegador.'} ${plural(nDesp(), 'ingrediente', 'ingredientes')}, ${plural(S.favs.length, 'favorita', 'favoritas')} y ${plural(S.historial.length, 'menú anterior', 'menús anteriores')}.</p><div class="acc"><a class="btn" href="#historial"><span>Menús anteriores</span></a>${boton('Hacer una copia', 'copia')}${boton('Restaurar una copia', 'restaurar')}${boton('Borrar todo', 'borrar', { c: 'texto', i: 'basura' })}</div></section>
   <section class="info"><h2>Acerca de</h2><p>Las fotos tienen licencia libre. <a href="#creditos">Créditos de las fotos</a></p></section>`;
 }
@@ -448,6 +457,7 @@ const ACC = {
   vista: d => { V.vista = d.v; pinta(); }, sem: d => { V.sem = Math.max(0, V.sem + +d.v); pinta(); }, dia: d => { V.dia = d.v; pinta(); if (innerWidth < 760) $('.detalle')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); },
   mes: d => { const b = aFecha((V.mes || (S.menu.dias.some(x => x.f === hoy()) ? hoy() : S.menu.dias[0].f).slice(0, 7)) + '-01'); b.setMonth(b.getMonth() + +d.v); V.mes = isoLocal(b).slice(0, 7); pinta(); },
   'cerrar-res': () => { V.resultado = null; pinta(); },
+  instalar: async () => { const e = V.instala; if (!e) return hojaInstalar(); V.instala = null; e.prompt(); if ((await e.userChoice).outcome === 'accepted') aviso('Kcocino se está instalando'); },
   lado: d => hojaLado(d.p),
   'poner-lado': d => {
     V.undo = { menu: copia(S.menu), claves: ['menu'] };
@@ -577,6 +587,8 @@ document.addEventListener('change', e => {
   if (id === 'inicio-g') V.gen.inicio = v >= hoy() ? v : hoy();
 });
 
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); V.instala = e; });
+addEventListener('appinstalled', () => { V.instala = null; if (!enForm()) pinta(); });
 ponerLados(); pinta();
 conectarNube(nuevo => { ponerLados(); if (!enForm() && (nuevo || ruta() === 'ajustes')) pinta(); });
 ia.detectar().then(v => { if (v && ['recetas', 'generar', 'ajustes'].includes(ruta()) && !document.activeElement?.matches('input,textarea,select')) pinta(); });

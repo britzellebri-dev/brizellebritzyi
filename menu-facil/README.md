@@ -18,6 +18,7 @@ Todo funciona sin IA: los menús los arma un motor local (`public/js/gen.js`).
 Agrega dos funciones: crear recetas nuevas y armar el menú a partir de una petición escrita.
 
 - **En tu computadora:** define la variable `ANTHROPIC_API_KEY` y ejecuta `npm start`. La clave se crea en https://platform.claude.com.
+- **Sin IA, en un minuto:** comprime el contenido de `public` y súbelo a cualquier hosting estático con HTTPS (por ejemplo, Netlify Drop). La app ofrece instalarse en el teléfono.
 - **En Netlify:** importa el repositorio, pon `menu-facil` como *base directory* y añade `ANTHROPIC_API_KEY` en las variables de entorno. La clave se queda en el servidor.
 - `ANTHROPIC_MODEL` cambia el modelo.
 
