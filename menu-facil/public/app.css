@@ -146,3 +146,5 @@ button{color:inherit}input,select,textarea{color:var(--tinta)}input::placeholder
 /* Zonas verdes sobre el fondo gris: texto claro. */
 #barra,.listo,.par>div+div{--tinta:#fcfbf2;--gris:#e3ecd8;--linea:#ffffff30;--toque:#ffffff1f;color:var(--tinta)}
 dialog .ops li,dialog .vacio{background:#eef0ed}
+.fuera #tabs,.fuera #barra nav,.fuera #barra>.btn,.fuera #barra>.ib{display:none}
+.entrar{display:grid;gap:18px;max-width:440px;width:100%;margin:12px auto}.entrar .marca-g{width:auto;height:92px;background:none}.entrar form{display:grid;gap:14px}.entrar label{display:grid;gap:6px;font-weight:600}.entrar input{min-height:54px;font-size:20px;width:100%}#e-cod{letter-spacing:.3em}

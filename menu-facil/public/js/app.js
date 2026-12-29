@@ -1,9 +1,10 @@
 import { ING, CATS, UNIDADES, PAQUETES, DIETAS, PAISES, paisesDe, registrar, buscaIng } from './ingredientes.js';
 import { RECETAS, preparar } from './recetas.js';
+import * as cuenta from './cuenta.js';
 import { COMP, PARTES } from './complementos.js';
 import { CREDITOS } from './creditos.js';
 import { generar, alternativas, imposibles, completar, incompletos, otrosLados, partesTxt, CORTO, faltanA, posibles, preguntas, plan, existencias, permitida, enCocina, nombreCocina, MODOS, MOM, isoLocal, aFecha, masDias, cant } from './gen.js';
-import { S, guardar, conectarNube, exportar, importar, borrarTodo, guardado } from './estado.js';
+import { S, guardar, conectarNube, exportar, importar, borrarTodo, guardado, limpiarAqui, subirTodo, conectada, desconectar } from './estado.js';
 import * as ia from './ia.js';
 import { leerReceta, leerMenu } from './ia-prompts.js';
 import { esc, $, ico, foto, boton, icoBtn, chip, segmento, pasoNum, vacio, tarjetaReceta, credito, FOTOS, abrirHoja, cerrarHoja, aviso, quitarAviso } from './ui.js';
@@ -41,7 +42,7 @@ function marco() {
   $('#barra').innerHTML = `<a class="marca" href="#inicio"><img src="logo.webp" alt="" width="152" height="192"><span>Kcocino</span></a><nav aria-label="Secciones">${links}</nav><button type="button" class="btn lleno" data-a="resolver">${ico('chispa')}<span>Resuélvelo por mí</span></button><a class="ib" href="#ajustes" aria-label="Preferencias" title="Preferencias" ${r === 'ajustes' ? 'aria-current="page"' : ''}>${ico('ajustes')}</a>`;
   $('#tabs').innerHTML = links;
 }
-const VISTAS = { inicio, despensa, menu, recetas: vRecetas, mios: vMios, nueva: () => vForm(), generar: vGenerar, ajustes: vAjustes, historial: vHistorial, creditos: vCreditos };
+const VISTAS = { inicio, despensa, menu, recetas: vRecetas, mios: vMios, nueva: () => vForm(), generar: vGenerar, ajustes: vAjustes, historial: vHistorial, creditos: vCreditos, privacidad: vPrivacidad };
 let ultima = '';
 function pinta() {
   const r = ruta(), nueva = r !== ultima;
@@ -50,6 +51,10 @@ function pinta() {
   const chips = $('#vista .scroll')?.scrollLeft;
   for (const k in FOTOS) delete FOTOS[k];
   Object.assign(FOTOS, S.fotos);
+  // Con el registro activado, primero hay que entrar.
+  const fuera = cuenta.activa && !cuenta.sesion();
+  document.body.classList.toggle('fuera', fuera);
+  if (fuera && r !== 'privacidad') { marco(); $('#vista').innerHTML = vEntrar(); $('#vista').dataset.v = 'entrar'; ultima = ''; return; }
   marco();
   $('#vista').innerHTML = r.startsWith('receta-') ? vReceta(r.slice(7)) : r.startsWith('editar-') ? vForm(r.slice(7)) : r.startsWith('version-') ? vForm(r.slice(8), true) : (VISTAS[r] || inicio)();
   $('#vista').dataset.v = r.startsWith('receta-') ? 'receta' : r;
@@ -328,10 +333,40 @@ function vAjustes() {
   const via = ia.estado().via;
   return `<header class="cab"><div><h1>Preferencias</h1><p>Se guardan solas y se aplican a cada menú nuevo.</p></div></header><div class="form">${prefsHTML()}</div>
   <section class="info"><h2>Inteligencia artificial</h2><p>${via === 'claude' ? 'Conectada con Claude. Puedes crear recetas y menús personalizados; la primera vez te pide permiso.' : via === 'servidor' ? 'Conectada con la API de Claude configurada en tu servidor.' : 'No hay una API de IA conectada. Los menús se crean con el motor local, que funciona completo y sin costo.'}</p></section>
+  ${cuenta.sesion() ? `<section class="info"><h2>Tu cuenta</h2><p>Entraste con el ${esc(cuenta.bonito(cuenta.sesion().tel))}.</p><div class="acc">${boton('Cerrar sesión', 'salir')}<a class="btn" href="#privacidad"><span>Privacidad</span></a>${boton('Eliminar mi cuenta', 'eliminar-cuenta', { c: 'texto', i: 'basura' })}</div></section>` : ''}
   ${instalarHTML()}
-  <section class="info"><h2>Tu información</h2><p>${guardado === 'cuenta' ? 'Se guarda en este dispositivo y en tu espacio privado de claude.ai.' : guardado === 'memoria' ? 'Este navegador no permite guardar datos. Haz una copia antes de cerrar.' : 'Se guarda en este dispositivo y en este navegador.'} ${plural(nDesp(), 'ingrediente', 'ingredientes')}, ${plural(S.favs.length, 'favorita', 'favoritas')} y ${plural(S.historial.length, 'menú anterior', 'menús anteriores')}.</p><div class="acc"><a class="btn" href="#historial"><span>Menús anteriores</span></a>${boton('Hacer una copia', 'copia')}${boton('Restaurar una copia', 'restaurar')}${boton('Borrar todo', 'borrar', { c: 'texto', i: 'basura' })}</div></section>
+  <section class="info"><h2>Tu información</h2><p>${guardado === 'cuenta' ? cuenta.activa ? 'Se guarda en este dispositivo y en tu cuenta. Tus fotos, solo en este dispositivo.' : 'Se guarda en este dispositivo y en tu espacio privado de claude.ai.' : guardado === 'memoria' ? 'Este navegador no permite guardar datos. Haz una copia antes de cerrar.' : 'Se guarda en este dispositivo y en este navegador.'} ${plural(nDesp(), 'ingrediente', 'ingredientes')}, ${plural(S.favs.length, 'favorita', 'favoritas')} y ${plural(S.historial.length, 'menú anterior', 'menús anteriores')}.</p><div class="acc"><a class="btn" href="#historial"><span>Menús anteriores</span></a>${boton('Hacer una copia', 'copia')}${boton('Restaurar una copia', 'restaurar')}${boton('Borrar todo', 'borrar', { c: 'texto', i: 'basura' })}</div></section>
   <section class="info"><h2>Acerca de</h2><p>Las fotos tienen licencia libre. <a href="#creditos">Créditos de las fotos</a></p></section>`;
 }
+/* ---------- cuenta ---------- */
+function vEntrar() {
+  const e = V.entrar ||= { paso: 'tel', tel: '' };
+  return `<section class="entrar"><img class="marca-g" src="logo.webp" alt="" width="152" height="192">${e.paso === 'tel' ? `<h1>Entra a Kcocino</h1><p>Escribe tu número y te enviamos un código. Si es tu primera vez, así creas tu cuenta.</p>
+  <form data-f="tel"><label>Número de teléfono<input id="e-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="787 555 1234" value="${esc(e.tel)}"></label><p id="e-e" class="error" role="alert"></p><button class="btn lleno grande" type="submit"><span>Enviarme el código</span></button></form>
+  <p class="nota">Al continuar aceptas recibir un mensaje de texto con tu código. Tu compañía puede cobrarte el mensaje. Usamos tu número solo para que entres. <a href="#privacidad">Privacidad</a></p>` : `<h1>Escribe el código</h1><p>Lo enviamos por mensaje al ${esc(cuenta.bonito(e.tel))}.</p>
+  <form data-f="codigo"><label>Código de 6 números<input id="e-cod" name="cod" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="8" required></label><p id="e-e" class="error" role="alert"></p><button class="btn lleno grande" type="submit"><span>Entrar</span></button></form>
+  <div class="acc">${boton('Enviar otro código', 'otro-codigo', { c: 'texto' })}${boton('Cambiar el número', 'otro-tel', { c: 'texto' })}</div>`}</section>`;
+}
+function vPrivacidad() {
+  return `<header class="cab"><div><h1>Privacidad</h1><p>Qué guarda Kcocino y para qué.</p></div></header>
+  <section class="info"><h2>Tu número de teléfono</h2><p>Sirve solo para que entres a tu cuenta con un código. No lo usamos para enviarte promociones ni lo vendemos.</p></section>
+  <section class="info"><h2>Lo que guardas en la app</h2><p>Tus ingredientes, preferencias (también dietas y alergias), menús, favoritas y recetas se guardan en tu cuenta para que las veas en cualquier teléfono. Otras personas que usan la app no pueden verlas. Tus fotos no salen de tu dispositivo.</p></section>
+  <section class="info"><h2>Quién nos ayuda</h2><p>Supabase guarda las cuentas y la información. El proveedor de mensajes recibe tu número para enviarte el código.</p></section>
+  <section class="info"><h2>Eliminar tu cuenta</h2><p>En Preferencias, toca “Eliminar mi cuenta”. Se borran tu número y todo lo que guardaste. No se puede deshacer.</p></section>
+  <a class="btn" href="#${cuenta.activa && !cuenta.sesion() ? 'inicio' : 'ajustes'}">${ico('izq')}<span>Volver</span></a>`;
+}
+// Envía un formulario de la cuenta: evita el doble toque y muestra el error en su lugar.
+async function tramite(tarea) {
+  if (V.ocupado) return; V.ocupado = true;
+  const b = $('.entrar button[type=submit]'); if (b) b.disabled = true; if ($('#e-e')) $('#e-e').textContent = '';
+  try { await tarea(); } catch (e) { if ($('#e-e')) $('#e-e').textContent = e.message; else aviso(e.message); } finally { V.ocupado = false; if (b) b.disabled = false; }
+}
+async function codigoNuevo(tel) {
+  const falta = Math.ceil(((V.entrar.envio || 0) + 60000 - Date.now()) / 1000);
+  if (falta > 0 && V.entrar.a === tel) throw Error(`Espera ${falta} segundos para pedir otro código.`);
+  await cuenta.pedirCodigo(tel); V.entrar = { paso: 'codigo', tel, a: tel, envio: Date.now() };
+}
+const enlazar = () => conectarNube(nuevo => { ponerLados(); if (!enForm() && (nuevo || ruta() === 'ajustes')) pinta(); });
 function vHistorial() {
   return `<header class="cab"><div><h1>Menús anteriores</h1><p>Vuelve a usar una semana que te gustó.</p></div></header>${S.historial.length ? `<div class="hist">${S.historial.map((m, k) => { const rs = [...new Set(m.dias.flatMap(d => [d.a?.r, d.c?.r]))].map(rec).filter(Boolean); return `<article><div>${rs.slice(0, 5).map(r => foto(r, 1)).join('')}</div><h2>${may(fecha(m.dias[0].f, { day: 'numeric', month: 'long', year: 'numeric' }))}</h2><p>${plural(m.dias.length, 'día', 'días')} · ${MODOS[m.modo].n} · ${esc(rs.slice(0, 3).map(r => r.n).join(', '))}</p><div class="acc">${boton('Usar desde hoy', 'reusar', { c: 'lleno', d: { id: k } })}${boton('Eliminar', 'borrar-hist', { c: 'texto', d: { id: k } })}</div></article>`; }).join('')}</div>` : vacio('Aún no hay menús anteriores', 'Cuando crees un menú nuevo, el que tenías se guarda aquí.')}`;
 }
@@ -458,6 +493,15 @@ const ACC = {
   mes: d => { const b = aFecha((V.mes || (S.menu.dias.some(x => x.f === hoy()) ? hoy() : S.menu.dias[0].f).slice(0, 7)) + '-01'); b.setMonth(b.getMonth() + +d.v); V.mes = isoLocal(b).slice(0, 7); pinta(); },
   'cerrar-res': () => { V.resultado = null; pinta(); },
   instalar: async () => { const e = V.instala; if (!e) return hojaInstalar(); V.instala = null; e.prompt(); if ((await e.userChoice).outcome === 'accepted') aviso('Kcocino se está instalando'); },
+  'otro-tel': () => { V.entrar.paso = 'tel'; pinta(); $('#e-tel').focus(); },
+  'otro-codigo': () => tramite(async () => { await codigoNuevo(V.entrar.tel); pinta(); aviso('Te enviamos otro código'); }),
+  salir: () => abrirHoja('Cerrar sesión', `<p>Tu cocina, tus menús y tus recetas quedan guardados en tu cuenta. ${Object.keys(S.fotos).length ? 'Las fotos que subiste están solo en este dispositivo y se borran.' : ''}</p><div class="col">${boton('Cerrar sesión', 'salir-si', { c: 'lleno grande' })}${boton('Cancelar', 'cerrar', { c: 'grande' })}</div>`),
+  'salir-si': () => tramite(async () => {
+    if (!await subirTodo()) throw Error('Hay cambios sin guardar en tu cuenta. Conéctate a internet y prueba otra vez.');
+    await cuenta.salir(); fueraDeAqui('Cerraste la sesión');
+  }),
+  'eliminar-cuenta': () => abrirHoja('¿Eliminar tu cuenta?', `<p>Se borran tu número, tu cocina, tus menús, tus recetas y tus fotos. No se puede deshacer.</p><div class="col">${boton('Sí, eliminar mi cuenta', 'eliminar-si', { c: 'lleno grande' })}${boton('Cancelar', 'cerrar', { c: 'grande' })}</div>`),
+  'eliminar-si': () => tramite(async () => { await cuenta.eliminar(); fueraDeAqui('Tu cuenta se eliminó'); }),
   lado: d => hojaLado(d.p),
   'poner-lado': d => {
     V.undo = { menu: copia(S.menu), claves: ['menu'] };
@@ -500,7 +544,19 @@ const ACC = {
 };
 function pref(k, v) { S.prefs[k] = v; guardar('prefs'); pinta(); }
 
+function fueraDeAqui(t) { limpiarAqui(); V.entrar = null; V.undo = null; V.resultado = null; V.ctx = null; cerrarHoja(); ir('inicio'); pinta(); aviso(t); }
+
 const FORM = {
+  tel: (f, d) => tramite(async () => {
+    const tel = cuenta.telefono(d.tel); if (!tel) throw Error('Escribe los 10 números de tu teléfono, con el código de área. Por ahora aceptamos números de Puerto Rico, Estados Unidos y República Dominicana.');
+    V.entrar.tel = tel; if (V.entrar.a === tel && Date.now() - V.entrar.envio < 60000) V.entrar.paso = 'codigo'; else await codigoNuevo(tel);
+    pinta(); $('#e-cod').focus();
+  }),
+  codigo: (f, d) => tramite(async () => {
+    const c = d.cod.replace(/\D/g, ''); if (c.length !== 6) throw Error('El código tiene 6 números.');
+    await cuenta.entrar(V.entrar.tel, c); V.entrar = null; await enlazar(); location.hash = 'inicio'; pinta(); scrollTo(0, 0);
+    aviso(conectada() ? 'Ya entraste' : 'Entraste, pero no pude cargar tu información. Revisa tu internet.');
+  }),
   ingrediente(f, d) {
     const id = f.dataset.id, n = (d.n || '').trim(), q = d.q === '' ? null : Math.max(0, +d.q);
     const pon = i => S.despensa[i.id] = { id: i.id, q: q == null ? null : +(q * (d.u === i.u ? 1 : i.alt[d.u] || 1)).toFixed(3) };
@@ -590,6 +646,7 @@ document.addEventListener('change', e => {
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); V.instala = e; });
 addEventListener('appinstalled', () => { V.instala = null; if (!enForm()) pinta(); });
 ponerLados(); pinta();
-conectarNube(nuevo => { ponerLados(); if (!enForm() && (nuevo || ruta() === 'ajustes')) pinta(); });
+enlazar();
+addEventListener('online', enlazar); addEventListener('sesion-vencida', () => { desconectar(); cerrarHoja(); pinta(); aviso('Tu sesión venció. Entra otra vez.'); });
 ia.detectar().then(v => { if (v && ['recetas', 'generar', 'ajustes'].includes(ruta()) && !document.activeElement?.matches('input,textarea,select')) pinta(); });
 if (!window.claude && 'serviceWorker' in navigator && self === top) navigator.serviceWorker.register('sw.js').catch(() => {});
