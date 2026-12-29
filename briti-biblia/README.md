@@ -11,7 +11,7 @@ Material de producción de Briti, personaje infantil 3D. Lema: «¡Descubre, jue
 | `laminas/expresiones/`, `laminas/poses/` | Las 10 expresiones y las 10 poses en archivos sueltos |
 | `guias/` | Ficha y consistencia, paleta, voz, mundo y prompts |
 | `herramientas/voz_briti.sh` | Convierte una grabación en la voz de Briti |
-| `animacion/` | Primera prueba animada del saludo |
+| `animacion/` | Videos de Briti: la estrella traviesa y la prueba del saludo |
 | `web/` | La biblia como página |
 
 ## Empezar
