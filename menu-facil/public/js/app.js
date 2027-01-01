@@ -9,7 +9,7 @@ import * as ia from './ia.js';
 import { leerReceta, leerMenu } from './ia-prompts.js';
 import { esc, $, ico, foto, boton, icoBtn, chip, segmento, pasoNum, vacio, tarjetaReceta, credito, FOTOS, abrirHoja, cerrarHoja, aviso, quitarAviso } from './ui.js';
 
-const V = { cat: '', buscaD: '', buscaR: '', filtro: null, veces: 24, vista: 'semana', sem: 0, dia: null, mes: null, ctx: null, porciones: null, gen: { dias: 7, modo: 'normal', inicio: null, pedido: '' }, resultado: null, undo: null, ocupado: false };
+const V = { cat: '', buscaD: '', buscaR: '', filtro: null, momR: '', tipoR: '', veces: 24, vista: 'semana', sem: 0, dia: null, mes: null, ctx: null, porciones: null, gen: { dias: 7, modo: 'normal', inicio: null, pedido: '' }, resultado: null, undo: null, ocupado: false };
 const recetas = () => ({ ...RECETAS, ...S.misRecetas });
 const rec = id => S.misRecetas[id] || RECETAS[id];
 const hoy = () => isoLocal();
@@ -205,32 +205,33 @@ function hojaCambiar(n, x) {
 }
 
 /* ---------- recetas ---------- */
-const FILTROS = [['puedo', 'Con lo que tengo'], ['', 'Todas'], ['mia', 'Mis recetas'], ['fav', 'Favoritas'], ...Object.entries(PAISES), ['d', 'Desayunos'], ['ac', 'Almuerzos y cenas'], ['sano', 'Saludables'], ['eco', 'Económicas'], ['30', '30 minutos o menos'], ['ia', 'Creadas con IA']];
+const FILTROS = [['puedo', 'Con lo que tengo'], ['', 'Todas'], ['mia', 'Mis recetas'], ['fav', 'Favoritas'], ...Object.entries(PAISES), ['eco', 'Económicas'], ['30', '30 minutos o menos'], ['ia', 'Creadas con IA']];
 // Con despensa, la lista abre en lo que se puede cocinar.
 const filtroR = () => V.filtro ?? (nDesp() ? 'puedo' : '');
 function filtradas() {
   const q = quitaTildes(V.buscaR.trim()), f = filtroR(), si = new Set(posibles(entrada()).map(r => r.id));
   let l = Object.values(recetas()).filter(r => permitida(r, S.prefs) && (!q || quitaTildes(r.n + ' ' + r.ing.map(([i]) => ING[i].n).join(' ')).includes(q)));
   if (f === 'fav') l = l.filter(r => S.favs.includes(r.id));
-  else if (f === 'd') l = l.filter(r => r.mom.includes('d'));
-  else if (f === 'ac') l = l.filter(r => r.mom.includes('a'));
   else if (f === '30') l = l.filter(r => r.min <= 30);
   else if (f === 'ia') l = l.filter(r => r.ia);
   else if (f === 'mia') l = l.filter(r => r.mia);
   else if (f === 'puedo') l = l.filter(r => si.has(r.id));
   else if (PAISES[f]) l = l.filter(r => paisesDe(r).includes(f));
   else if (f) l = l.filter(r => r.tags.includes(f));
+  if (V.momR) l = l.filter(r => r.mom.includes(V.momR));
+  if (V.tipoR) l = l.filter(r => r.tags.includes('sano') === (V.tipoR === 'sano'));
   if (!q) l.sort((a, b) => si.has(b.id) - si.has(a.id) || (b.ia || 0) - (a.ia || 0) || enCocina(b, S.prefs) - enCocina(a, S.prefs));
   return l;
 }
 function listaRecetas() {
   const l = filtradas();
+  if (!l.length && (V.momR || V.tipoR)) return vacio('No hay recetas con esos filtros', 'Quita el momento o el tipo de comida para ver más.', boton('Quitar filtros', 'sin-filtros'));
   if (!l.length) return V.buscaR.trim() ? vacio('No encontré ese plato', 'Prueba otra palabra o toca “Todas”. Solo muestro recetas que cumplen tus preferencias.') : filtroR() === 'mia' ? vacio('Aún no tienes recetas tuyas', 'Añade las que haces en casa y entran al menú.', `<a class="btn lleno" href="#nueva"><span>Añadir mi receta</span></a>`) : filtroR() === 'fav' ? vacio('Aún no tienes favoritas', 'Toca el corazón de cualquier receta para guardarla aquí.') : filtroR() === 'puedo' ? vacio('Marca más ingredientes', 'Con lo que hay en tu cocina todavía no completo ninguna receta.', `<a class="btn lleno" href="#despensa"><span>Ir a mi cocina</span></a>`) : filtroR() === 'ia' ? vacio('Todavía no has creado recetas con IA', ia.estado().via ? 'Pide una con el botón de arriba.' : 'La IA no está conectada en este momento.') : vacio('No encontré recetas', 'Prueba con otro nombre, un ingrediente o menos restricciones en tus preferencias.');
   return `<p class="nota">${plural(l.length, 'receta', 'recetas')}</p><div class="rejilla">${l.slice(0, V.veces).map(r => tarjetaReceta(r, r.mia ? ' · Mía' : r.ia ? ' · IA' : '', S.favs.includes(r.id))).join('')}</div>${l.length > V.veces ? `<div class="pie">${boton('Ver más recetas', 'masrec')}</div>` : ''}`;
 }
 function vRecetas() {
   return `<header class="cab"><div><h1>Recetas</h1><p>Boricuas y de otros seis países, con cantidades y pasos.</p></div><div class="acc"><a class="btn lleno" href="#nueva">${ico('mas')}<span>Añadir mi receta</span></a>${ia.estado().via ? boton('Crear receta con IA', 'ia-receta', { i: 'chispa' }) : ''}</div></header>
-  <div class="filtros"><label class="busca">${ico('buscar')}<input id="busca-r" type="search" placeholder="Buscar por plato o ingrediente" aria-label="Buscar recetas" value="${esc(V.buscaR)}" autocomplete="off"></label><div class="scroll">${FILTROS.filter(([v]) => v !== 'ia' || ia.estado().via || Object.keys(S.misRecetas).length).map(([v, t]) => chip(t, 'filtro', filtroR() === v, { v })).join('')}</div></div><div id="lista-r">${listaRecetas()}</div>`;
+  <div class="filtros"><label class="busca">${ico('buscar')}<input id="busca-r" type="search" placeholder="Buscar por plato o ingrediente" aria-label="Buscar recetas" value="${esc(V.buscaR)}" autocomplete="off"></label><div class="scroll">${FILTROS.filter(([v]) => v !== 'ia' || ia.estado().via || Object.keys(S.misRecetas).length).map(([v, t]) => chip(t, 'filtro', filtroR() === v, { v })).join('')}</div><div class="segs">${segmento('Momento', [['', 'Todo el día', 'momr'], ['d', 'Desayuno', 'momr'], ['a', 'Almuerzo y cena', 'momr']], V.momR)}${segmento('Tipo de comida', [['', 'Todas', 'tipor'], ['sano', 'Saludables', 'tipor'], ['normal', 'De siempre', 'tipor']], V.tipoR)}</div></div><div id="lista-r">${listaRecetas()}</div>`;
 }
 // Las tres partes del plato que está en el menú, y cada complemento con su receta.
 function completoHTML(c, r) {
@@ -492,6 +493,9 @@ const ACC = {
   vista: d => { V.vista = d.v; pinta(); }, sem: d => { V.sem = Math.max(0, V.sem + +d.v); pinta(); }, dia: d => { V.dia = d.v; pinta(); if (innerWidth < 760) $('.detalle')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); },
   mes: d => { const b = aFecha((V.mes || (S.menu.dias.some(x => x.f === hoy()) ? hoy() : S.menu.dias[0].f).slice(0, 7)) + '-01'); b.setMonth(b.getMonth() + +d.v); V.mes = isoLocal(b).slice(0, 7); pinta(); },
   'cerrar-res': () => { V.resultado = null; pinta(); },
+  momr: d => { V.momR = d.v; V.veces = 24; pinta(); },
+  tipor: d => { V.tipoR = d.v; V.veces = 24; pinta(); },
+  'sin-filtros': () => { V.momR = V.tipoR = ''; pinta(); },
   instalar: async () => { const e = V.instala; if (!e) return hojaInstalar(); V.instala = null; e.prompt(); if ((await e.userChoice).outcome === 'accepted') aviso('Kcocino se está instalando'); },
   'otro-tel': () => { V.entrar.paso = 'tel'; pinta(); $('#e-tel').focus(); },
   'otro-codigo': () => tramite(async () => { await codigoNuevo(V.entrar.tel); pinta(); aviso('Te enviamos otro código'); }),

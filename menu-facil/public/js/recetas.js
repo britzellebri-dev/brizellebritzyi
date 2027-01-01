@@ -879,13 +879,253 @@ const TEXTO = `
 - Pela los guineos y ponlos en la licuadora.
 - Añade la leche, la vainilla y la canela.
 - Licúa un minuto con hielo, si te gusta fría.
+# avena-calabaza | Avena con calabaza y canela | d | 20 | pr sano eco | Cremosa, con el dulce natural de la calabaza. | avena
+> avena 2, calabaza 0.75, leche 4, canela 1, miel 2, sal 0.25
+- Hierve la calabaza pelada en cubos 12 minutos, hasta que ablande. Májala.
+- Calienta la leche con la canela y la sal. Añade la avena y cocina 5 minutos moviendo.
+- Mezcla con la calabaza y endulza con la miel.
+# revoltillo-espinaca | Revoltillo con espinaca y tomate | d | 12 | pr sano eco | Huevos suaves con mucho vegetal. | revoltillo
+> huevos 8, espinaca 3, tomate 2, cebolla 0.5, aceite-oliva 1, sal 0.5, pimienta 0.25
+- Sofríe la cebolla picada en el aceite 2 minutos. Añade el tomate en cubos.
+- Agrega la espinaca y mueve hasta que baje.
+- Echa los huevos batidos con sal y pimienta y cocina a fuego bajo hasta que cuajen.
+# batata-huevo | Batata con huevo y aguacate | d | 25 | pr sano eco | Llena, sin pan y sin freír. | papas-huevo
+> batata 1.5, huevos 4, aguacate 1, aceite-oliva 1, sal 0.5, pimienta 0.25
+- Hierve la batata pelada en trozos 15 a 18 minutos, hasta que esté blanda.
+- Hierve los huevos 10 minutos, enfríalos y pélalos.
+- Sirve la batata con el huevo, el aguacate, el aceite, sal y pimienta.
+# panqueques-platano | Panqueques de plátano verde | d | 25 | pr sano eco | Sin harina: solo plátano, huevo y canela. | pancakes-guineo
+> platanos 2, huevos 3, leche 0.5, polvo-hornear 2, canela 1, miel 2, aceite 1, sal 0.25
+- Pela los plátanos y licúalos con los huevos, la leche, el polvo de hornear, la canela y la sal.
+- Deja reposar la mezcla 5 minutos.
+- Cocina porciones pequeñas en sartén aceitada, 2 a 3 minutos por lado. Sirve con la miel.
+# muffins-huevo | Muffins de huevo y vegetales | d | 30 | pr us sano eco | Se hacen de una vez y sirven para varios días. | frittata
+> huevos 8, calabacin 1, pimiento 1, cebolla 0.5, aceite-oliva 1, sal 0.5, pimienta 0.25
+- Ralla el calabacín y exprímelo bien. Pica el pimiento y la cebolla.
+- Bate los huevos con la sal y la pimienta y mezcla con los vegetales.
+- Reparte en un molde de muffins aceitado y hornea a 350 °F 18 a 20 minutos, hasta que cuajen.
+- En la nevera aguantan hasta 3 días.
+# chia-mango | Pudín de chía con mango | d | 5 | pr sano nc | Se deja hecho la noche antes. Sin lácteos. | chia
+> chia 8, leche-vegetal 3, mango 1, vainilla 1, miel 1
+- Mezcla la chía con la leche vegetal, la vainilla y la miel. Mueve otra vez a los 5 minutos.
+- Déjalo en la nevera al menos 4 horas.
+- Sirve con el mango picado.
+# batida-verde | Batida verde de piña y espinaca | d | 5 | pr sano nc eco | Fresca y sin azúcar añadida. | batida-tropical
+> espinaca 2, pina 2, guineos 2, china 2
+- Pela los guineos y exprime las chinas.
+- Licúa todo con una taza de hielo 1 minuto.
+- Sirve enseguida.
+# pan-calabacin | Pan de avena, calabacín y zanahoria | d | 55 | pr us sano eco | Húmedo y poco dulce. Se corta en rebanadas. | muffins-guineo
+> avena 2.5, calabacin 1, zanahoria 2, huevos 3, miel 4, polvo-hornear 2, canela 2, aceite 3, sal 0.25
+- Licúa la avena en seco hasta hacerla harina. Ralla el calabacín y la zanahoria y exprime el calabacín.
+- Mezcla los huevos, la miel y el aceite. Añade la avena, el polvo de hornear, la canela, la sal y los vegetales.
+- Hornea en molde de pan a 350 °F 40 a 45 minutos, hasta que un palillo salga limpio.
+# yogur-tropical | Yogur con piña, guineo y avena | d | 5 | pr sano nc | Listo en lo que cuela el café. | yogur-granola
+> yogur 3, pina 1, guineos 2, avena 0.5, miel 1
+- Tuesta la avena en una sartén seca 3 minutos, si quieres que cruja.
+- Reparte el yogur en vasos.
+- Termina con la piña, el guineo en ruedas, la avena y la miel.
+# panqueques | Panqueques de siempre | d | 20 | pr us eco | Esponjosos, para un domingo en casa. | pancakes-guineo
+> harina 1.5, leche 1.25, huevos 1, azucar 2, polvo-hornear 3, mantequilla 3, vainilla 1, sal 0.25, miel 4
+- Mezcla la harina, el azúcar, el polvo de hornear y la sal.
+- Añade la leche, el huevo, la vainilla y 2 cucharadas de mantequilla derretida. Mezcla solo hasta unir.
+- Cocina porciones de un cuarto de taza en sartén con mantequilla, 2 minutos por lado. Sirve con miel.
+# huevos-salchichas | Huevos con salchichas y pan | d | 15 | pr eco | De lata, rápido y con sabor a sofrito. | revoltillo
+> huevos 6, salchichas 1, sofrito 1, pan 8, aceite 1, sal 0.25
+- Corta las salchichas en ruedas y sofríelas con el sofrito 3 minutos.
+- Añade los huevos batidos con la sal y muévelos hasta que cuajen.
+- Sirve con el pan tostado.
+# domplines | Domplines con queso del país | d | 30 | pr eco | Masa frita, dorada por fuera y suave por dentro. | arepas
+> harina 2, polvo-hornear 2, mantequilla 2, sal 0.5, aceite 8, queso-pais 6
+- Mezcla la harina, el polvo de hornear y la sal. Une con la mantequilla y unas 2/3 taza de agua hasta formar una masa suave.
+- Déjala reposar 10 minutos. Forma 8 discos.
+- Fríelos a fuego medio 3 a 4 minutos por lado, hasta dorar. Escúrrelos.
+- Ábrelos y rellénalos con el queso.
+# amarillos-queso-huevo | Amarillos con huevo y queso | d | 20 | pr eco | Dulce y salado en el mismo plato. | tortilla-amarillos
+> maduros 3, huevos 4, queso-pais 4, aceite 4, sal 0.25
+- Corta los maduros en tajadas y fríelos a fuego medio 2 a 3 minutos por lado.
+- Fríe los huevos con una pizca de sal.
+- Sirve con el queso en lonjas.
+# arroz-leche | Arroz con leche y canela | d | 35 | pr es eco | Tibio o frío, para desayuno o merienda. | farina
+> arroz 1, leche 4, azucar 5, canela 1, vainilla 1, sal 0.25
+- Hierve el arroz en 2 tazas de agua con la sal y la canela 12 minutos.
+- Añade la leche y cocina a fuego bajo 20 minutos, moviendo a menudo.
+- Incorpora el azúcar y la vainilla y apaga.
+# yuca-huevo | Yuca con huevo frito y cebolla | d | 30 | pr do eco | Desayuno de campo. | mangu
+> yuca 2, huevos 4, cebolla 1, vinagre 1, aceite 3, sal 1
+- Hierve la yuca pelada en agua con sal 20 a 25 minutos, hasta que ablande. Quítale la hebra del centro.
+- Sofríe la cebolla en ruedas 4 minutos y apaga con el vinagre.
+- Fríe los huevos y sírvelos sobre la yuca con la cebolla.
+# pechuga-guineitos | Pechuga con guineítos en escabeche | ac | 40 | pr sano | A la plancha, con el escabeche fresco. | pollo-limon
+> pechuga 1.5, guineos-verdes 6, cebolla 1, aceitunas 4, vinagre 3, aceite-oliva 4, adobo 1, sal 1
+- Hierve los guineos verdes con cáscara en agua con sal 15 minutos. Pélalos y córtalos en ruedas.
+- Cocina la cebolla en el aceite a fuego bajo 5 minutos. Apaga y añade el vinagre, las aceitunas y los guineítos.
+- Sazona la pechuga en filetes y cocínala a la plancha 4 a 5 minutos por lado, hasta 165 °F por dentro.
+- Sirve con los guineítos tibios o fríos.
+# salmon-yuca | Salmón con yuca al mojo | ac | 35 | pr sano | Al horno o en freidora de aire. | salmon-esparragos
+> salmon 1.5, yuca 2, ajo 5, limon 2, aceite-oliva 4, cilantro 0.25, adobo 1, sal 1
+- Hierve la yuca en agua con sal 20 a 25 minutos.
+- Sazona el salmón con adobo y limón. Hornéalo a 400 °F 12 a 14 minutos, hasta 145 °F por dentro.
+- Calienta el ajo picado en el aceite 1 minuto y mézclalo con limón y cilantro.
+- Baña la yuca con el mojo y sirve con el salmón.
+# sopa-calabaza-pollo | Sopa de calabaza con pollo | ac | 40 | pr sano eco | Espesa con la misma calabaza, sin crema. | crema-calabaza
+> pechuga 1, calabaza 2, cebolla 1, ajo 3, caldo-pollo 4, cilantro 0.25, aceite-oliva 1, sal 0.5
+- Sofríe la cebolla y el ajo en el aceite. Añade la calabaza en cubos, el caldo y la pechuga. Si no tienes caldo, usa agua.
+- Hierve a fuego bajo 20 a 25 minutos. Saca la pechuga cuando llegue a 165 °F por dentro y desmenúzala.
+- Licúa la sopa, devuelve el pollo y termina con cilantro.
+# sopa-platano | Sopa de plátano verde | ac | 35 | pr sano eco | Reconforta y cuesta poco. | crema-calabaza
+> platanos 3, sofrito 2, ajo 2, caldo-pollo 6, cilantro 0.25, aceite 1, limon 0.5, sal 0.5
+- Sofríe el sofrito y el ajo en el aceite 2 minutos. Añade el caldo y hierve. Si no tienes caldo, usa agua.
+- Ralla o licúa los plátanos con un poco de caldo y échalos poco a poco, moviendo.
+- Cocina a fuego bajo 20 minutos, moviendo, hasta que espese. Termina con limón y cilantro.
+# pollo-batata | Pollo al horno con batata y cebolla | ac | 55 | pr sano eco | Todo en una sola bandeja. | pollo-horno
+> pollo 2.5, batata 2, cebolla 1, ajo 4, adobo 1.5, oregano 1, aceite-oliva 2
+- Sazona el pollo con el adobo, el ajo y el orégano.
+- Ponlo en una bandeja con la batata en trozos, la cebolla y el aceite.
+- Hornea a 425 °F 40 a 45 minutos, hasta que el pollo llegue a 165 °F por dentro.
+# calabacin-carne | Espirales de calabacín con pavo molido | ac | 30 | pr us sano | Como una pasta, pero de vegetal. | bolonesa
+> calabacin 4, pavo-molido 1, salsa-pasta 2, cebolla 1, ajo 3, aceite-oliva 1, parmesano 0.25, sal 0.5
+- Corta el calabacín en tiras finas con un pelador. Échale sal, espera 10 minutos y sécalo.
+- Dora el pavo con la cebolla y el ajo hasta que no quede rosado. Añade la salsa y cocina 10 minutos.
+- Saltea el calabacín 2 minutos, sirve con la carne y termina con el queso.
+# pescado-escabeche | Pescado en escabeche con yautía | ac | 40 | pr sano | Con cebolla, vinagre y aceitunas. | pescado-viandas
+> pescado 1.5, yautia 2, cebolla 2, pimiento 1, aceitunas 4, vinagre 3, aceite-oliva 4, adobo 1, sal 1
+- Hierve la yautía pelada en agua con sal 20 a 25 minutos.
+- Cocina la cebolla y el pimiento en el aceite a fuego bajo 8 minutos. Apaga y añade el vinagre y las aceitunas.
+- Sazona el pescado y cocínalo a la plancha 3 a 4 minutos por lado, hasta 145 °F por dentro.
+- Cúbrelo con el escabeche y sirve con la yautía.
+# ensalada-gandules | Ensalada de gandules y aguacate | ac | 12 | pr sano eco nc | Fría y con mucha fibra. | ensalada-garbanzos
+> gandules 2, aguacate 1, tomate 2, cebolla 0.5, pimiento 1, cilantro 0.25, limon 2, aceite-oliva 3, sal 0.5
+- Escurre y enjuaga los gandules.
+- Pica el tomate, la cebolla, el pimiento y el cilantro.
+- Mezcla todo con el limón, el aceite y la sal. Añade el aguacate al final.
+# pavo-calabaza | Pavo molido guisado con calabaza | ac | 30 | pr sano eco | El guiso de siempre, más liviano. | carne-molida-papas
+> pavo-molido 1.25, calabaza 1.5, sofrito 3, salsa-tomate 1, aceitunas 3, sazon 1, adobo 0.5, aceite 1
+- Dora el pavo en el aceite hasta que no quede rosado. Añade el sofrito, el sazón y el adobo.
+- Agrega la salsa, las aceitunas, la calabaza en cubos y media taza de agua.
+- Tapa y cocina a fuego bajo 15 a 18 minutos, hasta que la calabaza ablande.
+# ensalada-pollo-aguacate | Ensalada de pollo y aguacate | ac | 15 | pr us sano nc | Aprovecha el pollo que quedó de ayer. | ensalada-cesar
+> pollo-asado 0.5, lechuga 1, aguacate 1, tomate 2, cebolla 0.25, limon 2, aceite-oliva 3, sal 0.5
+- Desmenuza el pollo.
+- Corta la lechuga, el tomate y la cebolla.
+- Mezcla con el limón, el aceite y la sal. Sirve con el pollo y el aguacate.
+# berenjena-carne | Berenjena guisada con carne molida | ac | 35 | pr do sano eco | Rinde mucho con poca carne. | berenjena-do
+> berenjena 2, carne-molida 1, sofrito 3, salsa-tomate 1, pimiento 1, adobo 1, aceite 2
+- Corta la berenjena en cubos y dórala en el aceite 6 minutos. Sácala.
+- Dora la carne hasta que no quede rosada. Añade el sofrito, el pimiento, el adobo y la salsa.
+- Devuelve la berenjena con un cuarto de taza de agua, tapa y cocina 12 minutos.
+# camarones-guisados | Camarones guisados | ac | 25 | pr sano | En salsa criolla, listos en minutos. | camarones-diabla
+> camarones 1.5, sofrito 3, salsa-tomate 1, pimiento 1, ajo 3, aceitunas 3, sazon 1, aceite-oliva 2
+- Sofríe el sofrito, el ajo y el pimiento en el aceite 3 minutos.
+- Añade la salsa, el sazón, las aceitunas y media taza de agua. Cocina 8 minutos.
+- Echa los camarones y cocina 3 a 4 minutos, hasta que estén rosados y firmes.
+# sopon-pescado | Sopón de pescado con viandas | ac | 45 | pr sano | Caldo criollo con yuca, yautía y calabaza. | sancocho
+> pescado 1.5, yuca 1, yautia 1, calabaza 1, sofrito 3, caldo-vegetal 6, cilantro 0.25, limon 1, aceite 1, sal 1
+- Sofríe el sofrito en el aceite. Añade el caldo, las viandas en trozos y la sal. Si no tienes caldo, usa agua.
+- Cocina a fuego medio 25 minutos, hasta que ablanden.
+- Añade el pescado en trozos y cocina 6 a 8 minutos, hasta que se desmenuce fácil.
+- Termina con limón y cilantro.
+# churrasco-mofongo | Mofongo con churrasco | ac | 40 | pr | El plato grande del fin de semana. | bistec-encebollado
+> churrasco 1.5, platanos 4, ajo 6, tocineta 4, aceite 10, adobo 1, sal 0.5
+- Sazona el churrasco. Cocínalo en sartén muy caliente 3 a 5 minutos por lado, hasta 145 °F por dentro. Déjalo reposar 5 minutos y córtalo contra la hebra.
+- Fríe la tocineta y pícala. Fríe los plátanos en trozos a fuego medio 10 a 12 minutos, sin dorarlos demasiado.
+- Maja los plátanos calientes con el ajo, la tocineta, la sal y un poco de aceite.
+- Forma el mofongo y sirve con el churrasco.
+# churrasco-setas | Churrasco en salsa de setas | ac | 30 | pr | Salsa cremosa hecha en la misma sartén. | bistec-encebollado
+> churrasco 1.5, setas 3, cebolla 0.5, ajo 3, crema 1, mantequilla 2, adobo 1, pimienta 0.5
+- Sazona el churrasco. Cocínalo en sartén muy caliente 3 a 5 minutos por lado, hasta 145 °F por dentro, y sácalo a reposar.
+- En la misma sartén sofríe las setas, la cebolla y el ajo en la mantequilla 6 minutos.
+- Añade la crema y cocina 4 minutos. Sirve sobre la carne cortada contra la hebra.
+# chuletas-pina | Chuletas en salsa de piña | ac | 30 | pr | Agridulces y jugosas. | chuletas
+> chuletas 2, pina 1.5, cebolla 0.5, ajo 2, soya 1, azucar 1, adobo 1, aceite 2
+- Sazona las chuletas y dóralas en el aceite 4 minutos por lado. Sácalas.
+- Sofríe la cebolla y el ajo. Añade la piña con su jugo, la soya y el azúcar y cocina 6 minutos.
+- Devuelve las chuletas y cocina unos minutos, hasta 145 °F por dentro. Déjalas reposar 3 minutos.
+# carne-frita-escabeche | Carne frita con yuca en escabeche | ac | 55 | pr | Cerdo dorado y yuca con cebolla. | yuca-cerdo
+> cerdo 2, yuca 2, cebolla 2, vinagre 3, aceitunas 4, ajo 4, adobo 2, aceite-oliva 4, aceite 8, sal 1
+- Sazona el cerdo con adobo y ajo. Hierve la yuca en agua con sal 20 a 25 minutos.
+- Cocina la cebolla en el aceite de oliva a fuego bajo 8 minutos. Apaga, añade el vinagre y las aceitunas y mezcla con la yuca.
+- Fríe el cerdo a fuego medio 12 a 15 minutos, hasta que dore y llegue a 145 °F por dentro.
+- Sirve con la yuca.
+# arroz-tocineta | Arroz con tocineta y cebolla | ac | 35 | pr eco | Con pocos ingredientes y mucho sabor. | mamposteao
+> arroz 2, tocineta 8, cebolla 2, ajo 2, sal 1
+- Dora la tocineta picada en el caldero. Deja unas 2 cucharadas de la grasa.
+- Añade la cebolla y el ajo y cocina 6 minutos, hasta que la cebolla dore.
+- Echa el arroz, la sal y 3 tazas de agua. Cuando baje el agua, tapa y cocina a fuego bajo 20 minutos.
+# arroz-chorizo | Arroz con chorizo a la criolla | ac | 35 | pr eco | Al estilo del arroz con longaniza. | arroz-salchichas
+> arroz 2, chorizo 8, sofrito 3, salsa-tomate 0.5, sazon 1, aceitunas 3, aceite 1, sal 0.5
+- Dora el chorizo en ruedas en el caldero. Añade el sofrito, el sazón y las aceitunas.
+- Agrega la salsa, el arroz, la sal y 3 tazas de agua.
+- Cuando baje el agua, mueve una vez, tapa y cocina a fuego bajo 20 minutos.
+# asopao-camarones | Asopao de camarones | ac | 40 | pr | Caldoso, para servir bien caliente. | asopao
+> camarones 1.5, arroz 1, sofrito 3, salsa-tomate 1, pimiento 1, ajo 3, aceitunas 3, sazon 1, cilantro 0.25, aceite 2, sal 1
+- Sofríe el sofrito, el ajo y el pimiento en el aceite. Añade la salsa, el sazón y las aceitunas.
+- Agrega 7 tazas de agua, la sal y el arroz. Cocina a fuego medio 20 minutos.
+- Echa los camarones y cocina 3 a 4 minutos, hasta que estén rosados. Sirve con cilantro.
+# asopao-gandules | Asopao de gandules con bollitas de plátano | ac | 50 | pr eco | Sin carne y bien llenador. | asopao
+> gandules 2, arroz 0.75, platanos 2, sofrito 3, salsa-tomate 0.5, calabaza 0.5, sazon 1, cilantro 0.25, ajo 2, aceite 2, sal 1
+- Sofríe el sofrito en el aceite. Añade la salsa, el sazón, los gandules, la calabaza en cubos, 7 tazas de agua y la sal.
+- Ralla los plátanos, mézclalos con el ajo y una pizca de sal y forma bolitas.
+- Cuando hierva, echa las bolitas y cocina 10 minutos. Añade el arroz y cocina 20 minutos más.
+- Termina con cilantro.
+# relleno-papa | Rellenos de papa | ac | 60 | pr eco | Dorados, con carne molida adentro. | albondigas
+> papas 2.5, carne-molida 0.75, sofrito 2, salsa-tomate 0.5, huevos 1, maicena 4, adobo 1, aceite 10, sal 1
+- Hierve las papas 18 minutos, escúrrelas bien y májalas con la sal, el huevo y 2 cucharadas de maicena. Enfría la masa.
+- Dora la carne hasta que no quede rosada. Añade el sofrito, el adobo y la salsa y cocina hasta que seque.
+- Forma bolas con la masa, rellénalas con la carne y pásalas por maicena.
+- Fríelas a fuego medio-alto 4 a 5 minutos, volteándolas, hasta dorar.
+# coditos-atun | Ensalada de coditos con atún | ac | 25 | pr eco | Fría, de fiesta o de playa. | ensaladilla
+> macarrones 0.75, atun 2, mayonesa 6, pimiento 1, cebolla 0.5, huevos 2, aceitunas 3, sal 1
+- Hierve la pasta en agua con sal según el paquete. Enjuágala con agua fría y escúrrela.
+- Hierve los huevos 10 minutos, enfríalos y pícalos.
+- Mezcla todo con el atún escurrido y la mayonesa. Enfría antes de servir.
+# pinon | Piñón con habichuelas tiernas | ac | 60 | pr | Capas de amarillo, carne y huevo. | pastelon
+> maduros 5, carne-molida 1, habichuelas-tiernas 1.5, huevos 4, sofrito 3, salsa-tomate 1, queso 1, adobo 1, aceite 6
+- Corta los maduros en tajadas a lo largo y fríelos hasta dorar.
+- Dora la carne hasta que no quede rosada. Añade el sofrito, el adobo, la salsa y las habichuelas tiernas y cocina 10 minutos.
+- En un molde pon huevo batido, maduros, carne y queso. Repite las capas y termina con maduros y huevo.
+- Hornea a 350 °F 30 minutos, hasta que el huevo cuaje.
+# ropa-vieja | Ropa vieja boricua | ac | 130 | pr | Carne que se deshace, en salsa criolla. | carne-guisada
+> carne-guisar 2, sofrito 3, salsa-tomate 1, pimiento 2, cebolla 1, ajo 4, aceitunas 4, adobo 1, sazon 1, aceite 2
+- Cubre la carne con agua y cocínala tapada a fuego bajo 1 hora y 45 minutos, hasta que se deshebre. Guarda una taza del caldo.
+- Desmenuza la carne con dos tenedores.
+- Sofríe la cebolla, el pimiento, el ajo y el sofrito en el aceite. Añade la salsa, el sazón, el adobo y las aceitunas.
+- Mezcla con la carne y el caldo y cocina 15 minutos.
+# alcapurrias | Alcapurrias de carne | ac | 75 | pr | Como las del friquitín, hechas en casa. | tostones-pollo
+> guineos-verdes 8, yautia 1, carne-molida 0.75, sofrito 3, salsa-tomate 0.5, sazon 2, adobo 1, aceite 12, sal 1
+- Pela y ralla los guineos y la yautía. Mezcla con un sobre de sazón, la sal y 2 cucharadas de aceite. Enfría la masa 30 minutos.
+- Dora la carne hasta que no quede rosada. Añade el sofrito, el adobo, el otro sazón y la salsa y cocina hasta que seque.
+- Extiende masa en papel aceitado, rellena con carne y dale forma alargada.
+- Fríelas a 350 °F 8 a 10 minutos, volteándolas, hasta que la masa esté cocida por dentro.
+# pastel-caldero | Pastel al caldero | ac | 90 | pr | Sabor a pasteles sin amarrar ninguno. | sancocho
+> guineos-verdes 8, yautia 1, calabaza 0.5, cerdo 1.5, garbanzos 1, sofrito 4, aceitunas 4, sazon 2, adobo 1, caldo-pollo 2, aceite 4, sal 1
+- Dora el cerdo sazonado en el aceite. Añade el sofrito, las aceitunas, los garbanzos y el caldo. Tapa y cocina 35 minutos, hasta que ablande. Si no tienes caldo, usa agua.
+- Ralla o licúa los guineos, la yautía y la calabaza con el sazón y la sal.
+- Echa la masa al caldero y mezcla. Tapa y cocina a fuego bajo 35 a 40 minutos, moviendo a menudo, hasta que espese y cambie de color.
+# pechuga-empanada | Pechuga empanada con papas fritas | ac | 40 | pr eco | Crujiente, favorita de los nenes. | tostones-pollo
+> pechuga 1.5, empanizador 1.5, huevos 2, papas 2, adobo 1, aceite 12, sal 0.5
+- Abre la pechuga en filetes finos y sazónala. Pásala por huevo batido y pan rallado.
+- Corta las papas en palitos, sécalas y fríelas 8 a 10 minutos.
+- Fríe la pechuga a fuego medio 3 a 4 minutos por lado, hasta 165 °F por dentro.
+# bistec-empanado | Bistec empanado | ac | 25 | pr eco | Fino, dorado y con limón. | bistec-encebollado
+> bistec 1.25, empanizador 1.5, huevos 2, ajo 2, limon 1, adobo 1, aceite 8
+- Aplana el bistec y sazónalo con adobo y ajo.
+- Pásalo por huevo batido y pan rallado.
+- Fríelo 3 a 4 minutos por lado, hasta 145 °F por dentro. Sirve con limón.
+# fricase-pollo | Fricasé de pollo | ac | 60 | pr eco | Con papas, aceitunas y salsa espesa. | pollo-guisado
+> pollo 3, papas 1.5, sofrito 4, salsa-tomate 1, pimiento 1, cebolla 1, aceitunas 5, vinagre 1, oregano 1, adobo 1.5, aceite 2
+- Sazona el pollo con adobo, orégano y vinagre. Dóralo en el aceite 4 minutos por lado.
+- Añade el sofrito, la cebolla y el pimiento y cocina 3 minutos. Agrega la salsa, las aceitunas y una taza de agua.
+- Tapa y cocina a fuego bajo 20 minutos. Añade las papas y cocina 20 a 25 minutos más, hasta que el pollo llegue a 165 °F por dentro.
 `;
-const PROTE = [['pollo', ['pollo', 'pechuga', 'pollo-asado']], ['res', ['carne-molida', 'bistec', 'carne-guisar', 'corned-beef']], ['cerdo', ['chuletas', 'pernil', 'cerdo', 'salchichas', 'chorizo', 'salami']],
+const PROTE = [['pollo', ['pollo', 'pechuga', 'pollo-asado']], ['res', ['carne-molida', 'bistec', 'churrasco', 'carne-guisar', 'corned-beef']], ['cerdo', ['chuletas', 'pernil', 'cerdo', 'salchichas', 'chorizo', 'salami']],
   ['mar', ['pescado', 'chillo', 'salmon', 'bacalao', 'camarones', 'atun']], ['pavo', ['pavo-molido', 'pavo']], ['granos', ['habichuelas', 'habichuelas-negras', 'garbanzos', 'lentejas', 'gandules', 'tofu']], ['huevo', ['huevos']]];
 
 // Por receta: qué más se puede dejar fuera (LIBRE) y qué condimento o vegetal sí hace falta (CLAVE).
 const LIBRE = { 'avena-berries': 'canela', 'batida-tropical': 'china guineos', 'batida-frutas': 'avena', 'revoltillo': 'leche', 'tostadas-francesas': 'fresas', 'mallorca': 'huevos', 'frittata': 'leche', 'huevos-rancheros': 'habichuelas-negras', 'burrito-desayuno': 'papas', 'bowl-frutas': 'manzana', 'shakshuka': 'espinaca', 'arroz-habichuelas': 'papas', 'mamposteao': 'tocineta', 'pescado-viandas': 'batata platanos', 'sancocho': 'yautia', 'carne-guisada': 'pan-criollo', 'serenata': 'huevos', 'sopa-pollo-fideos': 'papas', 'garbanzos-guisados': 'papas pan-criollo', 'pernil-papas': 'huevos', 'salmon-esparragos': 'papas', 'ensalada-cesar': 'pan', 'salteado-pollo': 'espinaca', 'lentejas': 'papas tomate-triturado', 'hamburguesas': 'papas queso-lonjas', 'sopa-vegetales': 'calabacin macarrones habichuelas', 'crema-calabaza': 'pan-criollo', 'sandwich-club': 'queso-lonjas', 'albondigas': 'huevos arroz', 'tofu-salteado': 'habichuelas-tiernas', 'ensalada-griega': 'pan-criollo', 'frijoles-co': 'tocineta platanos', 'arroz-coco': 'platanos', 'lentejas-co': 'papas', 'sudado': 'yuca', 'gazpacho': 'pan', 'bacalao-tomate': 'pan-criollo', 'purgatorio': 'pan-criollo', 'pollo-parmesana': 'pasta', 'bistec-mexicana': 'habichuelas-negras', 'sopa-tortilla': 'tomate-triturado', 'enchiladas': 'tomate-triturado', 'tinga': 'tomate-triturado', 'pozole': 'tomate-triturado', 'camarones-diabla': 'habichuelas-negras', 'ricotta-miel': 'fresas' };
-const CLAVE = { 'omelette': 'aguacate tomate', 'frittata': 'tomate', 'yogur-granola': 'yogur', 'bowl-frutas': 'yogur', 'muffins-guineo': 'harina polvo-hornear', 'crema-maiz': 'azucar', 'farina': 'azucar canela', 'mangu': 'cebolla queso-pais', 'arepas': 'queso', 'tostada-aguacate': 'aguacate', 'quesadilla-huevo': 'queso', 'quesadillas-pollo': 'queso', 'crema-calabaza': 'calabaza', 'pimientos-rellenos': 'pimiento', 'alfredo-brocoli': 'crema parmesano', 'macarrones-queso': 'queso', 'ensalada-cesar': 'lechuga', 'ensalada-griega': 'lechuga', 'ensalada-atun': 'lechuga', 'wrap-pollo': 'lechuga', 'caprese': 'tomate', 'bowl-quinoa': 'aguacate', 'pan-tomate': 'tomate', 'gazpacho': 'tomate', 'bruschetta-huevo': 'tomate', 'risotto': 'setas parmesano', 'carbonara': 'parmesano', 'pavo-lechuga': 'lechuga', 'curry-garbanzos': 'curry', 'salteado-pollo': 'soya', 'tofu-salteado': 'soya', 'arroz-frito': 'soya', 'pollo-ajillo': 'ajo', 'camarones-ajillo': 'ajo', 'mofongo-pollo': 'ajo', 'mofongo-camarones': 'ajo', 'pollo-limon': 'limon', 'bistec-encebollado': 'cebolla', 'papas-chorreadas': 'queso tomate', 'pericos': 'tomate cebolla', 'bistec-mexicana': 'tomate', 'torrijas': 'azucar canela', 'ensaladilla': 'mayonesa guisantes', 'espagueti-do': 'salsa-tomate', 'pasta-marinara': 'tomate albahaca', 'pan-queso-huevo': 'queso-pais', 'ricotta-miel': 'miel', 'chilaquiles': 'queso', 'paella': 'pimiento', 'chili': 'queso', 'pizza': 'aceitunas', 'avena-canela': 'canela' };
+const CLAVE = { 'avena-calabaza': 'calabaza', 'revoltillo-espinaca': 'tomate', 'batata-huevo': 'aguacate', 'panqueques-platano': 'polvo-hornear', 'pan-calabacin': 'zanahoria miel polvo-hornear', 'yogur-tropical': 'yogur', 'panqueques': 'harina polvo-hornear', 'domplines': 'harina polvo-hornear queso-pais', 'amarillos-queso-huevo': 'queso-pais', 'arroz-leche': 'azucar', 'yuca-huevo': 'cebolla',
+  'pechuga-guineitos': 'cebolla vinagre', 'salmon-yuca': 'ajo', 'sopa-calabaza-pollo': 'calabaza', 'pescado-escabeche': 'cebolla vinagre', 'ensalada-gandules': 'aguacate', 'pavo-calabaza': 'calabaza', 'pollo-batata': 'cebolla', 'ensalada-pollo-aguacate': 'lechuga aguacate', 'churrasco-mofongo': 'ajo', 'churrasco-setas': 'setas crema', 'carne-frita-escabeche': 'cebolla vinagre', 'arroz-tocineta': 'cebolla', 'coditos-atun': 'mayonesa', 'pinon': 'habichuelas-tiernas', 'relleno-papa': 'maicena',
+  'omelette': 'aguacate tomate', 'frittata': 'tomate', 'yogur-granola': 'yogur', 'bowl-frutas': 'yogur', 'muffins-guineo': 'harina polvo-hornear', 'crema-maiz': 'azucar', 'farina': 'azucar canela', 'mangu': 'cebolla queso-pais', 'arepas': 'queso', 'tostada-aguacate': 'aguacate', 'quesadilla-huevo': 'queso', 'quesadillas-pollo': 'queso', 'crema-calabaza': 'calabaza', 'pimientos-rellenos': 'pimiento', 'alfredo-brocoli': 'crema parmesano', 'macarrones-queso': 'queso', 'ensalada-cesar': 'lechuga', 'ensalada-griega': 'lechuga', 'ensalada-atun': 'lechuga', 'wrap-pollo': 'lechuga', 'caprese': 'tomate', 'bowl-quinoa': 'aguacate', 'pan-tomate': 'tomate', 'gazpacho': 'tomate', 'bruschetta-huevo': 'tomate', 'risotto': 'setas parmesano', 'carbonara': 'parmesano', 'pavo-lechuga': 'lechuga', 'curry-garbanzos': 'curry', 'salteado-pollo': 'soya', 'tofu-salteado': 'soya', 'arroz-frito': 'soya', 'pollo-ajillo': 'ajo', 'camarones-ajillo': 'ajo', 'mofongo-pollo': 'ajo', 'mofongo-camarones': 'ajo', 'pollo-limon': 'limon', 'bistec-encebollado': 'cebolla', 'papas-chorreadas': 'queso tomate', 'pericos': 'tomate cebolla', 'bistec-mexicana': 'tomate', 'torrijas': 'azucar canela', 'ensaladilla': 'mayonesa guisantes', 'espagueti-do': 'salsa-tomate', 'pasta-marinara': 'tomate albahaca', 'pan-queso-huevo': 'queso-pais', 'ricotta-miel': 'miel', 'chilaquiles': 'queso', 'paella': 'pimiento', 'chili': 'queso', 'pizza': 'aceitunas', 'avena-canela': 'canela' };
 
 export function preparar(r) {
   const libre = (LIBRE[r.id] || '').split(' '), clave = (CLAVE[r.id] || '').split(' ');

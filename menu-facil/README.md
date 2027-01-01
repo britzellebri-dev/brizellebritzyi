@@ -1,6 +1,6 @@
 # Kcocino
 
-Aplicación web que organiza desayuno, almuerzo y cena para 7, 15 o 30 días solo con lo que hay en casa, sin comprar nada. Tiene la sección Mi cocina (la despensa), generador de menús, calendario semanal y mensual, 143 recetas de siete países (50 puertorriqueñas), selector de cocina por país o mixta, seis modos especiales, favoritas e historial. Cada persona puede añadir sus recetas, ingredientes y platos que le gustan, o vetar los que no.
+Aplicación web que organiza desayuno, almuerzo y cena para 7, 15 o 30 días solo con lo que hay en casa, sin comprar nada. Tiene la sección Mi cocina (la despensa), generador de menús, calendario semanal y mensual, 188 recetas de siete países (95 puertorriqueñas), selector de cocina por país o mixta, seis modos especiales, favoritas e historial. Cada persona puede añadir sus recetas, ingredientes y platos que le gustan, o vetar los que no.
 
 ## Probarla
 

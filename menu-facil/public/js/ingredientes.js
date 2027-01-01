@@ -8,6 +8,7 @@ pollo-asado|Pollo asado listo|Carnes y aves|ud|1|9|1 pollo|c
 carne-molida|Carne molida|Carnes y aves|lb|1|5.5|paquete 1 lb|c
 pavo-molido|Pavo molido|Carnes y aves|lb|1|5.5|paquete 1 lb|c
 bistec|Bistec|Carnes y aves|lb|1|7.5|paquete 1 lb|c
+churrasco|Churrasco|Carnes y aves|lb|1.5|15|paquete 1.5 lb|c
 carne-guisar|Carne de res para guisar|Carnes y aves|lb|1.5|10|paquete 1.5 lb|c
 chuletas|Chuletas de cerdo|Carnes y aves|lb|2|7|paquete 2 lb|ck
 pernil|Pernil de cerdo|Carnes y aves|lb|4|10|pieza 4 lb|ck
@@ -66,6 +67,7 @@ tortillas|Tortillas de harina|Panadería|ud|10|3.5|paquete de 10|g
 tortillas-maiz|Tortillas de maíz|Panadería|ud|20|3|paquete de 20|
 masa-pizza|Masa de pizza|Panadería|ud|1|3.5|1 masa|g
 platanos|Plátanos verdes|Viandas y papas|ud|1|0.75|1 unidad|
+guineos-verdes|Guineos verdes|Viandas y papas|ud|6|2|6 unidades|
 maduros|Plátanos maduros|Viandas y papas|ud|1|0.75|1 unidad|
 papas|Papas|Viandas y papas|lb|5|5|bolsa 5 lb|
 yuca|Yuca|Viandas y papas|lb|2|3.5|2 lb|

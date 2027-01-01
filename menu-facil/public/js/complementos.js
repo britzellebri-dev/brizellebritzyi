@@ -244,6 +244,15 @@ const TEXTO = `
 > setas 4, ajo 3, aceite-oliva 2, sal 0.5
 - Saltea las setas a fuego alto 6 minutos, hasta que suelten el agua y doren.
 - Añade el ajo y cocina 1 minuto más.
+# c-guineitos | Guineítos en escabeche | v | 30 | pr sano eco
+> guineos-verdes 6, cebolla? 1, aceitunas? 4, vinagre? 2, aceite-oliva 4, sal 1
+- Hierve los guineos verdes con cáscara en agua con sal 15 minutos. Pélalos y córtalos en ruedas.
+- Cocina la cebolla en el aceite a fuego bajo 5 minutos. Añade el vinagre y las aceitunas.
+- Mezcla con los guineítos y sirve tibio o frío.
+# c-churrasco | Churrasco a la plancha | p | 20 | pr
+> churrasco 1.25, adobo? 1, ajo? 2, aceite 1
+- Sazona el churrasco.
+- Cocínalo en sartén muy caliente 3 a 5 minutos por lado, hasta 145 °F por dentro. Déjalo reposar 5 minutos y córtalo contra la hebra.
 `;
 export const COMP = {};
 for (const b of TEXTO.trim().split(/^# /m).filter(Boolean)) {
@@ -259,7 +268,7 @@ pon('pav', 'pollo-guisado carne-molida-papas bacalao-guisado salteado-pollo curr
 pon('pa', 'chuletas arroz-con-pollo arroz-gandules asopao arroz-salchichas camarones-ajillo sopa-pollo-fideos tacos-carne bolonesa quesadillas-pollo hamburguesas pizza lasagna tacos-pescado fajitas sandwich-club pasta-camarones burrito-bowl arroz-frito paella bandera-do locrio espagueti-do arroz-coco enchiladas tinga sopa-tortilla bistec-mexicana carbonara pozole camarones-diabla arroz-huevo arroz-atun espagueti-atun espagueti-pollo arroz-carne-molida pollo-arroz');
 pon('pv', 'bistec-encebollado mofongo-pollo mofongo-camarones pastelon pescado-viandas carne-guisada sancocho serenata canoas pollo-horno corned-beef tostones-pollo chillo-frito yuca-cerdo pernil-papas salmon-esparragos ensalada-cesar ensalada-atun pollo-limon ensalada-garbanzos pavo-lechuga ajiaco sudado papas-chorreadas gazpacho pollo-ajillo pisto ensaladilla tostones-huevo vianda-huevo tortilla-espanola frittata huevos-rotos');
 pon('p', 'garbanzos-guisados chili albondigas bacalao-tomate purgatorio shakshuka pollo-parmesana');
-pon('a', 'arroz-habichuelas mamposteao pasta-marinara lentejas moro frijoles-co lentejas-co macarrones-queso risotto');
+pon('a', 'arroz-tocineta arroz-habichuelas mamposteao pasta-marinara lentejas moro frijoles-co lentejas-co macarrones-queso risotto');
 pon('av', 'alfredo-brocoli bowl-quinoa berenjena-do sopa-tomate caprese');
 pon('v', 'crema-calabaza ensalada-griega berenjena sopa-vegetales');
 const SOLO_SABOR = ['cebolla', 'ajo', 'pimiento', 'cilantro', 'tomate', 'albahaca', 'maicena', 'harina', 'empanizador', 'chia'];
