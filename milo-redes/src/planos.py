@@ -83,7 +83,7 @@ class P03(Plano):
         for i,g in enumerate(s.ic):
             a=s.T0[i]; x0=-1.02+1.02*(i%3); z0=.95-1.28*(i//3); q=ease(t,a-.35,a); sh=q*(t<a); al=t<a
             g.location=(x0+sh*.05*math.sin(t*95+i),-.10-.30*q,z0+sh*.04*math.sin(t*81+i*2)); g.rotation_euler=(0,sh*.16*math.sin(t*70+i),0); k=(1+.10*q+.018*math.sin(t*2.5+i)) if al else 1e-4; g.scale=(k,)*3
-            s.lab[i].hide_render=not al; bpy.data.materials['losa_'+s.k[i]].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=(.25+1.6*q*(math.sin(t*60)>0))
+            s.lab[i].hide_render=not al; bpy.data.materials['losa_'+s.k[i]].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=(.25+.9*q*(1-ease(t,a,a+.5)))
             for o,p,v,w in s.fr[i]:
                 u=t-a; on=0<=u<1.0; o.hide_render=not on
                 if on: o.location=V(x0,-.4,z0)+p+v*u+V(0,0,-3.2)*u*u; o.rotation_euler=w*u; c=max(.01,1-u/1.0)**.7; o.scale=(c,)*3
