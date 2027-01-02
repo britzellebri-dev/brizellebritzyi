@@ -1,0 +1,122 @@
+[
+ {
+  "id": "n1",
+  "who": "narr",
+  "text": "Milo empieza su día como siempre: con el teléfono en la mano.",
+  "voice": "es-PR-KarinaNeural",
+  "rate": "+4%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "m1",
+  "who": "milo",
+  "text": "¡A ver qué hay de nuevo!",
+  "voice": "es-MX-DaliaNeural",
+  "rate": "-8%",
+  "pitch": "+38Hz"
+ },
+ {
+  "id": "m2",
+  "who": "milo",
+  "text": "¿Eh? ¿Y mis aplicaciones?",
+  "voice": "es-MX-DaliaNeural",
+  "rate": "+2%",
+  "pitch": "+44Hz"
+ },
+ {
+  "id": "m3",
+  "who": "milo",
+  "text": "¡Desaparecieron todas!",
+  "voice": "es-MX-DaliaNeural",
+  "rate": "-4%",
+  "pitch": "+52Hz"
+ },
+ {
+  "id": "n2",
+  "who": "narr",
+  "text": "Ni Instagram, ni TikTok, ni Facebook. En un segundo, todo se apagó.",
+  "voice": "es-PR-KarinaNeural",
+  "rate": "+6%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "c1",
+  "who": "ana",
+  "text": "¿A ti te abre?",
+  "voice": "es-CO-SalomeNeural",
+  "rate": "-4%",
+  "pitch": "+6Hz"
+ },
+ {
+  "id": "c2",
+  "who": "leo",
+  "text": "¡No me abre nada!",
+  "voice": "es-MX-JorgeNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz"
+ },
+ {
+  "id": "n3",
+  "who": "narr",
+  "text": "El mundo entero estaba confundido.",
+  "voice": "es-PR-KarinaNeural",
+  "rate": "+4%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "c3",
+  "who": "vale",
+  "text": "¡No puedo publicar mi video!",
+  "voice": "es-US-PalomaNeural",
+  "rate": "+0%",
+  "pitch": "+14Hz"
+ },
+ {
+  "id": "c4",
+  "who": "leo",
+  "text": "Te mandé un video… ¿te llegó?",
+  "voice": "es-MX-JorgeNeural",
+  "rate": "+0%",
+  "pitch": "+4Hz"
+ },
+ {
+  "id": "c5",
+  "who": "ana",
+  "text": "No… nada.",
+  "voice": "es-CO-SalomeNeural",
+  "rate": "+0%",
+  "pitch": "+6Hz"
+ },
+ {
+  "id": "c6",
+  "who": "beto",
+  "text": "¿Y ahora cómo les aviso a mis clientes?",
+  "voice": "es-CO-GonzaloNeural",
+  "rate": "-2%",
+  "pitch": "-10Hz"
+ },
+ {
+  "id": "n4",
+  "who": "narr",
+  "text": "Pero sin pantallas que mirar… la gente levantó la cabeza.",
+  "voice": "es-PR-KarinaNeural",
+  "rate": "+2%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "m4",
+  "who": "milo",
+  "text": "Mi calle nunca había sonado así.",
+  "voice": "es-MX-DaliaNeural",
+  "rate": "+2%",
+  "pitch": "+38Hz"
+ },
+ {
+  "id": "m5",
+  "who": "milo",
+  "text": "¿Qué harías tú si mañana desaparecieran todas las redes sociales?",
+  "voice": "es-MX-DaliaNeural",
+  "rate": "-2%",
+  "pitch": "+38Hz"
+ }
+]
