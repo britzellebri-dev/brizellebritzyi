@@ -87,7 +87,7 @@ class P03(Plano):
             for o,p,v,w in s.fr[i]:
                 u=t-a; on=0<=u<1.0; o.hide_render=not on
                 if on: o.location=V(x0,-.4,z0)+p+v*u+V(0,0,-3.2)*u*u; o.rotation_euler=w*u; c=max(.01,1-u/1.0)**.7; o.scale=(c,)*3
-        gl=1 if any(0<t-a<.09 for a in s.T0) else 0; d=ease(t,2.7,3.2); s.sm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=lerp(.55,.16,d)+.5*gl
+        gl=.12*max([math.exp(-(t-a)*9) for a in s.T0 if t>=a] or [0]); d=ease(t,2.7,3.2); s.sm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=lerp(.55,.16,d)+.5*gl
         u=ease(t,-.5,4.2); k=.05*max([math.exp(-(t-a)*9) for a in s.T0 if t>=a] or [0]); cam(s.c,(lerp(-1.9,.5,u)+k*math.sin(t*90),lerp(-9.6,-7.6,u),lerp(-1.3,.5,u)+k*math.cos(t*77)),(0,0,lerp(.35,.1,u)),roll=lerp(.09,-.03,u))
 # ======================================================= 3. Susto (dolly zoom)
 class P04(Plano):
