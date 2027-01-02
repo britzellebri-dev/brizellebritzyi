@@ -13,6 +13,7 @@ Plantilla y pruebas de vídeo hechas con código para contenido gastronómico.
 | [`dia-de-reyes/`](dia-de-reyes/) | HTML + Supabase | **Web**: buzón de Reyes (colores de Tambor Media, sin marca); contador de regalos que no se abren hasta el 6 de enero, compartible por WhatsApp. |
 | [`tamborcito-pro/`](tamborcito-pro/) | Animación + 3D + imagen real | **Spot de agencia** de Tambor Media: qué contenido publicar (hook, neurociencia, 5 tipos, cierre). |
 | [`tamborcito-que-publicar/`](tamborcito-que-publicar/) | Claude Animation Base | Corto animado de Tamborcito (mascota de Tambor Media): qué publicar en la página de un restaurante. |
+| [`milo-redes/`](milo-redes/) | Blender (3D, Cycles) | **Serie animada de Milo**, ep. 1: «El día que desaparecieron las redes sociales», 65 s con voces, música y efectos. |
 | [`agua-animacion/`](agua-animacion/) | Claude Animation Base | Corto animado «¡Toma agua!» con Gota, voz en español y subtítulos. |
 | [`tortita-animacion/`](tortita-animacion/) | Claude Animation Base | Prueba: corto animado pintado a mano. |
 | [`remotion-shaders/`](remotion-shaders/) | Remotion + Paper Shaders | Pruebas: título sobre fondo animado y tres fondos de shaders. |
