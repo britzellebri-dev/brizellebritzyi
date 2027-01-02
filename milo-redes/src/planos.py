@@ -315,9 +315,9 @@ class P14(Plano):
     dur=4.2
     def montar(s):
         world('#04070f','#101a30',.5); mesh('s',[(-30,-30,0),(30,-30,0),(30,30,0),(-30,30,0)],[(0,1,2,3)],mat('esp','#101728',.14,coat=.6),False)
-        s.l=[]; x=0; W='CONTINUARÁ…'; m=mat('oro','#ffd98f',.3,emit=.9,coat=.6)
+        s.l=[]; x=0; W='CONTINUARÁ...'; m=mat('oro','#ffd98f',.3,emit=.9,coat=.6)
         adv=[]
-        for ch in W: o=text(ch,.375,(0,0,0),m=m,ext=.05,bev=.008); bpy.context.view_layer.update(); adv.append(o.dimensions[0]+(.050 if ch!='I' else .055)); s.l.append(o)
+        for ch in W: o=text(ch,.362,(0,0,0),m=m,ext=.05,bev=.008); bpy.context.view_layer.update(); adv.append(o.dimensions[0]+(.050 if ch!='.' else .044)); s.l.append(o)
         T=sum(adv); x=-T/2; s.x=[]
         for a in adv: s.x.append(x+a/2); x+=a
         # teléfono en el suelo con un icono desconocido que late

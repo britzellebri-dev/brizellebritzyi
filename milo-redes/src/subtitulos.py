@@ -11,11 +11,11 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Narr,Poppins SemiBold,58,&H00FFFFFF,&H00FFFFFF,&H00261A12,&H78000000,0,0,0,0,100,100,0,0,1,5,2,2,90,90,400,1
-Style: Milo,Poppins SemiBold,62,&H007FE3FF,&H00FFFFFF,&H00261A12,&H78000000,0,0,0,0,100,100,0,0,1,5,2,2,90,90,400,1
-Style: Otros,Poppins SemiBold,58,&H00F4D9A8,&H00FFFFFF,&H00261A12,&H78000000,0,0,0,0,100,100,0,0,1,5,2,2,90,90,400,1
+Style: Narr,Poppins SemiBold,86,&H00FFFFFF,&H00FFFFFF,&H00261A12,&H78000000,0,0,0,0,100,100,0,0,1,6,2,2,60,60,400,1
+Style: Milo,Poppins SemiBold,92,&H007FE3FF,&H00FFFFFF,&H00261A12,&H78000000,0,0,0,0,100,100,0,0,1,6,2,2,60,60,400,1
+Style: Otros,Poppins SemiBold,86,&H00F4D9A8,&H00FFFFFF,&H00261A12,&H78000000,0,0,0,0,100,100,0,0,1,6,2,2,60,60,400,1
 Style: T1,Poppins SemiBold,210,&H00FFFFFF,&H00FFFFFF,&H004A7F2F,&H64000000,0,0,0,0,100,100,6,0,1,9,4,8,40,40,150,1
-Style: T2,Poppins SemiBold,54,&H00FFFFFF,&H00FFFFFF,&H00261A12,&H64000000,0,0,0,0,100,100,0,0,1,5,2,8,40,40,400,1
+Style: T2,Poppins SemiBold,84,&H00FFFFFF,&H00FFFFFF,&H00261A12,&H64000000,0,0,0,0,100,100,0,0,1,6,2,8,40,40,390,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
