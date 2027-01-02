@@ -71,7 +71,7 @@ def building(x,y,w,h,side,col,seed,shop=None,awn='#d84f4f',z0=0.):
     while z<h-.6:
         for i in range(nx):
             cx=(i-(nx-1)/2)*w/nx
-            box('marco',(.56,.07,.82),(cx,-.01,z),tr,.015,parent=g); box('vid',(.44,.03,.70),(cx,-.045,z),gl,.0,parent=g); box('cr',(.03,.03,.70),(cx,-.06,z),tr,0,parent=g); box('cr',(.44,.03,.03),(cx,-.06,z+.08),tr,0,parent=g)
+            box('marco',(.56,.07,.82),(cx,-.01,z),tr,.015,parent=g); box('vid',(.44,.03,.70),(cx,-.045,z),gl,.0,parent=g); box('cr',(.03,.03,.70),(cx,-.06,z),tr,0,parent=g); box('cr',(.44,.03,.03),(cx,-.058,z+.08),tr,0,parent=g)
             for q in(-1,1): box('contra',(.20,.04,.80),(cx+q*.40,-.03,z),sh,.01,parent=g)
             box('alf',(.66,.14,.05),(cx,-.07,z-.44),tr,.015,parent=g)
             if rg.random()<.55:
